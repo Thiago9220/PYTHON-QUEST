@@ -220,7 +220,7 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
       {/* Background artwork & cinematic vignette */}
       <div className="pointer-events-none absolute inset-0">
         <img
-          src="/assets/images/cyberpunk_bg.png"
+          src="/assets/images/mainframe.webp"
           alt="Python Quest Backdrop"
           className="h-full w-full object-cover opacity-35 scale-[1.02]"
         />

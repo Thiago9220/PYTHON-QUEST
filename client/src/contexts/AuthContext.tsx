@@ -14,7 +14,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { type AuthChangeEvent, type Session, type User } from "@supabase/supabase-js";
 import { isSteamMode, STEAM_DEFAULT_USER_ID } from "@/lib/platform";
-import { normalizeProfileAvatar } from "@/lib/profileAvatar";
+import { DEFAULT_PROFILE_AVATAR, normalizeProfileAvatar } from "@/lib/profileAvatar";
 
 export type UserAccount = {
   id: string;
@@ -72,8 +72,7 @@ export const AVATAR_EMOJI_GROUPS = [
     id: "exclusivos",
     label: "Exclusivos",
     icon: "💎",
-    // Só arquivos que existem em client/public/avatars (os demais nunca foram criados).
-    emojis: ["/avatars/wizard.webp", "/avatars/golem.webp"],
+    emojis: ["/avatars/iter-8.webp", "/avatars/vault-keeper.webp"],
   },
 ];
 
@@ -179,11 +178,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             id: bridgeProfile?.id || STEAM_DEFAULT_USER_ID,
             email: "steam@local",
             displayName: parsed.displayName || bridgeProfile?.displayName || "Operador Steam",
-            // hacker.webp nunca existiu: saves antigos com ele voltam ao avatar padrão.
             avatarEmoji:
-              (parsed.avatarEmoji !== "/avatars/hacker.webp" && normalizeProfileAvatar(parsed.avatarEmoji)) ||
-              (bridgeProfile?.avatarEmoji !== "/avatars/hacker.webp" && normalizeProfileAvatar(bridgeProfile?.avatarEmoji)) ||
-              "/avatars/avatar_1.png",
+              normalizeProfileAvatar(parsed.avatarEmoji) ||
+              normalizeProfileAvatar(bridgeProfile?.avatarEmoji) ||
+              DEFAULT_PROFILE_AVATAR,
             avatarUrl: normalizeProfileAvatar(parsed.avatarUrl),
           },
           isLoading: false,

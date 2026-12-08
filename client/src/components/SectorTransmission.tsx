@@ -4,7 +4,7 @@ import { Radio } from "lucide-react";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { localizeSpeaker, SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
+import { getSpeakerAvatar, localizeSpeaker, SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
 
 type Props = {
   worldId: string;
@@ -35,7 +35,7 @@ export function SectorTransmission({ worldId, playerId, themeColor }: Props) {
           key={index}
           npc={speaker}
           text={line.text[lang]}
-          avatar={line.speaker === "AI-7" ? "/avatars/ai7_guide.png" : speaker.charAt(0)}
+          avatar={getSpeakerAvatar(line.speaker, lang)}
           themeColor={line.speaker === "AURORA" ? "#e11d48" : themeColor}
           onComplete={() => {
             if (index !== null && index + 1 < lines.length) {

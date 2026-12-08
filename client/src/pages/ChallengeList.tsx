@@ -166,13 +166,14 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
             <div className="absolute inset-0 z-0 overflow-hidden">
               <motion.img
                 initial={{ scale: 1.1, opacity: 0 }}
-                animate={{ scale: 1, opacity: 0.15 }}
+                animate={{ scale: 1, opacity: 0.72 }}
                 transition={{ duration: 2 }}
                 src={world.bgImage}
                 alt={world.title}
-                className="absolute inset-0 w-full h-full object-cover grayscale brightness-50"
+                className="absolute inset-0 w-full h-full object-cover object-[75%_48%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/80 to-slate-950" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/65 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent" />
               {/* Scanline pattern overlay on image */}
               <div className="absolute inset-0 opacity-10 pointer-events-none [background:repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(255,255,255,0.1)_3px,rgba(255,255,255,0.1)_3px)]" />
             </div>

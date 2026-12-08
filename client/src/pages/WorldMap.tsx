@@ -195,7 +195,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {/* Subtle Sharp Background Image Layer */}
         <div
           className="absolute inset-0 z-0 bg-cover bg-center opacity-[0.15] blur-[4px]"
-          style={{ backgroundImage: 'url("/assets/images/map_bg.png")' }}
+          style={{ backgroundImage: 'url("/assets/images/docks-city.webp")' }}
         />
 
         <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_20%_30%,rgba(14,165,233,0.1),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(16,185,129,0.08),transparent_50%)]" />
@@ -401,7 +401,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                     <img
                       src={world.bgImage}
                       alt={world.title}
-                      className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700"
+                      className="absolute inset-0 w-full h-full object-cover object-right opacity-60 group-hover:scale-110 transition-transform duration-700"
                     />
                   ) : (
                     <div className="absolute inset-0 bg-slate-900" />
@@ -548,7 +548,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                       <img
                         src={world.bgImage}
                         alt={world.title}
-                        className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700"
+                        className="absolute inset-0 w-full h-full object-cover object-right opacity-60 group-hover:scale-110 transition-transform duration-700"
                       />
                     ) : (
                       <div className="absolute inset-0 bg-slate-900" />

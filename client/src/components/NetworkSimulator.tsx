@@ -2532,7 +2532,7 @@ export function NetworkSimulator({ onBack }: Props) {
 
             <div className="bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden">
               <img
-                src="/assets/images/network_edu.png"
+                src="/assets/images/network_edu.webp"
                 alt={isEn ? "Educational Infographic: Network Packet Flow" : "Infográfico Educativo: Fluxo de Pacotes na Rede"}
                 className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity"
               />
@@ -2628,7 +2628,7 @@ export function NetworkSimulator({ onBack }: Props) {
     return (
       <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.08]">
-          <img src="/assets/images/network_bg.png" alt="" className="w-full h-full object-cover" />
+          <img src="/assets/images/network_bg.webp" alt="" className="w-full h-full object-cover" />
         </div>
 
         <div className="relative z-10 flex flex-col min-h-screen">
@@ -2734,7 +2734,7 @@ export function NetworkSimulator({ onBack }: Props) {
     <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.06]">
         <img
-          src="/assets/images/network_bg.png"
+          src="/assets/images/network_bg.webp"
           alt="Network Background"
           className="w-full h-full object-cover"
         />

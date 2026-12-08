@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Compass, Map, Play, Terminal, Trophy, Zap, Globe } from "lucide-react";
 import { WORLDS, getAllChallenges } from "@/lib/challenges";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
+import { AI7_PORTRAIT } from "@/lib/campaignStory";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Welcome({ onStart }: { onStart: () => void }) {
@@ -23,7 +24,7 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         {
           npc: "AI-7",
           text: "Connection established, Operator. The city Mainframe is unstable and the central Core has been isolated by defense protocols.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "Lia · Docks",
@@ -33,29 +34,29 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         {
           npc: "AI-7",
           text: "To bypass the firewall, you must master Python. Every sector contains a corrupted module that must be rewritten.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
           text: "Your first destination is Terminal Alpha. There you will learn memory allocation and run your first intrusion scripts.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
           text: "Later, once you earn enough XP, your Clearance Level will unlock the advanced Data Science and Machine Learning protocols.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
           text: "The console will be your primary interface. Tell me — what codename shall we log in the network?",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
       ]
     : [
         {
           npc: "AI-7",
           text: "Conexão estabelecida, Operador. O Mainframe da cidade está instável e o Core central foi isolado pelo sistema de defesa.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "Lia · Docas",
@@ -65,22 +66,22 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         {
           npc: "AI-7",
           text: "Para contornar o firewall, você deve dominar a linguagem Python. Cada setor guarda um módulo corrompido que precisa ser reescrito.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
           text: "Seu primeiro destino é o Terminal Alpha. Lá, você aprenderá a alocar memória e a executar seus primeiros scripts de invasão.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
           text: "Mais tarde, caso obtenha XP suficiente, seu Nível de Acesso permitirá explorar os protocolos avançados de Ciência de Dados e Machine Learning.",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
           text: "O console será sua principal interface. Diga-me, qual será o seu codinome nos registros da rede?",
-          avatar: "PY",
+          avatar: AI7_PORTRAIT,
         },
       ];
 
@@ -95,7 +96,7 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
       <div className="absolute inset-0">
         {/* Cyberpunk Background Image */}
         <img 
-          src="/assets/images/cyberpunk_bg.png" 
+          src="/assets/images/mainframe.webp"
           alt="Cyberpunk Hacker Background" 
           className="absolute inset-0 w-full h-full object-cover opacity-40"
         />

@@ -192,7 +192,7 @@ export default function TutorialTour({ steps, isOpen, onClose }: Props) {
               {/* Imagem de Fundo (Modal inteiro) */}
               <div 
                 className="absolute inset-0 z-0 bg-cover bg-center rounded-3xl opacity-30 mix-blend-luminosity"
-                style={{ backgroundImage: "url('/assets/images/map_bg.png')" }}
+                style={{ backgroundImage: "url('/assets/images/docks-city.webp')" }}
               />
               <div className="absolute inset-0 z-0 rounded-3xl bg-gradient-to-t from-slate-950 via-slate-900/90 to-slate-900/40 pointer-events-none" />
               <div className="absolute inset-0 z-0 rounded-3xl bg-gradient-to-br from-sky-500/10 to-transparent pointer-events-none mix-blend-overlay" />

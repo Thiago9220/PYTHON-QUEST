@@ -1417,7 +1417,7 @@ export function GitSimulator({ onBack }: Props) {
 
             <div className="bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden">
               <img 
-                src="/assets/images/git_edu.png" 
+                src="/assets/images/git_edu.webp"
                 alt={isEn ? "Educational Infographic: The 3 areas of Git" : "Infográfico Educativo: As 3 áreas do Git"} 
                 className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity"
               />
@@ -1522,7 +1522,7 @@ export function GitSimulator({ onBack }: Props) {
     return (
       <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.08]">
-          <img src="/assets/images/git_bg.png" alt="" className="w-full h-full object-cover" />
+          <img src="/assets/images/git_bg.webp" alt="" className="w-full h-full object-cover" />
         </div>
 
         <div className="relative z-10 flex flex-col min-h-screen">
@@ -1604,7 +1604,7 @@ export function GitSimulator({ onBack }: Props) {
     <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.06]">
         <img 
-          src="/assets/images/git_bg.png" 
+          src="/assets/images/git_bg.webp"
           alt="Git Background" 
           className="w-full h-full object-cover"
         />

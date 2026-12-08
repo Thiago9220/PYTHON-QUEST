@@ -24,6 +24,7 @@ import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getLocalizedLevelTitle, getLocalizedTitleReward } from "@/lib/i18n/localize";
 import { isSteamMode } from "@/lib/platform";
+import { PROFILE_AVATARS } from "@/lib/profileAvatar";
 
 type Props = {
   onBack: () => void;
@@ -36,16 +37,6 @@ const asciiBar = (pct: number, width = 24) => {
 };
 
 const isImagePath = (v?: string | null) => !!v && (v.startsWith("/") || v.startsWith("http"));
-
-const PREDEFINED_AVATARS = [
-  "/avatars/avatar_1.png",
-  "/avatars/avatar_2.png",
-  "/avatars/avatar_3.png",
-  "/avatars/guido.webp",
-  "/avatars/wizard.webp",
-  "/avatars/golem.webp",
-  "/avatars/ai7_guide.png",
-];
 
 export default function Profile({ onBack }: Props) {
   const { state, dispatch, getPlayerLevel, getCompletedCount, getTotalChallenges } = useGame();
@@ -547,7 +538,7 @@ export default function Profile({ onBack }: Props) {
               <div>
                 <label className="mb-2 block text-[10px] tracking-[0.25em] text-cyan-400/80">{t("profSelectAvatar")}</label>
                 <div className="grid grid-cols-4 gap-2 mb-4">
-                  {PREDEFINED_AVATARS.map((url) => (
+                  {PROFILE_AVATARS.map((url) => (
                     <button
                       key={url}
                       onClick={() => setAvatarUrl(url)}

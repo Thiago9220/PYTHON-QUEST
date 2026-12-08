@@ -7,6 +7,18 @@ type TransmissionLine = {
   text: LocalizedText;
 };
 
+export const AI7_PORTRAIT = "/avatars/ai7_guide.webp";
+
+const SPEAKER_PORTRAITS: Partial<Record<string, string>> = {
+  "AI-7": AI7_PORTRAIT,
+  "AI-7, Módulo Guia": AI7_PORTRAIT,
+  "Proxy-01, Validador de Pacotes": "/avatars/proxy-01.webp",
+  "Iter-8, Autômato de Ciclos": "/avatars/iter-8.webp",
+  "Guardião da Cripta": "/avatars/vault-keeper.webp",
+  "Arquiteto de Sistemas": "/avatars/systems-architect.webp",
+  "Mestre da Resiliência": "/avatars/resilience-master.webp",
+};
+
 const ENGLISH_NAMES: Partial<Record<string, string>> = {
   "AI-7, Módulo Guia": "AI-7, Guide Module",
   "Proxy-01, Validador de Pacotes": "Proxy-01, Packet Validator",
@@ -28,6 +40,10 @@ const ENGLISH_NAMES: Partial<Record<string, string>> = {
 
 export function localizeSpeaker(speaker: string, lang: AppLanguage) {
   return lang === "en" ? ENGLISH_NAMES[speaker] ?? speaker : speaker;
+}
+
+export function getSpeakerAvatar(speaker: string, lang: AppLanguage) {
+  return SPEAKER_PORTRAITS[speaker] ?? localizeSpeaker(speaker, lang).charAt(0);
 }
 
 export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> = {

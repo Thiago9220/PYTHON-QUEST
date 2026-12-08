@@ -1829,7 +1829,7 @@ export function CyberSecSimulator({ onBack }: Props) {
       <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden px-4 py-8">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-25"
-          style={{ backgroundImage: 'url("/assets/images/cyberpunk_bg.png")' }}
+          style={{ backgroundImage: 'url("/assets/images/mainframe.webp")' }}
         />
         <div className="absolute inset-0 bg-slate-950/75" />
 
@@ -1962,7 +1962,7 @@ export function CyberSecSimulator({ onBack }: Props) {
     <div className="min-h-screen bg-slate-950 text-slate-100 relative overflow-hidden">
       <div
         className="fixed inset-0 bg-cover bg-center opacity-10"
-        style={{ backgroundImage: 'url("/assets/images/cyberpunk_bg.png")' }}
+        style={{ backgroundImage: 'url("/assets/images/mainframe.webp")' }}
       />
       <div className="fixed inset-0 bg-[linear-gradient(rgba(15,23,42,0.65),rgba(2,6,23,0.95))]" />
 

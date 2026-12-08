@@ -91,6 +91,30 @@ Aqui não existe questionário passivo de múltipla escolha — você programa d
 - `achievements/color_256/*.png` — 32 ícones coloridos `256×256` para conquistas desbloqueadas
 - `achievements/locked_bw_256/*.png` — 32 ícones em escala de cinza `256×256` para conquistas bloqueadas
 
+- `screenshots/*.jpg` — seis capturas de gameplay a 1920×1080, em inglês
+- `trailer/python-quest-gameplay-en.mp4` — trailer de gameplay em inglês a 1920×1080, 30 fps, H.264 e AAC estéreo
+- `community/app_icon_184x184.jpg` — ícone para a comunidade Steam
+- `store/page_background_1438x810.jpg` — fundo da página da loja
+
+As cápsulas usam a mesma ilustração de base com recortes específicos para cada formato. A marca e o título foram desenhados separadamente e renderizados com tipografia, e o logo da biblioteca tem fundo transparente. O hero de 3840×1240 combina dois painéis ilustrados na escala de origem sobre uma composição feita na resolução de entrega.
+
+As capturas vêm do jogo offline com um save de teste. O trailer começa pelo editor de Python e mostra o mapa, uma transmissão de AURORA, um filtro em pandas e a resolução de um mini-chefe. A trilha eletrônica foi sintetizada para o vídeo.
+
+<details>
+<summary>Prompts das ilustrações produzidas com ImageGen</summary>
+
+```text
+Use case: ads-marketing. Generate new master key art for the original cyberpunk programming game Python Quest. Wide 16:9 landscape with generous bleed, highest native resolution available (prefer 3840×2160). Painterly high-end game concept illustration with deliberate hard graphic shapes, cinematic blue-black industrial mainframe bathed in cyan and small amber practical lights. A single anonymous Operator viewed three quarters from behind, dark plain utility jacket with visibly blank unmarked back, looks into a luminous suspended core built from concentric rings. Color discipline, layered shadows and fine graphic detail, clear silhouette. Operator and core comfortably within the central half horizontally so a portrait crop keeps both, silhouette profiles rather than a face. Keep lower quarter dark for typeset title to be added separately. Story mood is quiet human resolve. Absolutely no lettering, numbers, logos, screen text, symbols resembling an alphabet, insignia, patches, watermarks or pseudo-writing anywhere; screens use simple abstract waveform shapes or go dark. Full bleed, polished editorial composition.
+
+Use case: ads-marketing. New independently composed very wide Steam library hero for original game Python Quest, highest native resolution available, aim 3840×1240. A continuous wide panoramic painted illustration of an industrial cyberpunk mainframe the size of a city block. Follow a rail across dark blue machinery into a large cyan illuminated concentric-ring core toward the middle right, restrained gold practical lights, subtle cyan depth, light grid on the floor. Lower left stays darker for an external game logo. Art direction precise hard-edged, painterly surfaces, no character needed, immersive scale. Fill all borders. No text, no typography, no glyphs, no signage, no pseudo-writing, no logos, no watermarks. Preserve a horizontal safe area for widescreen and a central crop for the app. This is a landscape image itself, no black bands.
+
+Use case: illustration-story. Original 16:9 landscape in-game wallpaper for Python Quest at highest native resolution available (prefer 3840×2160). Night in an industrial cyberpunk port city under quarantine, wide elevated view of empty steel rail bridges and stacked angular buildings, foreground terminal facilities, distant bridge gate, drizzly atmosphere. Sophisticated hard-edged painterly game illustration, indigo midnight blacks with desaturated cyan and a few restrained golden lights. Balanced contrast, center clear with readable silhouettes under interface overlays. Fill frame. No people, no signs, no numbers, no text, no letterlike decoration, no glyphs, no logos, no watermarks.
+
+Use case: stylized-concept. Make an asset atlas for the original game Python Quest, a clean exactly 3-column by 3-row contact sheet of nine distinct square avatar portraits. Each square is a full bleed evenly sized cell with ample space around the head, aligned on a strict equal grid, no gaps or borders, flat background dark navy in each cell. Consistent crisp painterly hand-painted cyberpunk key-art illustration, clean readable shapes, stylized (not photorealistic), subtle amber and cyan rim lighting, bust portraits aimed front or three-quarter, restrained color accents. Row 1 left: cyan holographic artificial intelligence head, segmented symmetric face with white lens eyes, no human hair; row 1 center: green steel packet validator automaton with a triangular aperture; row 1 right: orange compact cycle automaton with round clockwork cheeks and circular amber eye. Row 2 left: purple geometric stone-and-metal vault keeper with a faceted angular face; row 2 center: dusky blue middle aged woman maintenance engineer with short gray hair and headset, green scarf; row 2 right: Black human systems architect wearing an amber visor and high-collared green jacket. Row 3 left: anonymous player with indigo hood and graphite ceramic respirator; row 3 center: anonymous player with short dark hair, violet light on a clear visor; row 3 right: anonymous player with dark copper asymmetric helmet and cyan details. Each portrait framed at equal head size. No words, no labels, no letters or letterlike shapes, no markings on clothing, no logo, no watermark. Strict grid. Highest square native resolution available.
+```
+
+</details>
+
 **Conquistas novas para cadastrar no Steamworks** (o *API Name* precisa ser idêntico ao `id` do jogo):
 
 | API Name | Nome (PT / EN) | Ícone |

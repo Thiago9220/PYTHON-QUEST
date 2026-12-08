@@ -104,7 +104,7 @@ export default function AuthPage() {
     <div className="min-h-screen bg-[#020617] text-slate-100 flex items-center justify-center px-4 py-8 relative overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/assets/images/auth-bg.png')" }}
+        style={{ backgroundImage: "url('/assets/images/docks-city.webp')" }}
       />
       <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-[2px]" />
       
