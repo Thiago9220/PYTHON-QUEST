@@ -115,6 +115,39 @@ Use case: stylized-concept. Make an asset atlas for the original game Python Que
 
 </details>
 
+<details>
+<summary>Prompts dos retratos, dos setores e do hero atualizados com ImageGen</summary>
+
+```text
+Use case: ads-marketing. One uninterrupted full-bleed cinematic ultrawide painted panorama for the Python Quest Steam Library Hero. Aim for 3840x1240, aspect 3.096:1. A single continuous spatial view inside an industrial cyberpunk mainframe facility, viewed from a low catwalk curving toward a large cyan energy core, luminous precision rings. Focal center of the cyan core precisely at 52% of image width and 48% image height so it remains in the small central crop; central core body held within center fifth, nearby structures complement it. Left side a row of ribbed servers, right side a different wall with copper utilities and amber status lamps; perspective lines converge in one coherent room under the glowing core. Lower third is a textured deck and sweeping rail with reflected cyan illumination, darkened particularly at bottom left for Steam's separate logo but visibly drawn. No blank bottom band and no black bars. Hand-painted hard-edged graphic-novel concept art matching a navy-cyan-amber cyberpunk game. No letters, no numbers, no signage, no logotypes, no lettering-like graphics, no watermarks. Cover the entire canvas with a single cohesive scene at highest native resolution available.
+
+Use case: stylized-concept. Original Python Quest avatar atlas, exactly four columns by three rows of equal SQUARE cells, 4:3 sheet, no gaps, all cell boundaries aligned precisely to an equal grid. One clear distinct bust portrait per cell, consistent illustrated cyberpunk graphic novel, deliberate painted planes, indigo backdrop throughout; cyan and amber rim lighting. Avatar proportions equal, allow headroom, faces centered within every individual cell. No symbols that look like writing, lettering, numbers, borders, insignias or watermarks. First row left to right: AURORA as a distinctive pale porcelain feminine AI face made of crisp ivory facets with a rose-red halo circuit and amber eyes; SysAdmin as a hoodless brown-skinned woman network operations veteran with a buzzcut and cyan ear protection; Data Engineer as a young Black woman with neat braids and small green-amber visor; Matrix Technician as an androgynous copper service android with four square teal lenses. Second row: Data Strategist as a thoughtful older East Asian man with short white hair and amber one-sided HUD lens; Synthetic Mind as a purple and white faceted android woman with a translucent violet forehead and sharp sculptural cheeks; Weight Curator as a compact dark-steel AI face with three golden round lenses in a staggered cluster; Cyber Statistician as a woman with short copper curls, dark circular glasses and teal military-science collar. Third row: Chronomancer as a brass-and-ceramic timekeeping android with an off-center amber eye; Quantum Linguist as a dark skinned woman with long white hair and a fine violet headset; Prompt Engineer as a young nonbinary technician with asymmetric dark hair, a silver collar and green lens over one eye; Lia as a tired Docks worker with warm brown skin, a navy beanie and coral working jacket illuminated by a single amber dock light. Strict equal grid, twelve distinct avatars, no text. Highest resolution available.
+
+Base usada para cada fundo de setor
+Use case: illustration-story. New original in-game environment for the cyberpunk Python Quest RPG. A single full-bleed landscape composed natively for 16:9, highest available resolution. Cohesive hard-edged, digitally painted graphic-novel concept art, clear deliberate brush textures and angular shapes. Dark indigo industrial steel, a limited signal-light palette, amber practical lighting edges. Make the scene recognizable through foreground and midground silhouettes, avoid photorealistic 3D render and avoid neon clutter. Concentrate the focal object in the middle to right third with clear imagery across the canvas, dark quietly detailed left side for UI. The scene should be legible even when a moderate dark UI overlay is applied. Absolutely no lettering, words, digits, fake text, glyphs, labels, signage, logos or watermarks. Do not draw an interface frame, captions, border or typography.
+
+Trechos anexados à base em cada geração
+Sector is Terminal Alpha. Depict industrial network access room with a single compact console and several clean opaque monitors showing only abstract cyan bars, server blades climbing the back wall and copper wiring.
+Sector is Routing Node. Depict intersecting server aisles and rails that branch around a copper switching junction, vivid emerald light tracing two alternate branches.
+Sector is List Nest. Depict vast warehouse for arrays of data cassettes, staggered banks of containers and a suspended violet conveyor feeding orderly batches into buffer racks.
+Sector is Iteration Sector. Depict an enormous cyclic machine built of nested amber flywheels, concentric tracks return to their starting point, visually obvious repetition, crisp drum-shaped machinery.
+Sector is Function Repository. Depict archival chamber built from repeatable violet function modules that slot into stacked steel frames, rails connecting modules as reusable building blocks.
+Sector is Hash Vault. Depict secure data archive with thick faceted mechanical lockers and emerald hexagonal key receptacles, a few opened receptacles revealing their matching glowing cassettes.
+Sector is Object Fortress. Depict an amber-lit factory fortress assembling industrial humanoid automatons inside clean ribbed gantries, repeatable forms of robotic torsos on a production line.
+Sector is Exception Bunker. Depict subterranean reinforced blast doors with cable trays and red-amber emergency practical lights, worn steel and insulated pipes, blank surfaces and no signage.
+Sector is Data Refinery. Depict a layered industrial data processing plant, violet fluorescent channels carrying chunky raw data shapes into a precise grid of translucent storage modules.
+Sector is Visual Command Room. Depict tall windows into the dark city and a tiered control room with an abstract cyan relief map and simple geometrical charts using unlabeled lines.
+Sector is Neural Lab. Depict indigo laboratory with a sculptural soft pink brain-shaped network of small connection points behind a glass vessel, cobalt optical instruments and a clean horizon.
+Sector is Synthetic Core. Depict a descending stack of amber optical circuits suspended inside a dark post-industrial mainframe, each layer visibly transforms the beam, one golden synthetic neuron deep in the scene.
+Sector is Probability Chamber. Depict teal scientific chamber with a dynamic physically suspended field of particles collecting in a clearly shaped Gaussian distribution, echoes of metal calibration equipment.
+Sector is Temporal Chronograph. Depict midnight control room with a series of illuminated timing disks and a warm copper moving waveform in a glass strip, clear motif of a timeline and recurrence.
+Sector is Language Synthesizer. Depict deep violet acoustic analysis chamber, arrays of microphone grids and glowing sound pulses transformed into small geometric tokens, no readable letters or symbols.
+Sector is Generative Oracle. Depict blue-violet chamber where branching streams of geometric shapes form a cyan-and-rose energy sphere above an industrial ring, the creative output appears as abstract ribbons.
+```
+
+</details>
+
+
 **Conquistas novas para cadastrar no Steamworks** (o *API Name* precisa ser idêntico ao `id` do jogo):
 
 | API Name | Nome (PT / EN) | Ícone |
