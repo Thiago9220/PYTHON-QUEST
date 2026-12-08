@@ -31,7 +31,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "In class Bot, add a method named 'atacar' (which takes self) and prints '[nome] está atacando!'. Create bot 'Zeta' and call the atacar() method.",
     "narrative": "Now that the Bot has an identity, teach it to act. Add a method so it can execute attack subroutines using its own identity.",
     "concept": "Class Methods",
-    "conceptExplanation": "Methods are simply functions that belong to a class. The crucial detail is that the first parameter of any instance method is ALWAYS `self`. This allows the method to access attributes (such as `self.nome`) belonging to that specific instance.",
+    "conceptExplanation": "Methods are simply functions that belong to a class. The crucial detail is that the first parameter of any instance method is always `self`. This allows the method to access attributes (such as `self.nome`) belonging to that specific instance.",
     "hints": [
       "def atacar(self):\n    print(f'{self.nome} está atacando!')",
       "Instantiate: b = Bot('Zeta'). Then call: b.atacar()"
@@ -65,7 +65,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "Create class 'Drone' with __init__ taking 'id'. Instantiate 'd1 = Drone(1)' and 'd2 = Drone(2)'. Print d1.id and d2.id (each on its own line).",
     "narrative": "Every drone must broadcast its own unique identifier. Verify that instances do not bleed memory into one another.",
     "concept": "Instance Identity",
-    "conceptExplanation": "Every time you invoke the class constructor (Drone()), Python instantiates an entirely new object in memory. Mutating an attribute on one instance never alters the other—each maintains its own isolated state.",
+    "conceptExplanation": "Every time you invoke the class constructor (Drone()), Python instantiates an entirely new object in memory. Mutating an attribute on one instance never alters the other: each maintains its own isolated state.",
     "hints": [
       "Each call to Drone(...) creates a NEW object with its own memory allocation.",
       "class Drone:\n    def __init__(self, id):\n        self.id = id"
@@ -77,10 +77,10 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "Create class 'Soldado' with a CLASS attribute 'faccao = \"Resistencia\"' (defined outside of __init__). Instantiate a soldier and print 'Soldado.faccao'.",
     "narrative": "Every operative in this division pledges loyalty to the same faction. Define this value once, shared uniformly across all instances.",
     "concept": "Class Attributes vs Instance Attributes",
-    "conceptExplanation": "Attributes defined directly in the class body (outside `__init__`) are SHARED across every instance of that class. In contrast, attributes bound to `self.xxx` are unique per instance. Useful for constants or class-wide counters.",
+    "conceptExplanation": "Attributes defined directly in the class body (outside `__init__`) are shared across every instance of that class. In contrast, attributes bound to `self.xxx` are unique per instance. Useful for constants or class-wide counters.",
     "hints": [
       "class Soldado:\n    faccao = 'Resistencia'",
-      "print(Soldado.faccao) — direct access via the class."
+      "print(Soldado.faccao): direct access via the class."
     ],
     "successStory": "Allegiance configured. The entire division reports to the same faction without data duplication."
   },
@@ -114,7 +114,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "concept": "Encapsulation",
     "conceptExplanation": "Python lacks strict 'private' access modifiers like Java or C++, but the ecosystem adheres to a leading underscore `_` as a clear convention: 'this attribute is internal; do not mutate directly'. External operations should route through public methods to safeguard object integrity.",
     "hints": [
-      "Python has no hard 'private' keyword — we use the `_` prefix by standard convention.",
+      "Python has no hard 'private' keyword: we use the `_` prefix by standard convention.",
       "def verificar(self, tentativa):\n    return tentativa == self._senha"
     ],
     "successStory": "Vault sealed. The passcode is accessible only through verified authorization channels."
@@ -138,7 +138,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "concept": "Method Overriding",
     "conceptExplanation": "When a child class defines a method with the same name as its parent, it overrides the inherited behavior. Python resolves methods starting at the most specific class in the hierarchy.",
     "hints": [
-      "Simply declare a method with the same name in the child class — Python prioritizes the most specific definition.",
+      "Simply declare a method with the same name in the child class: Python prioritizes the most specific definition.",
       "class Aviao(Veiculo):\n    def mover(self):\n        print('voando')"
     ],
     "successStory": "Specialized subclass registered. The aerial unit now navigates using its own flight protocol."
@@ -146,7 +146,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-13": {
     "title": "Parent Class Delegation (super)",
     "description": "Given 'Pessoa' with __init__(nome), create 'Funcionario(Pessoa)' with __init__(nome, salario). Use super().__init__(nome) to delegate constructor initialization. Instantiate 'Funcionario(\"Ana\", 5000)' and print nome and salario, one per line.",
-    "narrative": "Subclasses do not need to reinvent base logic—delegate initialization to the parent class and append only specialized attributes.",
+    "narrative": "Subclasses do not need to reinvent base logic: delegate initialization to the parent class and append only specialized attributes.",
     "concept": "super()",
     "conceptExplanation": "`super()` returns a proxy object delegating method calls to the parent class. Invoking `super().__init__(...)` inside a subclass constructor reuses parent initialization logic cleanly. It is essential for deep object hierarchies and multiple inheritance.",
     "hints": [
@@ -158,11 +158,11 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-14": {
     "title": "Tactical Polymorphism",
     "description": "Create 'Gato' and 'Cachorro', each with method 'falar' returning 'miau' and 'au', respectively. In a list 'animais = [Gato(), Cachorro()]', iterate and print the sound of each.",
-    "narrative": "The Operator does not need to know the concrete type of each unit—invoke the unified interface method and each reacts according to its nature. That is the core of polymorphism.",
+    "narrative": "The Operator does not need to know the concrete type of each unit: invoke the unified interface method and each reacts according to its nature. That is the core of polymorphism.",
     "concept": "Polymorphism",
-    "conceptExplanation": "Polymorphism (many forms) is the ability to interact with different object types through a shared interface. If each class implements `falar()`, you do not need type-checks—just call the method. This eliminates sprawling if/elif type ladders.",
+    "conceptExplanation": "Polymorphism (many forms) is the ability to interact with different object types through a shared interface. If each class implements `falar()`, you do not need type-checks, just call the method. This eliminates sprawling if/elif type ladders.",
     "hints": [
-      "No inheritance required here—both classes simply need a method with the exact same name.",
+      "No inheritance required here: both classes simply need a method with the exact same name.",
       "for a in animais:\n    print(a.falar())"
     ],
     "successStory": "Unified interface response. Distinct types executed unique behaviors across a single dispatch loop."
@@ -184,7 +184,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "Create 'Contador' with class attribute 'total = 0'. Add a @classmethod 'incrementar(cls)' that executes 'cls.total += 1'. Call Contador.incrementar() three times and print Contador.total.",
     "narrative": "Certain operations affect the class as a whole rather than a single instance. Employ `@classmethod` for administrative and factory operations.",
     "concept": "@classmethod",
-    "conceptExplanation": "A `@classmethod` receives the CLASS itself (`cls`) as its first argument instead of an instance (`self`). This is ideal for managing class-level state, creating alternative constructor factory methods, and tracking shared counters.",
+    "conceptExplanation": "A `@classmethod` receives the class itself (`cls`) as its first argument instead of an instance (`self`). This is ideal for managing class-level state, creating alternative constructor factory methods, and tracking shared counters.",
     "hints": [
       "@classmethod\ndef incrementar(cls):\n    cls.total += 1",
       "Invoke directly on the class: Contador.incrementar()"
@@ -194,24 +194,24 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-17": {
     "title": "Static Method (@staticmethod)",
     "description": "Create 'Calculadora' with a @staticmethod 'somar(a, b)' that returns a + b (no self, no cls). Call Calculadora.somar(15, 27) and print the result.",
-    "narrative": "Certain utility routines do not require object state or class context—they simply belong inside the class namespace. Use `@staticmethod` for self-contained helper functions.",
+    "narrative": "Certain utility routines do not require object state or class context: they simply belong inside the class namespace. Use `@staticmethod` for self-contained helper functions.",
     "concept": "@staticmethod",
     "conceptExplanation": "A `@staticmethod` behaves like a plain function neatly namespaced inside a class. It receives neither `self` nor `cls`. Use it for utility procedures logically related to the class domain that do not inspect or mutate state.",
     "hints": [
       "@staticmethod\ndef somar(a, b):\n    return a + b",
-      "Call: Calculadora.somar(15, 27) — without instantiating."
+      "Call: Calculadora.somar(15, 27), without instantiating."
     ],
     "successStory": "Utility registered. The procedure lives in the class namespace with zero instance overhead."
   },
   "py-oop-18": {
     "title": "Multiple Inheritance",
     "description": "Create 'Voador' with method 'voar' (prints 'voa'). Create 'Nadador' with method 'nadar' (prints 'nada'). Create 'Pato(Voador, Nadador)' inheriting from both. Instantiate a Pato and call .voar() and .nadar().",
-    "narrative": "Certain units require capabilities synthesized from multiple lineages. Python allows inheriting from multiple parent classes simultaneously—when designed judiciously.",
+    "narrative": "Certain units require capabilities synthesized from multiple lineages. Python allows inheriting from multiple parent classes simultaneously, when designed judiciously.",
     "concept": "Multiple Inheritance",
     "conceptExplanation": "Unlike languages like Java, Python supports multiple inheritance natively. Class inheritance order matters: Python resolves attributes via MRO (Method Resolution Order) from left to right. Apply carefully to avoid attribute collisions.",
     "hints": [
       "Syntax: class Pato(Voador, Nadador):",
-      "You can simply put 'pass' in Pato's body — it inherits all routines automatically."
+      "You can simply put 'pass' in Pato's body: it inherits all routines automatically."
     ],
     "successStory": "Lineages synthesized. The unit absorbed capabilities from both ancestor classes without conflict."
   },
@@ -254,9 +254,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-02": {
     "title": "Specific Exception Handling",
     "description": "The variable 'dado' holds the string 'Texto'. Try converting it to int() inside a try block. Use 'except ValueError:' and print 'Dado Invalido'.",
-    "narrative": "Always catch the exact anomaly you anticipate. The data parser is digesting corrupted streams—intercept value casting failures with ValueError.",
+    "narrative": "Always catch the exact anomaly you anticipate. The data parser is digesting corrupted streams: intercept value casting failures with ValueError.",
     "concept": "Specific Exceptions",
-    "conceptExplanation": "A bare `except:` intercepts ALL errors (including syntax typos and keyboard interrupts). Handling specific exception classes like `ValueError` (casting errors), `KeyError` (dictionary keys), and `IndexError` (out-of-bounds indices) is the mark of an elite engineer.",
+    "conceptExplanation": "A bare `except:` intercepts all errors (including syntax typos and keyboard interrupts). Handling specific exception classes like `ValueError` (casting errors), `KeyError` (dictionary keys), and `IndexError` (out-of-bounds indices) is the mark of an elite engineer.",
     "hints": [
       "except ValueError: intercepts only invalid conversion errors, allowing unexpected exceptions to surface for system auditing."
     ],
@@ -265,9 +265,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-03": {
     "title": "The False Alarm",
     "description": "Inside a try block, use raise Exception('Invasor') to trigger an error on purpose. Catch it with except Exception as e and print the message (e).",
-    "narrative": "To throw trackers off your trail, trigger a false alarm in the system — but catch it before it takes down your own script.",
+    "narrative": "To throw trackers off your trail, trigger a false alarm in the system, but catch it before it takes down your own script.",
     "concept": "Raising Exceptions (raise)",
-    "conceptExplanation": "Sometimes YOU want the program to stop. The `raise` keyword throws an error on purpose when something is critically wrong. The calling code can catch that error with `try/except` and decide what to do:\n\ntry:\n    raise Exception('Failure')\nexcept Exception as e:\n    print(e)  # prints: Failure",
+    "conceptExplanation": "Sometimes you want the program to stop. The `raise` keyword throws an error on purpose when something is critically wrong. The calling code can catch that error with `try/except` and decide what to do:\n\ntry:\n    raise Exception('Failure')\nexcept Exception as e:\n    print(e)  # prints: Failure",
     "hints": [
       "raise Exception('Invasor') throws the error immediately. It must be inside the try block.",
       "except Exception as e: stores the error in e. print(e) shows just the message.",
@@ -303,7 +303,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "Inside a try block, attempt to access 'lista[10]' where lista is [1, 2, 3]. In 'except IndexError as e:', print the error message converted to a string: str(e).",
     "narrative": "Catching an anomaly is only half the battle. The Operator must READ the diagnostic message to determine the root cause of failure.",
     "concept": "except ... as",
-    "conceptExplanation": "The `as` clause captures the exception OBJECT into a local variable, letting you inspect its message, access diagnostic attributes, and produce detailed logs. Without it, you know something failed, but not why.",
+    "conceptExplanation": "The `as` clause captures the exception object into a local variable, letting you inspect its message, access diagnostic attributes, and produce detailed logs. Without it, you know something failed, but not why.",
     "hints": [
       "The syntax is: except ErrorType as variable:",
       "try:\n    lista[10]\nexcept IndexError as e:\n    print(str(e))"
@@ -313,11 +313,11 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-07": {
     "title": "The Finally Block (Cleanup)",
     "description": "Use try/except/finally. In the try block, trigger ZeroDivisionError with 1/0. In except, print 'erro'. In finally, print 'limpeza'. Expected output: erro / limpeza.",
-    "narrative": "Certain operations must close sockets, release file handles, or decommission drones—regardless of whether a failure occurred. The 'finally' clause guarantees execution.",
+    "narrative": "Certain operations must close sockets, release file handles, or decommission drones: regardless of whether a failure occurred. The 'finally' clause guarantees execution.",
     "concept": "The finally Clause",
     "conceptExplanation": "The `finally` block executes unconditionally following a `try` suite, whether an exception was raised or not. It is the canonical place for resource deallocation: closing connections, flushing file descriptors, or releasing locks.",
     "hints": [
-      "finally runs ALWAYS — whether an error occurred or not. Ideal for teardown routines.",
+      "finally runs ALWAYS: whether an error occurred or not. Ideal for teardown routines.",
       "try:\n    1/0\nexcept:\n    print('erro')\nfinally:\n    print('limpeza')"
     ],
     "successStory": "Shutdown sequence complete. Allocated resources were safely released despite the crash."
@@ -351,7 +351,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "Inside try, call int(\"abc\"). In a SINGLE except block, catch both ValueError and TypeError using a tuple. Print 'erro_dado'.",
     "narrative": "When multiple failure scenarios demand identical mitigation, group them into a single handler using a tuple.",
     "concept": "Exception Tuples",
-    "conceptExplanation": "When multiple exception types warrant the EXACT same recovery logic, combine them into a tuple within a single `except` statement. This avoids code duplication and signals that both errors share identical recovery procedures.",
+    "conceptExplanation": "When multiple exception types warrant the exact same recovery logic, combine them into a tuple within a single `except` statement. This avoids code duplication and signals that both errors share identical recovery procedures.",
     "hints": [
       "Use parentheses: except (ValueError, TypeError):",
       "try:\n    int('abc')\nexcept (ValueError, TypeError):\n    print('erro_dado')"
@@ -389,14 +389,14 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "concept": "TypeError",
     "conceptExplanation": "`TypeError` is raised when an operation or function is applied to an object of inappropriate type: combining strings with ints, calling `len()` on a scalar, or invoking non-callables. In dynamic systems, catch these early.",
     "hints": [
-      "len() accepts sequences and collections — passing an int triggers TypeError.",
+      "len() accepts sequences and collections: passing an int triggers TypeError.",
       "try:\n    len(5)\nexcept TypeError:\n    print('tipo_invalido')"
     ],
     "successStory": "Type mismatch isolated. The pipeline continues without propagating faults to downstream modules."
   },
   "py-exc-14": {
     "title": "Invalid Arithmetic Division",
-    "description": "Inside try, execute 100/0. Catch with 'except ZeroDivisionError:' and print 'div_zero'. Immediately after the try block, print 'continuou' — to prove the script kept running.",
+    "description": "Inside try, execute 100/0. Catch with 'except ZeroDivisionError:' and print 'div_zero'. Immediately after the try block, print 'continuou': to prove the script kept running.",
     "narrative": "Demonstrate that the runtime survives arithmetic collapse and continues processing subsequent instructions.",
     "concept": "ZeroDivisionError",
     "conceptExplanation": "`ZeroDivisionError` guards against undefined mathematical division. Always guard equations where divisors derive from dynamic user input or untrusted data sources.",
@@ -408,7 +408,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-15": {
     "title": "Custom Exception",
     "description": "Create a class 'AcessoNegadoError' that inherits from Exception. In try, execute 'raise AcessoNegadoError(\"sem permissao\")'. Catch it and print its message using str(e).",
-    "narrative": "Generic exceptions fail to express domain-level failure states. Define custom exception types tailored to your application logic—access control, business rules, and security policies.",
+    "narrative": "Generic exceptions fail to express domain-level failure states. Define custom exception types tailored to your application logic: access control, business rules, and security policies.",
     "concept": "Custom Exceptions",
     "conceptExplanation": "You can define domain-specific exceptions by subclassing `Exception`. This creates an expressive error taxonomy (`AcessoNegadoError`, `SaldoInsuficienteError`), enabling precise error interception rather than catching coarse generic errors.",
     "hints": [
@@ -431,7 +431,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   },
   "py-exc-17": {
     "title": "System Timestamp (datetime)",
-    "description": "Import 'datetime' from the 'datetime' module. Call datetime.now() and store it in 'agora'. Print type(agora) — it should display datetime.datetime.",
+    "description": "Import 'datetime' from the 'datetime' module. Call datetime.now() and store it in 'agora'. Print type(agora): it should display datetime.datetime.",
     "narrative": "Every operational payload requires an immutable timestamp. Leverage the standard library module to query the current system time with precision.",
     "concept": "The datetime Module",
     "conceptExplanation": "The `datetime` module provides classes for managing dates and time series. `datetime.now()` returns the current local timestamp. Other utilities include `date.today()`, `timedelta` for intervals, and `strftime` for custom serialization.",
@@ -467,7 +467,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   },
   "py-exc-20": {
     "title": "Runtime Inspection (sys)",
-    "description": "Import the 'sys' module. Print type(sys.version) — it should output '<class \\'str\\'>' (since sys.version is a string representing interpreter version metadata).",
+    "description": "Import the 'sys' module. Print type(sys.version): it should output '<class \\'str\\'>' (since sys.version is a string representing interpreter version metadata).",
     "narrative": "Production systems must query their host runtime environment. The `sys` module exposes internal interpreter parameters and execution flags.",
     "concept": "The sys Module",
     "conceptExplanation": "The `sys` module provides access to variables and functions that interact directly with the Python runtime: `sys.version`, `sys.argv` (CLI arguments), `sys.exit()` (termination), and `sys.path` (module search paths). Crucial for scripts adapting dynamically to host environments.",

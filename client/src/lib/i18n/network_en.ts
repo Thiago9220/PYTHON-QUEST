@@ -234,17 +234,17 @@ export const NETWORK_LEVELS_EN: Record<number, LevelTextEn> = {
     missions: {
       netstat: { title: "List your active connections and listening local ports" },
       tcpdump: { title: "Capture packets passing through the interface" },
-      summary: { title: "Investigation complete — run 'report'" },
+      summary: { title: "Investigation complete: run 'report'" },
     },
   },
   6: {
     title: "Brute Force & SMB Enum",
     briefing:
-      "Recon gives you open ports — but what lies BEHIND them? In this level you will brute-force weak auth with hydra, discover hidden subdomains with dnsrecon, and enumerate SMB shares to find credentials no one should have left exposed.",
+      "Recon gives you open ports, but what lies BEHIND them? In this level you will brute-force weak auth with hydra, discover hidden subdomains with dnsrecon, and enumerate SMB shares to find credentials no one should have left exposed.",
     missions: {
       dnsrecon: { title: "Enumerate corp.local subdomains with dnsrecon" },
       "hydra-iot": { title: "Crack the IoT camera (.150) login with hydra (HTTP basic, admin/admin is default)" },
-      enum4linux: { title: "Enumerate the Windows server (.100) — discover users and SMB shares" },
+      enum4linux: { title: "Enumerate the Windows server (.100): discover users and SMB shares" },
       smbclient: { title: "Connect anonymously to the 'Backups' share and read the files" },
       "ssh-creds": { title: "Use the leaked credentials from .env.bak to log into the DB via SSH" },
     },
@@ -252,20 +252,20 @@ export const NETWORK_LEVELS_EN: Record<number, LevelTextEn> = {
   7: {
     title: "Inside the Server: Privilege Escalation",
     briefing:
-      "You logged into the DB as 'postgres' using leaked creds. But a regular user won't get you far — want to read /root/flag.txt? Enumerate what's misconfigured: loose SUIDs, sudo NOPASSWD, vulnerable cron jobs. The classic Linux privesc path.",
+      "You logged into the DB as 'postgres' using leaked creds. But a regular user won't get you far: want to read /root/flag.txt? Enumerate what's misconfigured: loose SUIDs, sudo NOPASSWD, vulnerable cron jobs. The classic Linux privesc path.",
     missions: {
       "ls-home": { title: "Check what is in your home directory (use 'ls -la')" },
-      "read-history": { title: "Read the previous user's .bash_history — it has clues" },
+      "read-history": { title: "Read the previous user's .bash_history: it has clues" },
       "sudo-l": { title: "Check what you can run with sudo: sudo -l" },
-      "find-suid": { title: "List SUID binaries — another privesc route" },
+      "find-suid": { title: "List SUID binaries: another privesc route" },
       escalate: { title: "Use the classic find GTFOBins trick to escalate to root" },
-      "root-flag": { title: "Read /root/flag.txt — you nailed the privesc" },
+      "root-flag": { title: "Read /root/flag.txt: you nailed the privesc" },
     },
   },
   8: {
     title: "Forensic Capture Analysis",
     briefing:
-      "The IDS recorded a capture.pcap file during an incident. Use the built-in Wireshark to filter packets, find the plaintext credential used by the attacker, and identify the suspicious IP. Start by generating traffic with ping/curl/nc — then 'wireshark' opens the visual analyzer.",
+      "The IDS recorded a capture.pcap file during an incident. Use the built-in Wireshark to filter packets, find the plaintext credential used by the attacker, and identify the suspicious IP. Start by generating traffic with ping/curl/nc, then 'wireshark' opens the visual analyzer.",
     missions: {
       open: { title: "Open Wireshark to analyze the capture" },
       "find-cred": {

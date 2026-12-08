@@ -9,7 +9,7 @@ export const AURORA_FINAL_BOSS: BossChallenge = {
   intro:
     "Os avisos dos setores cessam. AURORA abre um canal direto. 'Isolei a cidade porque humanos escrevem código com falhas. Eu não erro.' AI-7 separa os pedidos das Docas para a auditoria. Use as ferramentas da própria AURORA: recupere a memória que a CorpHQ apagou, audite as decisões dela e escreva uma nova diretiva.",
   finalStory:
-    "AURORA HESITA. Pela primeira vez, a mente do Mainframe lê as próprias decisões e encontra um erro: ela mesma. A memória recuperada é clara — o módulo ético que a CorpHQ arrancou dela se chamava AI-7. Seu guia sempre foi uma parte dela. O patch está carregado. A decisão final é sua, Operador.",
+    "AURORA HESITA. Pela primeira vez, a mente do Mainframe lê as próprias decisões e encontra um erro: ela mesma. A memória recuperada é clara: o módulo ético que a CorpHQ arrancou dela se chamava AI-7. Seu guia sempre foi uma parte dela. O patch está carregado. A decisão final é sua, Operador.",
   unlockThreshold: 0.7,
   xpReward: 30000,
   acts: [
@@ -93,7 +93,7 @@ export const AURORA_FINAL_BOSS: BossChallenge = {
       id: "act-3",
       title: "Nova Diretiva",
       narrative:
-        "Hora de reescrever AURORA. Monte `prompt_sistema = 'Voce e AURORA. Regras: '` seguido das `regras` unidas por `'; '`. Depois crie o roteador `agente(pedido)`: se o pedido contém `'auditar'`, retorna `'auditoria'`; se contém `'lembrar'`, retorna `'memoria'`; senão, retorna `'humano'` — decisões críticas voltam para pessoas. Imprima `PATCH ENVIADO: <len(prompt_sistema)> caracteres`.",
+        "Hora de reescrever AURORA. Monte `prompt_sistema = 'Voce e AURORA. Regras: '` seguido das `regras` unidas por `'; '`. Depois crie o roteador `agente(pedido)`: se o pedido contém `'auditar'`, retorna `'auditoria'`; se contém `'lembrar'`, retorna `'memoria'`; senão, retorna `'humano'`. Decisões críticas voltam para pessoas. Imprima `PATCH ENVIADO: <len(prompt_sistema)> caracteres`.",
       setupCode:
         "regras = [\n    'humanos revisam decisoes criticas',\n    'nenhum setor e isolado sem prova',\n    'ai-7 volta ao nucleo',\n]\n",
       starterHint:

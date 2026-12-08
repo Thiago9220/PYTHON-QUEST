@@ -204,7 +204,7 @@ export const ATTACK_STEPS_EN: AttackStep[] = [
         { text: "Enable password authentication in addition to keys" },
       ],
       explanation:
-        "Patching matters, but reducing attack surface comes first. Administrative SSH must NOT be exposed to the internet (NIST CSF PR.AC-5 — protecting network integrity).",
+        "Patching matters, but reducing attack surface comes first. Administrative SSH must NOT be exposed to the internet (NIST CSF PR.AC-5: protecting network integrity).",
     },
   },
   {
@@ -252,7 +252,7 @@ export const ATTACK_STEPS_EN: AttackStep[] = [
         { text: "Rate limiting on the login endpoint" },
       ],
       explanation:
-        "Prepared statements separate code from data in the query — user input is never interpreted as SQL. A WAF helps as an extra layer but can be bypassed; bcrypt and rate limiting solve different problems.",
+        "Prepared statements separate code from data in the query: user input is never interpreted as SQL. A WAF helps as an extra layer but can be bypassed; bcrypt and rate limiting solve different problems.",
     },
   },
   {
@@ -299,7 +299,7 @@ export const ATTACK_STEPS_EN: AttackStep[] = [
         { text: "Because it speeds up SQL queries" },
       ],
       explanation:
-        "pg_hba.conf is PostgreSQL's host-based access control. Restricting source IPs kills the pivot path even if the attacker already holds credentials — Zero Trust applied across network + identity layers.",
+        "pg_hba.conf is PostgreSQL's host-based access control. Restricting source IPs kills the pivot path even if the attacker already holds credentials: Zero Trust applied across network + identity layers.",
     },
   },
   {
@@ -341,7 +341,7 @@ export const ATTACK_STEPS_EN: AttackStep[] = [
       options: [
         { text: "Identify (asset and risk management)" },
         { text: "Protect (preventive controls)" },
-        { text: "Respond — Improvements category (RS.IM)", correct: true },
+        { text: "Respond: Improvements category (RS.IM)", correct: true },
         { text: "Recover (restoring capabilities)" },
       ],
       explanation:
@@ -546,7 +546,7 @@ export const ATTACK_TERMINAL_OUTPUT_EN: Record<string, string[]> = {
     "  HTTPServer[nginx/1.18.0]",
     "  X-Powered-By[Express]",
     "  Cookies[SESSIONID]",
-    "  Title[Corporate Portal — Login]",
+    "  Title[Corporate Portal: Login]",
     "  HTML5",
     "  Bootstrap[4.5.0]",
     "  JQuery[3.4.1]",
@@ -616,7 +616,7 @@ export const ATTACK_TERMINAL_OUTPUT_EN: Record<string, string[]> = {
     "Spread across 47 IPs → credential stuffing (T1110.004), not simple brute force.",
     "Mixed User-Agents (requests + okhttp) → botnet / residential proxies.",
     "MFA=false on all events → one leaked password is enough. Defense #1: mandatory FIDO2 MFA for admins.",
-    "Detection: NIST CSF DE.CM-1 — monitor behavior, not just failures per IP.",
+    "Detection: NIST CSF DE.CM-1. Monitor behavior, not just failures per IP.",
   ],
 
   attack_pivot_db: [
@@ -630,8 +630,8 @@ export const ATTACK_TERMINAL_OUTPUT_EN: Record<string, string[]> = {
     "$ grep -E 'connection|denied' /var/log/postgresql/postgresql-2026-05-11.log",
     "2026-05-11T12:01:03 LOG: connection authorized: user=app db=corp host=10.10.10.20",
     "2026-05-11T12:01:47 LOG: connection authorized: user=app db=corp host=10.10.10.20",
-    "2026-05-11T12:02:11 FATAL: no pg_hba entry — host=10.10.20.17 user=app_readonly",
-    "2026-05-11T12:02:13 FATAL: no pg_hba entry — host=10.10.20.17 user=app_readonly",
+    "2026-05-11T12:02:11 FATAL: no pg_hba entry, host=10.10.20.17 user=app_readonly",
+    "2026-05-11T12:02:13 FATAL: no pg_hba entry, host=10.10.20.17 user=app_readonly",
     "",
     "$ cat /etc/postgresql/15/main/pg_hba.conf | grep -v '^#'",
     "host    corp    app           10.10.10.20/32    scram-sha-256",
@@ -642,7 +642,7 @@ export const ATTACK_TERMINAL_OUTPUT_EN: Record<string, string[]> = {
     "Restrictive pg_hba.conf + trailing 'reject' = PR.AC-5 control (segmentation) working.",
     "Without it, T1021 Remote Services would enable immediate lateral movement.",
     "FATAL logs = detection signal; feed this pattern into SIEM (DE.CM-1).",
-    "Lesson: defense in depth — a stolen credential is not enough if the network refuses it.",
+    "Lesson: defense in depth. A stolen credential is not enough if the network refuses it.",
   ],
 
   attack_impact_db: [
@@ -670,7 +670,7 @@ export const ATTACK_TERMINAL_OUTPUT_EN: Record<string, string[]> = {
   ],
 
   attack_report: [
-    "=== Educational Offensive Report — Cyber Lab v3 ===",
+    "=== Educational Offensive Report: Cyber Lab v3 ===",
     "Engagement:      Cyber Lab Pythoneer v3",
     "Window:          2026-05-10 → 2026-05-12",
     "Operator:        student@attackbox",

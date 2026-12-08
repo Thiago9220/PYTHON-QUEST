@@ -251,7 +251,7 @@ export const module1: CourseModule = {
               { eq: "Load balancer",layers: "4 ou 7",  desc: "L4 distribui por IP/porta. L7 distribui por host header, path, cookie.", color: "border-cyan-500/30 text-cyan-300" },
               { eq: "Proxy / CDN",  layers: "7",       desc: "Entende o protocolo da aplicação. Pode cachear, modificar, autenticar.", color: "border-purple-500/30 text-purple-300" },
               { eq: "NIC (placa)",  layers: "1-2",     desc: "Sua placa de rede. Converte bytes do SO em frames Ethernet.", color: "border-slate-500/30 text-slate-300" },
-              { eq: "Browser / curl", layers: "7",     desc: "Aplicação pura. Só conversa em HTTP — quem cuida do resto é o sistema operacional.", color: "border-purple-500/30 text-purple-300" },
+              { eq: "Browser / curl", layers: "7",     desc: "Aplicação pura. Só conversa em HTTP: quem cuida do resto é o sistema operacional.", color: "border-purple-500/30 text-purple-300" },
             ].map((it, i) => (
               <div key={i} className={`bg-slate-900/40 border rounded-xl p-3 ${it.color.split(" ")[0]}`}>
                 <div className="flex items-baseline justify-between mb-1">

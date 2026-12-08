@@ -274,7 +274,7 @@ export const ATTACK_STEPS: AttackStep[] = [
         { text: "Habilitar autenticação por senha além de chave" },
       ],
       explanation:
-        "Patch é importante, mas reduzir a superfície vem antes. SSH administrativo NÃO deve ficar exposto à internet (NIST CSF PR.AC-5 — proteção da integridade de rede).",
+        "Patch é importante, mas reduzir a superfície vem antes. SSH administrativo NÃO deve ficar exposto à internet (NIST CSF PR.AC-5: proteção da integridade de rede).",
     },
   },
   {
@@ -322,7 +322,7 @@ export const ATTACK_STEPS: AttackStep[] = [
         { text: "Rate limit no endpoint de login" },
       ],
       explanation:
-        "Prepared statements separam código de dados na consulta — a entrada nunca é interpretada como SQL. WAF ajuda como camada adicional, mas é contornável; bcrypt e rate limit resolvem problemas diferentes.",
+        "Prepared statements separam código de dados na consulta: a entrada nunca é interpretada como SQL. WAF ajuda como camada adicional, mas é contornável; bcrypt e rate limit resolvem problemas diferentes.",
     },
   },
   {
@@ -369,7 +369,7 @@ export const ATTACK_STEPS: AttackStep[] = [
         { text: "Porque acelera as consultas SQL" },
       ],
       explanation:
-        "pg_hba.conf é o controle de acesso de host do PostgreSQL. Restringir origem mata o caminho de pivot mesmo se o atacante já tem credencial — princípio Zero Trust aplicado em camada de rede + identidade.",
+        "pg_hba.conf é o controle de acesso de host do PostgreSQL. Restringir origem mata o caminho de pivot mesmo se o atacante já tem credencial: princípio Zero Trust aplicado em camada de rede + identidade.",
     },
   },
   {
@@ -392,7 +392,7 @@ export const ATTACK_STEPS: AttackStep[] = [
         { text: "Nenhuma obrigação, se o ataque foi externo" },
       ],
       explanation:
-        "A LGPD (art. 48) exige comunicação à ANPD e aos titulares em prazo razoável quando o incidente puder gerar risco. Apagar logs é destruição de evidência — agrava o caso. GDPR pede 72h.",
+        "A LGPD (art. 48) exige comunicação à ANPD e aos titulares em prazo razoável quando o incidente puder gerar risco. Apagar logs é destruição de evidência: agrava o caso. GDPR pede 72h.",
     },
   },
   {
@@ -411,7 +411,7 @@ export const ATTACK_STEPS: AttackStep[] = [
       options: [
         { text: "Identify (gestão de ativos e risco)" },
         { text: "Protect (controles preventivos)" },
-        { text: "Respond — categoria Improvements (RS.IM)", correct: true },
+        { text: "Respond: categoria Improvements (RS.IM)", correct: true },
         { text: "Recover (restauração de capacidades)" },
       ],
       explanation:
@@ -616,7 +616,7 @@ export const ATTACK_TERMINAL_OUTPUT: Record<string, string[]> = {
     "  HTTPServer[nginx/1.18.0]",
     "  X-Powered-By[Express]",
     "  Cookies[SESSIONID]",
-    "  Title[Portal Corporativo — Login]",
+    "  Title[Portal Corporativo: Login]",
     "  HTML5",
     "  Bootstrap[4.5.0]",
     "  JQuery[3.4.1]",
@@ -686,7 +686,7 @@ export const ATTACK_TERMINAL_OUTPUT: Record<string, string[]> = {
     "Distribuição em 47 IPs → credential stuffing (T1110.004), não brute force simples.",
     "User-Agents misturados (requests + okhttp) → botnet / proxies residenciais.",
     "MFA=false em todos → uma senha de leak já basta. Defesa #1: MFA FIDO2 obrigatório p/ admin.",
-    "Detecção: NIST CSF DE.CM-1 — monitorar comportamento, não só falhas por IP.",
+    "Detecção: NIST CSF DE.CM-1. Monitorar comportamento, não só falhas por IP.",
   ],
 
   attack_pivot_db: [
@@ -700,8 +700,8 @@ export const ATTACK_TERMINAL_OUTPUT: Record<string, string[]> = {
     "$ grep -E 'connection|denied' /var/log/postgresql/postgresql-2026-05-11.log",
     "2026-05-11T12:01:03 LOG: connection authorized: user=app db=corp host=10.10.10.20",
     "2026-05-11T12:01:47 LOG: connection authorized: user=app db=corp host=10.10.10.20",
-    "2026-05-11T12:02:11 FATAL: no pg_hba entry — host=10.10.20.17 user=app_readonly",
-    "2026-05-11T12:02:13 FATAL: no pg_hba entry — host=10.10.20.17 user=app_readonly",
+    "2026-05-11T12:02:11 FATAL: no pg_hba entry, host=10.10.20.17 user=app_readonly",
+    "2026-05-11T12:02:13 FATAL: no pg_hba entry, host=10.10.20.17 user=app_readonly",
     "",
     "$ cat /etc/postgresql/15/main/pg_hba.conf | grep -v '^#'",
     "host    corp    app           10.10.10.20/32    scram-sha-256",
@@ -712,7 +712,7 @@ export const ATTACK_TERMINAL_OUTPUT: Record<string, string[]> = {
     "pg_hba.conf restritivo + 'reject' final = controle PR.AC-5 (segmentação) funcionando.",
     "Sem ele, T1021 Remote Services viabilizaria movimento lateral imediato.",
     "Logs em FATAL = sinal de detecção; alimentar SIEM com essa pattern (DE.CM-1).",
-    "Lição: defesa em profundidade — credencial comprometida não basta se a rede recusar.",
+    "Lição: defesa em profundidade. Credencial comprometida não basta se a rede recusar.",
   ],
 
   attack_impact_db: [
@@ -730,7 +730,7 @@ export const ATTACK_TERMINAL_OUTPUT: Record<string, string[]> = {
     "Classe de dado:          PII + financeiro (LGPD art. 5° I/II)",
     "Titulares estimados:     124.5k",
     "CIA estimada:            C=ALTA  I=MÉDIA  A=ALTA",
-    "Notificação:             ANPD + titulares (LGPD art. 48) — prazo razoável",
+    "Notificação:             ANPD + titulares (LGPD art. 48): prazo razoável",
     "Equivalente UE:          GDPR art. 33 → 72h para autoridade supervisora",
     "audit_log no mesmo cluster: atacante poderia apagar trilhas (DE.AE-2 comprometido)",
     "",
@@ -741,7 +741,7 @@ export const ATTACK_TERMINAL_OUTPUT: Record<string, string[]> = {
   ],
 
   attack_report: [
-    "=== Relatório Ofensivo Didático — Cyber Lab v3 ===",
+    "=== Relatório Ofensivo Didático: Cyber Lab v3 ===",
     "Engagement:      Cyber Lab Pythoneer v3",
     "Janela:          2026-05-10 → 2026-05-12",
     "Operador:        student@attackbox",

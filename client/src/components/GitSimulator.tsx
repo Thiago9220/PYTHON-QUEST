@@ -1,3 +1,4 @@
+import { isSteamMode } from "@/lib/platform";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -264,7 +265,7 @@ const makeBaseLevels = (lang: AppLanguage): LevelDef[] => {
       },
       missions: [
         { id: "init", title: "Inicialize o repositório", hint: "git init", check: (r) => r.initialized },
-        { id: "config", title: "Configure sua identidade (nome e email) — Git exige antes do primeiro commit", hint: 'git config user.name "Seu Nome" e depois git config user.email "voce@exemplo.com"', check: (r) => !!r.config.userName && !!r.config.userEmail },
+        { id: "config", title: "Configure sua identidade (nome e email): Git exige antes do primeiro commit", hint: 'git config user.name "Seu Nome" e depois git config user.email "voce@exemplo.com"', check: (r) => !!r.config.userName && !!r.config.userEmail },
         { id: "add", title: "Adicione todos os arquivos ao stage", hint: "git add .", check: (r) => !!r.staged && Object.keys(r.staged).length === Object.keys(r.files).length },
         { id: "commit", title: "Faça o primeiro commit", hint: 'git commit -m "primeiro commit"', check: (r) => Object.keys(r.commits).length >= 1 },
         { id: "remote", title: "Conecte ao GitHub remoto", hint: "git remote add origin <url>", check: (r) => r.remote.enabled },
@@ -1534,7 +1535,7 @@ export function GitSimulator({ onBack }: Props) {
           </div>
 
           {/* Step content */}
-          <div className="flex-1 flex items-start justify-center px-4 pb-32">
+          <div className={"flex-1 flex items-start justify-center px-4 pb-32" + (isSteamMode() ? " max-2xl:pb-40" : "")}>
             <div className="max-w-4xl w-full">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -1551,7 +1552,7 @@ export function GitSimulator({ onBack }: Props) {
           </div>
 
           {/* Footer nav */}
-          <div className="fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10">
+          <div className={"fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10" + (isSteamMode() ? " max-2xl:pb-14" : "")}>
             <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-4">
               <Button
                 variant="ghost"

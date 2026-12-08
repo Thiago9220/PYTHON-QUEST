@@ -335,9 +335,9 @@ export const VILA_VARIAVEIS_WORLD: World = {
     {
       id: "py-15",
       worldId: "vila-variaveis",
-      title: "Medidor de Entropia",
+      title: "Medidor de Comprimento",
       description: "Use a função len() para descobrir o tamanho da variável 'hash_key' e imprima o resultado.",
-      narrative: "Senhas longas têm maior entropia. Verifique o comprimento da chave de hash interceptada.",
+      narrative: "O registro mostra um identificador em formato de texto. Conte os caracteres para conferir seu comprimento.",
       difficulty: "iniciante",
       setupCode: "hash_key = 'a8f5f167f44f4964e6c998dee827110c'",
       expectedOutput: "32",

@@ -125,11 +125,11 @@ export const DOCKER_SIM_EN = {
     },
     5: {
       title: "Broken Container: Real Debugging",
-      briefing: "Deployed to production and the site isn't responding. You don't have access to the code — only Docker. Use 'docker ps -a', 'docker logs', and 'docker inspect' to find out what went wrong, remove the broken container, and launch the fixed version.",
+      briefing: "Deployed to production and the site isn't responding. You don't have access to the code, only Docker. Use 'docker ps -a', 'docker logs', and 'docker inspect' to find out what went wrong, remove the broken container, and launch the fixed version.",
       missions: {
         ps_a: { title: "List ALL containers (running or stopped): docker ps -a", hint: "docker ps -a" },
         logs: { title: "Check logs of container 'site_quebrado'", hint: "docker logs site_quebrado" },
-        inspect: { title: "Inspect the container — confirm the mapped port", hint: "docker inspect site_quebrado" },
+        inspect: { title: "Inspect the container: confirm the mapped port", hint: "docker inspect site_quebrado" },
         stop_broken: { title: "Stop the broken container", hint: "docker stop site_quebrado" },
         rm_broken: { title: "Remove the stopped container", hint: "docker rm site_quebrado" },
         run_correct: { title: "Start a new nginx on the right port (8080:80)", hint: "docker run -d -p 8080:80 --name site nginx" },
@@ -138,7 +138,7 @@ export const DOCKER_SIM_EN = {
     },
     6: {
       title: "Env Vars & Configuration",
-      briefing: "Containers are immutable — so every config value (DB password, API URL, dev/prod mode) is passed via environment variables. Learn to inject with -e, read with 'docker inspect', and set defaults via ENV in the Dockerfile.",
+      briefing: "Containers are immutable, so every config value (DB password, API URL, dev/prod mode) is passed via environment variables. Learn to inject with -e, read with 'docker inspect', and set defaults via ENV in the Dockerfile.",
       missions: {
         pull_pg: { title: "Pull the postgres:16 image", hint: "docker pull postgres:16" },
         run_with_env: { title: "Run postgres passing POSTGRES_PASSWORD=secret and POSTGRES_DB=app", hint: "docker run -d --name db -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=app postgres:16" },
@@ -148,13 +148,13 @@ export const DOCKER_SIM_EN = {
     },
     7: {
       title: "Named Volumes: Persistence",
-      briefing: "Containers are disposable: everything written inside disappears when removed. Named volumes are Docker-managed folders that survive the container lifecycle — that's how databases keep their data.",
+      briefing: "Containers are disposable: everything written inside disappears when removed. Named volumes are Docker-managed folders that survive the container lifecycle, that's how databases keep their data.",
       missions: {
         create_vol: { title: "Create a named volume called 'pgdata'", hint: "docker volume create pgdata" },
         list_vol: { title: "List volumes to confirm", hint: "docker volume ls" },
         run_with_vol: { title: "Run postgres mounting 'pgdata' at /var/lib/postgresql/data with a password", hint: "docker run -d --name db -e POSTGRES_PASSWORD=x -v pgdata:/var/lib/postgresql/data postgres:16" },
-        destroy_ctr: { title: "Stop and remove the container — data must survive", hint: "docker stop db   (then)   docker rm db" },
-        recreate: { title: "Recreate the container mounting the SAME volume — proving persistence", hint: "docker run -d --name db2 -e POSTGRES_PASSWORD=x -v pgdata:/var/lib/postgresql/data postgres:16" },
+        destroy_ctr: { title: "Stop and remove the container: data must survive", hint: "docker stop db   (then)   docker rm db" },
+        recreate: { title: "Recreate the container mounting the SAME volume: proving persistence", hint: "docker run -d --name db2 -e POSTGRES_PASSWORD=x -v pgdata:/var/lib/postgresql/data postgres:16" },
       },
     },
     8: {
@@ -180,7 +180,7 @@ export const DOCKER_SIM_EN = {
     },
     10: {
       title: "Push & Versioning",
-      briefing: "You built a great image — now you need to publish it for your team. Learn the full cycle: tag with semantic versioning, log in to the registry, push, and verify it reached Docker Hub.",
+      briefing: "You built a great image: now you need to publish it for your team. Learn the full cycle: tag with semantic versioning, log in to the registry, push, and verify it reached Docker Hub.",
       missions: {
         build: { title: "Build the initial image 'meuapp:v1.0.0'", hint: "docker build -t meuapp:v1.0.0 ." },
         tag_latest: { title: "Create a 'meuapp:latest' alias pointing to v1.0.0 (docker tag)", hint: "docker tag meuapp:v1.0.0 meuapp:latest" },
@@ -197,7 +197,7 @@ export const DOCKER_SIM_EN = {
         prune_basic: { title: "Clean stopped containers, unused networks, and orphan volumes", hint: "docker system prune" },
         prune_all: { title: "Use prune with -a to also remove unused images", hint: "docker system prune -a" },
         pull_alpine: { title: "Pull an alpine version of node (much smaller than :20)", hint: "docker pull node:20-alpine" },
-        compare: { title: "Compare sizes with docker images — alpine is ~6x smaller", hint: "docker images" },
+        compare: { title: "Compare sizes with docker images: alpine is ~6x smaller", hint: "docker images" },
       },
     },
   } as Record<number, { title: string; briefing: string; missions: Record<string, { title: string; hint: string }> }>,
@@ -289,10 +289,10 @@ CMD ["node", "dist/server.js"]
     noDockerfile: "Error: no Dockerfile found. Edit the file first.",
     multiStageDetected: (stages: number, copyFromCount: number) =>
       `(multi-stage detected: ${stages} stages, ${copyFromCount} COPY --from — slim final image)`,
-    alpineBase: "(alpine base: ultra-lightweight image — great for production)",
+    alpineBase: "(alpine base: ultra-lightweight image, great for production)",
     noVolumes: "(no volumes)",
     defaultUser: "operator",
-    pushDenied: "denied: requested access to the resource is denied — run 'docker login' first",
+    pushDenied: "denied: requested access to the resource is denied, run 'docker login' first",
     noRunningContainers: "(no running containers)",
     unsupportedDockerCmd: (args: string) => `docker: '${args}' is not supported in this simulator. Run 'help'.`,
     noComposeFile: "Error: docker-compose.yml not found",
@@ -313,7 +313,7 @@ CMD ["node", "dist/server.js"]
     steps: {
       welcomeTitle: "Welcome",
       welcomeSub: "Containerize without the headache",
-      welcomeDesc: "Learn Docker by typing real commands. No Docker install, no WSL — everything simulated in your browser. Watch images being pulled, containers starting, ports mapped, and volumes persisting.",
+      welcomeDesc: "Learn Docker by typing real commands. No Docker install, no WSL: everything simulated in your browser. Watch images being pulled, containers starting, ports mapped, and volumes persisting.",
       whyTitle: "Why Docker?",
       whyCard1Title: "\"It works on my machine\"",
       whyCard1Desc: "Packages your app + dependencies into a portable box that runs the same everywhere.",
@@ -335,7 +335,7 @@ CMD ["node", "dist/server.js"]
         { t: "Dockerfile", d: "Recipe file used by 'docker build' to construct a custom image.", c: "text-amber-300" },
         { t: "Tag", d: "Version of an image (latest, 1.2, alpine). Lets multiple versions coexist.", c: "text-fuchsia-300" },
         { t: "Registry", d: "Server hosting images. Docker Hub is the default public registry.", c: "text-cyan-300" },
-        { t: "Volume", d: "Persistent folder outside the container — survives stops/removes. Used for data.", c: "text-violet-300" },
+        { t: "Volume", d: "Persistent folder outside the container: survives stops/removes. Used for data.", c: "text-violet-300" },
         { t: "Port mapping", d: "Connects a host port (-p 8080) to a container port (:80) for external access.", c: "text-rose-300" },
         { t: "docker-compose", d: "Tool for orchestrating multiple containers via a single YAML file.", c: "text-pink-300" },
       ],
@@ -356,7 +356,7 @@ CMD ["node", "dist/server.js"]
       tip5Mid: " restarts the level, ",
       tip5Post: " clears the terminal",
       readyLine: "You're ready.",
-      readySub: "Start with Level 1 — the others unlock as you progress",
+      readySub: "Start with Level 1: the others unlock as you progress",
     },
   },
   ui: {
@@ -383,11 +383,11 @@ CMD ["node", "dist/server.js"]
     statusCurrent: "in progress",
     statusUpcoming: "upcoming",
     volumesPersistent: "persistent storage",
-    noVolumesPanel: "(no named volumes — use a bind mount with -v or create one in advanced levels)",
+    noVolumesPanel: "(no named volumes: use a bind mount with -v or create one in advanced levels)",
     networksIsolation: "traffic isolation",
     networkTopology: "Network Topology",
     internalDnsActive: "Internal DNS active on custom networks",
-    topologyExplain1: "Containers on this network talk to each other by name — e.g.: ",
+    topologyExplain1: "Containers on this network talk to each other by name, e.g.: ",
     topologyExplain2: " reaches ",
     topologyExplain3: " via ",
     clickToEdit: "click to edit",

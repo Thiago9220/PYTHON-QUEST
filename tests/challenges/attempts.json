@@ -562,5 +562,65 @@
     "label": "split sem argumento x tokens errados",
     "expect": "fail",
     "code": "print(['O', 'sistema'])"
+  },
+  {
+    "id": "py-07",
+    "label": "aceita uma f-string com aspas duplas",
+    "expect": "pass",
+    "code": "print(f\"Operador: {nome}, Nivel: {nivel}\")"
+  },
+  {
+    "id": "py-07",
+    "label": "rejeita uma f-string com saída incorreta",
+    "expect": "fail",
+    "code": "print(f'Operador: {nome}, Nivel: {nivel + 1}')"
+  },
+  {
+    "id": "py-07",
+    "label": "rejeita a saída fixa sem interpolação",
+    "expect": "fail",
+    "code": "print('Operador: Trinity, Nivel: 7')"
+  },
+  {
+    "id": "ds-ml-01",
+    "label": "rejeita a previsão fixa sem ajustar o modelo",
+    "expect": "fail",
+    "code": "modelo = LinearRegression()\nprint(40)"
+  },
+  {
+    "id": "ds-ml-02",
+    "label": "rejeita a divisão que perde o alinhamento entre X e y",
+    "expect": "fail",
+    "code": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\ny_test.reverse()\nprint(len(X_train), len(X_test))"
+  },
+  {
+    "id": "ds-ml-04",
+    "label": "rejeita o antigo R² fixo",
+    "expect": "fail",
+    "code": "score = 0.95\nprint(score >= 0.9)"
+  },
+  {
+    "id": "ds-llm-01",
+    "label": "rejeita o nome da classe impresso sem instanciar o cliente",
+    "expect": "fail",
+    "code": "print('OpenAI')"
+  },
+  {
+    "id": "ds-llm-02",
+    "label": "aceita outro texto de usuário",
+    "expect": "pass",
+    "code": "resposta = cliente.chat.completions.create(model='modelo-local', messages=[{'role': 'user', 'content': 'Status das Docas'}])\nprint(resposta.choices[0].message.content)"
+  },
+  {
+    "id": "ds-llm-02",
+    "label": "rejeita o texto fixo sem chamar o cliente",
+    "expect": "fail",
+    "code": "print('Pedido de teste recebido.')"
+  },
+  {
+    "id": "ds-llm-04",
+    "label": "rejeita 0.0 impresso quando a chamada usou outra temperatura",
+    "expect": "fail",
+    "code": "cliente.chat.completions.create(model='modelo-local', messages=[{'role':'user','content':'Olá'}], temperature=0.7)\nprint(0.0)"
   }
 ]

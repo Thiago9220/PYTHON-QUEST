@@ -48,7 +48,7 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         },
         {
           npc: "AI-7",
-          text: "The console will be your primary interface. Tell me — what codename shall we log in the network?",
+          text: "The console will be your primary interface. Tell me: what codename shall we log in the network?",
           avatar: AI7_PORTRAIT,
         },
       ]

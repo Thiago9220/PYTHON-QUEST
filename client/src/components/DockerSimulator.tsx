@@ -1,3 +1,4 @@
+import { isSteamMode } from "@/lib/platform";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -282,7 +283,7 @@ const LEVELS: LevelDef[] = [
   {
     id: 5,
     title: "Container Quebrado: Debug Real",
-    briefing: "Subiu pra produção e o site não responde. Você não tem acesso ao código — só ao Docker. Use 'docker ps -a', 'docker logs' e 'docker inspect' pra descobrir o que deu errado, mate o container quebrado e suba a versão correta.",
+    briefing: "Subiu pra produção e o site não responde. Você não tem acesso ao código, só ao Docker. Use 'docker ps -a', 'docker logs' e 'docker inspect' pra descobrir o que deu errado, mate o container quebrado e suba a versão correta.",
     starter: (lang?: AppLanguage) => {
       const s = baseState();
       // pré-popular nginx (já foi pulled em algum momento)
@@ -326,7 +327,7 @@ const LEVELS: LevelDef[] = [
       },
       {
         id: "inspect",
-        title: "Inspecione o container — confirme a porta mapeada",
+        title: "Inspecione o container: confirme a porta mapeada",
         hint: "docker inspect site_quebrado",
         check: (s) => (s as any)._inspectedSiteQuebrado === true,
       },
@@ -359,7 +360,7 @@ const LEVELS: LevelDef[] = [
   {
     id: 6,
     title: "Variáveis & Configuração",
-    briefing: "Containers são imutáveis — então toda config (senha do banco, URL de API, modo dev/prod) entra via variáveis de ambiente. Aprenda a injetar com -e, ler com 'docker inspect' e definir defaults via ENV no Dockerfile.",
+    briefing: "Containers são imutáveis, então toda config (senha do banco, URL de API, modo dev/prod) entra via variáveis de ambiente. Aprenda a injetar com -e, ler com 'docker inspect' e definir defaults via ENV no Dockerfile.",
     starter: () => baseState(),
     missions: [
       {
@@ -393,7 +394,7 @@ const LEVELS: LevelDef[] = [
   {
     id: 7,
     title: "Volumes Nomeados: Persistência",
-    briefing: "Containers são descartáveis: tudo que você grava dentro some quando ele é removido. Volumes nomeados são pastas gerenciadas pelo Docker que sobrevivem ao ciclo de vida do container — é assim que bancos de dados não perdem dados.",
+    briefing: "Containers são descartáveis: tudo que você grava dentro some quando ele é removido. Volumes nomeados são pastas gerenciadas pelo Docker que sobrevivem ao ciclo de vida do container: é assim que bancos de dados não perdem dados.",
     starter: () => {
       const s = baseState();
       const pgImg = REGISTRY_BASE.find((i) => i.name === "postgres" && i.tag === "16")!;
@@ -423,13 +424,13 @@ const LEVELS: LevelDef[] = [
       },
       {
         id: "destroy_ctr",
-        title: "Pare e remova o container — os dados devem sobreviver",
+        title: "Pare e remova o container: os dados devem sobreviver",
         hint: "docker stop db   (depois)   docker rm db",
         check: (s) => !s.containers.some((c) => c.name === "db") && s.volumes.some((v) => v.name === "pgdata"),
       },
       {
         id: "recreate",
-        title: "Recrie o container montando o MESMO volume — prova a persistência",
+        title: "Recrie o container montando o MESMO volume: prova a persistência",
         hint: "docker run -d --name db2 -e POSTGRES_PASSWORD=x -v pgdata:/var/lib/postgresql/data postgres:16",
         check: (s) => s.containers.some((c) =>
           c.name === "db2" && c.volumes.some((v) => v.host === "pgdata")),
@@ -538,7 +539,7 @@ CMD ["node", "dist/server.js"]
   {
     id: 10,
     title: "Push & Versionamento",
-    briefing: "Você buildou uma imagem incrível — agora precisa publicar pra o time. Aprenda o ciclo completo: tagear com versão semântica, autenticar no registry, fazer push e validar que ela chegou no Docker Hub.",
+    briefing: "Você buildou uma imagem incrível: agora precisa publicar pra o time. Aprenda o ciclo completo: tagear com versão semântica, autenticar no registry, fazer push e validar que ela chegou no Docker Hub.",
     starter: () => {
       const s = baseState();
       s.dockerfile = `FROM node:20-alpine
@@ -638,7 +639,7 @@ CMD ["node", "server.js"]
       },
       {
         id: "compare",
-        title: "Compare os tamanhos com docker images — alpine é ~6x menor",
+        title: "Compare os tamanhos com docker images: alpine é ~6x menor",
         hint: "docker images",
         check: (s) => (s as any)._comparedSizes === true,
       },
@@ -1846,7 +1847,7 @@ export function DockerSimulator({ onBack }: Props) {
             </button>
           </div>
 
-          <div className="flex-1 flex items-start justify-center px-4 pb-32">
+          <div className={"flex-1 flex items-start justify-center px-4 pb-32" + (isSteamMode() ? " max-2xl:pb-40" : "")}>
             <div className="max-w-4xl w-full">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -1862,7 +1863,7 @@ export function DockerSimulator({ onBack }: Props) {
             </div>
           </div>
 
-          <div className="fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10">
+          <div className={"fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10" + (isSteamMode() ? " max-2xl:pb-14" : "")}>
             <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-4">
               <Button variant="ghost" onClick={goPrev} disabled={introStep === 0} className="text-slate-400 hover:text-white disabled:opacity-30">
                 <ChevronDown className="w-4 h-4 mr-1 rotate-90" /> {isEn ? introEn.back : "Voltar"}

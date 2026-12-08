@@ -182,9 +182,9 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "successStory": "Data normalized. Telemetry stream is now clean and legible."
 },
   "py-15": {
-    "title": "Entropy Meter",
+    "title": "Length Meter",
     "description": "Use the len() function to measure the length of the variable 'hash_key' and print the result.",
-    "narrative": "Longer cryptographic keys have higher entropy. Verify the byte length of the intercepted hash.",
+    "narrative": "The log shows an identifier as text. Count its characters to check its length.",
     "concept": "String Length (len)",
     "conceptExplanation": "The len() function (short for length) measures the size of collections and strings in Python.",
     "hints": [
@@ -256,7 +256,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "Negative indices count backwards from the end. Use payload[-4:]."
     ],
-    "successStory": "Deception exposed! That's no image—it's an executable."
+    "successStory": "Deception exposed! That's no image: it's an executable."
 },
   "py-22": {
     "title": "Frequency Analysis",
@@ -405,7 +405,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use the 'and' operator in an if statement. If 'has_token' is True AND 'has_pass' is True, print 'Sistema Desbloqueado'.",
     "narrative": "Unlocking the Core requires more than a security token; the master passphrase is also required. Verify that both prerequisites are fulfilled.",
     "concept": "Logical Conjunction (and)",
-    "conceptExplanation": "Logical operators combine multiple conditions. The `and` operator requires all constituent expressions to be True for the compound expression to evaluate to True.\n\nExample: If you have a ticket AND a photo ID, then you are admitted.",
+    "conceptExplanation": "Logical operators combine multiple conditions. The `and` operator requires all constituent expressions to be True for the compound expression to evaluate to True.\n\nExample: If you have a ticket and a photo ID, then you are admitted.",
     "hints": [
         "The 'and' operator evaluates to True only if BOTH sides are True.",
         "Syntax: if condicao1 and condicao2:",
@@ -454,7 +454,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Check if 'usuario' is present in the list 'lista_branca' using the 'in' operator. If so, print 'Acesso VIP'.",
     "narrative": "The firewall maintains a roster of elite operators. Check whether the current user holds elevated administrative clearance.",
     "concept": "Membership Operator (in)",
-    "conceptExplanation": "The `in` operator checks membership across collections. It scans an iterable and reveals if the target item exists within it—like searching for a name on a guest list.",
+    "conceptExplanation": "The `in` operator checks membership across collections. It scans an iterable and reveals if the target item exists within it: like searching for a name on a guest list.",
     "hints": [
         "The 'in' operator tests if an element exists inside a collection.",
         "if usuario in lista_branca:"
@@ -466,7 +466,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use the '!=' operator. If 'sinal' is not equal to 'ERRO', print 'Transmissao Limpa'.",
     "narrative": "A listener scans the comms channel 24/7. Any transmission that is not explicitly flagged as 'ERRO' is valid for deep packet inspection.",
     "concept": "Inequality Operator (!=)",
-    "conceptExplanation": "While `==` tests for equality, `!=` verifies inequality. It is crucial for detecting state deviations and anomalous spikes.\n\nExample:\nif status != 'offline':\n    print('Sistema ativo')\n\nThe block only fires if status is NOT 'offline'.",
+    "conceptExplanation": "While `==` tests for equality, `!=` verifies inequality. It is crucial for detecting state deviations and anomalous spikes.\n\nExample:\nif status != 'offline':\n    print('Sistema ativo')\n\nThe block only fires if status is not 'offline'.",
     "hints": [
         "The '!=' operator stands for 'not equal to'.",
         "if sinal != 'ERRO':",
@@ -553,7 +553,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use match/case. For 'comando' = 'start', print 'Iniciando'. For 'stop', print 'Parando'. For 'reboot', print 'Reiniciando'. For any other, print 'Comando Desconhecido'.",
     "narrative": "The Central System terminal receives administrative directives. Implement a dispatcher that routes commands to corresponding actions using Python's structural pattern matching.",
     "concept": "Pattern Matching (match/case)",
-    "conceptExplanation": "Since Python 3.10, `match/case` provides native structural pattern matching—replacing unwieldy `if/elif/else` ladders with clean pattern dispatch.\n\nBasic syntax:\nmatch valor:\n    case 'a':\n        ...\n    case 'b':\n        ...\n    case _:\n        ... # default case\n\nThe wildcard underscore `_` acts as a catch-all default branch.",
+    "conceptExplanation": "Since Python 3.10, `match/case` provides native structural pattern matching: replacing unwieldy `if/elif/else` ladders with clean pattern dispatch.\n\nBasic syntax:\nmatch valor:\n    case 'a':\n        ...\n    case 'b':\n        ...\n    case _:\n        ... # default case\n\nThe wildcard underscore `_` acts as a catch-all default branch.",
     "hints": [
         "Syntax: match variable: followed by indented 'case value:' branches.",
         "Use 'case _:' as the fallback default handler.",
@@ -564,7 +564,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-17": {
     "title": "Empty Buffer Detector",
     "description": "In Python, empty lists are considered 'falsy'. If the list 'fila' is empty (without using len()), print 'Buffer Vazio'. Otherwise, print 'Buffer com Dados'.",
-    "narrative": "Before batch processing, the pipeline must know if tasks await execution. Leverage Python's implicit truthiness—an empty list naturally evaluates to False.",
+    "narrative": "Before batch processing, the pipeline must know if tasks await execution. Leverage Python's implicit truthiness: an empty list naturally evaluates to False.",
     "concept": "Truthy and Falsy Values",
     "conceptExplanation": "In Python, various empty values evaluate as falsy in boolean contexts: 0, '', [], {}, None, and False. Everything else evaluates as truthy. This allows clean, idiomatic idioms like `if not fila:` instead of verbose checks like `if len(fila) == 0:`.",
     "hints": [
@@ -578,7 +578,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use 'is None' to check if 'resposta' is missing (is None). If so, print 'Sem Resposta'. Otherwise, print its value.",
     "narrative": "A remote telemetry sensor dropped connection. Detect the 'None' state using the identity operator rather than equality.",
     "concept": "Identity Operator (is)",
-    "conceptExplanation": "'is' checks OBJECT IDENTITY (whether both sides reference the exact same memory address), whereas '==' checks equality of values. Singletons like None, True, and False should always be compared using 'is'/'is not' as mandated by PEP 8.",
+    "conceptExplanation": "'is' checks object identity (whether both sides reference the exact same memory address), whereas '==' checks equality of values. Singletons like None, True, and False should always be compared using 'is'/'is not' as mandated by PEP 8.",
     "hints": [
         "By convention, singleton checks with None use 'is' and 'is not', never '==' or '!='.",
         "if resposta is None:"
@@ -590,7 +590,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Check if 'ip' is NOT in the list 'banidos' using 'not in'. If not present, print 'Conexao Liberada'.",
     "narrative": "Before accepting an inbound socket connection, confirm that the source IP does not appear on the firewall's blacklist.",
     "concept": "Negative Membership (not in)",
-    "conceptExplanation": "'not in' is the counterpart of 'in'—it returns True if an element does NOT belong to a collection. While equivalent to 'not (x in list)', it is significantly more readable and idiomatic.",
+    "conceptExplanation": "'not in' is the counterpart of 'in': it returns True if an element does not belong to a collection. While equivalent to 'not (x in list)', it is significantly more readable and idiomatic.",
     "hints": [
         "The 'not in' operator checks whether an item is absent from a collection.",
         "if ip not in banidos:"
@@ -600,7 +600,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-20": {
     "title": "Command Normalization",
     "description": "Compare 'comando' against 'EXIT' case-insensitively using .lower(). If equivalent, print 'Saindo'.",
-    "narrative": "Fatigued operators enter keystrokes erratically. Standardize input casing before evaluating—'exit', 'Exit', and 'EXIT' must all trigger the shutdown handler.",
+    "narrative": "Fatigued operators enter keystrokes erratically. Standardize input casing before evaluating: 'exit', 'Exit', and 'EXIT' must all trigger the shutdown handler.",
     "concept": "Case-Insensitive Comparison",
     "conceptExplanation": "To perform case-insensitive comparisons, normalize both sides using .lower() or .upper(). This is standard procedure for handling user input, terminal commands, and external network payloads.",
     "hints": [
@@ -626,7 +626,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "The list 'alertas' contains boolean values from grid sensors. Use any() to check if AT LEAST ONE sensor triggered. If so, print 'Alerta Ativo'.",
     "narrative": "If any perimeter sensor flags an intrusion, the defensive lockdown must engage immediately. Sweep all sensors simultaneously using any().",
     "concept": "any() Function",
-    "conceptExplanation": "any(iterable) functions as a collective 'OR' gate—it evaluates to True if any element in the collection is truthy. Far cleaner than chaining 'a or b or c'. Pair with generator expressions for complex conditions: any(x > 100 for x in values).",
+    "conceptExplanation": "any(iterable) functions as a collective 'OR' gate: it evaluates to True if any element in the collection is truthy. Far cleaner than chaining 'a or b or c'. Pair with generator expressions for complex conditions: any(x > 100 for x in values).",
     "hints": [
         "any(iterable) returns True if at least one item evaluates to truthy.",
         "if any(alertas):\n    print('Alerta Ativo')"
@@ -638,7 +638,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "The list 'checks' contains the status flags of critical systems. Use all() to confirm that ALL systems are operational. If so, print 'Sistema Pronto'. Otherwise, print 'Falha Detectada'.",
     "narrative": "Before initiating payload injection, EVERY subsystem must report green simultaneously. Perform a comprehensive check using all().",
     "concept": "all() Function",
-    "conceptExplanation": "all(iterable) functions as a collective 'AND' gate—returning True only if every element in the collection is truthy. Note: an empty iterable returns True (vacuous truth). Keep this edge case in mind.",
+    "conceptExplanation": "all(iterable) functions as a collective 'AND' gate: returning True only if every element in the collection is truthy. Note: an empty iterable returns True (vacuous truth). Keep this edge case in mind.",
     "hints": [
         "all(iterable) returns True only if EVERY item evaluates to truthy.",
         "if all(checks):\n    print('Sistema Pronto')\nelse:\n    print('Falha Detectada')"
@@ -652,7 +652,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "concept": "Chained elif Thresholds",
     "conceptExplanation": "When categorizing values across numeric ranges, chain elif blocks in monotonic order (descending or ascending). Since prior conditions filter out preceding bands, each elif only needs to evaluate one boundary.",
     "hints": [
-        "Remember that an elif branch only executes if previous conditions failed—chaining ranges is straightforward.",
+        "Remember that an elif branch only executes if previous conditions failed: chaining ranges is straightforward.",
         "if temperatura > 80:\n    print('CRITICO')\nelif temperatura >= 50:\n    print('ALTO')\nelif temperatura >= 20:\n    print('NORMAL')\nelse:\n    print('BAIXO')"
     ],
     "successStory": "Temperature classified as ALTO. Preventative cooling protocol activated."
@@ -712,7 +712,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "concept": "Short-Circuit Evaluation",
     "conceptExplanation": "Logical 'and' and 'or' operators evaluate lazily from left to right. In 'A and B', if A is False, B is never evaluated. In 'A or B', if A is True, B is never evaluated. Use this for defensive gating.",
     "hints": [
-        "In 'A and B', if A is False, B is never evaluated—preventing errors in B.",
+        "In 'A and B', if A is False, B is never evaluated: preventing errors in B.",
         "if usuario is not None and len(usuario) > 3:\n    print(usuario)"
     ],
     "successStory": "Chained validation executed without raising an exception. Operator authenticated with full defense."
@@ -720,7 +720,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-30": {
     "title": "Protocol Identifier",
     "description": "Given 'url', use .startswith() to detect the protocol. If it starts with 'https://', print 'SEGURO'. If with 'http://', print 'INSEGURO'. Otherwise, print 'DESCONHECIDO'.",
-    "narrative": "The ingress scanner must determine how to handle each target URL—secure connections route to an encrypted tunnel, insecure ones to an inspection sandbox.",
+    "narrative": "The ingress scanner must determine how to handle each target URL: secure connections route to an encrypted tunnel, insecure ones to an inspection sandbox.",
     "concept": "startswith / endswith",
     "conceptExplanation": "str.startswith(prefix) and str.endswith(suffix) return booleans testing the beginning or end of a string. Far more idiomatic and safe than manual slicing ('s[:5] == \"https\"'). They also accept tuples to test multiple prefixes: `url.startswith((\"http://\", \"https://\"))`.",
     "hints": [

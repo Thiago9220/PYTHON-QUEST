@@ -91,7 +91,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-intro",
           title: "Python Quest",
-          content: "Welcome to the system. Here you don't just learn Python — you master the tools powering the modern internet.",
+          content: "Welcome to the system. Here you don't just learn Python: you master the tools powering the modern internet.",
         },
         {
           targetId: "tutorial-worlds",
@@ -106,7 +106,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-simulators",
           title: "Tactical Modules",
-          content: "The edge: live interactive simulators for Git, Docker, Networking, and CyberSec — zero setup required.",
+          content: "The edge: live interactive simulators for Git, Docker, Networking, and CyberSec, zero setup required.",
         },
         {
           targetId: "tutorial-codex",

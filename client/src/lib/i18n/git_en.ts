@@ -262,7 +262,7 @@ export const GIT_SIM_LEVELS_EN: Record<
       init: { title: "Initialize the repository", hint: "git init" },
       config: {
         title:
-          "Configure your identity (name and email) — Git requires this before the first commit",
+          "Configure your identity (name and email): Git requires this before the first commit",
         hint: 'git config user.name "Your Name" and then git config user.email "you@example.com"',
       },
       add: { title: "Stage all files", hint: "git add ." },

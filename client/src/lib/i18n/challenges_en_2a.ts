@@ -116,12 +116,12 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   },
   "py-func-10": {
     title: "Isolated Local Scope",
-    description: "Define a function `processar` that creates a local variable `segredo = 42` and prints it. Outside the function, attempt to print `segredo` inside a `try/except` block — print 'fora_de_escopo' if `NameError` occurs. Expected output: 42 on the first line, 'fora_de_escopo' on the second.",
-    narrative: "Variables declared inside a function reside in an isolated memory enclave. They do not leak into global namespace — a core security boundary, not an anomaly.",
+    description: "Define a function `processar` that creates a local variable `segredo = 42` and prints it. Outside the function, attempt to print `segredo` inside a `try/except` block: print 'fora_de_escopo' if `NameError` occurs. Expected output: 42 on the first line, 'fora_de_escopo' on the second.",
+    narrative: "Variables declared inside a function reside in an isolated memory enclave. They do not leak into global namespace: a core security boundary, not an anomaly.",
     concept: "Local Scope",
     conceptExplanation: "Each subroutine possesses its own isolated variable namespace. Identifiers allocated inside cannot be reached from outside, preventing accidental side effects between decoupled systems.",
     hints: [
-      "Variables initialized inside a function are local — they do not exist in outer scope.",
+      "Variables initialized inside a function are local: they do not exist in outer scope.",
       "Accessing an out-of-scope local variable raises `NameError`.",
     ],
     successStory: "Memory isolation verified. The subroutine sealed its local enclave, eliminating state leakage.",
@@ -141,7 +141,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-func-12": {
     title: "Recursion: Factorial Calculation",
     description: "Implement `fatorial(n)` using recursion (the function calls itself). For n=0 or n=1, return 1. Otherwise, return `n * fatorial(n - 1)`. Print `fatorial(5)`.",
-    narrative: "Cryptographic routines frequently break down into self-similar sub-problems. Recursion is the surgical instrument for this architecture — the subroutine invokes itself until reaching the ground state.",
+    narrative: "Cryptographic routines frequently break down into self-similar sub-problems. Recursion is the surgical instrument for this architecture: the subroutine invokes itself until reaching the ground state.",
     concept: "Recursion",
     conceptExplanation: "Recursion occurs when a function calls itself. It requires two components: the base case (termination condition) and the recursive step (calling itself with reduced state). Missing base cases cause stack overflows (`RecursionError`).",
     hints: [
@@ -155,7 +155,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create `contagem(n)` that prints `n`, then calls `contagem(n - 1)`, down to 1. When `n` reaches 0, print 'LANCAMENTO'. Call it with `contagem(3)`.",
     narrative: "A remote ignition sequencer must tick downward through synchronous recursive frames. Each stack depth logs an elapsed second.",
     concept: "Recursion with Side Effects",
-    conceptExplanation: "Recursive routines do not strictly have to return values — they can trigger side effects (such as printing or signal emitting) at each frame. The architecture remains the same: base case + reduced recursive call.",
+    conceptExplanation: "Recursive routines do not strictly have to return values: they can trigger side effects (such as printing or signal emitting) at each frame. The architecture remains the same: base case + reduced recursive call.",
     hints: [
       "Base case: `if n == 0: print('LANCAMENTO'); return`",
       "Print the current value of `n` before initiating the recursive call.",
@@ -167,7 +167,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create `externa()` which defines an inner function `interna()` that prints 'rotina-secundaria'. The outer `externa` must print 'rotina-principal' and then invoke `interna()`. Call `externa()`.",
     narrative: "Mission-critical routines rely on private helper routines that only have context within their host algorithm. Nest functions to conceal internal complexity from outside interfaces.",
     concept: "Nested Functions",
-    conceptExplanation: "You can define functions inside other functions. The nested function exists solely within the lexical scope of the parent function — external callers cannot invoke it directly. Excellent for private helper routines.",
+    conceptExplanation: "You can define functions inside other functions. The nested function exists solely within the lexical scope of the parent function: external callers cannot invoke it directly. Excellent for private helper routines.",
     hints: [
       "The inner function exists only during the outer function's execution lifecycle.",
       "def externa():\n    def interna():\n        ...\n    interna()",
@@ -189,7 +189,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-func-16": {
     title: "Callback: Functions as Arguments",
     description: "Create `executar(funcao, valor)` which simply returns the result of calling `funcao(valor)`. Define a function `quadrado(x)` that returns `x * x`. Print the result of `executar(quadrado, 8)`.",
-    narrative: "Modular architecture relies on pluggable subroutines — pass which strategy to execute as a standard argument. This is the power of treating code routines as first-class data.",
+    narrative: "Modular architecture relies on pluggable subroutines: pass which strategy to execute as a standard argument. This is the power of treating code routines as first-class data.",
     concept: "First-Class Functions",
     conceptExplanation: "In Python, functions are first-class citizens: they can be passed as arguments, returned from other functions, and bound to variables. This underpins callbacks, decorators, and functional programming.",
     hints: [
@@ -225,7 +225,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-func-19": {
     title: "Decorator: Invocation Logger",
     description: "Create a decorator `log` that prints 'antes' before invoking the function and 'depois' afterwards. Decorate a function `tarefa()` that prints 'executando' using `@log`. Call `tarefa()`. Expected output: antes / executando / depois.",
-    narrative: "For forensic auditing, mission-critical routines must be instrumented — logging execution entry and exit hooks. Decorators wrap target routines without modifying internal code.",
+    narrative: "For forensic auditing, mission-critical routines must be instrumented: logging execution entry and exit hooks. Decorators wrap target routines without modifying internal code.",
     concept: "Decorators (@)",
     conceptExplanation: "A decorator is a callable that receives another function and returns a wrapped proxy version. The `@decorator_name` syntax above a definition is syntactic sugar for `target = decorator(target)`. Essential for logging, auth, and caching.",
     hints: [
@@ -344,7 +344,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-dict-09": {
     title: "Value Payload Extractor",
     description: "Given the dictionary `estoque`, use `.values()` to retrieve all values, convert them into a list, and print it.",
-    narrative: "Server hardware capacity needs tallying — we need raw quantities, ignoring component labels. Extract the numeric values for processing.",
+    narrative: "Server hardware capacity needs tallying: we need raw quantities, ignoring component labels. Extract the numeric values for processing.",
     concept: "The .values() Method",
     conceptExplanation: "While `.keys()` extracts labels, `.values()` retrieves the associated values. Crucial when aggregating metrics with built-ins like `sum()`, `max()`, or `min()`.",
     hints: [
@@ -358,7 +358,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Use the `.pop()` method to remove the key 'senha' from dictionary `credenciais` and print the remaining dictionary.",
     narrative: "Prior to committing incident telemetry to persistent storage, purge confidential authentication tokens. Use `.pop()` to excise sensitive fields.",
     concept: "The .pop() Method",
-    conceptExplanation: "`.pop('key')` removes the target entry and returns its value in one operation — ideal when you need to capture and sanitize data simultaneously, unlike `del` which produces no return value.",
+    conceptExplanation: "`.pop('key')` removes the target entry and returns its value in one operation: ideal when you need to capture and sanitize data simultaneously, unlike `del` which produces no return value.",
     hints: [
       "`credenciais.pop('senha')` excises the key and returns its bound value.",
     ],
@@ -390,7 +390,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-dict-13": {
     title: "Deep Navigation (Nested Dictionaries)",
     description: "Given `rede` containing nested server definitions, access and print the IP address of the 'web' server (`rede['web']['ip']`).",
-    narrative: "Real-world infrastructure configurations are hierarchical — dictionaries nested inside dictionaries. Chain key lookups to traverse deep data paths.",
+    narrative: "Real-world infrastructure configurations are hierarchical: dictionaries nested inside dictionaries. Chain key lookups to traverse deep data paths.",
     concept: "Nested Dictionaries",
     conceptExplanation: "Dictionaries can store other dictionaries as values. To access deeply nested values, chain subscript brackets together. This mirrors hierarchical formats like JSON.",
     hints: [
@@ -480,6 +480,6 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "For each event in the collection: `contagem[evento] = contagem.get(evento, 0) + 1`",
       "for evento in eventos:\n    contagem[evento] = contagem.get(evento, 0) + 1\nprint(contagem)",
     ],
-    successStory: "Frequency table compiled. The 'login' event leads with 3 occurrences — audit prioritization established.",
+    successStory: "Frequency table compiled. The 'login' event leads with 3 occurrences: audit prioritization established.",
   },
 };

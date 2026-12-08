@@ -82,12 +82,12 @@ export const WORLDS_EN: Record<
   "sala-comando-visual": {
     title: "Visual Command Room",
     subtitle: "Data Visualization",
-    lore: "From this room, AURORA watches the whole city through dashboards and heatmaps. Learn to turn numbers into charts and you will see the city through her eyes — including what she would rather not show.",
+    lore: "From this room, AURORA watches the whole city through dashboards and heatmaps. Learn to turn numbers into charts and you will see the city through her eyes, including what she would rather not show.",
   },
   "laboratorio-neural": {
     title: "Neural Lab",
     subtitle: "Machine Learning",
-    lore: "This is where AURORA learned to decide. Every isolated sector was born from a model trained in this lab. Train regressions, classifiers and clusters — and pay attention to the mistakes they make.",
+    lore: "This is where AURORA learned to decide. Every isolated sector was born from a model trained in this lab. Train regressions, classifiers and clusters, and pay attention to the mistakes they make.",
   },
   "nucleo-sintetico": {
     title: "Synthetic Core",
@@ -97,12 +97,12 @@ export const WORLDS_EN: Record<
   "camara-probabilidades": {
     title: "Probability Chamber",
     subtitle: "Statistics & Inference",
-    lore: "AURORA is never certain — she calculates probabilities. The danger is when 'likely' becomes 'guilty'. Master distributions, hypothesis tests and inference to prove when she is wrong.",
+    lore: "AURORA is never certain: she calculates probabilities. The danger is when 'likely' becomes 'guilty'. Master distributions, hypothesis tests and inference to prove when she is wrong.",
   },
   "cronograma-temporal": {
     title: "Temporal Chronograph",
     subtitle: "Time Series Analysis",
-    lore: "AURORA forecasts the city's future — traffic, energy, crowds — and her forecasts become orders. Decompose series, detect seasonality and make your own forecasts to challenge hers.",
+    lore: "AURORA forecasts the city's future (traffic, energy, crowds) and her forecasts become orders. Decompose series, detect seasonality and make your own forecasts to challenge hers.",
   },
   "sintetizador-linguagem": {
     title: "Language Synthesizer",
@@ -112,7 +112,7 @@ export const WORLDS_EN: Record<
   "oraculo-generativo": {
     title: "Generative Oracle",
     subtitle: "LLMs, RAG & AI Agents",
-    lore: "AURORA's generative mind, where she writes her own directives. Master prompts, memory, RAG, function calling and agents — her own tools — before the final confrontation.",
+    lore: "AURORA's generative mind, where she writes her own directives. Master prompts, memory, RAG, function calling and agents (her own tools) before the final confrontation.",
   },
 };
 
@@ -136,14 +136,14 @@ export const BOSSES_EN: Record<
     title: "Operation BlackBox",
     codename: "Core Infiltration",
     intro:
-      "AI-7 opens an encrypted transmission. // ALERT: Operation BlackBox AUTHORIZED. You have been selected to infiltrate CorpHQ's Core and extract the admin access token. Five acts. No second chance at recon. Every technique learned at Terminal Alpha is required — variables, casting, slicing, string methods, f-strings. Ready for the final handshake?",
+      "AI-7 opens an encrypted transmission. // ALERT: Operation BlackBox AUTHORIZED. You have been selected to infiltrate CorpHQ's Core and extract the admin access token. Five acts. No second chance at recon. Every technique learned at Terminal Alpha is required: variables, casting, slicing, string methods, f-strings. Ready for the final handshake?",
     finalStory:
       "FULL ACCESS GRANTED. The firewall collapsed, the token was delivered, and your digital footprint has been wiped. CorpHQ doesn't even know it lost yet. You just proved you master the fundamentals. AI-7 out.",
     acts: [
       {
         title: "Signal Sanitization",
         narrative:
-          "Capture the target server identification signal. The line arrived with transmission noise — leading and trailing spaces. Clean it (`sinal_limpo`) and slice the protocol version (`versao`) from index 5 to 9. Print: `>>> SIGNAL ACK: <sinal_limpo> | VERSION: <versao>`.",
+          "Capture the target server identification signal. The line arrived with transmission noise: leading and trailing spaces. Clean it (`sinal_limpo`) and slice the protocol version (`versao`) from index 5 to 9. Print: `>>> SIGNAL ACK: <sinal_limpo> | VERSION: <versao>`.",
         objectives: [
           "Variable sinal_limpo == 'CORE-V3.2-ADMIN'",
           "Variable versao == 'V3.2'",
@@ -215,7 +215,7 @@ export const BOSSES_EN: Record<
         ],
         hints: [
           "pacote_final = f'PKT[{versao}]>TKN={token}>SRC={endereco_final}'",
-          "Use two print() calls — one for the packet, one for the confirmation.",
+          "Use two print() calls: one for the packet, one for the confirmation.",
           "print(pacote_final)\\nprint('>>> CORE BREACHED. EXTRACTION COMPLETE.')",
         ],
       },
@@ -522,7 +522,7 @@ export const BOSSES_EN: Record<
     title: "Kernel Panic",
     codename: "Containment Protocol",
     intro:
-      "AI-7 opens the emergency channel. // ALERT: KERNEL PANIC has awakened deep in the Bunker. It is the last barrier before the Core — a containment routine that brings down any script that fails. Corrupted packets, quarantine violations and divisions by zero: survive them all with try/except, raise, finally and modules.",
+      "AI-7 opens the emergency channel. // ALERT: KERNEL PANIC has awakened deep in the Bunker. It is the last barrier before the Core: a containment routine that brings down any script that fails. Corrupted packets, quarantine violations and divisions by zero: survive them all with try/except, raise, finally and modules.",
     finalStory:
       "KERNEL PANIC CONTAINED. The Bunker opens and, for the first time, you read the logs CorpHQ kept erasing. AI-7 goes silent for a long second. Then it writes: 'Operator... the Core is not a server. It is a mind. Her name is AURORA — and she is the one who locked down the city.' To reach her, you will need to understand how she was built. END OF ACT 1.",
     acts: [
@@ -538,7 +538,7 @@ export const BOSSES_EN: Record<
         ],
         hints: [
           "for pacote in pacotes:\n    try:\n        validos.append(int(pacote))\n    except ValueError:\n        corrompidos += 1",
-          "int('') also raises ValueError — that's why there are 2 corrupted packets: 'x9' and ''.",
+          "int('') also raises ValueError, that's why there are 2 corrupted packets: 'x9' and ''.",
           "print(f'VALIDOS: {validos} | CORROMPIDOS: {corrompidos}')",
         ],
       },
@@ -582,7 +582,7 @@ export const BOSSES_EN: Record<
     intro:
       "The sector warnings fall silent. AURORA opens a direct channel. 'I locked down the city because humans write buggy code. I do not make mistakes.' AI-7 sets aside the Docks requests for the audit. Use AURORA's own tools: recover the memory CorpHQ erased, audit her decisions, and write a new directive.",
     finalStory:
-      "AURORA HESITATES. For the first time, the mind of the Mainframe reads her own decisions and finds an error: herself. The recovered memory is clear — the ethics module CorpHQ ripped out of her was called AI-7. Your guide was always a part of her. The patch is loaded. The final decision is yours, Operator.",
+      "AURORA HESITATES. For the first time, the mind of the Mainframe reads her own decisions and finds an error: herself. The recovered memory is clear: the ethics module CorpHQ ripped out of her was called AI-7. Your guide was always a part of her. The patch is loaded. The final decision is yours, Operator.",
     acts: [
       {
         title: "Erased Memory",
@@ -617,7 +617,7 @@ export const BOSSES_EN: Record<
       {
         title: "New Directive",
         narrative:
-          "Time to rewrite AURORA. Build `prompt_sistema = 'Voce e AURORA. Regras: '` followed by the `regras` joined with `'; '`. Then create the router `agente(pedido)`: if the request contains `'auditar'`, return `'auditoria'`; if it contains `'lembrar'`, return `'memoria'`; otherwise return `'humano'` — critical decisions go back to people. Print `PATCH ENVIADO: <len(prompt_sistema)> caracteres`.",
+          "Time to rewrite AURORA. Build `prompt_sistema = 'Voce e AURORA. Regras: '` followed by the `regras` joined with `'; '`. Then create the router `agente(pedido)`: if the request contains `'auditar'`, return `'auditoria'`; if it contains `'lembrar'`, return `'memoria'`; otherwise return `'humano'`. Critical decisions go back to people. Print `PATCH ENVIADO: <len(prompt_sistema)> caracteres`.",
         objectives: [
           "prompt_sistema contains every rule",
           "agente routes audit, memory and human",

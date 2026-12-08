@@ -6,7 +6,7 @@ export const KERNEL_PANIC_BOSS: BossChallenge = {
   title: "Kernel Panic",
   codename: "Protocolo de Contenção",
   intro:
-    "AI-7 abre o canal de emergência. // ALERTA: KERNEL PANIC desperto no fundo do Bunker. É a última barreira antes do Core — uma rotina de contenção que derruba qualquer script que falhe. Pacotes corrompidos, violações de quarentena e divisões por zero: sobreviva a tudo com try/except, raise, finally e módulos.",
+    "AI-7 abre o canal de emergência. // ALERTA: KERNEL PANIC desperto no fundo do Bunker. É a última barreira antes do Core: uma rotina de contenção que derruba qualquer script que falhe. Pacotes corrompidos, violações de quarentena e divisões por zero: sobreviva a tudo com try/except, raise, finally e módulos.",
   finalStory:
     "KERNEL PANIC CONTIDO. O Bunker se abre e, pela primeira vez, você lê os registros que a CorpHQ apagava. AI-7 fica em silêncio por um longo segundo. Depois escreve: 'Operador... o Core não é um servidor. É uma mente. O nome dela é AURORA — e foi ela quem isolou a cidade.' Para alcançá-la, você vai precisar entender como ela foi construída. FIM DO ATO 1.",
   unlockThreshold: 0.7,
@@ -44,7 +44,7 @@ export const KERNEL_PANIC_BOSS: BossChallenge = {
           cost: 50,
         },
         {
-          text: "int('') também gera ValueError — por isso são 2 corrompidos: 'x9' e ''.",
+          text: "int('') também gera ValueError, por isso são 2 corrompidos: 'x9' e ''.",
           cost: 75,
         },
         {

@@ -1,3 +1,4 @@
+import { isSteamMode } from "@/lib/platform";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
@@ -223,7 +224,7 @@ const initialNet = (lang: AppLanguage = getSavedLanguage()): NetState => {
           },
           "/home/postgres/.bash_history": { content: "ls -la /opt/scripts\nsudo find / -name '*.conf' 2>/dev/null\ncat /etc/postgresql/16/main/pg_hba.conf\nexit\n", owner: "postgres", size: 124 },
           "/etc/passwd": { content: "root:x:0:0:root:/root:/bin/bash\npostgres:x:999:999:PostgreSQL:/home/postgres:/bin/bash\nbackup:x:1001:1001:Backup User:/var/lib/backup:/bin/false\n", owner: "root", size: 188 },
-          "/etc/shadow": { content: isEn ? "(permission denied — root only)" : "(permissão negada — root only)", perm: "----------", owner: "root" },
+          "/etc/shadow": { content: isEn ? "(permission denied: root only)" : "(permissão negada: root only)", perm: "----------", owner: "root" },
           "/etc/postgresql/16/main/pg_hba.conf": { content: "# TYPE  DATABASE  USER      ADDRESS         METHOD\nlocal   all       postgres                  trust\nhost    all       all       0.0.0.0/0       md5\n", owner: "postgres" },
           "/opt/scripts/backup.sh": { content: "#!/bin/bash\n# Backup script — owned by root, runs every minute via cron\npg_dump corp_db > /backups/corp_$(date +%F).sql\nchmod 644 /backups/*.sql\n", perm: "rwxrwxrwx", owner: "root" },
           "/usr/bin/find": { suid: true, owner: "root", perm: "rwsr-xr-x", bin: true, size: 320128 },
@@ -231,7 +232,7 @@ const initialNet = (lang: AppLanguage = getSavedLanguage()): NetState => {
           "/usr/bin/chsh": { suid: true, owner: "root", perm: "rwsr-xr-x", bin: true, size: 49664 },
           "/root/flag.txt": {
             content: isEn
-              ? "CTF{root_via_sudo_nopasswd_find}\nCongratulations — you escalated privileges using sudo NOPASSWD on /usr/bin/find\nGTFOBins tip: sudo find . -exec /bin/sh \\; -quit\n"
+              ? "CTF{root_via_sudo_nopasswd_find}\nCongratulations: you escalated privileges using sudo NOPASSWD on /usr/bin/find\nGTFOBins tip: sudo find . -exec /bin/sh \\; -quit\n"
               : "CTF{root_via_sudo_nopasswd_find}\nParabéns — você escalou privilégios usando sudo NOPASSWD em /usr/bin/find\nDica GTFOBins: sudo find . -exec /bin/sh \\; -quit\n",
             owner: "root", perm: "rw-------"
           },
@@ -545,13 +546,13 @@ const BASE_LEVELS: LevelDef[] = [
     missions: [
       { id: "netstat", title: "Liste suas conexões/portas locais em escuta", hint: "netstat -tuln", check: (s) => !!s._netstatViewed },
       { id: "tcpdump", title: "Capture os pacotes que passam pela interface", hint: "tcpdump -i eth0", check: (s) => !!s._tcpdumpViewed },
-      { id: "summary", title: "Investigação concluída — rode 'report'", hint: "report", check: (s) => s.flags.has("investigation-done") },
+      { id: "summary", title: "Investigação concluída: rode 'report'", hint: "report", check: (s) => s.flags.has("investigation-done") },
     ],
   },
   {
     id: 6,
     title: "Brute Force & SMB Enum",
-    briefing: "Recon te dá portas abertas — mas o que tem POR TRÁS delas? Nesse nível você vai forçar autenticação fraca com hydra, descobrir subdomínios escondidos com dnsrecon, e enumerar shares SMB para achar credenciais que ninguém deveria ter deixado expostas.",
+    briefing: "Recon te dá portas abertas, mas o que tem POR TRÁS delas? Nesse nível você vai forçar autenticação fraca com hydra, descobrir subdomínios escondidos com dnsrecon, e enumerar shares SMB para achar credenciais que ninguém deveria ter deixado expostas.",
     starter: (lang) => {
       const s = initialNet(lang);
       // pré-descoberto: já passou pelos níveis anteriores
@@ -578,7 +579,7 @@ const BASE_LEVELS: LevelDef[] = [
       },
       {
         id: "enum4linux",
-        title: "Enumere o servidor Windows (.100) — descubra users e shares SMB",
+        title: "Enumere o servidor Windows (.100): descubra users e shares SMB",
         hint: "enum4linux 192.168.1.100",
         check: (s) => s.flags.has("smb-enum-192.168.1.100"),
       },
@@ -599,7 +600,7 @@ const BASE_LEVELS: LevelDef[] = [
   {
     id: 7,
     title: "Dentro do Servidor: Privilege Escalation",
-    briefing: "Você logou no DB como 'postgres' usando creds vazadas. Mas user comum não te leva longe — quer ver o /root/flag.txt? Enumere o que tem de errado: SUIDs frouxos, sudo NOPASSWD, cron jobs vulneráveis. O caminho clássico do privesc Linux.",
+    briefing: "Você logou no DB como 'postgres' usando creds vazadas. Mas user comum não te leva longe: quer ver o /root/flag.txt? Enumere o que tem de errado: SUIDs frouxos, sudo NOPASSWD, cron jobs vulneráveis. O caminho clássico do privesc Linux.",
     starter: (lang) => {
       const s = initialNet(lang);
       // pré-popular: descoberta + scan + sessão SSH como postgres@.77
@@ -618,7 +619,7 @@ const BASE_LEVELS: LevelDef[] = [
       },
       {
         id: "read-history",
-        title: "Leia o .bash_history do usuário anterior — tem pistas",
+        title: "Leia o .bash_history do usuário anterior: tem pistas",
         hint: "cat .bash_history",
         check: (s) => s.flags.has("CTF{root_via_sudo_nopasswd_find}") || true, // avança ao fazer cat
       },
@@ -630,7 +631,7 @@ const BASE_LEVELS: LevelDef[] = [
       },
       {
         id: "find-suid",
-        title: "Liste binários SUID — outra rota de privesc",
+        title: "Liste binários SUID: outra rota de privesc",
         hint: "find / -perm -4000 2>/dev/null",
         check: (s) => s.flags.has("suid-listed-192.168.1.77"),
       },
@@ -642,7 +643,7 @@ const BASE_LEVELS: LevelDef[] = [
       },
       {
         id: "root-flag",
-        title: "Leia /root/flag.txt — ganhou o privesc",
+        title: "Leia /root/flag.txt: ganhou o privesc",
         hint: "cat /root/flag.txt",
         check: (s) => s.flags.has("CTF{root_via_sudo_nopasswd_find}"),
       },
@@ -651,7 +652,7 @@ const BASE_LEVELS: LevelDef[] = [
   {
     id: 8,
     title: "Análise Forense de Captura",
-    briefing: "O IDS gravou um arquivo capture.pcap durante um incidente. Use o Wireshark integrado para filtrar pacotes, achar a credencial em texto puro que o atacante usou, e identificar o IP suspeito. Comece gerando tráfego com ping/curl/nc — depois 'wireshark' abre o analisador visual.",
+    briefing: "O IDS gravou um arquivo capture.pcap durante um incidente. Use o Wireshark integrado para filtrar pacotes, achar a credencial em texto puro que o atacante usou, e identificar o IP suspeito. Comece gerando tráfego com ping/curl/nc, depois 'wireshark' abre o analisador visual.",
     starter: (lang) => {
       const s = initialNet(lang);
       const isEn = (lang ?? getSavedLanguage()) === "en";
@@ -2011,11 +2012,11 @@ export function NetworkSimulator({ onBack }: Props) {
         const collect: { title: string; path: string }[] = [];
         const ipMatch = /^\d+\.\d+\.\d+\.\d+$/.test(term);
         const cveDb: Record<string, { title: string; path: string }> = {
-          "CVE-2011-2523": { title: "vsftpd 2.3.4 — Backdoor Command Execution", path: "exploits/unix/remote/17491.rb" },
-          "CVE-2017-0144": { title: "Microsoft SMBv1 — Remote Code Execution (EternalBlue)", path: "exploits/windows/smb/ms17_010_eternalblue.rb" },
+          "CVE-2011-2523": { title: "vsftpd 2.3.4: Backdoor Command Execution", path: "exploits/unix/remote/17491.rb" },
+          "CVE-2017-0144": { title: "Microsoft SMBv1: Remote Code Execution (EternalBlue)", path: "exploits/windows/smb/ms17_010_eternalblue.rb" },
           "CVE-2017-7494": { title: "Samba 3.5.0-4.6.4 — RCE (SambaCry)", path: "exploits/linux/samba/is_known_pipename.rb" },
-          "CVE-2017-9833": { title: "Boa Webserver 0.94.x — Path Traversal", path: "exploits/hardware/webapps/47185.txt" },
-          "CVE-2021-33558": { title: "Boa Webserver — Information Disclosure", path: "exploits/hardware/webapps/50202.txt" },
+          "CVE-2017-9833": { title: "Boa Webserver 0.94.x: Path Traversal", path: "exploits/hardware/webapps/47185.txt" },
+          "CVE-2021-33558": { title: "Boa Webserver: Information Disclosure", path: "exploits/hardware/webapps/50202.txt" },
           "CVE-2018-15473": { title: "OpenSSH < 7.7 — User Enumeration", path: "exploits/linux/remote/45233.py" },
         };
 
@@ -2672,7 +2673,7 @@ export function NetworkSimulator({ onBack }: Props) {
             </button>
           </div>
 
-          <div className="flex-1 flex items-start justify-center px-4 pb-32">
+          <div className={"flex-1 flex items-start justify-center px-4 pb-32" + (isSteamMode() ? " max-2xl:pb-40" : "")}>
             <div className="max-w-4xl w-full">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -2688,7 +2689,7 @@ export function NetworkSimulator({ onBack }: Props) {
             </div>
           </div>
 
-          <div className="fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10">
+          <div className={"fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10" + (isSteamMode() ? " max-2xl:pb-14" : "")}>
             <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-4">
               <Button variant="ghost" onClick={goPrev} disabled={introStep === 0} className="text-slate-400 hover:text-white disabled:opacity-30">
                 <ChevronDown className="w-4 h-4 mr-1 rotate-90" /> {isEn ? "Back" : "Voltar"}

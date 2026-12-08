@@ -6,7 +6,7 @@ export const BLACKBOX_ALPHA_BOSS: BossChallenge = {
   title: "Operação BlackBox",
   codename: "Infiltração no Core",
   intro:
-    "AI-7 entra em transmissão criptografada. // ALERTA: Operação BlackBox AUTORIZADA. Você foi selecionado para infiltrar o Core da CorpHQ e extrair o token de acesso administrativo. Cinco atos. Sem segunda chance de reconhecimento. Cada técnica que você aprendeu no Terminal Alpha será necessária — variáveis, casting, slicing, métodos de string, f-strings. Confirme: pronto para o handshake final?",
+    "AI-7 entra em transmissão criptografada. // ALERTA: Operação BlackBox AUTORIZADA. Você foi selecionado para infiltrar o Core da CorpHQ e extrair o token de acesso administrativo. Cinco atos. Sem segunda chance de reconhecimento. Cada técnica que você aprendeu no Terminal Alpha será necessária: variáveis, casting, slicing, métodos de string, f-strings. Confirme: pronto para o handshake final?",
   finalStory:
     "ACESSO TOTAL CONCEDIDO. O firewall caiu, o token foi entregue, e seu rastro digital foi apagado. A CorpHQ ainda não sabe que perdeu. Você acaba de provar que domina os fundamentos. AI-7 fora.",
   unlockThreshold: 0.7,
@@ -16,7 +16,7 @@ export const BLACKBOX_ALPHA_BOSS: BossChallenge = {
       id: "act-1",
       title: "Sanitização do Sinal",
       narrative:
-        "Capture o sinal de identificação do servidor-alvo. A linha chegou com ruído de transmissão — espaços laterais. Limpe e isole a versão do protocolo no quinto até o nono caractere.",
+        "Capture o sinal de identificação do servidor-alvo. A linha chegou com ruído de transmissão: espaços laterais. Limpe e isole a versão do protocolo no quinto até o nono caractere.",
       setupCode: "sinal = '  CORE-V3.2-ADMIN  '\n",
       starterHint:
         "# Ato 1\n# 1. Crie sinal_limpo aplicando .strip() em sinal\n# 2. Crie versao com slicing [5:9] de sinal_limpo\n# 3. Imprima: >>> SIGNAL ACK: <sinal_limpo> | VERSION: <versao>\n",
@@ -141,7 +141,7 @@ export const BLACKBOX_ALPHA_BOSS: BossChallenge = {
       id: "act-4",
       title: "Ofuscação da Origem",
       narrative:
-        "Antes de transmitir o token, ofusque o endereço de origem. Receba o host via input(), substitua todos os pontos por [X] e converta para maiúsculas. O rastreador da CorpHQ depende de regex em domínios — quebre esse padrão.",
+        "Antes de transmitir o token, ofusque o endereço de origem. Receba o host via input(), substitua todos os pontos por [X] e converta para maiúsculas. O rastreador da CorpHQ depende de regex em domínios: quebre esse padrão.",
       setupCode:
         "import sys, io\nsys.stdin = io.StringIO('host42.corp.net\\n')\n",
       starterHint:
@@ -211,7 +211,7 @@ export const BLACKBOX_ALPHA_BOSS: BossChallenge = {
           cost: 50,
         },
         {
-          text: "Use dois print() — um para o pacote, outro para a confirmação.",
+          text: "Use dois print(): um para o pacote, outro para a confirmação.",
           cost: 75,
         },
         {

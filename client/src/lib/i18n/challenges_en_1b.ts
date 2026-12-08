@@ -168,7 +168,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use remove() to excise the node 'COMPROMETIDO' from the list 'cluster' and print the updated list.",
     "narrative": "A cluster node has been infected by malware. Quarantine it from the active pool before the contagion spreads to the remaining nodes.",
     "concept": "remove() Method",
-    "conceptExplanation": "Unlike pop() — which removes by position —, remove() takes the actual VALUE you want to delete. This is useful when you know what to remove, but not its position.\n\nNote: if there are multiple occurrences, only the first one is removed.",
+    "conceptExplanation": "Unlike pop() (which removes by position), remove() takes the actual value you want to delete. This is useful when you know what to remove, but not its position.\n\nNote: if there are multiple occurrences, only the first one is removed.",
     "hints": [
       "lista.remove(value) removes the first occurrence of the specified value.",
       "cluster.remove('COMPROMETIDO')"
@@ -180,7 +180,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use index() to find the position of the IP '172.16.0.5' in the list 'rastreio' and print that index.",
     "narrative": "Locate exactly where the intruder surfaces in the intercepted log sequence to correlate with the attack timestamp.",
     "concept": "index() Method",
-    "conceptExplanation": "While the 'in' operator only reports presence (True/False), index() goes further and delivers the exact position where the value first appears.\n\nIf the value is not in the list, ValueError is raised — so check with 'in' first if needed.",
+    "conceptExplanation": "While the 'in' operator only reports presence (True/False), index() goes further and delivers the exact position where the value first appears.\n\nIf the value is not in the list, ValueError is raised, so check with 'in' first if needed.",
     "hints": [
       "lista.index(value) returns the index of the first occurrence of the value.",
       "print(rastreio.index('172.16.0.5'))"
@@ -228,7 +228,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use list comprehension to generate a new list 'dobrados' with each value from 'numeros' multiplied by 2, and print it.",
     "narrative": "Data packets must have their header value doubled to bypass the updated validation filter. Compress the entire transformation into a single expression.",
     "concept": "List Comprehension",
-    "conceptExplanation": "List comprehension is a concise and powerful way to build lists from other iterables in a single line.\n\nSyntax: [expression for item in lista if condition]\n\nThis replaces an entire for loop with append() — faster, cleaner, and idiomatic in Python.",
+    "conceptExplanation": "List comprehension is a concise and powerful way to build lists from other iterables in a single line.\n\nSyntax: [expression for item in lista if condition]\n\nThis replaces an entire for loop with append(): faster, cleaner, and idiomatic in Python.",
     "hints": [
       "Syntax: [expression for item in lista]",
       "dobrados = [n * 2 for n in numeros]"
@@ -240,7 +240,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use sorted() with reverse=True to create 'ranking' containing the values of 'ameacas' in descending order, and print it.",
     "narrative": "Threat intelligence evaluated every attacking IP with a threat score. Rank them from most dangerous to least dangerous to prioritize countermeasures.",
     "concept": "sorted() Function with reverse",
-    "conceptExplanation": "Unlike the sort() method — which modifies the list in-place —, the sorted() function returns a brand new sorted list while preserving the original.\n\nThe reverse=True parameter performs descending order. You can also pass key=function to sort by custom criteria.",
+    "conceptExplanation": "Unlike the sort() method (which modifies the list in-place), the sorted() function returns a brand new sorted list while preserving the original.\n\nThe reverse=True parameter performs descending order. You can also pass key=function to sort by custom criteria.",
     "hints": [
       "sorted() returns a NEW sorted list (does not mutate the original like sort()).",
       "ranking = sorted(ameacas, reverse=True)"
@@ -252,9 +252,9 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given the list 'partes' containing path fragments, use .join() with the '/' separator to construct a single string. Print the result.",
     "narrative": "The path fragments are scattered. Stitch them together with separators to reconstruct the complete address of the target file.",
     "concept": "join() Method",
-    "conceptExplanation": "str.join(iterable) is the idiomatic way to concatenate a list of strings into a single string with a delimiter. Note that the method belongs to the separator string, not the list. It works only on collections of strings — convert numbers via map(str, list) first if needed.",
+    "conceptExplanation": "str.join(iterable) is the idiomatic way to concatenate a list of strings into a single string with a delimiter. Note that the method belongs to the separator string, not the list. It works only on collections of strings: convert numbers via map(str, list) first if needed.",
     "hints": [
-      "Syntax: separator.join(lista) — the method belongs to the string, not the list.",
+      "Syntax: separator.join(lista), the method belongs to the string, not the list.",
       "print('/'.join(partes))"
     ],
     "successStory": "Path reconstructed. The full address is ready for direct access."
@@ -288,7 +288,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use the .clear() method to empty the list 'cache' completely, then print the list (should display []).",
     "narrative": "The cache contains sensitive payloads. Flush it completely before the audit system synchronizes with backup storage.",
     "concept": "clear() Method",
-    "conceptExplanation": "clear() empties the list while keeping the original object intact (same memory address). Unlike 'cache = []', which assigns a NEW list — crucial when other references or structures point to the same object.",
+    "conceptExplanation": "clear() empties the list while keeping the original object intact (same memory address). Unlike 'cache = []', which assigns a new list: crucial when other references or structures point to the same object.",
     "hints": [
       "lista.clear() removes ALL items without destroying the variable reference.",
       "cache.clear()\nprint(cache)"
@@ -300,9 +300,9 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use .copy() to create 'backup' as a shallow copy of 'original'. Then execute backup.append('NOVO'). Print 'original' (it must remain unchanged).",
     "narrative": "You need to test mutations without corrupting the core dataset. Create an isolated clone before executing destructive modifications.",
     "concept": "Copy vs. Reference",
-    "conceptExplanation": "In Python, 'b = a' makes b point to the EXACT SAME list as a — mutations in one affect the other. Use .copy() (or list(a), or a[:]) to create an independent copy. Note: this is a shallow copy — nested collections remain shared. For deep copies, use copy.deepcopy().",
+    "conceptExplanation": "In Python, 'b = a' makes b point to the exact same list as a: mutations in one affect the other. Use .copy() (or list(a), or a[:]) to create an independent copy. Note: this is a shallow copy. Nested collections remain shared. For deep copies, use copy.deepcopy().",
     "hints": [
-      "Without copy(), 'backup = original' would only create an alias — changes would affect both!",
+      "Without copy(), 'backup = original' would only create an alias: changes would affect both!",
       "backup = original.copy()\nbackup.append('NOVO')\nprint(original)"
     ],
     "successStory": "Backup isolated. Experimental mutations did not contaminate the primary dataset."
@@ -310,9 +310,9 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
   "li-26": {
     "title": "Buffer Concatenation (+)",
     "description": "Given 'header' and 'payload', use the '+' operator to create a NEW list 'pacote' combining both. Print 'pacote' (originals MUST NOT be modified).",
-    "narrative": "Merge the protocol header with the data payload without altering either original buffer — they remain needed for retransmissions.",
+    "narrative": "Merge the protocol header with the data payload without altering either original buffer: they remain needed for retransmissions.",
     "concept": "Concatenation with +",
-    "conceptExplanation": "Unlike extend() (which mutates the original list), the '+' operator returns a BRAND NEW combined list. Use '+' when you want to preserve originals; use extend() when growing in-place. There is also '+=' (which acts like extend()).",
+    "conceptExplanation": "Unlike extend() (which mutates the original list), the '+' operator returns a brand new combined list. Use '+' when you want to preserve originals; use extend() when growing in-place. There is also '+=' (which acts like extend()).",
     "hints": [
       "The '+' operator on lists creates a NEW concatenated list (leaving originals untouched).",
       "pacote = header + payload\nprint(pacote)"
@@ -336,9 +336,9 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given the list 'coord' with 3 elements, unpack them into three variables 'x', 'y', and 'z' in a single assignment. Print x, y, and z (each on its own line).",
     "narrative": "Coordinates arrive formatted as a list. Assign each axis to an independent variable in a single atomic operation.",
     "concept": "Sequence Unpacking",
-    "conceptExplanation": "Python allows unpacking collections into individual variables at once. The number of variables on the left must match the length of the collection exactly — otherwise ValueError is raised. Works with lists, tuples, and any iterable.",
+    "conceptExplanation": "Python allows unpacking collections into individual variables at once. The number of variables on the left must match the length of the collection exactly: otherwise ValueError is raised. Works with lists, tuples, and any iterable.",
     "hints": [
-      "Multiple assignment: a, b, c = lista — works if variable count matches length.",
+      "Multiple assignment: a, b, c = lista. Works if variable count matches length.",
       "x, y, z = coord\nprint(x)\nprint(y)\nprint(z)"
     ],
     "successStory": "Coordinates extracted in parallel. All three axes ready for vector calculation."
@@ -360,7 +360,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given 'nomes' with strings of varying lengths, use sorted() with key=len to sort from SHORTEST to longest. Print the list.",
     "narrative": "The system renders identifiers sorted by length to optimize display queue throughput. Implement sorting using custom criteria.",
     "concept": "sorted() with key",
-    "conceptExplanation": "The key= parameter accepts any callable taking an item and returning a comparison value. It can be len (length), str.lower (case-insensitive), a lambda (key=lambda x: x[1]), or a method. Enables sorting by ANY criterion beyond raw values.",
+    "conceptExplanation": "The key= parameter accepts any callable taking an item and returning a comparison value. It can be len (length), str.lower (case-insensitive), a lambda (key=lambda x: x[1]), or a method. Enables sorting by any criterion beyond raw values.",
     "hints": [
       "The key= parameter accepts a function that computes the sort key for each item.",
       "print(sorted(nomes, key=len))"
@@ -459,7 +459,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use enumerate() to print 'indice: valor' for each item in the list 'modulos'. Example: '0: AUTH'.",
     "narrative": "The module loader requires a status dump pairing the index and label of each component. Synchronize index and value in a single loop traversal.",
     "concept": "enumerate() Function",
-    "conceptExplanation": "When you need BOTH index and value during iteration, use enumerate(). It wraps the collection and yields (index, item) pairs on each pass.\n\nThis is Python's idiomatic approach to indexed loops — avoid the 'for i in range(len(lista))' anti-pattern.",
+    "conceptExplanation": "When you need both index and value during iteration, use enumerate(). It wraps the collection and yields (index, item) pairs on each pass.\n\nThis is Python's idiomatic approach to indexed loops: avoid the 'for i in range(len(lista))' anti-pattern.",
     "hints": [
       "for i, valor in enumerate(lista): yields both index and value simultaneously.",
       "Use an f-string to format: f'{i}: {valor}'"
@@ -483,7 +483,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use 'while True' with break. On each cycle, print 'energia' and decrement it by 25. When 'energia' is less than 25, terminate the loop with break.",
     "narrative": "The surveillance drone operates in an infinite cycle until battery reserves reach critical status. Implement an infinite loop with exit controlled by an internal condition.",
     "concept": "Controlled Infinite Loop",
-    "conceptExplanation": "Sometimes the exit condition cannot be evaluated upfront — it might hinge on an event, external socket, or internal calculation.\n\n'while True' creates an indefinite cycle that terminates only upon reaching a break. A standard architectural pattern across daemons, network listeners, and games.",
+    "conceptExplanation": "Sometimes the exit condition cannot be evaluated upfront: it might hinge on an event, external socket, or internal calculation.\n\n'while True' creates an indefinite cycle that terminates only upon reaching a break. A standard architectural pattern across daemons, network listeners, and games.",
     "hints": [
       "while True: creates an infinite loop. break provides the exit latch.",
       "Print first, then decrement, then test the break condition.",
@@ -496,7 +496,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Iterate over each character of the string 'token' and print it (one per line).",
     "narrative": "An encrypted auth token arrived in the buffer. Dissect each character individually prior to executing a dictionary attack.",
     "concept": "String Iteration",
-    "conceptExplanation": "In Python, strings behave like sequences of characters. You can traverse them using a for loop, slice them, call len(), and query them with 'in' — just like lists.\n\nThis unifies operations across text and data structures.",
+    "conceptExplanation": "In Python, strings behave like sequences of characters. You can traverse them using a for loop, slice them, call len(), and query them with 'in', just like lists.\n\nThis unifies operations across text and data structures.",
     "hints": [
       "Strings are iterable in Python. You can write 'for char in string:' directly.",
       "for c in token:\n    print(c)"
@@ -520,7 +520,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use zip() to iterate over the lists 'ips' and 'portas' in parallel, printing 'ip:porta' on each line.",
     "narrative": "Two parallel data feeds arrived: target IPs and corresponding port numbers. Pair them in lockstep to build complete network socket endpoints.",
     "concept": "zip() Function",
-    "conceptExplanation": "zip() accepts two (or more) iterables and yields synchronized pairs (tuples) — the first item of each, then the second, and so on.\n\nIf collections differ in length, zip() terminates at the shortest. It is the standard utility for parallel iteration without index tracking.",
+    "conceptExplanation": "zip() accepts two (or more) iterables and yields synchronized pairs (tuples): the first item of each, then the second, and so on.\n\nIf collections differ in length, zip() terminates at the shortest. It is the standard utility for parallel iteration without index tracking.",
     "hints": [
       "for ip, p in zip(ips, portas): provides a pair on each iteration.",
       "Use an f-string: f'{ip}:{p}'"
@@ -556,7 +556,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use range(0, 21, 5) to print multiples of 5 between 0 and 20 (inclusive).",
     "narrative": "Memory registers are aligned on 5-byte boundaries. Configure iterator stride to jump directly from one valid block to the next.",
     "concept": "range with Step",
-    "conceptExplanation": "The third argument to range() is 'step' — the delta advanced each iteration. Default = 1. Use larger steps to traverse sparse strides; negative steps for reverse countdowns.",
+    "conceptExplanation": "The third argument to range() is 'step': the delta advanced each iteration. Default = 1. Use larger steps to traverse sparse strides; negative steps for reverse countdowns.",
     "hints": [
       "Syntax: range(start, stop, step)",
       "for i in range(0, 21, 5):\n    print(i)"
@@ -580,7 +580,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Iterate over 'tentativas'. If any item equals 'SUCESSO', print 'achei' and break. If the loop completes WITHOUT breaking, the else block must print 'fracasso'. Expected output: fracasso.",
     "narrative": "After verifying every attempt without discovering a success flag, the system must log overall failure. Utilize for-else syntax to handle this terminal logic.",
     "concept": "for/else",
-    "conceptExplanation": "Lesser-known feature: Python's for loop accepts an 'else' clause that triggers ONLY IF the loop finished naturally without hitting break. Perfect for search routines: 'found target? break. Completed without break? trigger else'.",
+    "conceptExplanation": "Lesser-known feature: Python's for loop accepts an 'else' clause that triggers only if the loop finished naturally without hitting break. Perfect for search routines: 'found target? break. Completed without break? trigger else'.",
     "hints": [
       "The loop's else block only fires if the loop terminates NATURALLY without hitting break.",
       "for t in tentativas:\n    if t == 'SUCESSO':\n        print('achei')\n        break\nelse:\n    print('fracasso')"
@@ -604,7 +604,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given 'sistema', use 'for chave in sistema:' to print each key (one per line).",
     "narrative": "The configuration system stores data in key-value pairs. Output the available field names for rapid inventory indexing.",
     "concept": "Dictionary Iteration",
-    "conceptExplanation": "By default, iterating over a dict with 'for x in d' loops over KEYS. It is equivalent to 'for x in d.keys()'. To iterate values: 'for v in d.values()'. For both: 'for k, v in d.items()'.",
+    "conceptExplanation": "By default, iterating over a dict with 'for x in d' loops over keys. It is equivalent to 'for x in d.keys()'. To iterate values: 'for v in d.values()'. For both: 'for k, v in d.items()'.",
     "hints": [
       "Iterating directly over a dict iterates over its keys.",
       "for chave in sistema:\n    print(chave)"
@@ -616,7 +616,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given 'config', use .items() to iterate and print 'chave=valor' (exact format) for each pair.",
     "narrative": "Each configuration parameter must be exported in 'chave=valor' format to compile the server's .env file.",
     "concept": "Iteration with items()",
-    "conceptExplanation": "dict.items() returns a view of (key, value) tuples — the idiomatic pattern for concurrent access. It is internally faster than querying d[k] inside every loop turn.",
+    "conceptExplanation": "dict.items() returns a view of (key, value) tuples: the idiomatic pattern for concurrent access. It is internally faster than querying d[k] inside every loop turn.",
     "hints": [
       ".items() yields (key, value) pairs — unpack them into two loop variables.",
       "for k, v in config.items():\n    print(f'{k}={v}')"
@@ -640,9 +640,9 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given 'numeros', use a generator expression INSIDE sum() to sum ONLY numbers greater than 10. Print the result.",
     "narrative": "Calculate total bandwidth consumption ignoring heartbeat packets (which are small keep-alive pings). Use a generator expression to avoid allocating an intermediary list.",
     "concept": "Generator Expression",
-    "conceptExplanation": "A generator expression resembles list comprehension but uses parentheses: '(expr for x in it)'. It does not build an in-memory list — it yields items lazily on demand. Inside aggregators like sum(), max(), any(), all(), it eliminates memory overhead.",
+    "conceptExplanation": "A generator expression resembles list comprehension but uses parentheses: '(expr for x in it)'. It does not build an in-memory list: it yields items lazily on demand. Inside aggregators like sum(), max(), any(), all(), it eliminates memory overhead.",
     "hints": [
-      "Generator expressions use parentheses (rather than brackets) — zero buffer overhead.",
+      "Generator expressions use parentheses (rather than brackets): zero buffer overhead.",
       "print(sum(n for n in numeros if n > 10))"
     ],
     "successStory": "Streaming reduction completed. Zero RAM wasted on transient lists."
@@ -652,7 +652,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Calculate the factorial of 6 (6 * 5 * 4 * 3 * 2 * 1) using a for loop. Accumulate inside 'resultado' initialized to 1. Print the final result.",
     "narrative": "The encryption routine requires a factorial cryptographic seed. Use accumulated multiplication to compute the constant.",
     "concept": "Multiplicative Accumulator",
-    "conceptExplanation": "Accumulators are not limited to addition. For multiplication: initialize with 1 (the identity element) and apply *=. For string concatenation: initialize with ''. The pattern remains identical — adjust the seed value and operator.",
+    "conceptExplanation": "Accumulators are not limited to addition. For multiplication: initialize with 1 (the identity element) and apply *=. For string concatenation: initialize with ''. The pattern remains identical: adjust the seed value and operator.",
     "hints": [
       "Initialize resultado=1 (not 0, otherwise multiplication zeros everything).",
       "for i in range(1, 7):\n    resultado *= i"
@@ -664,7 +664,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use while to generate the first 7 terms of the Fibonacci sequence (0, 1, 1, 2, 3, 5, 8). Print each on its own line.",
     "narrative": "Fibonacci progressions mimic natural network traffic patterns. Synthesize the sequence to feed the honeytoken decoy generator.",
     "concept": "Classic Iterative Algorithm",
-    "conceptExplanation": "Fibonacci is the canonical stateful iteration: each term relies on its two predecessors. Multiple assignment 'a, b = b, a + b' updates both variables concurrently without temp buffers — a hallmark of Python elegance.",
+    "conceptExplanation": "Fibonacci is the canonical stateful iteration: each term relies on its two predecessors. Multiple assignment 'a, b = b, a + b' updates both variables concurrently without temp buffers: a hallmark of Python elegance.",
     "hints": [
       "Use multiple assignment 'a, b = b, a + b' to update both without temporary variables.",
       "a, b = 0, 1\ncount = 0\nwhile count < 7:\n    print(a)\n    a, b = b, a + b\n    count += 1"
@@ -674,7 +674,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
   "py-loop-26": {
     "title": "Search with Flag",
     "description": "Given 'alvos' and 'procurado=\"BACKDOOR\"', use a for loop with a flag 'encontrado=False'. When found, set flag to True. After the loop, print 'achei' if flag is True, else 'nao_achei'. Expected output: achei.",
-    "narrative": "Use a flag-based tracking approach to record whether the target was discovered during the sweep — useful when processing must persist past the initial match.",
+    "narrative": "Use a flag-based tracking approach to record whether the target was discovered during the sweep: useful when processing must persist past the initial match.",
     "concept": "Flag Pattern",
     "conceptExplanation": "The 'flag pattern' employs a boolean sentinel to record whether an event transpired during iteration. An alternative to for/else, especially useful when work continues after detection rather than terminating.",
     "hints": [
@@ -700,9 +700,9 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given the list 'logs', use set comprehension to create 'unicos' containing only distinct values. Print the size of the set (len).",
     "narrative": "Audit how many unique IP addresses hit the infrastructure. Employ set comprehension to deduplicate in a single pass.",
     "concept": "Set Comprehension",
-    "conceptExplanation": "Syntax: '{expr for item in iter}' (without ':', distinct from dict comprehension). Constructs a set — automatically pruning duplicate entries. Same expressive power as list/dict comprehensions with mathematical set semantics.",
+    "conceptExplanation": "Syntax: '{expr for item in iter}' (without ':', distinct from dict comprehension). Constructs a set: automatically pruning duplicate entries. Same expressive power as list/dict comprehensions with mathematical set semantics.",
     "hints": [
-      "Set comprehension uses curly braces {} without a ':' — expression only.",
+      "Set comprehension uses curly braces {} without a ':': expression only.",
       "unicos = {x for x in logs}\nprint(len(unicos))"
     ],
     "successStory": "Unique adversaries tallied: 4. Incident response will isolate the discrete IPs."
@@ -712,7 +712,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use range to iterate from 10 down to 1 (inclusive), stepping down by 2. Print each value. Expected output: 10, 8, 6, 4, 2.",
     "narrative": "The shutdown sequencer decrements in strides of 2 to align with the core system clock cycle.",
     "concept": "Reverse Range with Step",
-    "conceptExplanation": "Combining all three range() parameters with a negative step produces custom decreasing progressions. Keep in mind the stop bound remains exclusive — calibrate it to capture the terminal value.",
+    "conceptExplanation": "Combining all three range() parameters with a negative step produces custom decreasing progressions. Keep in mind the stop bound remains exclusive: calibrate it to capture the terminal value.",
     "hints": [
       "To stop at 2 inclusive: step towards 0 (exclusive) using step -2.",
       "for i in range(10, 0, -2):\n    print(i)"
@@ -724,9 +724,9 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given 'matriz = [[1,2,3],[4,5,6]]' (2 rows, 3 columns), use nested list comprehension to create 'transposta' (3 rows, 2 columns). Print 'transposta'.",
     "narrative": "Computer vision heuristics require rotating the spatial matrix. Construct the transposition in a single dense expression.",
     "concept": "Nested Comprehension",
-    "conceptExplanation": "List comprehensions can be nested inside one another, generating multi-dimensional arrays in one pass. Evaluation reads outside-in: the outermost for governs the outer structure while the inner loop builds each row. Use judiciously — nesting can reduce readability.",
+    "conceptExplanation": "List comprehensions can be nested inside one another, generating multi-dimensional arrays in one pass. Evaluation reads outside-in: the outermost for governs the outer structure while the inner loop builds each row. Use judiciously: nesting can reduce readability.",
     "hints": [
-      "You need two 'for' clauses — outer: iterate over column indices; inner: pull elements from each row.",
+      "You need two 'for' clauses: outer: iterate over column indices; inner: pull elements from each row.",
       "transposta = [[linha[i] for linha in matriz] for i in range(len(matriz[0]))]"
     ],
     "successStory": "Transposed matrix generated in a single expression. The Iteration Sector registers you as Cycle Master."
