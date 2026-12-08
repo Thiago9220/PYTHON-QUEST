@@ -641,9 +641,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     successStory: "Autonomous decision-making enabled.",
   },
   "ds-llm-20": {
-    title: "Hallucination",
-    description: "Create validar_resposta(resposta, fontes): return False if the response asserts facts without provided sources. Test with resposta='A empresa foi fundada em 2020' and fontes=[].",
-    narrative: "The critical failure mode of LLMs in enterprise deployment.",
+    title: "Mini-encounter: Fabricated Record",
+    description: "Write validar_resposta(resposta, fontes). Return False when the source list is empty and True when it contains an item. Print the result for the sample in the terminal.",
+    narrative: "AURORA tries to replace the original archive with a generated record that has no sources. The Prompt Engineer isolated the response in a sample. Run the validator to stop the fabricated record from being accepted.",
     concept: "Hallucinations",
     conceptExplanation: "HALLUCINATIONS occur when an LLM synthesizes fabricated statements with high confidence — inventing library methods, fabricating citations, or falsifying statistics. Root cause: models optimize for next-token probability, not epistemic verification. DEFENSE STRATEGIES: (1) RAG — anchor generations strictly in retrieved passages; (2) CITATIONS — mandate granular source attribution; (3) STRUCTURED OUTPUTS — rigid schemas minimize invented data shapes; (4) ZERO TEMPERATURE — eliminate sampling variance; (5) SYSTEM BOUNDARIES — instruct the model to state 'I do not know' when facts are absent; (6) SELF-CONSISTENCY & JUDGE — deploy secondary validator LLMs; (7) HUMAN-IN-THE-LOOP oversight for high-stakes workflows (legal, medical, financial).",
     hints: [
@@ -651,7 +651,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "If fontes is empty, return False.",
       "def validar_resposta(resposta, fontes):\n    if not fontes:\n        return False\n    return True",
     ],
-    successStory: "Primary failure mode identified.",
+    successStory: "Fabricated record rejected. I kept the original archive accessible. If AURORA tries to rewrite it again, the query will find the authentic copy.",
   },
   "ds-llm-21": {
     title: "Guardrails",

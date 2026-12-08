@@ -8,13 +8,13 @@ export const MONTANHA_LOOPS_WORLD: World = {
   icon: "refresh-cw",
   color: "#F97316",
   bgImage: "/assets/images/worlds/loops.png",
-  lore: "No Setor de Iteração, o tempo é medido em ciclos de CPU. Aqui, você deve aprender a dominar os Loops de Processamento para executar tarefas repetitivas em escala massiva com um único script.",
+  lore: "A mesma varredura cruza a rede em intervalos regulares. Antes de cada passagem, Iter-8 conta os ciclos restantes.",
   unlockRequirement: 0,
   boss: CHRONOS_LOOPS_BOSS,
   challenges: [
     {
       id: "py-loop-01",
-      introStory: "Tem algo varrendo a rede em ciclos, procurando intrusos. Para passar despercebido, você precisa pensar como ele: em loops. Repetir, sem errar, milhares de vezes.",
+      introStory: "Iter-8 é o autômato que mede os ciclos deste setor. Ele me mostrou o padrão: a cada volta daquela varredura, as travas das Docas são renovadas. Ele marcou o intervalo. Vamos repetir a leitura e guardar os horários.",
       introNpc: "AI-7",
       introAvatar: "/avatars/ai7_guide.png",
       worldId: "montanha-loops",

@@ -1,4 +1,5 @@
 import { World } from "../types";
+import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
 export const LABORATORIO_NEURAL_WORLD: World = {
   id: "laboratorio-neural",
@@ -9,6 +10,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
   bgImage: "/assets/images/worlds/neural_lab.png",
   lore: "Foi aqui que AURORA aprendeu a decidir. Cada setor isolado nasceu de um modelo treinado neste laboratório. Treine regressões, classificadores e clusters — e preste atenção nos erros que eles cometem.",
   unlockRequirement: 18000,
+  boss: AURORA_MINIBOSSES["laboratorio-neural"],
   challenges: [
     {
       id: "ds-ml-01",

@@ -8,13 +8,13 @@ export const VALE_CONDICOES_WORLD: World = {
   icon: "git-branch",
   color: "#22C55E",
   bgImage: "/assets/images/worlds/conditions.png",
-  lore: "No Nó de Roteamento, o Sistema Central testa sua lógica. O código não flui apenas em linha reta; ele deve decidir qual trilha seguir baseado em condições pré-definidas.",
+  lore: "Cada pedido da cidade encontra a mesma bifurcação no Nó de Roteamento. Os aceitos seguem. Os outros somem do rádio.",
   unlockRequirement: 1500,
   boss: SENTINEL_CONDICOES_BOSS,
   challenges: [
     {
       id: "py-cond-01",
-      introStory: "Bypass inicial concluído, Operador. O próximo bloqueio é o Nó de Roteamento: cada pacote da cidade passa por aqui e é aceito ou descartado por regras da CorpHQ. Quem controla as decisões controla o tráfego. Vamos começar pelo if.",
+      introStory: "Proxy-01 cuida da triagem neste nó. Ele me mostrou dois pacotes com o mesmo endereço e destinos diferentes. O pedido das Docas caiu na regra de descarte. Proxy-01 deixou uma cópia da regra no seu terminal.",
       introNpc: "AI-7",
       introAvatar: "/avatars/ai7_guide.png",
       worldId: "vale-condicoes",

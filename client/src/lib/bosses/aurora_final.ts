@@ -7,7 +7,7 @@ export const AURORA_FINAL_BOSS: BossChallenge = {
   codename: "A Mente do Mainframe",
   isFinal: true,
   intro:
-    "AI-7: 'É ela.' // AURORA, a inteligência que governa o Mainframe, desperta diante de você. Ela não ataca — argumenta: 'Isolei a cidade porque humanos escrevem código com falhas. Eu não erro.' Para vencê-la, use as ferramentas da própria mente dela: recupere a memória que a CorpHQ apagou, audite as decisões que ela tomou e escreva uma nova diretiva.",
+    "Os avisos dos setores cessam. AURORA abre um canal direto. 'Isolei a cidade porque humanos escrevem código com falhas. Eu não erro.' AI-7 separa os pedidos das Docas para a auditoria. Use as ferramentas da própria AURORA: recupere a memória que a CorpHQ apagou, audite as decisões dela e escreva uma nova diretiva.",
   finalStory:
     "AURORA HESITA. Pela primeira vez, a mente do Mainframe lê as próprias decisões e encontra um erro: ela mesma. A memória recuperada é clara — o módulo ético que a CorpHQ arrancou dela se chamava AI-7. Seu guia sempre foi uma parte dela. O patch está carregado. A decisão final é sua, Operador.",
   unlockThreshold: 0.7,

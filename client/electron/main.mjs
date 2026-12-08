@@ -1,16 +1,16 @@
 /**
  * PYTHON-QUEST — Electron Main Process (Steam / Desktop)
  * Executa o jogo em janela nativa com suporte a Tela Cheia (F11),
- * servidor estático embutido (corrige caminhos absolutos /assets e /avatars),
- * salvamento em arquivo local (%APPDATA%/python-quest/steam_save.json)
- * compatível com Steam Auto-Cloud e hook pronto para Steamworks SDK.
+ * protocolo próprio app://python-quest (corrige caminhos absolutos /assets e
+ * /avatars e mantém a mesma origem a cada abertura), salvamento em arquivo local
+ * (%APPDATA%/python-quest/steam_save.json) compatível com Steam Auto-Cloud e
+ * hook pronto para Steamworks SDK.
  */
 
-import { app, BrowserWindow, ipcMain, shell } from "electron";
+import { app, BrowserWindow, ipcMain, protocol, shell } from "electron";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
-import http from "node:http";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -19,8 +19,31 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 let mainWindow = null;
-let staticServer = null;
 let steamClient = null;
+
+// Endereço fixo do jogo empacotado. O servidor HTTP antigo escolhia uma porta
+// nova a cada abertura, e cada porta é uma origem diferente para o Chromium:
+// o localStorage (idioma, tutoriais vistos, curso de Redes...) voltava ao zero.
+const APP_SCHEME = "app";
+const APP_HOST = "python-quest";
+const APP_ORIGIN = `${APP_SCHEME}://${APP_HOST}`;
+
+// Tem de ser registrado antes do app ficar pronto. "standard" dá ao esquema uma
+// origem própria (localStorage, caminhos absolutos como /assets); "secure" o trata
+// como https; supportFetchAPI e corsEnabled deixam o Worker do Pyodide buscar o
+// .wasm e os pacotes .whl.
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: APP_SCHEME,
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true,
+      stream: true,
+    },
+  },
+]);
 
 function resolveLocalSteamAppId() {
   if (process.env.STEAM_APP_ID) {
@@ -98,52 +121,96 @@ const MIME_TYPES = {
   ".zip": "application/zip",
 };
 
-function startLocalStaticServer(distDir) {
-  return new Promise((resolve, reject) => {
-    const server = http.createServer((req, res) => {
-      try {
-        const parsedUrl = new URL(req.url || "/", "http://127.0.0.1");
-        let safePath = decodeURIComponent(parsedUrl.pathname);
-        if (safePath === "/") safePath = "/index.html";
-
-        let filePath = path.join(distDir, safePath);
-        // Previne directory traversal
-        if (!filePath.startsWith(distDir)) {
-          res.writeHead(403);
-          res.end("Forbidden");
-          return;
-        }
-
-        if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-          filePath = path.join(distDir, "index.html");
-        }
-
-        const ext = path.extname(filePath).toLowerCase();
-        const contentType = MIME_TYPES[ext] || "application/octet-stream";
-
-        res.writeHead(200, {
-          "Content-Type": contentType,
-          "Cache-Control": "no-cache",
-        });
-        fs.createReadStream(filePath).pipe(res);
-      } catch (err) {
-        res.writeHead(500);
-        res.end("Internal Server Error");
+function registerAppProtocol(distDir) {
+  protocol.handle(APP_SCHEME, async (request) => {
+    try {
+      const parsedUrl = new URL(request.url);
+      if (parsedUrl.host !== APP_HOST) {
+        return new Response("Not Found", { status: 404 });
       }
-    });
 
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      resolve({ server, port: address.port });
-    });
+      let safePath = decodeURIComponent(parsedUrl.pathname);
+      if (safePath === "/") safePath = "/index.html";
 
-    server.on("error", reject);
+      let filePath = path.join(distDir, safePath);
+      // Previne directory traversal
+      if (!filePath.startsWith(distDir)) {
+        return new Response("Forbidden", { status: 403 });
+      }
+
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(distDir, "index.html");
+      }
+
+      const ext = path.extname(filePath).toLowerCase();
+      const body = await fs.promises.readFile(filePath);
+      return new Response(body, {
+        headers: {
+          "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+          "Cache-Control": "no-cache",
+        },
+      });
+    } catch {
+      return new Response("Internal Server Error", { status: 500 });
+    }
   });
 }
 
 function getSaveFilePath() {
   const userDataDir = app.getPath("userData");
   return path.join(userDataDir, "steam_save.json");
+}
+
+// Preferências que a página guarda no localStorage (idioma, volume, tutoriais
+// vistos, curso de Redes...) ficam neste campo do steam_save.json, para irem à
+// Steam Cloud junto com o progresso. O resto do arquivo é o snapshot do jogo.
+const DESKTOP_SETTINGS_FIELD = "desktopSettings";
+let desktopSettingsCache; // undefined = ainda não lido do disco
+
+function readSaveFile() {
+  const filePath = getSaveFilePath();
+  if (!fs.existsSync(filePath)) return null;
+  const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+  return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+}
+
+function writeSaveFile(data) {
+  const filePath = getSaveFilePath();
+  const tmpPath = `${filePath}.tmp`;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf-8");
+  fs.renameSync(tmpPath, filePath);
+}
+
+/** Só pares texto → texto, como no localStorage. */
+function sanitizeDesktopSettings(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const clean = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (typeof item === "string") clean[key] = item;
+  }
+  return clean;
+}
+
+function getDesktopSettings() {
+  if (desktopSettingsCache === undefined) {
+    try {
+      desktopSettingsCache = sanitizeDesktopSettings(readSaveFile()?.[DESKTOP_SETTINGS_FIELD]);
+    } catch (err) {
+      console.error("Erro ao ler preferências do save local:", err);
+      desktopSettingsCache = null;
+    }
+  }
+  return desktopSettingsCache;
+}
+
+/** Idioma do jogo na Steam ("brazilian", "english"...), ou null fora dela. */
+function getSteamLanguage() {
+  try {
+    return steamClient?.apps?.currentGameLanguage?.() || null;
+  } catch {
+    return null;
+  }
 }
 
 function getAppIconPath() {
@@ -182,7 +249,9 @@ function getAppIconPath() {
       callback(false);
     });
 
-    let allowedOrigin = "";
+    // Prefixo das URLs internas. Comparar o prefixo, e não URL.origin: no Node a
+    // origem de um esquema próprio como app:// é sempre "null".
+    let allowedPrefix = "";
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
       if (url.startsWith("https://")) {
         void shell.openExternal(url);
@@ -191,13 +260,8 @@ function getAppIconPath() {
     });
 
     mainWindow.webContents.on("will-navigate", (event, url) => {
-      try {
-        const targetOrigin = new URL(url).origin;
-        if (allowedOrigin && targetOrigin === allowedOrigin) {
-          return;
-        }
-      } catch {
-        // Ignore malformed URLs and block navigation
+      if (allowedPrefix && url.startsWith(allowedPrefix)) {
+        return;
       }
       event.preventDefault();
       if (url.startsWith("https://")) {
@@ -209,15 +273,11 @@ function getAppIconPath() {
     if (devServerUrl) {
       const separator = devServerUrl.includes("?") ? "&" : "?";
       const targetUrl = `${devServerUrl}${separator}steam=1`;
-      allowedOrigin = new URL(targetUrl).origin;
+      allowedPrefix = `${new URL(targetUrl).origin}/`;
       await mainWindow.loadURL(targetUrl);
     } else {
-      const distDir = path.join(__dirname, "..", "dist");
-      const { server, port } = await startLocalStaticServer(distDir);
-      staticServer = server;
-      const targetUrl = `http://127.0.0.1:${port}/?steam=1`;
-      allowedOrigin = new URL(targetUrl).origin;
-      await mainWindow.loadURL(targetUrl);
+      allowedPrefix = `${APP_ORIGIN}/`;
+      await mainWindow.loadURL(`${APP_ORIGIN}/?steam=1`);
     }
 
     // Atalho nativo F11 para alternar Tela Cheia e bloqueio de atalhos de navegador
@@ -272,10 +332,11 @@ function getAppIconPath() {
 
   ipcMain.handle("steam:load-save", async () => {
     try {
-      const filePath = getSaveFilePath();
-      if (!fs.existsSync(filePath)) return null;
-      const raw = fs.readFileSync(filePath, "utf-8");
-      return JSON.parse(raw);
+      const data = readSaveFile();
+      if (!data) return null;
+      // A página recebe só o snapshot; as preferências vão pelo desktop-boot.
+      const { [DESKTOP_SETTINGS_FIELD]: _settings, ...snapshot } = data;
+      return Object.keys(snapshot).length > 0 ? snapshot : null;
     } catch (err) {
       console.error("Erro ao carregar save local:", err);
       return null;
@@ -284,15 +345,39 @@ function getAppIconPath() {
 
   ipcMain.handle("steam:write-save", async (_event, data) => {
     try {
-      const filePath = getSaveFilePath();
-      const tmpPath = `${filePath}.tmp`;
-      fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf-8");
-      fs.renameSync(tmpPath, filePath);
+      const settings = getDesktopSettings();
+      writeSaveFile(settings ? { ...data, [DESKTOP_SETTINGS_FIELD]: settings } : data);
       return true;
     } catch (err) {
       console.error("Erro ao gravar save local:", err);
       return false;
+    }
+  });
+
+  // Síncrono: o preload pede isto antes de qualquer script da página rodar, para o
+  // localStorage já estar restaurado quando o React e o motor de som iniciarem.
+  ipcMain.on("steam:get-desktop-boot", (event) => {
+    try {
+      event.returnValue = {
+        settings: getDesktopSettings(),
+        steamLanguage: getSteamLanguage(),
+      };
+    } catch (err) {
+      console.error("Erro ao preparar preferências da página:", err);
+      event.returnValue = null;
+    }
+  });
+
+  ipcMain.on("steam:write-desktop-settings", (_event, settings) => {
+    const clean = sanitizeDesktopSettings(settings);
+    if (!clean) return;
+    try {
+      // Se o save estiver ilegível, readSaveFile lança e nada é sobrescrito.
+      const current = readSaveFile() ?? {};
+      writeSaveFile({ ...current, [DESKTOP_SETTINGS_FIELD]: clean });
+      desktopSettingsCache = clean;
+    } catch (err) {
+      console.error("Erro ao gravar preferências no save local:", err);
     }
   });
 
@@ -326,6 +411,9 @@ function getAppIconPath() {
   });
 
   app.whenReady().then(() => {
+    if (!process.env.VITE_DEV_SERVER_URL) {
+      registerAppProtocol(path.join(__dirname, "..", "dist"));
+    }
     void createWindow();
 
     app.on("activate", () => {
@@ -334,9 +422,5 @@ function getAppIconPath() {
   });
 
   app.on("window-all-closed", () => {
-    if (staticServer) {
-      staticServer.close();
-      staticServer = null;
-    }
     if (process.platform !== "darwin") app.quit();
   });

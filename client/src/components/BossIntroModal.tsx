@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function BossIntroModal({ boss, themeColor, onAccept, onCancel }: Props) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [revealed, setRevealed] = useState(0);
 
   useEffect(() => {
@@ -76,7 +76,7 @@ export function BossIntroModal({ boss, themeColor, onAccept, onCancel }: Props) 
                   className="text-[10px] font-black uppercase tracking-[0.35em]"
                   style={{ color: themeColor }}
                 >
-                  {t("bossEncounterTag")}
+                  {boss.isMini ? (lang === "en" ? "Mini-boss" : "Mini-chefe") : t("bossEncounterTag")}
                 </div>
                 <div className="text-[9px] font-mono text-slate-500 uppercase tracking-widest">
                   {t("bossClassifiedOp")}
@@ -125,7 +125,7 @@ export function BossIntroModal({ boss, themeColor, onAccept, onCancel }: Props) 
                 <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-1">
                   {t("bossEstTimeLabel")}
                 </div>
-                <div className="text-2xl font-black text-white">~30m</div>
+                <div className="text-2xl font-black text-white">{boss.isMini ? "~5m" : "~30m"}</div>
               </div>
             </div>
 

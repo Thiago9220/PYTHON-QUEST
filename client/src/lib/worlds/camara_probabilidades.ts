@@ -1,4 +1,5 @@
 import { World } from "../types";
+import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
 export const CAMARA_PROBABILIDADES_WORLD: World = {
   id: "camara-probabilidades",
@@ -9,6 +10,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
   bgImage: "/assets/images/worlds/probability_chamber.png",
   lore: "AURORA nunca tem certeza — ela calcula probabilidades. O perigo é quando 'provável' vira 'culpado'. Domine distribuições, testes de hipótese e inferência para provar quando ela está errada.",
   unlockRequirement: 22000,
+  boss: AURORA_MINIBOSSES["camara-probabilidades"],
   challenges: [
     {
       id: "ds-stat-01",

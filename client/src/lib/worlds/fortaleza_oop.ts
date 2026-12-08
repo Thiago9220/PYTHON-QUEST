@@ -8,13 +8,13 @@ export const FORTALEZA_OOP_WORLD: World = {
   icon: "box",
   color: "#F59E0B",
   bgImage: "/assets/images/worlds/oop.png",
-  lore: "A Fortaleza dos Objetos protege a estrutura central. Aqui, códigos isolados não sobrevivem; você deve construir Classes e Objetos — entidades autossuficientes com suas próprias memórias e habilidades para invadir a fortaleza.",
+  lore: "A Fortaleza fabrica os autômatos dos portões. Toda unidade recém-montada sai com a mesma classe de patrulha e memoriza uma lista diferente de bloqueios.",
   unlockRequirement: 0,
   boss: TITAN_OOP_BOSS,
   challenges: [
     {
       id: "py-oop-01",
-      introStory: "A Fortaleza fabrica os autômatos que patrulham a cidade. Cada um é um objeto: dados e comportamento no mesmo pacote. Para invadir a fábrica, você vai construir os seus próprios.",
+      introStory: "O Arquiteto de Sistemas mantém a linha de montagem. Ele encontrou uma ordem nova na classe de patrulha: cada instância deve fechar o portão antes de pedir confirmação. Deixou uma bancada livre para testarmos o comportamento.",
       introNpc: "AI-7",
       introAvatar: "/avatars/ai7_guide.png",
       worldId: "fortaleza-oop",

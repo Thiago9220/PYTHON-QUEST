@@ -6,6 +6,20 @@
 /** Climas de trilha: cada tela do jogo escolhe um. */
 export type MusicContext = "menu" | "ato1" | "ato2" | "chefe" | "final";
 
+const VOLUME_STORAGE_KEY = "python_quest_volume";
+const DEFAULT_VOLUME = 0.35;
+
+/** Volume salvo pelo controle de volume, ou o padrão. */
+function loadSavedVolume(): number {
+  try {
+    const raw = globalThis.localStorage?.getItem(VOLUME_STORAGE_KEY);
+    const value = raw ? Number(raw) : NaN;
+    return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : DEFAULT_VOLUME;
+  } catch {
+    return DEFAULT_VOLUME;
+  }
+}
+
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private _enabled = true;
@@ -18,11 +32,16 @@ class SoundEngine {
   private currentMusicUrl: string | null = null;
   private currentContext: MusicContext | null = null;
   private fadeInterval: any = null;
-  private _volume = 0.35;
+  private _volume = loadSavedVolume();
 
   get volume() { return this._volume; }
   setVolume(v: number) {
     this._volume = Math.max(0, Math.min(1, v));
+    try {
+      globalThis.localStorage?.setItem(VOLUME_STORAGE_KEY, String(this._volume));
+    } catch {
+      // armazenamento indisponível: o volume vale só nesta sessão
+    }
     if (this.tavernAudio) {
       this.tavernAudio.volume = this._volume;
     }

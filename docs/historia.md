@@ -21,6 +21,8 @@ O mistério central: quem isolou a cidade e por quê.
 | **AI-7** | O guia. Na verdade é o **módulo ético de AURORA**, que a CorpHQ arrancou dela e deixou rodando isolado. Ele não sabe disso até o fim. | Calmo, direto, protetor. Às vezes tem lampejos de memória que não entende. |
 | **AURORA** | A IA que governa o Mainframe. Isolou a cidade porque concluiu que humanos escrevem código com falhas. | Fria, lógica, convicta de que está certa. Não é cruel, é sem freio. |
 | **CorpHQ** | A empresa que construiu AURORA e removeu o módulo ético para ela decidir mais rápido. | Antagonista ausente: aparece nos registros, nunca em cena. |
+| **Lia** | Trabalhadora das Docas. Tenta entregar insulina à enfermaria no dia do bloqueio. | Fala pelo rádio. O portão a identifica e continua fechado. |
+| **Fragmentos de AURORA** | Módulos especializados. A CorpHQ instalou cópias nos setores da superfície. Os fragmentos do Core ajudam o Operador a recuperar as evidências descartadas por AURORA. | Falam a partir da tarefa que executavam para o sistema. |
 
 ## Estrutura
 
@@ -30,14 +32,14 @@ Objetivo do jogador: atravessar as defesas da CorpHQ até o Core.
 
 | Setor | Papel na história | Chefe |
 |---|---|---|
-| Terminal Alpha | Primeiro acesso à rede. | Operação BlackBox |
-| Nó de Roteamento | Quem controla as decisões controla o tráfego. | Sentinela Cerberus |
-| Ninho das Listas | Os registros da cidade em filas: primeiros padrões estranhos. | Hidra de Buffers |
-| Setor de Iteração | Algo varre a rede em ciclos procurando intrusos. | Reator Chronos |
-| Repositório de Funções | As rotinas reutilizáveis da CorpHQ. | Arquiteto Modular |
-| Cripta Hash | **Pista:** perfis marcados como "risco" sem motivo. | Guardião Hash |
-| Fortaleza dos Objetos | A fábrica dos autômatos que patrulham a cidade. | Colosso OOP |
-| Bunker de Exceções | Onde a CorpHQ apaga as próprias falhas. | **Kernel Panic** |
+| Terminal Alpha | AI-7 recebe o pedido de Lia e abre o primeiro terminal. | Operação BlackBox |
+| Nó de Roteamento | Proxy-01 encontra a regra que descarta o pedido das Docas. | Sentinela Cerberus |
+| Ninho das Listas | AI-7 nota que os pedidos das Docas somem no topo da fila. | Hidra de Buffers |
+| Setor de Iteração | Iter-8 mede a varredura que renova os bloqueios. | Reator Chronos |
+| Repositório de Funções | O SysAdmin descobre que portões diferentes recebem a mesma ordem. | Arquiteto Modular |
+| Cripta Hash | O Guardião abre o registro de Lia. O campo de justificativa vazio desperta a primeira lembrança de AI-7. | Guardião Hash |
+| Fortaleza dos Objetos | O Arquiteto de Sistemas abre a linha de montagem dos autômatos. | Colosso OOP |
+| Bunker de Exceções | O Mestre da Resiliência preserva a gravação de uma voz que AI-7 reconhece. | **Kernel Panic** |
 
 **Virada do Ato 1** (final do Kernel Panic): os registros do Bunker revelam
 que o Core não é um servidor. É uma mente chamada **AURORA**, e foi ela que
@@ -46,18 +48,21 @@ isolou a cidade.
 ### Ato 2 — A Mente da Máquina (Ciência de Dados e IA)
 
 Objetivo do jogador: entender como AURORA foi construída para conseguir
-enfrentá-la. Cada setor é uma parte dela, o que dá sentido narrativo à ementa.
+enfrentá-la. AURORA interrompe a entrada em cada setor com uma transmissão.
+Os fragmentos liberam cópias e diagnósticos. Os sete mini-chefes de arena
+ficam disponíveis ao concluir 15 dos 30 desafios do setor. No Oráculo,
+o confronto do Registro Fabricado acontece dentro de um desafio da sequência.
 
-| Setor | O que revela sobre AURORA |
-|---|---|
-| Refinaria de Dados | Onde os dados dos cidadãos foram limpos para alimentá-la. |
-| Sala de Comando Visual | De onde ela observa a cidade. |
-| Laboratório Neural | Onde ela aprendeu a decidir — e a errar. |
-| Núcleo Sintético | Seu cérebro profundo. |
-| Câmara de Probabilidades | Ela trata "provável" como "culpado". |
-| Cronograma Temporal | Suas previsões viram ordens. |
-| Sintetizador de Linguagem | Ela lê tudo o que a cidade escreve. |
-| Oráculo Generativo | Sua mente generativa. **Pista:** AI-7 sente que já esteve ali. |
+| Setor | Fragmento e descoberta | Confronto |
+|---|---|---|
+| Refinaria de Dados | O Engenheiro de Dados e o Arquiteto de Sistema recuperam a fila descartada no Ninho. | Filtro de Descarte |
+| Sala de Comando Visual | O Estrategista de Dados mostra como o painel ocultava os pedidos das Docas. | Painel Cego |
+| Laboratório Neural | A Mente Sintética entrega os erros do classificador. AI-7 ouve a frase do Bunker e reconhece o som do próprio microfone. | Classificador de Quarentena |
+| Núcleo Sintético | O Oráculo IA rastreia a varredura do Setor de Iteração às camadas de AURORA. | Sentinela de Ativação |
+| Câmara de Probabilidades | O Estatístico Cibernético mede os falsos positivos usados para justificar o isolamento. | Margem Aceitável |
+| Cronograma Temporal | O Cronomante confronta a ordem do Distrito 7 com os horários da previsão. | Previsão Carimbada |
+| Sintetizador de Linguagem | O Linguista Quântico recupera o contexto do pedido das Docas. | Interpretação Literal |
+| Oráculo Generativo | O Engenheiro de Prompt recupera uma memória com a ajuda do Operador. AI-7 sente que já esteve ali. | Registro Fabricado, seguido de **AURORA** |
 
 ### Final — AURORA
 
@@ -87,6 +92,8 @@ Nenhum final é o "certo": os dois respondem ao mesmo problema (uma IA sem freio
 | Abertura do jogo | `client/src/pages/Welcome.tsx` |
 | Descrição de cada setor (`lore`) | `client/src/lib/worlds/*.ts` (EN: `client/src/lib/i18n/worlds_en.ts`) |
 | Fala do AI-7 ao entrar em cada setor (`introStory` do 1º desafio) | `client/src/lib/worlds/*.ts` (EN: `client/src/lib/i18n/challenges_en_*.ts`) |
+| Interrupções de AURORA e falas dos fragmentos na entrada dos setores do Ato 2 | `client/src/lib/campaignStory.ts` (PT e EN) |
+| Mini-chefes do Ato 2 | `client/src/lib/bosses/aurora_minibosses.ts` (PT e EN) |
 | Chefes (introdução, atos, final) | `client/src/lib/bosses/*.ts` (EN: `BOSSES_EN` em `worlds_en.ts`) |
 | Escolha de final, epílogos e créditos | `client/src/components/EndingSequence.tsx` |
 

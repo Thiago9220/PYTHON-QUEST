@@ -20,6 +20,7 @@ import { useGame } from "@/contexts/GameContext";
 import { useLanguage, isScreenShakeEnabled } from "@/contexts/LanguageContext";
 import { getLocalizedChallenge, getLocalizedWorld } from "@/lib/i18n/localize";
 import { getChallengeById, getWorldById } from "@/lib/challenges";
+import { localizeSpeaker, SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
 import { AnswerRevealModal } from "@/components/AnswerRevealModal";
 import { WorldCompletionModal } from "@/components/WorldCompletionModal";
@@ -155,6 +156,10 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
   const challengeNumber = challengeIndex + 1;
   const totalChallenges = world.challenges.length;
   const themeColor = world.color || "#0ea5e9";
+  const successSpeaker = localizeSpeaker(challenge.successNpc ?? "AI-7", lang);
+  const successAvatar = SECTOR_TRANSMISSIONS[world.id]
+    ? successSpeaker.charAt(0)
+    : challenge.successAvatar ?? "PY";
   const answerCode = challenge.solution ?? challenge.hints[challenge.hints.length - 1]?.text ?? challenge.expectedOutput;
 
   // Trigger completion modal on correct answer if it's the last challenge
@@ -368,8 +373,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
         <AnimatePresence>
           {engine.showCutscene && challenge.successStory && (
             <DialogueCutscene
-              npc={challenge.successNpc ?? "AI-7"}
-              avatar={challenge.successAvatar ?? "PY"}
+              npc={successSpeaker}
+              avatar={successAvatar}
               text={challenge.successStory}
               themeColor={themeColor}
               onComplete={() => engine.closeCutscene()}
@@ -380,7 +385,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
         <AnimatePresence>
           {engine.showIntroCutscene && challenge.introStory && (
             <DialogueCutscene
-              npc={challenge.introNpc ?? "AI-7"}
+              npc={localizeSpeaker(challenge.introNpc ?? "AI-7", lang)}
               avatar={challenge.introAvatar ?? "PY"}
               text={challenge.introStory}
               themeColor={themeColor}

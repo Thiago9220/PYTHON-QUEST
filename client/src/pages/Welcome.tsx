@@ -26,6 +26,11 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
           avatar: "PY",
         },
         {
+          npc: "Lia · Docks",
+          text: "Anyone on this channel? I'm at the gate with an insulin delivery. The scanner turned green and the gate stayed shut. The clinic radio has been silent for twenty minutes.",
+          avatar: "L",
+        },
+        {
           npc: "AI-7",
           text: "To bypass the firewall, you must master Python. Every sector contains a corrupted module that must be rewritten.",
           avatar: "PY",
@@ -51,6 +56,11 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
           npc: "AI-7",
           text: "Conexão estabelecida, Operador. O Mainframe da cidade está instável e o Core central foi isolado pelo sistema de defesa.",
           avatar: "PY",
+        },
+        {
+          npc: "Lia · Docas",
+          text: "Alguém está neste canal? Estou no portão com uma remessa de insulina. O leitor ficou verde e o portão continuou fechado. Faz vinte minutos que a enfermaria não responde no rádio.",
+          avatar: "L",
         },
         {
           npc: "AI-7",

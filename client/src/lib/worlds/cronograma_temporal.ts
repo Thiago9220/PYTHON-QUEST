@@ -1,4 +1,5 @@
 import { World } from "../types";
+import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
 export const CRONOGRAMA_TEMPORAL_WORLD: World = {
   id: "cronograma-temporal",
@@ -9,6 +10,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
   bgImage: "/assets/images/worlds/temporal_chronograph.png",
   lore: "AURORA prevê o futuro da cidade — tráfego, energia, multidões — e as previsões viram ordens. Decomponha séries, detecte sazonalidade e faça suas próprias previsões para contestar as dela.",
   unlockRequirement: 24000,
+  boss: AURORA_MINIBOSSES["cronograma-temporal"],
   challenges: [
     {
       id: "ds-ts-01",

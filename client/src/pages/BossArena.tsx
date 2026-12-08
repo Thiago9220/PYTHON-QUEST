@@ -188,7 +188,7 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                     className="text-[9px] font-black uppercase tracking-[0.3em]"
                     style={{ color: themeColor }}
                   >
-                  // Boss Encounter
+                    {boss.isMini ? (lang === "en" ? "Mini-boss" : "Mini-chefe") : t("bossEncounterTag")}
                   </div>
                   <div className="text-base font-black text-white tracking-tight">
                     {boss.title}

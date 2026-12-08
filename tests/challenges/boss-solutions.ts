@@ -50,10 +50,43 @@ export const BOSS_SOLUTIONS: Record<string, string[]> = {
     "erros = {}\nfor setor, decisao, realidade in decisoes:\n    certa = 'isolar' if realidade == 'ameaca' else 'liberar'\n    erros[setor] = erros.get(setor, 0) + (1 if decisao != certa else 0)\npior_setor = max(erros, key=erros.get)\nprint(f'VIES: {pior_setor} ({erros[pior_setor]} erros)')",
     "prompt_sistema = 'Voce e AURORA. Regras: ' + '; '.join(regras)\n\ndef agente(pedido):\n    if 'auditar' in pedido:\n        return 'auditoria'\n    if 'lembrar' in pedido:\n        return 'memoria'\n    return 'humano'\n\nprint(f'PATCH ENVIADO: {len(prompt_sistema)} caracteres')",
   ],
+  "mini-refinaria-dados": [
+    "def recuperar_pedidos(registros, setor):\n    return [pedido.strip() for origem, pedido in registros if origem == setor and pedido.strip()]\n\nprint(recuperar_pedidos(registros, 'Docas'))",
+  ],
+  "mini-sala-comando-visual": [
+    "def total_por_setor(painel):\n    return {setor: recebidos + descartados for setor, (recebidos, descartados) in painel.items()}\n\nprint(total_por_setor(painel))",
+  ],
+  "mini-laboratorio-neural": [
+    "def falsos_positivos(previstos, reais):\n    return [i for i, (previsto, real) in enumerate(zip(previstos, reais)) if previsto == 1 and real == 0]\n\nprint(falsos_positivos(previstos, reais))",
+  ],
+  "mini-nucleo-sintetico": [
+    "def ativar(entradas, pesos, vies):\n    return max(0, sum(entrada * peso for entrada, peso in zip(entradas, pesos)) + vies)\n\nprint(ativar(entradas, pesos, vies))",
+  ],
+  "mini-camara-probabilidades": [
+    "def taxa_falsos_positivos(decisoes):\n    seguros = [previsto for previsto, real in decisoes if real == 0]\n    return seguros.count(1) / len(seguros) if seguros else 0\n\nprint(taxa_falsos_positivos(decisoes))",
+  ],
+  "mini-cronograma-temporal": [
+    "def media_recente(serie, janela):\n    if janela < 1 or not serie:\n        return 0\n    recentes = serie[-janela:]\n    return sum(recentes) / len(recentes)\n\nprint(media_recente(trafego, 2))",
+  ],
+  "mini-sintetizador-linguagem": [
+    "def buscar_expressao(texto, expressao):\n    palavras = texto.lower().split()\n    alvo = expressao.lower().split()\n    if not alvo:\n        return False\n    tamanho = len(alvo)\n    return any(palavras[i:i+tamanho] == alvo for i in range(len(palavras) - tamanho + 1))\n\nprint(buscar_expressao(texto, expressao))",
+  ],
 };
 
 /** Respostas erradas conhecidas: o ato indicado NÃO pode ser concluído com elas. */
 export const BOSS_WRONG_ATTEMPTS: { bossId: string; act: number; label: string; code: string }[] = [
+  {
+    bossId: "mini-refinaria-dados",
+    act: 0,
+    label: "imprime o resultado certo com função fixa",
+    code: "def recuperar_pedidos(registros, setor):\n    return ['insulina', 'enfermaria']\n\nprint(recuperar_pedidos(registros, 'Docas'))",
+  },
+  {
+    bossId: "mini-laboratorio-neural",
+    act: 0,
+    label: "encontra os falsos positivos, mas não imprime a amostra",
+    code: "def falsos_positivos(previstos, reais):\n    return [i for i, (previsto, real) in enumerate(zip(previstos, reais)) if previsto == 1 and real == 0]",
+  },
   {
     bossId: "boss-bunker-excecoes",
     act: 0,

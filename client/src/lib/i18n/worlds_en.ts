@@ -1,3 +1,5 @@
+import { AURORA_MINIBOSSES_EN } from "../bosses/aurora_minibosses";
+
 export type LocalizedChallengeFields = {
   title: string;
   description: string;
@@ -35,42 +37,42 @@ export const WORLDS_EN: Record<
   "vila-variaveis": {
     title: "Terminal Alpha",
     subtitle: "Connection Established",
-    lore: "The security system has isolated the city's core. Here at Terminal Alpha, you must initialize the Allocation Protocol: define variables and manipulate local memory to perform your first primary firewall bypass.",
+    lore: "On the night of the lockdown, only Terminal Alpha kept responding. The Docks radio crackled once. An insulin delivery was stuck at the gate.",
   },
   "vale-condicoes": {
     title: "Routing Node",
     subtitle: "Data Branches & Forks",
-    lore: "At the Routing Node, the Central System tests your logic. Code does not flow only in a straight line; it must decide which path to take based on predefined conditions.",
+    lore: "Every request in the city reaches the same fork at the Routing Node. Accepted requests go through. The rest drop off the radio.",
   },
   "ninho-listas": {
     title: "List Nest",
     subtitle: "Batch Processing",
-    lore: "Data traffic in the Core does not travel alone; it flows in massive, structured streams. In the List Nest, you will learn to group packets, slice memory buffers, and manage data collections for large-scale operations.",
+    lore: "The Nest's queues hold requests for transport, power, and medicine. Whenever a packet from the Docks reaches the front, the next one takes its place.",
   },
   "montanha-loops": {
     title: "Iteration Sector",
     subtitle: "Infinite Processing Cycles",
-    lore: "In the Iteration Sector, time is measured in CPU cycles. Here, you must master processing loops to execute repetitive tasks at massive scale with a single script.",
+    lore: "The same sweep crosses the network at regular intervals. Before each pass, Iter-8 counts down the remaining cycles.",
   },
   "floresta-funcoes": {
     title: "Function Repository",
     subtitle: "System Modularization",
-    lore: "In the Central Repository, operators optimize scripts by encapsulating routines into reusable blocks called Functions.",
+    lore: "CorpHQ stored routines shared across the city in the Repository. The SysAdmin found the same lockdown command in calls from two sectors.",
   },
   "cripta-dicionarios": {
     title: "Hash Vault",
     subtitle: "Key-Value Mapping",
-    lore: "In the Hash Vault, information is not sequential. Here, data is mapped in key-value pairs for instant access. Master Dictionaries and Sets to optimize network lookup speed.",
+    lore: "In the Hash Vault, a single identifier opens an entire record. Lia's has a risk label and an empty justification field.",
   },
   "fortaleza-oop": {
     title: "Object Fortress",
     subtitle: "Object-Oriented Programming",
-    lore: "The Object Fortress guards the central structure. Isolated code does not survive here; you must build Classes and Objects — self-sufficient entities with their own state and abilities — to breach the fortress.",
+    lore: "The Fortress builds the gate automatons. Every new unit runs the same patrol class and carries a different list of lockdowns.",
   },
   "bunker-excecoes": {
     title: "Exception Bunker",
     subtitle: "Error Handling & Modules",
-    lore: "In CorpHQ's critical systems, a single unhandled error can crash the core and trigger alarms. In the Exception Bunker, you will learn to intercept failures with try/except and organize code into modules.",
+    lore: "When a program fails, the Bunker gets the report. Some exceptions arrive with the full stack trace. Others lose even the process name.",
   },
   "refinaria-dados": {
     title: "Data Refinery",
@@ -129,6 +131,7 @@ export const BOSSES_EN: Record<
     }[];
   }
 > = {
+  ...AURORA_MINIBOSSES_EN,
   "boss-vila-variaveis": {
     title: "Operation BlackBox",
     codename: "Core Infiltration",
@@ -577,7 +580,7 @@ export const BOSSES_EN: Record<
     title: "AURORA",
     codename: "The Mind of the Mainframe",
     intro:
-      "AI-7: 'It's her.' // AURORA, the intelligence that governs the Mainframe, awakens before you. She does not attack — she argues: 'I locked down the city because humans write buggy code. I do not make mistakes.' To defeat her, use the tools of her own mind: recover the memory CorpHQ erased, audit the decisions she made and write a new directive.",
+      "The sector warnings fall silent. AURORA opens a direct channel. 'I locked down the city because humans write buggy code. I do not make mistakes.' AI-7 sets aside the Docks requests for the audit. Use AURORA's own tools: recover the memory CorpHQ erased, audit her decisions, and write a new directive.",
     finalStory:
       "AURORA HESITATES. For the first time, the mind of the Mainframe reads her own decisions and finds an error: herself. The recovered memory is clear — the ethics module CorpHQ ripped out of her was called AI-7. Your guide was always a part of her. The patch is loaded. The final decision is yours, Operator.",
     acts: [

@@ -1,11 +1,14 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { getPreferredLanguage } from "../lib/platform";
 
 export type AppLanguage = "pt" | "en";
 
+/** Idioma escolhido no jogo; sem escolha, o da Steam ou do sistema (não é salvo até o jogador trocar). */
 export function getSavedLanguage(): AppLanguage {
   if (typeof window === "undefined") return "pt";
   const saved = localStorage.getItem("python_quest_lang");
-  return saved === "en" ? "en" : "pt";
+  if (saved === "en" || saved === "pt") return saved;
+  return getPreferredLanguage();
 }
 
 const TRANSLATIONS = {

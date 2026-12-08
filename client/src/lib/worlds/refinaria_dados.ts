@@ -1,4 +1,5 @@
 import { World } from "../types";
+import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
 export const REFINARIA_DADOS_WORLD: World = {
   id: "refinaria-dados",
@@ -9,6 +10,7 @@ export const REFINARIA_DADOS_WORLD: World = {
   bgImage: "/assets/images/worlds/data_refinery.png",
   lore: "Depois do Bunker, a verdade: o Core é AURORA, a IA que governa a cidade. Tudo o que ela sabe começou aqui, na Refinaria, onde a CorpHQ limpava e empacotava os dados dos cidadãos. Domine Pandas e NumPy para ler o que alimentou a mente dela.",
   unlockRequirement: 14000,
+  boss: AURORA_MINIBOSSES["refinaria-dados"],
   challenges: [
     {
       id: "ds-pandas-01",

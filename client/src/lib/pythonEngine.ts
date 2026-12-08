@@ -465,8 +465,9 @@ function callWorker<T>(
 }
 
 export async function initPython(): Promise<boolean> {
+  // app: é o endereço fixo da versão Steam (electron/main.mjs); sem ele cairia no CDN.
   const localBaseUrl =
-    typeof window !== "undefined" && window.location.origin.startsWith("http")
+    typeof window !== "undefined" && ["http:", "https:", "app:"].includes(window.location.protocol)
       ? `${window.location.origin}/pyodide/`
       : undefined;
   // Inicialização pode baixar o runtime Pyodide da CDN na 1ª vez, então sem timeout curto

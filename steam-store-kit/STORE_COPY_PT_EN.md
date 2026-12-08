@@ -108,6 +108,7 @@ Títulos renomeados no jogo (atualize também no Steamworks se já tiverem sido 
   - Root: `WinAppDataRoaming`
   - Subdirectory: `python-quest`
   - Pattern: `steam_save.json`
+  - O mesmo arquivo guarda as preferências do jogador no campo `desktopSettings` (idioma, volume, tutoriais vistos, curso de Redes), então elas também sincronizam pela Steam Cloud.
 - **Atenção antes de enviar o build pelo SteamPipe:**
   - Gere o build final com `npm --prefix "C:\Users\thiag\PYTHON-QUEST\PYTHON-QUEST\client" run steam:exe`
   - Envie a pasta `client/release/steam/win-unpacked`

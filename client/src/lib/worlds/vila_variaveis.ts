@@ -8,7 +8,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
   icon: "anchor",
   color: "#0EA5E9",
   bgImage: "/assets/images/worlds/variables.png",
-  lore: "O sistema de segurança isolou o núcleo da cidade (Core). Aqui no Terminal Alpha, você deve inicializar o Protocolo de Alocação: definir variáveis e manipular a memória local para dar o primeiro bypass no firewall primário.",
+  lore: "Na madrugada do bloqueio, só o Terminal Alpha ficou respondendo. O rádio das Docas chiou uma vez. Uma remessa de insulina ficou presa no portão.",
   unlockRequirement: 0,
   boss: BLACKBOX_ALPHA_BOSS,
   challenges: [
@@ -34,7 +34,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       successNpc: "AI-7, Módulo Guia",
       successAvatar: "/avatars/ai7_guide.png",
       successStory: "Ping recebido. A porta de entrada registrou sua presença na rede. O acesso ao terminal local foi garantido.",
-      introStory: "Conexão estabelecida, Operador. O Mainframe da cidade está instável e o Core central foi isolado pelo sistema de defesa. Seu primeiro destino é o Terminal Alpha. Lá, você aprenderá a alocar memória e a executar seus primeiros scripts de invasão.",
+      introStory: "À escuta, Operador. Sou o AI-7. Lia chamou das Docas: o leitor aceitou o crachá dela, mas a remessa de insulina ficou do outro lado do portão. Consegui abrir o Terminal Alpha. Mande um ping para confirmar que ainda temos retorno.",
       introNpc: "AI-7, Módulo Guia",
       introAvatar: "/avatars/ai7_guide.png",
       solution: "print('Ola, Python!')",

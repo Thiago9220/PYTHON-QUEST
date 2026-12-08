@@ -12,7 +12,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Strings (text) must be enclosed in single or double quotes.",
         "Try: print('Ola, Python!')"
     ],
-    "introStory": "Connection established, Operator. The city's Mainframe is unstable and the central Core has been quarantined by the defense grid. Your first destination is Terminal Alpha. There, you will learn to allocate memory and execute your first intrusion scripts.",
+    "introStory": "Listening, Operator. I'm AI-7. Lia called from the Docks. The scanner accepted her badge, but the insulin delivery stayed on the other side of the gate. I got Terminal Alpha open. Send a ping so we know we can still get a reply.",
     "successStory": "Ping received. The gateway has registered your presence on the network. Local terminal access granted."
 },
   "py-02": {
@@ -361,7 +361,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "successStory": "ACCESS GRANTED. Terminal Alpha has been completely overridden. The Core is unlocked. Welcome to the next tier of Python Quest."
 },
   "py-cond-01": {
-    introStory: "Initial bypass complete, Operator. The next lock is the Routing Node: every packet in the city passes through here and is accepted or dropped by CorpHQ's rules. Whoever controls the decisions controls the traffic. Let's start with if.",
+    introStory: "Proxy-01 handles triage at this node. He showed me two packets with the same address and different destinations. The request from the Docks hit the discard rule. Proxy-01 left a copy of that rule in your terminal.",
     "title": "Access Firewall",
     "description": "Use an if statement to check if idade is greater than or equal to 18. If so, print 'Acesso Permitido'.",
     "narrative": "A primary firewall protects internal server clusters. Only connections carrying a valid 'Access Age' token may pass. Construct the validation script.",

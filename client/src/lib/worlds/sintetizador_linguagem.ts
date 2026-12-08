@@ -1,4 +1,5 @@
 import { World } from "../types";
+import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
 export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
   id: "sintetizador-linguagem",
@@ -9,6 +10,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
   bgImage: "/assets/images/worlds/language_synth.png",
   lore: "Tudo o que a cidade escreve passa por este módulo: mensagens, denúncias, código. É aqui que AURORA transforma palavras em números. Aprenda tokenização, embeddings e Transformers para ler a cidade como ela lê.",
   unlockRequirement: 26000,
+  boss: AURORA_MINIBOSSES["sintetizador-linguagem"],
   challenges: [
     {
       id: "ds-nlp-01",

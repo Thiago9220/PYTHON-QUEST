@@ -6,6 +6,8 @@
  * ou com ?steam=1 / VITE_PLATFORM=steam.
  */
 
+import { flushDesktopSettings, type DesktopSettings } from "./desktopSettings";
+
 export interface SteamDesktopBridge {
   isSteamDesktop: boolean;
   getPlayerProfile: () => Promise<{
@@ -18,6 +20,9 @@ export interface SteamDesktopBridge {
   unlockAchievement: (achievementId: string) => Promise<boolean>;
   toggleFullscreen: () => Promise<boolean>;
   quitGame: () => Promise<void>;
+  /** Lido pelo preload antes da página iniciar: preferências do steam_save.json e idioma da Steam. */
+  desktopBoot?: { settings: DesktopSettings | null; steamLanguage: string | null } | null;
+  writeDesktopSettings?: (settings: DesktopSettings) => void;
 }
 
 declare global {
@@ -39,6 +44,38 @@ export function isSteamMode(): boolean {
 }
 
 export const STEAM_DEFAULT_USER_ID = "steam-local-player";
+
+/**
+ * Idioma inicial de quem ainda não escolheu um no jogo. Na Steam vale o idioma
+ * escolhido para o jogo lá ("brazilian", "english"...); fora dela, o primeiro
+ * português ou inglês da lista do sistema. O jogo só tem PT e EN, então o resto
+ * cai em inglês.
+ */
+export function resolvePreferredLanguage(
+  steamLanguage: string | null | undefined,
+  systemLanguages: readonly string[]
+): "pt" | "en" {
+  if (steamLanguage) {
+    const steam = steamLanguage.toLowerCase();
+    return steam === "brazilian" || steam === "portuguese" ? "pt" : "en";
+  }
+  const match = systemLanguages
+    .map((lang) => lang.toLowerCase())
+    .find((lang) => lang.startsWith("pt") || lang.startsWith("en"));
+  return match?.startsWith("pt") ? "pt" : "en";
+}
+
+export function getPreferredLanguage(): "pt" | "en" {
+  const steamLanguage =
+    typeof window !== "undefined" ? window.steamBridge?.desktopBoot?.steamLanguage : null;
+  const systemLanguages =
+    typeof navigator !== "undefined"
+      ? navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language]
+      : [];
+  return resolvePreferredLanguage(steamLanguage, systemLanguages);
+}
 
 // --- Demo (Steam Next Fest): build com VITE_DEMO=true (npm run steam:demo) ---
 
@@ -134,6 +171,7 @@ export async function toggleDesktopFullscreen(): Promise<void> {
 
 export async function quitDesktopGame(): Promise<void> {
   if (typeof window !== "undefined" && window.steamBridge?.quitGame) {
+    flushDesktopSettings();
     await window.steamBridge.quitGame();
   } else if (typeof window !== "undefined") {
     window.close();

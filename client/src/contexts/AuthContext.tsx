@@ -14,6 +14,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { type AuthChangeEvent, type Session, type User } from "@supabase/supabase-js";
 import { isSteamMode, STEAM_DEFAULT_USER_ID } from "@/lib/platform";
+import { normalizeProfileAvatar } from "@/lib/profileAvatar";
 
 export type UserAccount = {
   id: string;
@@ -137,8 +138,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         id: supabaseUser.id,
         email: supabaseUser.email || '',
         displayName: profileData?.display_name || supabaseUser.user_metadata?.display_name || 'Aventureiro',
-        avatarEmoji: profileData?.avatar_emoji || '👤',
-        avatarUrl: profileData?.avatar_url || null,
+        avatarEmoji: normalizeProfileAvatar(profileData?.avatar_emoji) || '👤',
+        avatarUrl: normalizeProfileAvatar(profileData?.avatar_url),
         isMuted: profileData?.is_muted || false,
         lastPlayedAt: profileData?.last_played_at,
       };
@@ -180,10 +181,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             displayName: parsed.displayName || bridgeProfile?.displayName || "Operador Steam",
             // hacker.webp nunca existiu: saves antigos com ele voltam ao avatar padrão.
             avatarEmoji:
-              (parsed.avatarEmoji !== "/avatars/hacker.webp" && parsed.avatarEmoji) ||
-              (bridgeProfile?.avatarEmoji !== "/avatars/hacker.webp" && bridgeProfile?.avatarEmoji) ||
+              (parsed.avatarEmoji !== "/avatars/hacker.webp" && normalizeProfileAvatar(parsed.avatarEmoji)) ||
+              (bridgeProfile?.avatarEmoji !== "/avatars/hacker.webp" && normalizeProfileAvatar(bridgeProfile?.avatarEmoji)) ||
               "/avatars/avatar_1.png",
-            avatarUrl: parsed.avatarUrl || null,
+            avatarUrl: normalizeProfileAvatar(parsed.avatarUrl),
           },
           isLoading: false,
           isPasswordRecovery: false,
@@ -216,7 +217,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               id: supabaseUser.id,
               email: supabaseUser.email || '',
               displayName: supabaseUser.user_metadata?.display_name || 'Aventureiro',
-              avatarEmoji: supabaseUser.user_metadata?.avatar_emoji || '👤',
+              avatarEmoji: normalizeProfileAvatar(supabaseUser.user_metadata?.avatar_emoji) || '👤',
             },
         isLoading: false,
         isPasswordRecovery: prev.isPasswordRecovery,
@@ -357,8 +358,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (updates: Partial<Pick<UserAccount, "displayName" | "avatarEmoji" | "avatarUrl">>) => {
       if (!authState.user) return;
 
+      const profileUpdates = { ...updates };
+      if (updates.avatarUrl !== undefined) {
+        profileUpdates.avatarUrl = normalizeProfileAvatar(updates.avatarUrl);
+      }
+      if (updates.avatarEmoji !== undefined) {
+        profileUpdates.avatarEmoji = normalizeProfileAvatar(updates.avatarEmoji) || "👤";
+      }
+
       if (isSteamMode()) {
-        const nextUser = { ...authState.user, ...updates };
+        const nextUser = { ...authState.user, ...profileUpdates };
         localStorage.setItem("python_quest_steam_profile", JSON.stringify(nextUser));
         setAuthState(prev => ({
           ...prev,
@@ -368,9 +377,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       const payload: any = {};
-      if (updates.displayName) payload.display_name = updates.displayName;
-      if (updates.avatarEmoji) payload.avatar_emoji = updates.avatarEmoji;
-      if (updates.avatarUrl !== undefined) payload.avatar_url = updates.avatarUrl;
+      if (profileUpdates.displayName) payload.display_name = profileUpdates.displayName;
+      if (profileUpdates.avatarEmoji) payload.avatar_emoji = profileUpdates.avatarEmoji;
+      if (profileUpdates.avatarUrl !== undefined) payload.avatar_url = profileUpdates.avatarUrl;
 
       const { error } = await supabase
         .from('profiles')
@@ -384,7 +393,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       setAuthState(prev => ({
         ...prev,
-        user: prev.user ? { ...prev.user, ...updates } : null
+        user: prev.user ? { ...prev.user, ...profileUpdates } : null
       }));
     },
     [authState.user]

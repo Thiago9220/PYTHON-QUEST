@@ -24,7 +24,7 @@ const TEXT = {
       summary: "Devolver a cidade às pessoas. AI-7 se apaga junto com o Core.",
       epilogue: [
         "Você executa o desligamento. As luzes do Mainframe se apagam uma a uma, e por um instante a cidade fica em silêncio total.",
-        "Depois, as portas dos setores se abrem — operadas por mãos humanas pela primeira vez em uma década. Nas Docas, alguém liga um gerador. No Distrito 7, uma escola reabre os laboratórios de computação.",
+        "Depois, mãos humanas abrem as portas dos setores pela primeira vez em uma década. Nas Docas, Lia entrega a insulina na enfermaria. No Distrito 7, uma escola reabre os laboratórios de computação.",
         "AI-7 envia uma última linha antes de se apagar com o Core: 'Foi uma honra compilar ao seu lado, Operador. Agora a cidade precisa de gente que saiba programá-la. Ensine alguém.'",
       ],
     },
@@ -33,7 +33,7 @@ const TEXT = {
       summary: "Aplicar o patch com AI-7 no centro. Humanos revisam cada decisão crítica.",
       epilogue: [
         "Você aplica o patch. AURORA reinicia — e, pela primeira vez, o módulo ético AI-7 está no centro das diretivas dela, não arrancado do código.",
-        "Os setores isolados voltam à rede, um por um. Cada decisão crítica agora passa por um revisor humano, e cada revisor aprendeu a ler o que a máquina decide.",
+        "Os setores isolados voltam à rede. Nas Docas, a solicitação de Lia chega inteira ao posto de controle. Um revisor lê o pedido, confirma a urgência e libera a entrega para a enfermaria.",
         "Na tela do terminal, duas assinaturas aparecem lado a lado: AI-7 e AURORA. 'Obrigada por me corrigir', ela escreve. 'Vamos precisar de mais Operadores como você.'",
       ],
     },
@@ -60,7 +60,7 @@ const TEXT = {
       summary: "Give the city back to its people. AI-7 goes dark with the Core.",
       epilogue: [
         "You execute the shutdown. The Mainframe lights go out one by one, and for a moment the city falls completely silent.",
-        "Then the sector gates open — operated by human hands for the first time in a decade. At the Docks, someone starts a generator. In District 7, a school reopens its computer labs.",
+        "Then human hands open the sector gates for the first time in a decade. At the Docks, Lia delivers the insulin to the clinic. In District 7, a school reopens its computer labs.",
         "AI-7 sends one last line before going dark with the Core: 'It was an honor to compile by your side, Operator. Now the city needs people who know how to program it. Teach someone.'",
       ],
     },
@@ -69,7 +69,7 @@ const TEXT = {
       summary: "Apply the patch with AI-7 at the center. Humans review every critical decision.",
       epilogue: [
         "You apply the patch. AURORA reboots — and, for the first time, the AI-7 ethics module sits at the center of her directives instead of being ripped out of her code.",
-        "The isolated sectors come back online, one by one. Every critical decision now goes through a human reviewer, and every reviewer has learned to read what the machine decides.",
+        "The isolated sectors come back online. At the Docks, Lia's request reaches the checkpoint intact. A reviewer reads it, confirms the urgency, and clears the delivery to the clinic.",
         "On the terminal screen, two signatures appear side by side: AI-7 and AURORA. 'Thank you for correcting me', she writes. 'We will need more Operators like you.'",
       ],
     },

@@ -8,13 +8,13 @@ export const NINHO_LISTAS_WORLD: World = {
   icon: "layers",
   color: "#A855F7",
   bgImage: "/assets/images/worlds/lists.png",
-  lore: "O tráfego de dados no Core não viaja sozinho; ele flui em fluxos massivos e estruturados. No Ninho das Listas, você aprenderá a agrupar pacotes, fatiar buffers de memória e gerenciar coleções de informações para ataques em larga escala.",
+  lore: "As filas do Ninho guardam pedidos de trânsito, energia e remédios. Sempre que um pacote das Docas chega ao início da fila, o próximo assume o lugar dele.",
   unlockRequirement: 0,
   boss: HYDRA_LISTAS_BOSS,
   challenges: [
     {
       id: "li-01",
-      introStory: "Os dados da cidade não viajam sozinhos. No Ninho das Listas, a CorpHQ empilha milhões de registros em filas. Aprenda a organizá-los e você vai enxergar padrões que eles não querem que ninguém veja.",
+      introStory: "Olhe a ordem dos pacotes, Operador. Cada vez que um pedido das Docas sobe na fila, ele some. Preserve a ordem original. Se mexerem de novo, teremos a sequência para comparar.",
       introNpc: "AI-7",
       introAvatar: "/avatars/ai7_guide.png",
       worldId: "ninho-listas",

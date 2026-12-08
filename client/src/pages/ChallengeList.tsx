@@ -14,11 +14,13 @@ import {
   Skull
 } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
+import { SectorTransmission } from "@/components/SectorTransmission";
 import { useGame } from "@/contexts/GameContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getLocalizedLevelTitle, getLocalizedWorld } from "@/lib/i18n/localize";
 import { getWorldById } from "@/lib/challenges";
+import { SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -57,6 +59,9 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
   const localizedTitle = getLocalizedLevelTitle(title, lang);
 
   const themeColor = world.color || "#0EA5E9";
+  const playerId = user?.id ?? "guest";
+  const miniBoss = world.boss?.isMini ? world.boss : undefined;
+  const canPlayMiniBoss = !!miniBoss && (isBossUnlocked(world.id) || isBossDefeated(miniBoss.id));
 
   const motivationalMessage = (() => {
     if (lang === "en") {
@@ -198,6 +203,9 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               <p className="max-w-2xl text-slate-400 text-sm md:text-base leading-relaxed font-medium border-l-2 pl-6" style={{ borderColor: `${themeColor}40` }}>
                 {world.lore}
               </p>
+              {SECTOR_TRANSMISSIONS[world.id] && (
+                <SectorTransmission key={`${playerId}:${world.id}`} worldId={world.id} playerId={playerId} themeColor={themeColor} />
+              )}
             </motion.div>
           </div>
 
@@ -297,6 +305,27 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               )}
             </div>
           </motion.div>
+
+          {miniBoss && onSelectBoss && (
+            <Button
+              variant="outline"
+              className="mb-6 h-auto min-h-12 w-full justify-between gap-3 whitespace-normal border-white/20 bg-slate-900 text-left text-slate-100"
+              onClick={onSelectBoss}
+              disabled={!canPlayMiniBoss}
+            >
+              <span className="flex items-center gap-2">
+                <Skull className="h-4 w-4 shrink-0" style={{ color: themeColor }} />
+                {lang === "en" ? "Mini-boss" : "Mini-chefe"} · {miniBoss.title}
+              </span>
+              <span className="shrink-0 text-xs text-slate-400">
+                {isBossDefeated(miniBoss.id)
+                  ? t("bossDefeated")
+                  : canPlayMiniBoss
+                    ? (lang === "en" ? "Enter arena" : "Entrar na arena")
+                    : `${Math.ceil(miniBoss.unlockThreshold * world.challenges.length)} ${lang === "en" ? "nodes required" : "nós necessários"}`}
+              </span>
+            </Button>
+          )}
 
           {/* List */}
           <div className="space-y-4">
@@ -411,7 +440,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               );
             })}
 
-            {world.boss && onSelectBoss && (() => {
+            {world.boss && !miniBoss && onSelectBoss && (() => {
               const bossUnlocked = isBossUnlocked(world.id);
               const bossDefeated = isBossDefeated(world.boss.id);
               const threshold = Math.round(world.boss.unlockThreshold * 100);

@@ -8,13 +8,13 @@ export const BUNKER_EXCECOES_WORLD: World = {
   icon: "alert-triangle",
   color: "#EF4444",
   bgImage: "/assets/images/worlds/exceptions.png",
-  lore: "Em sistemas críticos da CorpHQ, um único erro pode travar todo o núcleo e disparar alarmes. No Bunker de Exceções, você aprenderá a capturar erros (Try/Except) graciosamente e usar Módulos externos para estender suas capacidades.",
+  lore: "Quando um programa falha, o Bunker recebe o relatório. Algumas exceções chegam com a pilha inteira. Outras perdem até o nome do processo.",
   unlockRequirement: 0,
   boss: KERNEL_PANIC_BOSS,
   challenges: [
     {
       id: "py-exc-01",
-      introStory: "Última camada antes do Core. O Bunker é onde a CorpHQ esconde as próprias falhas: cada erro é capturado e apagado dos registros. Aprenda a capturar exceções e talvez a gente descubra o que eles estão apagando.",
+      introStory: "O Mestre da Resiliência guardou uma exceção que deveria ter sido apagada. Reconheci a voz da gravação: ‘se ninguém contestar a decisão…’. O resto foi cortado. A cópia original está atrás do Kernel Panic.",
       introNpc: "AI-7",
       introAvatar: "/avatars/ai7_guide.png",
       worldId: "bunker-excecoes",

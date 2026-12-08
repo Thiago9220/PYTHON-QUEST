@@ -54,6 +54,7 @@ export type BossChallenge = {
   unlockThreshold: number;
   xpReward: number;
   acts: BossAct[];
+  isMini?: boolean;
   /** Chefe final da campanha: a vitória abre a escolha de final e os créditos. */
   isFinal?: boolean;
 };

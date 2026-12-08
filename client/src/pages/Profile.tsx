@@ -44,7 +44,6 @@ const PREDEFINED_AVATARS = [
   "/avatars/guido.webp",
   "/avatars/wizard.webp",
   "/avatars/golem.webp",
-  "/avatars/galadriel.webp",
   "/avatars/ai7_guide.png",
 ];
 

@@ -127,3 +127,37 @@ describe("trilha sonora", () => {
     expect(master).toBeDefined();
   });
 });
+
+describe("volume salvo", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  async function freshSoundManager(stored: Record<string, string>) {
+    const data = new Map(Object.entries(stored));
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+    });
+    vi.resetModules();
+    const { soundManager } = await import("../../client/src/lib/sounds");
+    return { soundManager, data };
+  }
+
+  it("abre com o volume escolhido antes", async () => {
+    const { soundManager } = await freshSoundManager({ python_quest_volume: "0.8" });
+    expect(soundManager.volume).toBe(0.8);
+  });
+
+  it("sem volume salvo (ou inválido), usa o padrão", async () => {
+    expect((await freshSoundManager({})).soundManager.volume).toBe(0.35);
+    expect((await freshSoundManager({ python_quest_volume: "abc" })).soundManager.volume).toBe(0.35);
+  });
+
+  it("mudar o volume grava a escolha", async () => {
+    const { soundManager, data } = await freshSoundManager({});
+    soundManager.setVolume(0.6);
+    expect(data.get("python_quest_volume")).toBe("0.6");
+  });
+});

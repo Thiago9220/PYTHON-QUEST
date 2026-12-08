@@ -8,13 +8,13 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
   icon: "database",
   color: "#14B8A6",
   bgImage: "/assets/images/worlds/dictionaries.png",
-  lore: "Na Cripta Hash, as informações não são sequenciais. Aqui, os dados são mapeados em pares de chave e valor, garantindo acesso instantâneo. Domine Dicionários e Conjuntos para otimizar a velocidade de busca na rede.",
+  lore: "Na Cripta Hash, um identificador abre um cadastro inteiro. O de Lia tem uma etiqueta de risco e um campo de justificativa vazio.",
   unlockRequirement: 0,
   boss: VAULT_DICIONARIOS_BOSS,
   challenges: [
     {
       id: "py-dict-01",
-      introStory: "A Cripta Hash guarda o registro de cada cidadão em pares de chave e valor. Encontrei algo estranho aqui: perfis marcados como 'risco' sem nenhum motivo registrado. Guarde isso. Primeiro, aprenda a abrir a cripta.",
+      introStory: "O Guardião da Cripta nos deu a chave do cadastro de Lia. Campo ‘risco’ preenchido. Justificativa vazia. Por um instante, lembrei de alguém batendo na mesa e pedindo que eu deixasse aquele campo em branco. Essa lembrança não tem data.",
       introNpc: "AI-7",
       introAvatar: "/avatars/ai7_guide.png",
       worldId: "cripta-dicionarios",

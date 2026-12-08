@@ -1,4 +1,5 @@
 import { World } from "../types";
+import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
 export const SALA_COMANDO_VISUAL_WORLD: World = {
   id: "sala-comando-visual",
@@ -9,6 +10,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
   bgImage: "/assets/images/worlds/visual_command.png",
   lore: "Desta sala, AURORA observa a cidade inteira em painéis e mapas de calor. Aprenda a transformar números em gráficos e você vai enxergar a cidade com os olhos dela — inclusive o que ela prefere não mostrar.",
   unlockRequirement: 16000,
+  boss: AURORA_MINIBOSSES["sala-comando-visual"],
   challenges: [
     {
       id: "ds-viz-01",

@@ -1,4 +1,5 @@
 import { World } from "../types";
+import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
 export const NUCLEO_SINTETICO_WORLD: World = {
   id: "nucleo-sintetico",
@@ -9,6 +10,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
   bgImage: "/assets/images/worlds/synthetic_core.png",
   lore: "Camadas e mais camadas de neurônios artificiais: o cérebro profundo de AURORA. Construa redes neurais, tensores e otimizadores para entender como uma máquina aprende a ver e a lembrar.",
   unlockRequirement: 20000,
+  boss: AURORA_MINIBOSSES["nucleo-sintetico"],
   challenges: [
     {
       id: "ds-dl-01",

@@ -34,7 +34,7 @@ export function BossVictoryModal({
 
   const minutes = Math.floor(durationSec / 60);
   const seconds = durationSec % 60;
-  const speedrun = durationSec < 20 * 60;
+  const speedrun = !boss.isMini && durationSec < 20 * 60;
 
   return (
     <AnimatePresence>

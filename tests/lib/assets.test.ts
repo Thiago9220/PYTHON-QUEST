@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { normalizeProfileAvatar } from "../../client/src/lib/profileAvatar";
 
 const clientDir = path.resolve(import.meta.dirname, "../../client");
 const publicDir = path.join(clientDir, "public");
@@ -38,5 +39,14 @@ describe("assets referenciados no código", () => {
   it.each([...refs.entries()])("%s (citado em %s) existe", (assetPath) => {
     if (ALLOWED_MISSING.some((pattern) => pattern.test(assetPath))) return;
     expect(existsSync(path.join(publicDir, assetPath))).toBe(true);
+  });
+});
+
+describe("avatar retirado do catálogo", () => {
+  it("oculta a seleção antiga de perfis sem alterar outros avatares", () => {
+    expect(existsSync(path.join(publicDir, "avatars", "galadriel.webp"))).toBe(false);
+    expect(normalizeProfileAvatar("/avatars/galadriel.webp")).toBeNull();
+    expect(normalizeProfileAvatar("https://example.com/avatars/galadriel.webp?v=2")).toBeNull();
+    expect(normalizeProfileAvatar("/avatars/avatar_1.png")).toBe("/avatars/avatar_1.png");
   });
 });
