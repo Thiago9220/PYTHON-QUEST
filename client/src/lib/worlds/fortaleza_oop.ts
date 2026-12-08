@@ -358,7 +358,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       ],
       xpReward: 1000,
       concept: "@classmethod",
-      conceptExplanation: "@classmethod recebe a CLASSE (cls) em vez de uma instância (self). Útil para operações que afetam estado compartilhado, factory methods (criar instâncias de jeitos alternativos) e contadores globais.",
+      conceptExplanation: "@classmethod recebe a classe (cls) em vez de uma instância (self). Útil para operações que afetam estado compartilhado, factory methods (criar instâncias de jeitos alternativos) e contadores globais.",
       successNpc: "Arquiteto de Sistemas",
       successStory: "Contador centralizado ativo. As operações administrativas operam no nível da classe, não da instância.",
       solution: "class Contador:\n    total = 0\n    @classmethod\n    def incrementar(cls):\n        cls.total += 1\n\nContador.incrementar()\nContador.incrementar()\nContador.incrementar()\nprint(Contador.total)",

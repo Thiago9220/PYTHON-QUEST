@@ -262,7 +262,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       ],
       xpReward: 950,
       concept: "Estacionariedade e ADF Test",
-      conceptExplanation: "Estacionariedade: propriedade onde média, variância e autocorrelação não variam ao longo do tempo. Pré-requisito da maioria dos modelos clássicos (ARIMA, VAR). Tendência → não-estacionária; sazonalidade → não-estacionária. Augmented dickey-fuller (ADF): teste mais usado. H0: série tem raiz unitária (não estacionária); H1: estacionária. Resultado: p < 0.05 → rejeita H0 → série é estacionária. Se não-estacionária, aplique diferenciação (.diff()) e teste novamente: número de diff necessárias é o 'd' do ARIMA. Alternativa: teste KPSS (hipótese oposta, mais conservador). Use os dois em conjunto para diagnóstico robusto.",
+      conceptExplanation: "Estacionariedade: propriedade onde média, variância e autocorrelação não variam ao longo do tempo. Pré-requisito da maioria dos modelos clássicos (ARIMA, VAR). Tendência → não-estacionária; sazonalidade → não-estacionária. Augmented Dickey-Fuller (ADF): teste mais usado. H0: série tem raiz unitária (não estacionária); H1: estacionária. Resultado: p < 0.05 → rejeita H0 → série é estacionária. Se não-estacionária, aplique diferenciação (.diff()) e teste novamente: número de diff necessárias é o 'd' do ARIMA. Alternativa: teste KPSS (hipótese oposta, mais conservador). Use os dois em conjunto para diagnóstico robusto.",
       successNpc: "Cronomante",
       successStory: "Estacionariedade verificada.",
       solution: "from statsmodels.tsa.stattools import adfuller\nresultado = adfuller(serie)\nprint(resultado[1])",

@@ -324,7 +324,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Create a list 'padrao' containing the number 0 repeated 5 times using the '*' operator. Print it.",
     "narrative": "Initialize a buffer of 5 zeroed slots to receive incoming telemetry. Multiply the list to avoid manual repetition.",
     "concept": "* Operator on Lists",
-    "conceptExplanation": "[item] * n creates a new list with the item repeated n times. Useful for initializing buffers, zero-vectors, and repeating patterns. Beware with nested mutable objects: [[]] * 3 creates 3 references pointing to the EXACT SAME inner list.",
+    "conceptExplanation": "[item] * n creates a new list with the item repeated n times. Useful for initializing buffers, zero-vectors, and repeating patterns. Beware with nested mutable objects: [[]] * 3 creates 3 references pointing to the same inner list.",
     "hints": [
       "[item] * n creates a list with the item repeated n times.",
       "padrao = [0] * 5\nprint(padrao)"

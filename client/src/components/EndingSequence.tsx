@@ -32,7 +32,7 @@ const TEXT = {
       title: "Retreinar AURORA",
       summary: "Aplicar o patch com AI-7 no centro. Humanos revisam cada decisão crítica.",
       epilogue: [
-        "Você aplica o patch. AURORA reinicia — e, pela primeira vez, o módulo ético AI-7 está no centro das diretivas dela, não arrancado do código.",
+        "Você aplica o patch e AURORA reinicia. Pela primeira vez, o módulo ético AI-7 está no centro das diretivas dela, em vez de arrancado do código.",
         "Os setores isolados voltam à rede. Nas Docas, a solicitação de Lia chega inteira ao posto de controle. Um revisor lê o pedido, confirma a urgência e libera a entrega para a enfermaria.",
         "Na tela do terminal, duas assinaturas aparecem lado a lado: AI-7 e AURORA. 'Obrigada por me corrigir', ela escreve. 'Vamos precisar de mais Operadores como você.'",
       ],
@@ -69,7 +69,7 @@ const TEXT = {
       title: "Retrain AURORA",
       summary: "Apply the patch with AI-7 at the center. Humans review every critical decision.",
       epilogue: [
-        "You apply the patch. AURORA reboots — and, for the first time, the AI-7 ethics module sits at the center of her directives instead of being ripped out of her code.",
+        "You apply the patch and AURORA reboots. For the first time, the AI-7 ethics module sits at the center of her directives instead of being ripped out of her code.",
         "The isolated sectors come back online. At the Docks, Lia's request reaches the checkpoint intact. A reviewer reads it, confirms the urgency, and clears the delivery to the clinic.",
         "On the terminal screen, two signatures appear side by side: AI-7 and AURORA. 'Thank you for correcting me', she writes. 'We will need more Operators like you.'",
       ],

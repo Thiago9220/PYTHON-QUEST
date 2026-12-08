@@ -607,7 +607,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       ],
       xpReward: 1050,
       concept: "Statsmodels (Inferência)",
-      conceptExplanation: "Em DS, há duas grandes bibliotecas de regressão em Python com filosofias diferentes: sklearn (.fit/.predict, focado em predição) e statsmodels (focado em inferência estatística). Statsmodels te dá tabela completa com coeficientes, erros padrão, P-VALUES, intervalos de confiança, R² ajustado, AIC/BIC, diagnósticos (heterocedasticidade, autocorrelação). Use statsmodels quando quer entender se cada feature é estatisticamente significativa; sklearn quando só quer prever. Em R, a função lm() faz o que statsmodels faz aqui. Após .fit(), chame .summary() para a tabela completa.",
+      conceptExplanation: "Em DS, há duas grandes bibliotecas de regressão em Python com filosofias diferentes: sklearn (.fit/.predict, focado em predição) e statsmodels (focado em inferência estatística). Statsmodels te dá tabela completa com coeficientes, erros padrão, p-values, intervalos de confiança, R² ajustado, AIC/BIC, diagnósticos (heterocedasticidade, autocorrelação). Use statsmodels quando quer entender se cada feature é estatisticamente significativa; sklearn quando só quer prever. Em R, a função lm() faz o que statsmodels faz aqui. Após .fit(), chame .summary() para a tabela completa.",
       successNpc: "Estatístico Cibernético",
       successStory: "Modelo inferencial pronto.",
       solution: "import statsmodels.api as sm\nmodelo = sm.OLS(y, X).fit()",

@@ -622,5 +622,11 @@
     "label": "rejeita 0.0 impresso quando a chamada usou outra temperatura",
     "expect": "fail",
     "code": "cliente.chat.completions.create(model='modelo-local', messages=[{'role':'user','content':'Olá'}], temperature=0.7)\nprint(0.0)"
+  },
+  {
+    "id": "py-loop-07",
+    "label": "lista do turno imprime um nome por linha na ordem do cadastro",
+    "expect": "pass",
+    "code": "for nome in usuarios:\n    print(nome)"
   }
 ]

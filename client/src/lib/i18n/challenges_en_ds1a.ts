@@ -241,9 +241,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use df.loc[0] to print the first row (label 0).",
     "narrative": "To retrieve a row by its index LABEL, .loc is the canonical selector.",
     "concept": "Label-based Indexing (.loc)",
-    "conceptExplanation": ".loc is pandas' label-based selector: you query index LABELS and column names, rather than zero-based positions. Syntax: df.loc[rows, columns]. It accepts a single label (df.loc[0]), a list of labels (df.loc[[0, 2]]), a slice (df.loc[0:5]—INCLUSIVE of both start and end, unlike standard Python slicing!), or a boolean mask (df.loc[df['a'] > 5]). Pairing row slices with column names: df.loc[0:5, ['a', 'b']]. It is the preferred construct for clear, explicit dataframe slicing.",
+    "conceptExplanation": ".loc is pandas' label-based selector: you use index labels and column names, not integer positions. Syntax: df.loc[rows, columns]. It accepts a single label (df.loc[0]), a list of labels (df.loc[[0, 2]]), a slice (df.loc[0:5], which includes both ends, unlike normal Python slicing), or a boolean mask (df.loc[df['a'] > 5]). To pick rows and columns together: df.loc[0:5, ['a', 'b']]. It's the usual choice when you want the selection to be explicit.",
     "hints": [
-      ".loc relies on LABELS—pass the index label or column name. For the first row (label 0): df.loc[0].",
+      ".loc works with labels: pass the index label or column name. For the first row (label 0): df.loc[0].",
       "Advanced syntax: df.loc[row, col]. Example: df.loc[0, 'IP'] gets a specific cell. df.loc[:, 'IP'] extracts the entire column.",
       "print(df.loc[0])"
     ],
@@ -254,9 +254,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use df.iloc[1] to print the SECOND row (position 1).",
     "narrative": "When the index is non-numeric or you need absolute positional indexing, deploy iloc.",
     "concept": "Positional Indexing (.iloc)",
-    "conceptExplanation": ".iloc is pandas' integer-position selector: you use zero-based integer POSITIONS, completely ignoring label names. Invaluable when indices are timestamps, UUIDs, or strings, or whenever you need the literal first/last row. Syntax mirrors .loc but strictly takes integers: df.iloc[0] (first row), df.iloc[-1] (last row), df.iloc[0:5] (first 5 rows, EXCLUSIVE of 5—matching standard Python slicing!), df.iloc[:, 0] (first column). Use .iloc when position matters; use .loc when labels matter.",
+    "conceptExplanation": ".iloc is pandas' integer-position selector: you use integer positions starting at 0, and the labels are ignored. Useful when the index is made of dates, IDs or strings, or when you just want the first or last row. The syntax is the same as .loc, but with integers: df.iloc[0] (first row), df.iloc[-1] (last row), df.iloc[0:5] (first 5 rows; 5 itself is left out, as in normal Python slicing), df.iloc[:, 0] (first column). Use .iloc when position matters; use .loc when labels matter.",
     "hints": [
-      ".iloc operates on integer POSITIONS, always starting at index 0—regardless of index labels.",
+      ".iloc works with integer positions, always starting at 0, whatever the index labels are.",
       "Syntax: df.iloc[row, column]. iloc slicing is EXCLUSIVE of the endpoint (standard Python): df.iloc[0:5] grabs positions 0 through 4.",
       "print(df.iloc[1])"
     ],

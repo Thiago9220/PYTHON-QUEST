@@ -156,8 +156,8 @@ export const MONTANHA_LOOPS_WORLD: World = {
       narrative: "Iter-8 encontrou três nomes na fila do turno da madrugada. Imprima um por linha para revisar a lista.",
       difficulty: "intermediario",
       setupCode: "usuarios = ['Lia', 'Vicente', 'Benedito']",
-      expectedOutput: "Lia\nTrinity\nMorpheus",
-      testCode: "assert 'for' in code and 'range' not in code and output.strip() == 'Lia\\nTrinity\\nMorpheus'",
+      expectedOutput: "Lia\nVicente\nBenedito",
+      testCode: "assert 'for' in code and 'range' not in code and output.strip() == 'Lia\\nVicente\\nBenedito'",
       starterCode: "usuarios = ['Lia', 'Vicente', 'Benedito']\n# Itere diretamente, sem range()\n",
       hints: [
         { text: "Você pode escrever 'for nome in usuarios:' diretamente.", cost: 10 },

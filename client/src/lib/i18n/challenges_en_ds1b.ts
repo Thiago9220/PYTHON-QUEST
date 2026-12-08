@@ -85,7 +85,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import RandomForestClassifier, create 'rf', and train it.",
     narrative: "Multiple decision trees working in unison: an exceptionally robust ensemble.",
     concept: "Random Forest",
-    conceptExplanation: "Random Forest is an ensemble method: it trains numerous decision trees on randomized subsamples of both data points and features, aggregating their predictions via majority voting (classification) or averaging (regression). This effectively counters individual tree overfitting and consistently delivers stellar out-OF-THE-box performance on tabular data without heavy hyperparameter tuning. Core parameters: n_estimators (more trees = better accuracy at higher compute cost), max_depth, and max_features. Bonus: rf.feature_importances_ exposes which features contributed most to predictions.",
+    conceptExplanation: "Random Forest is an ensemble method: it trains numerous decision trees on randomized subsamples of both data points and features, aggregating their predictions via majority voting (classification) or averaging (regression). This effectively counters individual tree overfitting and usually performs well out of the box on tabular data without heavy hyperparameter tuning. Core parameters: n_estimators (more trees = better accuracy at higher compute cost), max_depth, and max_features. Bonus: rf.feature_importances_ exposes which features contributed most to predictions.",
     hints: [
           "RandomForestClassifier resides in sklearn.ensemble. The n_estimators parameter sets the number of trees (default 100).",
           "It is 'random' because each tree trains on a RANDOM sample of records and features: driving ensemble robustness.",
@@ -241,7 +241,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use accuracy_score(y_real, y_pred) and print the result.",
     narrative: "Evaluate standard model hit-rate across balanced classification streams.",
     concept: "Accuracy",
-    conceptExplanation: "accuracy_score measures the ratio of correct predictions over total predictions: true predictions / total samples. While it is the most intuitive metric for classification, it can be dangerously misleading on skewed class distributions. Example: a dataset containing 95% spam and 5% legitimate messages. A model predicting 'spam' unconditionally scores 95% accuracy while remaining entirely dysfunctional. In imbalanced scenarios, rely instead on precision, recall, F1-score, or roc-auc. For balanced classifications (50/50 splits), accuracy remains a clear reflection of performance.",
+    conceptExplanation: "accuracy_score measures the ratio of correct predictions over total predictions: true predictions / total samples. While it is the most intuitive metric for classification, it can be dangerously misleading on skewed class distributions. Example: a dataset containing 95% spam and 5% legitimate messages. A model predicting 'spam' unconditionally scores 95% accuracy while remaining entirely dysfunctional. In imbalanced scenarios, rely instead on precision, recall, F1-score, or ROC-AUC. For balanced classifications (50/50 splits), accuracy remains a clear reflection of performance.",
     hints: [
           "accuracy_score(y_real, y_pred) computes the proportion of correct predictions. The order of the arguments doesn't matter here.",
           "Returns a float between 0.0 and 1.0. Multiply by 100 to get percentage.",

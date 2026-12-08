@@ -608,7 +608,7 @@ export const NINHO_LISTAS_WORLD: World = {
       ],
       xpReward: 580,
       concept: "Operador * em Listas",
-      conceptExplanation: "[item] * n cria uma lista nova com o item repetido n vezes. Útil para inicializar buffers, vetores de zeros e padrões repetidos. Cuidado com objetos mutáveis aninhados: [[]] * 3 cria 3 referências para a MESMA lista interna.",
+      conceptExplanation: "[item] * n cria uma lista nova com o item repetido n vezes. Útil para inicializar buffers, vetores de zeros e padrões repetidos. Cuidado com objetos mutáveis aninhados: [[]] * 3 cria 3 referências para a mesma lista interna.",
       successNpc: "AI-7",
       successStory: "Buffer de 5 slots inicializado em zero. Pronto para ingestão de telemetria.",
       solution: "padrao = [0] * 5\nprint(padrao)",
