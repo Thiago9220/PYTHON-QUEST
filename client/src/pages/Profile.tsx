@@ -267,7 +267,7 @@ export default function Profile({ onBack }: Props) {
                   {displayName || t("profOperator")}
                 </h1>
 
-                {user?.email && <p className="mt-2 break-words text-sm text-slate-400">{user.email}</p>}
+                {!isSteamMode() && user?.email && <p className="mt-2 break-words text-sm text-slate-400">{user.email}</p>}
                 {state.lastPlayedAt && (
                   <p className="mt-2 text-xs text-slate-400">
                     {t("profLastPlayed")} {new Date(state.lastPlayedAt).toLocaleDateString(lang === "en" ? "en-US" : "pt-BR")}
@@ -286,10 +286,14 @@ export default function Profile({ onBack }: Props) {
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-[9px] tracking-[0.3em] text-cyan-400/70">{t("profNextLevel")}</div>
-                    <div className="text-sm text-slate-200">
-                      {isMaxLevel || nextLevelXP == null ? t("profMaxLevel") : `${nextLevelXP.toLocaleString()} pts`}
-                    </div>
+                    {isMaxLevel || nextLevelXP == null ? (
+                      <p className="text-sm text-slate-200">{t("profMaxLevel")}</p>
+                    ) : (
+                      <>
+                        <div className="text-[9px] tracking-[0.3em] text-cyan-400/70">{t("profNextLevel")}</div>
+                        <div className="text-sm text-slate-200">{nextLevelXP.toLocaleString()} XP</div>
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="relative h-2 overflow-hidden border border-cyan-500/20 bg-black/40">

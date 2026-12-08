@@ -1900,15 +1900,19 @@ export function GitSimulator({ onBack }: Props) {
                         </text>
                       </g>
                     ))}
-                    {graph.branchLabels.map((b: any, i: number) => (
-                      <g key={i}>
-                        <rect x={b.x - 22} y={b.y - 22} width={Math.max(b.name.length * 7 + 16, 40)} height={16} rx={3}
-                          fill={branchColor(b.name)} opacity={0.95} />
-                        <text x={b.x - 14} y={b.y - 10} fill="#0f172a" fontSize="10" fontFamily="monospace" fontWeight="bold">
-                          {b.isHead ? "HEAD→" : ""}{b.name}
-                        </text>
-                      </g>
-                    ))}
+                    {graph.branchLabels.map((branch) => {
+                      if (!branch) return null;
+                      const label = (branch.isHead ? "HEAD→" : "") + branch.name;
+                      return (
+                        <g key={branch.name}>
+                          <rect x={branch.x - 22} y={branch.y - 22} width={Math.max(label.length * 7 + 16, 40)} height={16} rx={3}
+                            fill={branchColor(branch.name)} opacity={0.95} />
+                          <text x={branch.x - 14} y={branch.y - 10} fill="#0f172a" fontSize="10" fontFamily="monospace" fontWeight="bold">
+                            {label}
+                          </text>
+                        </g>
+                      );
+                    })}
                   </svg>
                 )}
               </div>

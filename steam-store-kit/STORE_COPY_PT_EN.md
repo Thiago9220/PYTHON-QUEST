@@ -91,7 +91,7 @@ Não há questionário de múltipla escolha. Você digita Python num terminal, o
 - `achievements/color_256/*.png` — 33 ícones coloridos `256×256` para conquistas desbloqueadas
 - `achievements/locked_bw_256/*.png` — 33 ícones em escala de cinza `256×256` para conquistas bloqueadas
 
-- `screenshots/*.jpg` — seis capturas de gameplay a 1920×1080, em inglês
+- `screenshots/*.jpg` — seis capturas de gameplay a 1920×1080, em inglês. A captura 04 mostra o fundo atual da Refinaria. A 05 mostra as branches e a área de staging no simulador de Git.
 - `trailer/python-quest-gameplay-en.mp4` — trailer de gameplay em inglês a 1920×1080, 30 fps, H.264 e AAC estéreo
 - `community/app_icon_184x184.jpg` — ícone para a comunidade Steam
 - `store/page_background_1438x810.jpg` — fundo da página da loja
@@ -148,6 +148,23 @@ Sector is Generative Oracle. Depict blue-violet chamber where branching streams 
 </details>
 
 
+<details>
+<summary>Prompts dos três fundos revisados com ImageGen</summary>
+
+```text
+data_refinery
+Use case: stylized-concept. Original environment illustration, widescreen 16:9 at 1920x1080 or higher, for the Data Refinery sector of Python Quest, a grounded cyberpunk programming RPG. Bird's-eye oblique view, like a carefully planned industrial location painting, of a vast sunken circular data-settling basin with a low circular divider, three clear channels carrying muted lilac light feeding in from different sides, and a central compact mechanical separator. A dark steel maintenance floor and simple diagonal shadows in the left third leave readable space for UI. The basin reads as a single broad shape across middle and right, with layered depth, precise materials, painterly edge control and a restrained graphite/indigo/lavender palette. Cool reflected light, dry industrial matte texture, very few details. Thoughtfully composed environment concept art, visible shapes at thumbnail scale. No corridor, no catwalk, no rails, no amber strips, no wall full of identical panels, no heavy bloom, no signage, no text, no fake letters, no people, no interface, no watermark. Capture the visual distinction of a process plant where three streams are separated into one collection tank.
+
+list_nest
+Use case: stylized-concept. Original widescreen 16:9 environment illustration at 1920x1080 or higher for the List Nest sector of a grounded cyberpunk programming RPG. Camera almost at floor level looking up inside a tall, closed sorting tower. A single steel spiral cradle carrying a few clearly ordered and separated cartridges winds around an open dark center, visible at middle to upper right. Quiet dark foreground wall at left leaves room for UI and emphasizes the height. Color coded cobalt blue and desaturated periwinkle cartridges against ink navy and gray metal, cold overhead maintenance light. Carefully drawn architectural perspective, readable spacing, weathered powder coating, editorial game concept painting with restrained lighting and visually quiet negative space. No eye-level corridor, no catwalk, no right-hand console, no glossy floor, no amber strip lighting, no type, no signage, no pseudo text, no human figures, no borders. Make this location identifiable at thumbnail scale by its vertical spiral form and cool blue palette.
+
+function_repo
+Use case: stylized-concept. Original widescreen 16:9 environment illustration at 1920x1080 or higher for the Function Repository sector of a grounded cyberpunk programming RPG. Near-frontal medium-wide view of a compact technician's workshop, lit from a single large pale mint overhead work lamp. Across center-right a substantial horizontal repair bench holds exactly three interchangeable closed metal modules and a jig where they can be slotted into the same socket. Behind the bench, quiet matte pegboard and two restrained shadowy shelves, with a cable neatly coiled. Dark left side fades into steel wall and leaves space for UI overlays. Established environment concept-art look, hand-painted material detail with clean silhouettes, brushed graphite tools with a few desaturated green and parchment highlights, practical diffuse light and depth. Visual emphasis on modular reuse and workshop scale. No server canyon, no monumental hallway, no railings, no amber strips, no neon wash, no faux writing, no text, no faces or hands, no interface, no watermark.
+
+```
+
+</details>
+
 **Conquistas novas para cadastrar no Steamworks** (o *API Name* precisa ser idêntico ao `id` do jogo):
 
 | API Name | Nome (PT / EN) | Ícone |
@@ -156,7 +173,7 @@ Sector is Generative Oracle. Depict blue-violet chamber where branching streams 
 | `boss_aurora_minibosses` | Contramedidas Desativadas / Countermeasures Disabled | `aurora_minibosses.png` |
 | `boss_aurora` | Diretiva Reescrita / Directive Rewritten | `aurora.png` |
 
-Títulos renomeados no jogo (atualize também no Steamworks se já tiverem sido cadastrados): `Vila Organizada` → `Alpha Liberado`, `Vale Mapeado` → `Nó Mapeado`, `Montanha Sincronizada` → `Ciclos Sincronizados`, `Floresta Entregue` → `Repositório Completo`.
+Títulos renomeados no jogo (atualize também no Steamworks se já tiverem sido cadastrados): `Vila Organizada` → `Alpha Liberado`, `Vale Mapeado` → `Nó Mapeado`, `Montanha Sincronizada` → `Ciclos Sincronizados`, `Floresta Entregue` → `Repositório Completo`, `Trindade do Código` → `Três Setores sem Dicas` (Three Sectors Without Hints).
 
 ---
 
@@ -184,7 +201,7 @@ No Steamworks, abra *App Admin → Content Survey* (Questionário de conteúdo),
 - **Live-Generated (conteúdo gerado por IA enquanto o jogo roda):** não. O jogo não chama nenhum serviço de IA; tudo o que aparece vem pronto no build.
 
 Antes de colar, confira três pontos:
-- A lista abaixo cobre todas as imagens geradas com IA, incluindo os infográficos e fundos dos simuladores de Git, Docker e Redes.
+- A lista abaixo cobre todas as imagens geradas com IA, incluindo os fundos dos simuladores de Git, Docker e Redes.
 - O plano da ElevenLabs usado para gerar as faixas permite uso comercial.
 - A frase entre colchetes, sobre os textos, vale para o seu caso. Se não valer, apague-a.
 
@@ -192,12 +209,12 @@ O texto aparece na página da loja, e o campo aceita um texto só. Cole a versã
 
 **EN (colar no Steamworks):**
 ```text
-Python Quest uses AI-generated content created during development. The character portraits, sector and menu backgrounds, the illustrations in the Git, Docker and Network simulators, and the store and library artwork were generated with an AI image model and then selected, cropped and edited by the developer. The five music tracks were generated with Eleven Music (ElevenLabs) and edited into loops. [Parts of the lesson and story text were drafted with AI assistance, then reviewed and rewritten by the developer.] Nothing is generated by AI while you play: all content ships with the game, and the Python code you write runs locally on your PC without being sent to any AI service.
+Python Quest uses AI-generated content created during development. The character portraits, sector and menu backgrounds, the backgrounds in the Git, Docker and Network simulators, and the store and library artwork were generated with an AI image model and then selected, cropped and edited by the developer. The five music tracks were generated with Eleven Music (ElevenLabs) and edited into loops. [Parts of the lesson and story text were drafted with AI assistance, then reviewed and rewritten by the developer.] Nothing is generated by AI while you play: all content ships with the game, and the Python code you write runs locally on your PC without being sent to any AI service.
 ```
 
 **PT (referência):**
 ```text
-Python Quest usa conteúdo gerado por IA durante o desenvolvimento. Os retratos dos personagens, os fundos dos setores e dos menus, as ilustrações dos simuladores de Git, Docker e Redes e as artes da loja e da biblioteca foram geradas com um modelo de imagem de IA e depois escolhidas, recortadas e editadas pelo desenvolvedor. As cinco faixas de música foram geradas com o Eleven Music (ElevenLabs) e editadas para tocar em loop. [Partes dos textos das lições e da história foram rascunhadas com ajuda de IA e depois revisadas e reescritas pelo desenvolvedor.] Nada é gerado por IA enquanto você joga: todo o conteúdo vem pronto com o jogo, e o código Python que você escreve roda no seu PC sem ser enviado a nenhum serviço de IA.
+Python Quest usa conteúdo gerado por IA durante o desenvolvimento. Os retratos dos personagens, os fundos dos setores e dos menus, os fundos dos simuladores de Git, Docker e Redes e as artes da loja e da biblioteca foram geradas com um modelo de imagem de IA e depois escolhidas, recortadas e editadas pelo desenvolvedor. As cinco faixas de música foram geradas com o Eleven Music (ElevenLabs) e editadas para tocar em loop. [Partes dos textos das lições e da história foram rascunhadas com ajuda de IA e depois revisadas e reescritas pelo desenvolvedor.] Nada é gerado por IA enquanto você joga: todo o conteúdo vem pronto com o jogo, e o código Python que você escreve roda no seu PC sem ser enviado a nenhum serviço de IA.
 ```
 
 As faixas em `client/public/music` foram recortadas em loops sem emenda (compassos inteiros com crossfade curto na volta). Os arquivos originais de 40 s, com fade-out, continuam no histórico do Git. Ao reexportar, o MP3 perde os metadados C2PA da ElevenLabs. Isso não muda a obrigação de declarar.
