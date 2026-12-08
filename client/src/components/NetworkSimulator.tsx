@@ -1,8 +1,8 @@
-import { isSteamMode } from "@/lib/platform";
+import { SimulatorTour } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
-  ArrowLeft, Wifi, ChevronDown, Lock, Trophy, Globe, Server, Shield, Lightbulb, BookOpen, Radio,
+  ArrowLeft, Wifi, Lock, Trophy, Globe, Server, Shield, Lightbulb, BookOpen, Radio,
   Router, Laptop, ShieldAlert, FileSearch, Flag, X, Zap, Network as NetworkIcon, Monitor,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -2463,7 +2463,7 @@ export function NetworkSimulator({ onBack }: Props) {
         title: isEn ? "Why learn networking?" : "Por que aprender redes?",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-cyan-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
               <Lightbulb className="w-4 h-4" /> {isEn ? "Why learn networking?" : "Por que aprender redes?"}
             </h2>
             <div className="grid md:grid-cols-3 gap-3">
@@ -2502,10 +2502,10 @@ export function NetworkSimulator({ onBack }: Props) {
         title: isEn ? "Core concepts" : "Conceitos fundamentais",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-cyan-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
               <BookOpen className="w-4 h-4" /> {isEn ? "Core concepts" : "Conceitos fundamentais"}
             </h2>
-            <div className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5 mb-6">
+            <dl className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5 mb-6">
               {(isEn ? [
                 { t: "IP", d: "Unique numeric address of each machine on the network. E.g.: 192.168.1.42 (private), 8.8.8.8 (public).", c: "text-cyan-300" },
                 { t: "Subnet", d: "IP range on the same physical segment. 192.168.1.0/24 = 256 addresses (192.168.1.0 to 192.168.1.255).", c: "text-emerald-300" },
@@ -2525,12 +2525,12 @@ export function NetworkSimulator({ onBack }: Props) {
                 { t: "Banner", d: "Mensagem inicial que muitos serviços enviam ao conectar — costuma vazar a versão do software.", c: "text-pink-300" },
                 { t: "CIDR", d: "Forma compacta de expressar faixas: /24 = 256 IPs, /16 = 65536 IPs, /32 = 1 IP só.", c: "text-cyan-300" },
               ]).map((it, i) => (
-                <div key={i} className="flex items-start gap-3 p-4">
-                  <span className={`text-sm font-bold font-mono ${it.c} min-w-[120px] pt-0.5`}>{it.t}</span>
-                  <span className="text-sm text-slate-400 leading-relaxed flex-1">{it.d}</span>
+                <div key={i} className="grid gap-1 px-4 py-3.5 sm:grid-cols-[minmax(7rem,9rem)_1fr] sm:gap-3">
+                  <dt className={`text-sm font-bold font-mono ${it.c}`}>{it.t}</dt>
+                  <dd className="min-w-0 break-words text-sm leading-relaxed text-slate-300">{it.d}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
             <TutorialDiagram
               title={isEn ? "How NAT routes a reply back to the client" : "Como o NAT devolve a resposta ao cliente"}
@@ -2573,7 +2573,7 @@ export function NetworkSimulator({ onBack }: Props) {
         title: isEn ? "CTF Scenario" : "Cenário CTF",
         content: (
           <section className="bg-gradient-to-br from-red-900/10 via-slate-900/40 to-cyan-900/10 border border-red-500/20 rounded-2xl p-6">
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-red-400 mb-4 flex items-center gap-2">
+            <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-red-400">
               <Flag className="w-4 h-4" /> {isEn ? "CTF Scenario" : "Cenário CTF"}
             </h2>
             <p className="text-base text-slate-300 leading-relaxed mb-4">
@@ -2596,7 +2596,7 @@ export function NetworkSimulator({ onBack }: Props) {
         title: isEn ? "The levels" : "Os níveis",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-cyan-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
               <Trophy className="w-4 h-4" /> {isEn ? `The ${LEVELS.length} levels` : `Os ${LEVELS.length} níveis`}
             </h2>
             <div className="space-y-2">
@@ -2621,7 +2621,7 @@ export function NetworkSimulator({ onBack }: Props) {
         content: (
           <section>
             <div className="bg-gradient-to-br from-cyan-900/10 via-slate-900/40 to-emerald-900/10 border border-cyan-500/20 rounded-2xl p-6 mb-6">
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] text-cyan-400 mb-4 flex items-center gap-2">
+              <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
                 <Lightbulb className="w-4 h-4" /> {isEn ? "Tips" : "Dicas"}
               </h2>
               <ul className="text-sm text-slate-400 space-y-2">
@@ -2643,75 +2643,21 @@ export function NetworkSimulator({ onBack }: Props) {
       },
     ];
 
-    const isLast = introStep === steps.length - 1;
-    const goPrev = () => setIntroStep((s) => Math.max(0, s - 1));
-    const goNext = () => {
-      if (isLast) {
-        localStorage.setItem("network_sim_intro_seen", "true");
-        setPhase("playing");
-      } else {
-        setIntroStep((s) => s + 1);
-      }
-    };
-
     return (
-      <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.08]">
-          <img src="/assets/images/network_bg.webp" alt="" className="w-full h-full object-cover" />
-        </div>
-
-        <div className="relative z-10 flex flex-col min-h-screen">
-          <div className="flex items-center justify-between px-6 py-4">
-            <Button variant="ghost" size="icon" onClick={() => localStorage.getItem("network_sim_intro_seen") ? setPhase("playing") : onBack()} className="text-slate-400 hover:text-white rounded-full">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-            <button onClick={() => {
-              localStorage.setItem("network_sim_intro_seen", "true");
-              setPhase("playing");
-            }} className="text-xs text-slate-500 hover:text-cyan-400 font-mono uppercase tracking-widest transition-colors">
-              {isEn ? "Skip tour →" : "Pular tour →"}
-            </button>
-          </div>
-
-          <div className={"flex-1 flex items-start justify-center px-4 pb-32" + (isSteamMode() ? " max-2xl:pb-40" : "")}>
-            <div className="max-w-4xl w-full">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={introStep}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  {steps[introStep].content}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <div className={"fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10" + (isSteamMode() ? " max-2xl:pb-14" : "")}>
-            <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-4">
-              <Button variant="ghost" onClick={goPrev} disabled={introStep === 0} className="text-slate-400 hover:text-white disabled:opacity-30">
-                <ChevronDown className="w-4 h-4 mr-1 rotate-90" /> {isEn ? "Back" : "Voltar"}
-              </Button>
-              <div className="flex-1 flex flex-col items-center gap-2">
-                <p className="text-[10px] text-slate-500 font-mono uppercase tracking-widest">{steps[introStep].title} · {introStep + 1} {isEn ? "of" : "de"} {steps.length}</p>
-                <div className="flex gap-1.5">
-                  {steps.map((_, i) => (
-                    <button key={i} onClick={() => setIntroStep(i)}
-                      className={`h-1.5 rounded-full transition-all ${i === introStep ? "w-8 bg-cyan-400" :
-                          i < introStep ? "w-1.5 bg-cyan-400/60" : "w-1.5 bg-slate-700"
-                        }`} aria-label={isEn ? `Go to step ${i + 1}` : `Ir para passo ${i + 1}`} />
-                  ))}
-                </div>
-              </div>
-              <Button onClick={goNext} className={isLast ? "bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-bold" : "bg-slate-800 text-white hover:bg-slate-700"}>
-                {isLast ? (isEn ? "Start Operation" : "Iniciar Operação") : (isEn ? "Next" : "Próximo")} <ChevronDown className="w-4 h-4 ml-1 -rotate-90" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <SimulatorTour
+        label={isEn ? "Networking tour" : "Tour de Redes"}
+        background="/assets/images/network_bg.webp"
+        accent="#67e8f9"
+        steps={steps}
+        stepIndex={introStep}
+        onStepChange={setIntroStep}
+        onExit={() => localStorage.getItem("network_sim_intro_seen") ? setPhase("playing") : onBack()}
+        onFinish={() => {
+          localStorage.setItem("network_sim_intro_seen", "true");
+          setPhase("playing");
+        }}
+        finishLabel={isEn ? "Start Operation" : "Iniciar operação"}
+      />
     );
   }
 

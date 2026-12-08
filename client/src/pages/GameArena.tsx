@@ -1,3 +1,4 @@
+import { AchievementIcon } from "@/components/AchievementIcon";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -7,7 +8,6 @@ import {
   Lightbulb,
   Play,
   RotateCcw,
-  Trophy,
   Zap,
   Terminal
 } from "lucide-react";
@@ -232,9 +232,10 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setShowAchievements(true)}
+                  aria-label={t("achievementsTooltip")}
                   className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-1.5 rounded-xl transition-all border border-white/10 group backdrop-blur-md"
                 >
-                  <Trophy className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition-transform" />
+                  <AchievementIcon className="size-4 text-amber-400" />
                   <span className="text-xs font-black text-white">
                     {gameState.achievements.filter((a) => a.unlocked).length}/{gameState.achievements.length}
                   </span>

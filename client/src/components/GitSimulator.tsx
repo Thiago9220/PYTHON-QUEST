@@ -1,11 +1,11 @@
-import { isSteamMode } from "@/lib/platform";
+import { SimulatorTour } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, Terminal, FileCode, Github, CheckCircle2, Folder, GitCommit,
-  ChevronDown, GitBranch, Save, X, Edit3, Lock, Trophy, AlertTriangle,
-  Shield, Cloud, Users, Clock, BookOpen, Lightbulb,
+  GitBranch, Save, X, Edit3, Lock, Trophy, AlertTriangle,
+  Cloud, Users, Clock, BookOpen, Lightbulb,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GitCodex } from "./GitCodex";
@@ -1295,17 +1295,17 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? "Why learn Git?" : "Por que aprender Git?",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-emerald-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
               <Lightbulb className="w-4 h-4" /> {isEn ? "Why learn Git?" : "Por que aprender Git?"}
             </h2>
             <div className="grid md:grid-cols-3 gap-3">
               <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
                 <Clock className="w-6 h-6 text-amber-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "Time machine" : "Máquina do tempo"}</p>
+                <p className="text-base font-bold text-white mb-2">{isEn ? "Keep a history" : "Guardar o histórico"}</p>
                 <p className="text-sm text-slate-400 leading-relaxed">
                   {isEn
-                    ? "Go back to any previous version of your code with a single command. Broke something? Undo it in seconds."
-                    : "Volte para qualquer versão anterior do seu código com um comando. Quebrou algo? Desfaça em segundos."}
+                    ? "See what changed between commits and recover a file from a version you saved."
+                    : "Confira o que mudou entre commits e recupere um arquivo de uma versão que você registrou."}
                 </p>
               </div>
               <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
@@ -1313,17 +1313,17 @@ export function GitSimulator({ onBack }: Props) {
                 <p className="text-base font-bold text-white mb-2">{isEn ? "Teamwork" : "Trabalho em time"}</p>
                 <p className="text-sm text-slate-400 leading-relaxed">
                   {isEn
-                    ? "Multiple people working on the same project without stepping on each other's toes. Git tracks who changed what."
-                    : "Várias pessoas mexendo no mesmo projeto sem pisar no pé umas das outras. O Git resolve quem mudou o quê."}
+                    ? "Branches let teammates work in parallel. During a merge, Git flags conflicts that the team needs to resolve."
+                    : "Branches permitem que o time trabalhe em paralelo. No merge, o Git aponta os conflitos que precisam de revisão."}
                 </p>
               </div>
               <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <Shield className="w-6 h-6 text-fuchsia-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "Industry standard" : "Indispensável no mercado"}</p>
+                <GitCommit className="w-6 h-6 text-fuchsia-400 mb-3" />
+                <p className="text-base font-bold text-white mb-2">{isEn ? "Review changes" : "Revisar alterações"}</p>
                 <p className="text-sm text-slate-400 leading-relaxed">
                   {isEn
-                    ? "99% of tech companies use Git. It is the most fundamental skill — knowing Git is like knowing how to open a file."
-                    : "99% das empresas de tecnologia usam Git. É o requisito mais básico — saber Git é como saber abrir um arquivo."}
+                    ? "Compare versions to see which lines were added, changed or removed before sharing your work."
+                    : "Compare versões para ver quais linhas foram adicionadas, alteradas ou removidas antes de compartilhar seu trabalho."}
                 </p>
               </div>
             </div>
@@ -1334,7 +1334,7 @@ export function GitSimulator({ onBack }: Props) {
         title: "Git vs GitHub",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-emerald-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
               <BookOpen className="w-4 h-4" /> Git vs GitHub
             </h2>
             <div className="grid md:grid-cols-2 gap-3">
@@ -1377,7 +1377,7 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? "The 3 areas of Git" : "As 3 áreas do Git",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-emerald-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
               <Folder className="w-4 h-4" /> {isEn ? "The 3 areas of Git" : "As 3 áreas do Git"}
             </h2>
             <p className="text-base text-slate-400 mb-5">
@@ -1424,17 +1424,17 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? "Glossary" : "Glossário",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-emerald-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
               <BookOpen className="w-4 h-4" /> {isEn ? "Quick glossary" : "Glossário rápido"}
             </h2>
-            <div className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5">
+            <dl className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5">
               {glossaryItems.map((item, i) => (
-                <div key={i} className="flex items-start gap-3 p-4">
-                  <span className={`text-sm font-bold font-mono ${item.c} min-w-[120px] pt-0.5`}>{item.t}</span>
-                  <span className="text-sm text-slate-400 leading-relaxed flex-1">{item.d}</span>
+                <div key={i} className="grid gap-1 px-4 py-3.5 sm:grid-cols-[minmax(7rem,9rem)_1fr] sm:gap-3">
+                  <dt className={`text-sm font-bold font-mono ${item.c}`}>{item.t}</dt>
+                  <dd className="min-w-0 break-words text-sm leading-relaxed text-slate-300">{item.d}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </section>
         ),
       },
@@ -1442,7 +1442,7 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? `The ${levels.length} levels` : `Os ${levels.length} níveis`,
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-emerald-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
               <Trophy className="w-4 h-4" /> {isEn ? `The ${levels.length} levels` : `Os ${levels.length} níveis`}
             </h2>
             <div className="space-y-2">
@@ -1467,7 +1467,7 @@ export function GitSimulator({ onBack }: Props) {
         content: (
           <section>
             <div className="bg-gradient-to-br from-emerald-900/10 via-slate-900/40 to-sky-900/10 border border-emerald-500/20 rounded-2xl p-6 mb-6">
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] text-emerald-400 mb-4 flex items-center gap-2">
+              <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
                 <Lightbulb className="w-4 h-4" /> {isEn ? "Simulator tips" : "Dicas do simulador"}
               </h2>
               <ul className="text-sm text-slate-400 space-y-2">
@@ -1503,95 +1503,21 @@ export function GitSimulator({ onBack }: Props) {
       },
     ];
 
-    const isLast = introStep === steps.length - 1;
-    const goPrev = () => setIntroStep((s) => Math.max(0, s - 1));
-    const goNext = () => {
-      if (isLast) {
-        localStorage.setItem("git_sim_intro_seen", "true");
-        setPhase("playing");
-      } else {
-        setIntroStep((s) => s + 1);
-      }
-    };
-
     return (
-      <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.08]">
-          <img src="/assets/images/git_bg.webp" alt="" className="w-full h-full object-cover" />
-        </div>
-
-        <div className="relative z-10 flex flex-col min-h-screen">
-          {/* Top bar */}
-          <div className="flex items-center justify-between px-6 py-4">
-            <Button variant="ghost" size="icon" onClick={() => localStorage.getItem("git_sim_intro_seen") ? setPhase("playing") : onBack()} className="text-slate-400 hover:text-white rounded-full">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-            <button onClick={() => {
-              localStorage.setItem("git_sim_intro_seen", "true");
-              setPhase("playing");
-            }} className="text-xs text-slate-500 hover:text-emerald-400 font-mono uppercase tracking-widest transition-colors">
-              {isEn ? "Skip tour →" : "Pular tour →"}
-            </button>
-          </div>
-
-          {/* Step content */}
-          <div className={"flex-1 flex items-start justify-center px-4 pb-32" + (isSteamMode() ? " max-2xl:pb-40" : "")}>
-            <div className="max-w-4xl w-full">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={introStep}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  {steps[introStep].content}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Footer nav */}
-          <div className={"fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10" + (isSteamMode() ? " max-2xl:pb-14" : "")}>
-            <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-4">
-              <Button
-                variant="ghost"
-                onClick={goPrev}
-                disabled={introStep === 0}
-                className="text-slate-400 hover:text-white disabled:opacity-30"
-              >
-                <ChevronDown className="w-4 h-4 mr-1 rotate-90" /> {isEn ? "Back" : "Voltar"}
-              </Button>
-
-              <div className="flex-1 flex flex-col items-center gap-2">
-                <p className="text-[10px] text-slate-500 font-mono uppercase tracking-widest">
-                  {steps[introStep].title} · {introStep + 1} {isEn ? "of" : "de"} {steps.length}
-                </p>
-                <div className="flex gap-1.5">
-                  {steps.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setIntroStep(i)}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === introStep ? "w-8 bg-emerald-400" :
-                        i < introStep ? "w-1.5 bg-emerald-400/60" : "w-1.5 bg-slate-700"
-                      }`}
-                      aria-label={isEn ? `Go to step ${i + 1}` : `Ir para passo ${i + 1}`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <Button
-                onClick={goNext}
-                className={isLast ? "bg-emerald-400 text-slate-950 hover:bg-emerald-300 font-bold" : "bg-slate-800 text-white hover:bg-slate-700"}
-              >
-                {isLast ? (isEn ? "Start Training" : "Iniciar Treinamento") : (isEn ? "Next" : "Próximo")} <ChevronDown className="w-4 h-4 ml-1 -rotate-90" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <SimulatorTour
+        label={isEn ? "Git tour" : "Tour de Git"}
+        background="/assets/images/git_bg.webp"
+        accent="#6ee7b7"
+        steps={steps}
+        stepIndex={introStep}
+        onStepChange={setIntroStep}
+        onExit={() => localStorage.getItem("git_sim_intro_seen") ? setPhase("playing") : onBack()}
+        onFinish={() => {
+          localStorage.setItem("git_sim_intro_seen", "true");
+          setPhase("playing");
+        }}
+        finishLabel={isEn ? "Start Training" : "Iniciar treinamento"}
+      />
     );
   }
 

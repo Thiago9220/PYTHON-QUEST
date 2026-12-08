@@ -1,3 +1,4 @@
+import { AchievementIcon } from "@/components/AchievementIcon";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -8,7 +9,6 @@ import {
   Flame,
   LogOut,
   Target,
-  Trophy,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -125,7 +125,7 @@ export default function Profile({ onBack }: Props) {
       label: t("profOpenAchievements"),
       value: `${unlockedAchievements.length.toString().padStart(2, "0")} / ${state.achievements.length.toString().padStart(2, "0")}`,
       helper: t("profBadgesUnlocked"),
-      icon: Trophy,
+      icon: AchievementIcon,
       tone: "text-amber-400",
     },
     {
@@ -312,7 +312,7 @@ export default function Profile({ onBack }: Props) {
                   onClick={() => setShowAchievements(true)}
                   className="bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 rounded-none font-mono text-xs uppercase tracking-widest shadow-[0_0_18px_rgba(34,211,238,0.15)]"
                 >
-                  <Trophy className="mr-2 h-4 w-4" />
+                  <AchievementIcon className="mr-2 h-4 w-4" />
                   {t("profOpenAchievements")}
                 </Button>
                 <Button

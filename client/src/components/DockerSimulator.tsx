@@ -1,9 +1,9 @@
-import { isSteamMode } from "@/lib/platform";
+import { SimulatorTour } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowLeft, X, Save, Edit3, Lock, Trophy, ChevronDown, BookOpen, Lightbulb,
+  ArrowLeft, X, Save, Edit3, Lock, Trophy, BookOpen, Lightbulb,
   Container as ContainerIcon, Package, Cloud, FileCode, Layers, Network, HardDrive, Server, Boxes,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -1638,7 +1638,7 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.whyTitle : "Por que Docker?",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-sky-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
               <Lightbulb className="w-4 h-4" /> {isEn ? introEn.steps.whyTitle : "Por que Docker?"}
             </h2>
             <div className="grid md:grid-cols-3 gap-3">
@@ -1665,7 +1665,7 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.imgVsCtrTitle : "Imagem vs Container",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-sky-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
               <BookOpen className="w-4 h-4" /> {isEn ? introEn.steps.imgVsCtrTitle : "Imagem vs Container"}
             </h2>
             <TutorialDiagram
@@ -1709,7 +1709,7 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.connectTitle : "Como tudo se conecta",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-sky-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
               <Network className="w-4 h-4" /> {isEn ? introEn.steps.connectTitle : "Como tudo se conecta"}
             </h2>
             <div className="bg-slate-900/40 border border-white/5 rounded-2xl p-6">
@@ -1745,7 +1745,7 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.glossaryTitle : "Glossário",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-sky-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
               <BookOpen className="w-4 h-4" /> {isEn ? introEn.steps.glossaryHeading : "Glossário rápido"}
             </h2>
             <div className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5">
@@ -1772,7 +1772,7 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.levelsTitle : "Os níveis",
         content: (
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-sky-400 mb-6 flex items-center gap-2">
+            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
               <Trophy className="w-4 h-4" /> {isEn ? introEn.steps.levelsHeading(localizedLevels.length) : `Os ${localizedLevels.length} níveis`}
             </h2>
             <div className="space-y-2">
@@ -1797,7 +1797,7 @@ export function DockerSimulator({ onBack }: Props) {
         content: (
           <section>
             <div className="bg-gradient-to-br from-sky-900/10 via-slate-900/40 to-emerald-900/10 border border-sky-500/20 rounded-2xl p-6 mb-6">
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] text-sky-400 mb-4 flex items-center gap-2">
+              <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
                 <Lightbulb className="w-4 h-4" /> {isEn ? introEn.steps.tipsHeading : "Dicas do simulador"}
               </h2>
               <ul className="text-sm text-slate-400 space-y-2">
@@ -1817,76 +1817,21 @@ export function DockerSimulator({ onBack }: Props) {
       },
     ];
 
-    const isLast = introStep === steps.length - 1;
-    const goPrev = () => setIntroStep((s) => Math.max(0, s - 1));
-    const goNext = () => {
-      if (isLast) {
-        localStorage.setItem("docker_sim_intro_seen", "true");
-        setPhase("playing");
-      } else {
-        setIntroStep((s) => s + 1);
-      }
-    };
-
     return (
-      <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.08]">
-          <img src="/assets/images/docker_bg.webp" alt="" className="w-full h-full object-cover" />
-        </div>
-
-        <div className="relative z-10 flex flex-col min-h-screen">
-          <div className="flex items-center justify-between px-6 py-4">
-            <Button variant="ghost" size="icon" onClick={() => localStorage.getItem("docker_sim_intro_seen") ? setPhase("playing") : onBack()} className="text-slate-400 hover:text-white rounded-full">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-            <button onClick={() => {
-              localStorage.setItem("docker_sim_intro_seen", "true");
-              setPhase("playing");
-            }} className="text-xs text-slate-500 hover:text-sky-400 font-mono uppercase tracking-widest transition-colors">
-              {isEn ? introEn.skipTour : "Pular tour →"}
-            </button>
-          </div>
-
-          <div className={"flex-1 flex items-start justify-center px-4 pb-32" + (isSteamMode() ? " max-2xl:pb-40" : "")}>
-            <div className="max-w-4xl w-full">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={introStep}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  {steps[introStep].content}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <div className={"fixed bottom-0 left-0 right-0 z-20 bg-slate-950/90 backdrop-blur-md border-t border-white/10" + (isSteamMode() ? " max-2xl:pb-14" : "")}>
-            <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-4">
-              <Button variant="ghost" onClick={goPrev} disabled={introStep === 0} className="text-slate-400 hover:text-white disabled:opacity-30">
-                <ChevronDown className="w-4 h-4 mr-1 rotate-90" /> {isEn ? introEn.back : "Voltar"}
-              </Button>
-              <div className="flex-1 flex flex-col items-center gap-2">
-                <p className="text-[10px] text-slate-500 font-mono uppercase tracking-widest">{steps[introStep].title} · {introStep + 1} {isEn ? introEn.of : "de"} {steps.length}</p>
-                <div className="flex gap-1.5">
-                  {steps.map((_, i) => (
-                    <button key={i} onClick={() => setIntroStep(i)}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === introStep ? "w-8 bg-sky-400" :
-                        i < introStep ? "w-1.5 bg-sky-400/60" : "w-1.5 bg-slate-700"
-                      }`} aria-label={isEn ? introEn.goToStep(i + 1) : `Ir para passo ${i + 1}`} />
-                  ))}
-                </div>
-              </div>
-              <Button onClick={goNext} className={isLast ? "bg-sky-400 text-slate-950 hover:bg-sky-300 font-bold" : "bg-slate-800 text-white hover:bg-slate-700"}>
-                {isLast ? (isEn ? introEn.startTraining : "Iniciar Treinamento") : (isEn ? introEn.next : "Próximo")} <ChevronDown className="w-4 h-4 ml-1 -rotate-90" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <SimulatorTour
+        label={isEn ? "Docker tour" : "Tour de Docker"}
+        background="/assets/images/docker_bg.webp"
+        accent="#7dd3fc"
+        steps={steps}
+        stepIndex={introStep}
+        onStepChange={setIntroStep}
+        onExit={() => localStorage.getItem("docker_sim_intro_seen") ? setPhase("playing") : onBack()}
+        onFinish={() => {
+          localStorage.setItem("docker_sim_intro_seen", "true");
+          setPhase("playing");
+        }}
+        finishLabel={isEn ? introEn.startTraining : "Iniciar treinamento"}
+      />
     );
   }
 

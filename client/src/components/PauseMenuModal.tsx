@@ -1,9 +1,9 @@
+import { AchievementIcon } from "@/components/AchievementIcon";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play,
   Map,
-  Trophy,
   Settings,
   Maximize2,
   Home,
@@ -144,7 +144,7 @@ export function PauseMenuModal({
                   }}
                   className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 transition-colors"
                 >
-                  <Trophy className="h-4 w-4 text-amber-400" />
+                  <AchievementIcon className="h-4 w-4 text-amber-400" />
                   {isEn ? "Achievements" : "Conquistas"}
                 </button>
 

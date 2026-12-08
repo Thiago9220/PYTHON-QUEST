@@ -304,12 +304,7 @@ CMD ["node", "dist/server.js"]
     editorSaved: (filename: string) => `[editor] '${filename}' saved.`,
   },
   intro: {
-    skipTour: "Skip tour →",
-    back: "Back",
-    of: "of",
-    goToStep: (n: number) => `Go to step ${n}`,
     startTraining: "Start Training",
-    next: "Next",
     steps: {
       welcomeTitle: "Welcome",
       welcomeSub: "Containerize without the headache",

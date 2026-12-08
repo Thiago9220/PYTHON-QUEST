@@ -1,6 +1,7 @@
+import { AchievementIcon } from "@/components/AchievementIcon";
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Lock, Trophy, X } from "lucide-react";
+import { Check, Lock, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -46,7 +47,7 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
             <div className="flex shrink-0 items-center justify-between border-b border-white/5 bg-slate-900/50 p-6 md:p-8">
               <div className="flex min-w-0 items-center gap-5">
                 <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-sky-500/20 bg-slate-900 text-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.1)]">
-                  <Trophy className="h-8 w-8" />
+                  <AchievementIcon className="h-8 w-8" />
                   <div className="absolute -inset-1 rounded-2xl border border-sky-500/10 blur-sm" />
                 </div>
                 <div className="min-w-0">

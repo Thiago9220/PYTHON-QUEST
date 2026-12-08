@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { AchievementIcon } from "@/components/AchievementIcon";
+import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play,
   RotateCcw,
-  Trophy,
   Settings,
   Power,
   Globe,
@@ -36,7 +36,7 @@ type MenuAction = {
   id: "continue" | "new" | "achievements" | "settings" | "quit";
   label: string;
   sublabel?: string;
-  icon: typeof Play;
+  icon: ComponentType<{ className?: string }>;
   primary?: boolean;
   danger?: boolean;
   onSelect: () => void;
@@ -127,7 +127,7 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
       id: "achievements",
       label: isEn ? "Achievements" : "Conquistas",
       sublabel: `${unlockedAch} / ${totalAch} ${isEn ? "unlocked" : "desbloqueadas"}`,
-      icon: Trophy,
+      icon: AchievementIcon,
       onSelect: () => setShowAchievements(true),
     });
 

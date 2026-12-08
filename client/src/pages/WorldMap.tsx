@@ -1,5 +1,6 @@
+import { AchievementIcon } from "@/components/AchievementIcon";
 import { motion } from "framer-motion";
-import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, Star, Trophy, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
+import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, Star, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { useGame } from "@/contexts/GameContext";
 import { WORLDS } from "@/lib/challenges";
@@ -242,9 +243,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
 
             <button
               onClick={() => setIsAchievementsOpen(true)}
+              aria-label={t("achievementsTooltip")}
               className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl transition-all border border-white/10 shadow-sm group backdrop-blur-md"
             >
-              <Trophy className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition-transform" />
+              <AchievementIcon className="size-4 text-amber-400" />
               <span className="text-xs font-black text-white">{unlockedAchievements.length}/{state.achievements.length}</span>
             </button>
 
