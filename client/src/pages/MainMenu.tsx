@@ -460,8 +460,8 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
                 <div className="space-y-4">
                   <p className="text-sm leading-relaxed text-slate-300">
                     {isEn
-                      ? "Infiltrate corrupted network sectors, rewrite broken modules with real Python, defeat system bosses, and master Git, Docker, Networking, and Cybersecurity."
-                      : "Infiltre setores corrompidos da rede, reescreva módulos em Python real, derrote chefes do sistema e domine Git, Docker, Redes e Cibersegurança."}
+                      ? "Lia’s insulin delivery is stuck at the Docks. Write Python at the city terminals to trace the order that closed the gate."
+                      : "A remessa de insulina de Lia ficou presa nas Docas. Escreva Python nos terminais da cidade para rastrear a ordem que fechou o portão."}
                   </p>
                   <div className="grid grid-cols-3 gap-3 pt-2">
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">

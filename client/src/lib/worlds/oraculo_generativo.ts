@@ -393,7 +393,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       starterCode: "from langchain.prompts import PromptTemplate\n# Crie template e imprima\n",
       hints: [
         { text: "PromptTemplate.from_template recebe string com {variaveis} entre chaves.", cost: 30 },
-        { text: "Depois: template.format(nome='Neo') substitui as variáveis.", cost: 35 },
+        { text: "Depois: template.format(nome='Lia') substitui as variáveis.", cost: 35 },
         { text: "template = PromptTemplate.from_template('Olá {nome}!')\\nprint('Template criado.')", cost: 40 },
       ],
       xpReward: 1100,

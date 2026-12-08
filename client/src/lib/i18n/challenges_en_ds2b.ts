@@ -176,7 +176,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Filter only ORG entities from entidades=[('OpenAI','ORG'), ('Brasil','LOC'), ('Ana','PER')]. Print the orgs list.",
     narrative: "Named Entity Recognition converts raw, unstructured text into structured records.",
     concept: "Named Entity Recognition",
-    conceptExplanation: "NER (Named Entity Recognition) detects and extracts named entities from text: PERSON ('Neo'), GPE/LOC (Geo-Political Entity: 'Brasil'), ORG ('Anthropic'), DATE ('2026-05-13'), MONEY ('R$ 1000'), PRODUCT. It turns free text into structured data, which helps with news analysis, contract parsing, CRM automation, and resume processing. spaCy syntax: doc = nlp(text); for ent in doc.ents: print(ent.text, ent.label_). For Portuguese: spacy.load('pt_core_news_lg'). Transformer models (BERT NER) achieve state-of-the-art accuracy: Hugging Face hosts dozens of pre-trained checkpoints.",
+    conceptExplanation: "NER (Named Entity Recognition) detects and extracts named entities from text: PERSON ('Lia'), GPE/LOC (Geo-Political Entity: 'Brasil'), ORG ('Anthropic'), DATE ('2026-05-13'), MONEY ('R$ 1000'), PRODUCT. It turns free text into structured data, which helps with news analysis, contract parsing, CRM automation, and resume processing. spaCy syntax: doc = nlp(text); for ent in doc.ents: print(ent.text, ent.label_). For Portuguese: spacy.load('pt_core_news_lg'). Transformer models (BERT NER) achieve state-of-the-art accuracy: Hugging Face hosts dozens of pre-trained checkpoints.",
     hints: [
       "Each item has text and a label.",
       "Use a list comprehension filtering by label == 'ORG'.",
@@ -596,7 +596,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     conceptExplanation: "LangChain is the premier ecosystem for building LLM applications in Python. PromptTemplate parametrizes prompt construction: define the template structure once and instantiate it across distinct runtime variables. Cleanly separating execution logic from prompt text. Benefits: unit testing, version control, and modular composition. Variants: ChatPromptTemplate (managing system/user/assistant message blocks), FewShotPromptTemplate (incorporating dynamic few-shot sets), PipelinePromptTemplate (composing nested templates). In production systems, store prompts in version-controlled registries rather than inline source strings.",
     hints: [
       "PromptTemplate.from_template accepts a string containing variable placeholders enclosed in curly braces {variaveis}.",
-      "Subsequent execution: template.format(nome='Neo') substitutes named variables.",
+      "Subsequent execution: template.format(nome='Lia') substitutes named variables.",
       "template = PromptTemplate.from_template('Olá {nome}!')\\nprint('Template criado.')",
     ],
     successStory: "You passed a string with the {nome} field to the test function.",

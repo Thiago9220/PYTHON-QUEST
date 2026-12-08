@@ -30,12 +30,6 @@ type Props = {
   onBack: () => void;
 };
 
-const asciiBar = (pct: number, width = 24) => {
-  const clamped = Math.max(0, Math.min(100, pct));
-  const filled = Math.round((clamped / 100) * width);
-  return `${"█".repeat(filled)}${"░".repeat(width - filled)}`;
-};
-
 const isImagePath = (v?: string | null) => !!v && (v.startsWith("/") || v.startsWith("http"));
 
 export default function Profile({ onBack }: Props) {
@@ -52,7 +46,7 @@ export default function Profile({ onBack }: Props) {
   const completionPercent = totalCount > 0 ? completedCount / totalCount : 0;
   const isCertificateReady = completionPercent >= 0.8;
   const challengesLeft = Math.max(totalCount - completedCount, 0);
-  const displayTitle = localizedEquippedTitle ? `${title} :: ${localizedEquippedTitle}` : title;
+  const displayTitle = localizedEquippedTitle ? `${title} · ${localizedEquippedTitle}` : title;
 
   const [showAchievements, setShowAchievements] = useState(false);
   const [showCodex, setShowCodex] = useState(false);
@@ -65,7 +59,6 @@ export default function Profile({ onBack }: Props) {
   const [savedCertName, setSavedCertName] = useState<string | null>(null);
 
   const certNameStorageKey = user?.id ? `python-quest:certificate-name:${user.id}` : null;
-  const operatorId = (user?.id ?? "guest").replace(/-/g, "").slice(0, 8).toUpperCase();
   const avatarEmoji = user?.avatarEmoji;
 
   useEffect(() => {
@@ -121,39 +114,28 @@ export default function Profile({ onBack }: Props) {
   const stats = [
     {
       key: "missions",
-      label: "MISSIONS_CLEARED",
+      label: t("profCompletedMissions"),
       value: `${completedCount.toString().padStart(3, "0")} / ${totalCount.toString().padStart(3, "0")}`,
       helper: challengesLeft > 0 ? `${challengesLeft} ${t("profPending")}` : t("profTrackDone"),
       icon: Target,
       tone: "text-cyan-400",
-      bar: completionPercent * 100,
     },
     {
       key: "trophies",
-      label: "TROPHY_PROTOCOL",
+      label: t("profOpenAchievements"),
       value: `${unlockedAchievements.length.toString().padStart(2, "0")} / ${state.achievements.length.toString().padStart(2, "0")}`,
       helper: t("profBadgesUnlocked"),
       icon: Trophy,
       tone: "text-amber-400",
-      bar: state.achievements.length > 0 ? (unlockedAchievements.length / state.achievements.length) * 100 : 0,
     },
     {
       key: "streak",
-      label: "STREAK_DAYS",
+      label: t("profConsecutiveDays"),
       value: state.streak.toString().padStart(2, "0"),
       helper: t("profConsecutiveDays"),
       icon: Flame,
       tone: "text-orange-400",
-      bar: Math.min(100, state.streak * 10),
     },
-  ];
-
-  // Telemetry items reused as side panel
-  const telemetry = [
-    { label: "XP.TOTAL", value: state.totalXP.toLocaleString(), unit: "pts", tone: "text-cyan-300" },
-    { label: "RANK.CURRENT", value: `R-${level.toString().padStart(2, "0")}`, unit: title, tone: "text-emerald-300" },
-    { label: "TITLE.ACTIVE", value: localizedEquippedTitle || "—", unit: "equip", tone: "text-amber-300" },
-    { label: "SESSION.LAST", value: state.lastPlayedAt ? new Date(state.lastPlayedAt).toLocaleDateString(lang === "en" ? "en-US" : "pt-BR") : "—", unit: "log", tone: "text-fuchsia-300" },
   ];
 
   return (
@@ -182,15 +164,8 @@ export default function Profile({ onBack }: Props) {
               className="text-cyan-400 hover:text-cyan-200 hover:bg-cyan-500/10 font-mono text-xs uppercase tracking-widest"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
-              cd ../map
+              {t("mapBack")}
             </Button>
-            <div className="hidden h-5 w-px bg-cyan-500/30 sm:block" />
-            <div className="hidden sm:flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-cyan-300/70">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>uplink_active</span>
-              <span className="text-cyan-500/40">::</span>
-              <span className="text-slate-400">operator_profile.dat</span>
-            </div>
           </div>
 
           <div className="flex items-center gap-1">
@@ -231,23 +206,6 @@ export default function Profile({ onBack }: Props) {
           <span className="absolute -bottom-px -left-px w-4 h-4 border-b-2 border-l-2 border-cyan-400" />
           <span className="absolute -bottom-px -right-px w-4 h-4 border-b-2 border-r-2 border-cyan-400" />
 
-          {/* Header strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/20 bg-cyan-500/[0.04] px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-cyan-300/80">
-            <div className="flex items-center gap-3">
-              <span className="text-cyan-400">// SYS</span>
-              <span className="text-slate-500">/</span>
-              <span>operator_dossier</span>
-              <span className="text-slate-500">/</span>
-              <span className="text-emerald-400">load_ok</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-slate-500">uid::</span>
-              <span className="text-cyan-200">{operatorId}</span>
-              <span className="text-slate-500">|</span>
-              <span className="text-slate-400">{user?.email || "guest@local"}</span>
-            </div>
-          </div>
-
           <div className="grid gap-6 p-6 md:p-8 lg:grid-cols-[260px_1fr]">
             {/* Avatar block */}
             <div className="flex flex-col items-center gap-3">
@@ -283,7 +241,7 @@ export default function Profile({ onBack }: Props) {
               </div>
 
               <div className="w-44 border border-cyan-500/30 bg-cyan-500/[0.05] px-3 py-1.5 text-center">
-                <div className="text-[8px] tracking-[0.3em] text-cyan-400/70">LEVEL</div>
+                <div className="text-[8px] tracking-[0.3em] text-cyan-400/70">{t("profLevel")}</div>
                 <div className="text-2xl text-cyan-200 font-bold leading-none">
                   {level.toString().padStart(2, "0")}
                 </div>
@@ -294,7 +252,7 @@ export default function Profile({ onBack }: Props) {
                 className="text-[10px] uppercase tracking-[0.25em] text-slate-400 hover:text-cyan-300 transition-colors flex items-center gap-1.5"
               >
                 <Edit2 className="h-3 w-3" />
-                edit_profile
+                {t("profEditTitle")}
               </button>
             </div>
 
@@ -303,39 +261,34 @@ export default function Profile({ onBack }: Props) {
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.3em] mb-2">
                   <span className="border border-cyan-400/40 px-2 py-0.5 text-cyan-300">{displayTitle}</span>
-                  <span className="border border-emerald-400/40 px-2 py-0.5 text-emerald-300">rank.{level.toString().padStart(2, "0")}</span>
-                  {isCertificateReady && (
-                    <span className="border border-amber-400/50 px-2 py-0.5 text-amber-300">cert.ready</span>
-                  )}
                 </div>
 
                 <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-none break-words">
-                  <span className="text-cyan-400">&gt;</span> {displayName || "operator"}
-                  <span className="ml-2 inline-block w-3 h-7 align-middle bg-cyan-300 animate-pulse" />
+                  {displayName || t("profOperator")}
                 </h1>
 
-                <pre className="mt-4 text-[11px] leading-relaxed text-slate-400 max-w-2xl whitespace-pre-wrap">
-{`# brief
-  target:   ${t("profBriefTarget")}
-  pending:  ${challengesLeft} ${t("profBriefPendingSuffix")}
-  link:     uplink @ ${isSteamMode() ? "steam_cloud//local_save_ok" : "supabase//sync_ok"}`}
-                </pre>
+                {user?.email && <p className="mt-2 break-words text-sm text-slate-400">{user.email}</p>}
+                {state.lastPlayedAt && (
+                  <p className="mt-2 text-xs text-slate-400">
+                    {t("profLastPlayed")} {new Date(state.lastPlayedAt).toLocaleDateString(lang === "en" ? "en-US" : "pt-BR")}
+                  </p>
+                )}
               </div>
 
               {/* XP block */}
               <div className="border border-cyan-500/20 bg-slate-950/60 p-4">
                 <div className="flex items-end justify-between gap-2 mb-3">
                   <div>
-                    <div className="text-[9px] tracking-[0.3em] text-cyan-400/70">XP.STREAM</div>
+                    <div className="text-[9px] tracking-[0.3em] text-cyan-400/70">XP</div>
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl text-white font-bold tracking-tight">{state.totalXP.toLocaleString()}</span>
                       <span className="text-[10px] text-cyan-400 tracking-widest">pts</span>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-[9px] tracking-[0.3em] text-cyan-400/70">NEXT.MARK</div>
+                    <div className="text-[9px] tracking-[0.3em] text-cyan-400/70">{t("profNextLevel")}</div>
                     <div className="text-sm text-slate-200">
-                      {isMaxLevel || nextLevelXP == null ? "MAX" : `${nextLevelXP.toLocaleString()} pts`}
+                      {isMaxLevel || nextLevelXP == null ? t("profMaxLevel") : `${nextLevelXP.toLocaleString()} pts`}
                     </div>
                   </div>
                 </div>
@@ -347,10 +300,7 @@ export default function Profile({ onBack }: Props) {
                     className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 shadow-[0_0_12px_rgba(34,211,238,0.5)]"
                   />
                 </div>
-                <div className="mt-2 flex justify-between text-[10px] text-cyan-300/70">
-                  <span>[{asciiBar(progress, 28)}]</span>
-                  <span className="text-cyan-200">{Math.round(progress)}%</span>
-                </div>
+                <p className="mt-2 text-right text-xs text-cyan-200">{Math.round(progress)}%</p>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -390,15 +340,12 @@ export default function Profile({ onBack }: Props) {
               <span className="absolute -bottom-px -right-px w-3 h-3 border-b border-r border-cyan-400" />
 
               <div className="px-5 pt-4 pb-3 border-b border-cyan-500/15 flex items-center justify-between">
-                <span className="text-[10px] tracking-[0.3em] text-cyan-400/70">// {s.label}</span>
+                <span className="text-[10px] tracking-[0.3em] text-cyan-400/70">{s.label}</span>
                 <s.icon className={`h-4 w-4 ${s.tone}`} />
               </div>
 
               <div className="px-5 py-5">
                 <div className={`text-3xl font-bold tracking-tight ${s.tone}`}>{s.value}</div>
-                <div className="mt-3 text-[10px] text-cyan-300/70">
-                  [{asciiBar(s.bar, 22)}]
-                </div>
                 <div className="mt-1 text-[10px] uppercase tracking-widest text-slate-500">
                   {s.helper}
                 </div>
@@ -407,8 +354,7 @@ export default function Profile({ onBack }: Props) {
           ))}
         </div>
 
-        {/* Cert + telemetry */}
-        <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
+        <div>
           <motion.section
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
@@ -419,13 +365,6 @@ export default function Profile({ onBack }: Props) {
             <span className="absolute -bottom-px -left-px w-3 h-3 border-b border-l border-emerald-400" />
             <span className="absolute -bottom-px -right-px w-3 h-3 border-b border-r border-emerald-400" />
 
-            <div className="border-b border-emerald-500/20 bg-emerald-500/[0.04] px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-emerald-300/80 flex items-center justify-between">
-              <span>// cert / root_access.bin</span>
-              <span className={isCertificateReady ? "text-emerald-300" : "text-slate-500"}>
-                {isCertificateReady ? "status: ready" : "status: locked"}
-              </span>
-            </div>
-
             <div className="p-6 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="flex items-start gap-4">
                 <div className={`border px-3 py-3 ${isCertificateReady ? "border-emerald-400/60 text-emerald-300" : "border-slate-700 text-slate-600"}`}>
@@ -433,12 +372,7 @@ export default function Profile({ onBack }: Props) {
                 </div>
                 <div className="max-w-xl">
                   <h3 className="text-lg text-white font-bold tracking-tight">{t("profCertTitle")}</h3>
-                  <pre className="mt-2 text-[11px] text-slate-400 leading-relaxed whitespace-pre-wrap">
-{`${t("profCertReqHeader")}
-  ${t("profCertReqLine")}
-# status
-  ${Math.round(completionPercent * 100)}% / 80%`}
-                  </pre>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-400">{t("profCertReqLine")}</p>
                 </div>
               </div>
 
@@ -461,42 +395,12 @@ export default function Profile({ onBack }: Props) {
                 />
               </div>
               <div className="mt-1 text-[10px] text-emerald-300/70">
-                [{asciiBar(completionPercent * 100, 34)}] {Math.round(completionPercent * 100)}%
+                {Math.round(completionPercent * 100)}%
               </div>
             </div>
           </motion.section>
 
-          <motion.section
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="relative border border-fuchsia-500/30 bg-[#020617]/70"
-          >
-            <span className="absolute -top-px -left-px w-3 h-3 border-t border-l border-fuchsia-400" />
-            <span className="absolute -top-px -right-px w-3 h-3 border-t border-r border-fuchsia-400" />
-            <span className="absolute -bottom-px -left-px w-3 h-3 border-b border-l border-fuchsia-400" />
-            <span className="absolute -bottom-px -right-px w-3 h-3 border-b border-r border-fuchsia-400" />
-
-            <div className="border-b border-fuchsia-500/20 bg-fuchsia-500/[0.04] px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-fuchsia-300/80">
-              // telemetry / live
-            </div>
-
-            <div className="p-5 space-y-3">
-              {telemetry.map((item) => (
-                <div key={item.label} className="flex items-baseline justify-between gap-3 border-b border-fuchsia-500/10 last:border-0 pb-2 last:pb-0">
-                  <span className="text-[10px] tracking-[0.25em] text-slate-500 whitespace-nowrap">{item.label}</span>
-                  <div className="text-right min-w-0">
-                    <div className={`text-sm font-bold truncate ${item.tone}`}>{item.value}</div>
-                    <div className="text-[9px] uppercase tracking-widest text-slate-600">{item.unit}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.section>
         </div>
-
-        <footer className="text-center text-[10px] uppercase tracking-[0.3em] text-cyan-300/30 pt-2">
-          // end_of_record :: python_quest.exe :: build {state.totalXP.toString().slice(-4) || "0000"}
-        </footer>
       </main>
 
       {/* Edit profile modal */}

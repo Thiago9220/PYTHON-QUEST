@@ -665,7 +665,7 @@ export const ACHIEVEMENTS_EN: Record<
   hints_used_1: { title: "Curious", description: "Use your first hint", titleReward: "Seeker" },
   no_hints_10: { title: "Pure Processing", description: "Complete 10 challenges without hints", titleReward: "Focused Mind" },
   four_worlds_complete: { title: "Main Vector", description: "Complete 4 entire sectors", titleReward: "Sector Commander" },
-  perfect_3_worlds: { title: "Code Trinity", description: "Complete 3 sectors without using hints", titleReward: "Neo Architect" },
+  perfect_3_worlds: { title: "Three Sectors Without Hints", description: "Complete 3 sectors without using hints", titleReward: "District Guardian" },
   all_perfect_worlds: { title: "Digital Nirvana", description: "Complete all available sectors without using hints", titleReward: "The Enlightened" },
   boss_kernel_panic: { title: "End of Act 1", description: "Defeat Kernel Panic in the Exception Bunker", titleReward: "Bunker Breaker" },
   boss_aurora: { title: "Directive Rewritten", description: "Defeat AURORA at the Generative Oracle", titleReward: "Legendary Operator" },

@@ -70,7 +70,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-06": {
     "title": "Digital Handshake",
     "description": "Use the input() function to prompt for the user's name and print 'Ola, ' followed by the typed name.",
-    "narrative": "To gain access to the system, you must authenticate yourself. Write a script that captures your operator handle and registers it in the welcome buffer.",
+    "narrative": "Terminal Alpha can still read the Docks intake log. Make the script greet the name it receives in the test.",
     "concept": "Data Input (input)",
     "conceptExplanation": "input() is the counterpart to print(). While print() 'speaks', input() 'listens'. It allows the user to enter information that your program can use to make decisions or process data.",
     "hints": [
@@ -78,12 +78,12 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Store the result of input() in a variable.",
         "nome = input('Nome: ')\nprint('Ola, ' + nome)"
     ],
-    "successStory": "Identity confirmed. Welcome to the grid, Operator Neo."
+    "successStory": "The terminal read Lia’s record. Her badge went through the Docks scanner."
 },
   "py-07": {
-    "title": "Identity Injection",
+    "title": "Operator Log Entry",
     "description": "Use an f-string to print the message: 'Operador: [nome], Nivel: [nivel]'.",
-    "narrative": "The terminal combines readings from different sources into one message. Format the sensor reading with an f-string.",
+    "narrative": "The log puts each operator’s name and level on one line. Use an f-string to build the sample entry.",
     "concept": "String Formatting (f-strings)",
     "conceptExplanation": "f-strings (Formatted String Literals) make it easy to build text that contains variables. Simply prefix the string with 'f' and enclose variables within {curly_braces}.",
     "hints": [
@@ -91,7 +91,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Place variables inside braces within the string: {variavel}.",
         "print(f'Operador: {nome}, Nivel: {nivel}')"
     ],
-    "successStory": "The operator name and level appear on the same line."
+    "successStory": "The log now shows Vicente and level 7 on the same line."
 },
   "py-08": {
     "title": "Numeric Decoder",
@@ -452,14 +452,14 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-08": {
     "title": "Access Whitelist",
     "description": "Check if 'usuario' is present in the list 'lista_branca' using the 'in' operator. If so, print 'Acesso VIP'.",
-    "narrative": "The firewall maintains a roster of elite operators. Check whether the current user holds elevated administrative clearance.",
+    "narrative": "Proxy-01 left a list of approved operators. Check whether Vicente appears in the access record.",
     "concept": "Membership Operator (in)",
     "conceptExplanation": "The `in` operator checks membership across collections. It scans an iterable and reveals if the target item exists within it: like searching for a name on a guest list.",
     "hints": [
         "The 'in' operator tests if an element exists inside a collection.",
         "if usuario in lista_branca:"
     ],
-    "successStory": "Elite credentials confirmed. You now possess full root access to the Routing Node."
+    "successStory": "Vicente is on the list. The rule allows access in this example."
 },
   "py-cond-09": {
     "title": "Anomaly Detector",

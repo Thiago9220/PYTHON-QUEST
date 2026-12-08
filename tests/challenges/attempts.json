@@ -471,13 +471,13 @@
     "id": "py-dict-01",
     "label": "chaves em outra ordem",
     "expect": "pass",
-    "code": "usuario = {'nivel': 5, 'nome': 'Neo'}\nprint(usuario)"
+    "code": "usuario = {'nivel': 5, 'nome': 'Lia'}\nprint(usuario)"
   },
   {
     "id": "py-dict-01",
     "label": "cria mas não imprime",
     "expect": "fail",
-    "code": "usuario = {'nome': 'Neo', 'nivel': 5}"
+    "code": "usuario = {'nome': 'Lia', 'nivel': 5}"
   },
   {
     "id": "py-dict-20",
@@ -579,7 +579,7 @@
     "id": "py-07",
     "label": "rejeita a saída fixa sem interpolação",
     "expect": "fail",
-    "code": "print('Operador: Trinity, Nivel: 7')"
+    "code": "print('Operador: Vicente, Nivel: 7')"
   },
   {
     "id": "ds-ml-01",

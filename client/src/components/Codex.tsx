@@ -43,7 +43,7 @@ const RITUALS_DATA = {
     basics: [
       { title: "print()", desc: "Envia dados para a interface de saída (console). Seu primeiro sinal para o Core.", code: "print('Conexão estabelecida.')" },
       { title: "input()", desc: "Abre um canal de entrada para receber comandos do usuário em tempo real.", code: "alvo = input('Digite o IP: ')\nprint('Escaneando', alvo)" },
-      { title: "Variáveis", desc: "Aloca blocos de memória para armazenar dados temporários na rede.", code: "operador = 'Neo'\nprint(operador)" },
+      { title: "Variáveis", desc: "Aloca blocos de memória para armazenar dados temporários na rede.", code: "operador = 'Lia'\nprint(operador)" },
       { title: "Tipos Primitivos", desc: "Classificação de dados: int (inteiros), float (decimais), str (textos) e bool (booleanos).", code: "nivel = 5        # int\npeso = 72.5      # float\nnome = 'Alice'   # str\nativo = True     # bool" },
       { title: "Operadores", desc: "Processamento aritmético com módulos +, -, *, /, //, %.", code: "criptografia = 10 + 5\nsobra = 10 % 3\nprint(criptografia, sobra)" },
       { title: "F-Strings", desc: "Injeção dinâmica de variáveis dentro de strings (textos).", code: "porta = 8080\nprint(f'Atacando a porta {porta}!')" }
@@ -83,7 +83,7 @@ const RITUALS_DATA = {
     basics: [
       { title: "print()", desc: "Sends data to the output terminal (console). Your first signal to the Core.", code: "print('Connection established.')" },
       { title: "input()", desc: "Opens an input channel to receive real-time user commands.", code: "target = input('Enter IP: ')\nprint('Scanning', target)" },
-      { title: "Variables", desc: "Allocates memory blocks to store temporary data on the network.", code: "operator = 'Neo'\nprint(operator)" },
+      { title: "Variables", desc: "Allocates memory blocks to store temporary data on the network.", code: "operator = 'Lia'\nprint(operator)" },
       { title: "Primitive Types", desc: "Data classification: int (integers), float (decimals), str (strings), and bool (booleans).", code: "level = 5        # int\nweight = 72.5    # float\nname = 'Alice'   # str\nactive = True    # bool" },
       { title: "Operators", desc: "Arithmetic processing with +, -, *, /, //, %.", code: "cipher = 10 + 5\nremainder = 10 % 3\nprint(cipher, remainder)" },
       { title: "F-Strings", desc: "Dynamic variable interpolation inside strings.", code: "port = 8080\nprint(f'Scanning port {port}!')" }

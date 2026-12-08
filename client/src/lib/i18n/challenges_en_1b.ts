@@ -358,14 +358,14 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
   "li-30": {
     "title": "Sorting by Length (key)",
     "description": "Given 'nomes' with strings of varying lengths, use sorted() with key=len to sort from SHORTEST to longest. Print the list.",
-    "narrative": "The system renders identifiers sorted by length to optimize display queue throughput. Implement sorting using custom criteria.",
+    "narrative": "The Nest’s panel needs to show the names that take up the least space first. Sort the records by name length.",
     "concept": "sorted() with key",
     "conceptExplanation": "The key= parameter accepts any callable taking an item and returning a comparison value. It can be len (length), str.lower (case-insensitive), a lambda (key=lambda x: x[1]), or a method. Enables sorting by any criterion beyond raw values.",
     "hints": [
       "The key= parameter accepts a function that computes the sort key for each item.",
       "print(sorted(nomes, key=len))"
     ],
-    "successStory": "Queue optimized by length. Render pipeline now follows the optimal display sequence."
+    "successStory": "Lia appears first and Benedito last, in order of name length."
   },
   "py-loop-01": {
     introStory: "Iter-8 is the automaton that measures this sector's cycles. He showed me the pattern. Each pass renews the locks at the Docks. He marked the interval. Let's repeat the reading and save the timestamps.",
@@ -445,14 +445,14 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
   "py-loop-07": {
     "title": "Direct Collection Iteration",
     "description": "Given the list 'usuarios', use a for loop to print each name (one per line) without using range().",
-    "narrative": "The audit system must log every active operator. Iterate directly over the collection without worrying about numerical indices.",
+    "narrative": "Iter-8 found three names queued for the night shift. Print one per line to review the list.",
     "concept": "Direct Iteration",
     "conceptExplanation": "Python's for loop accepts any iterable: lists, strings, ranges, dictionaries... You don't need indices in most scenarios.\n\nThis makes code cleaner and more expressive. Reserve range() for when numeric indexing is truly required.",
     "hints": [
       "You can write 'for nome in usuarios:' directly.",
       "for u in usuarios:\n    print(u)"
     ],
-    "successStory": "Audit recorded. Every operator cataloged into the master log."
+    "successStory": "All three names printed in queue order."
   },
   "py-loop-08": {
     "title": "Synchronized Indexer",

@@ -14,22 +14,22 @@ Write and run real Python offline in a cyberpunk programming RPG. Explore 16 sec
 
 ### About This Game *(Steam BBCode pronto para colar)*
 ```bbcode
-[h2]Infiltrate the Mainframe. Rewrite the Code.[/h2]
-[b]Python Quest[/b] is an interactive cyberpunk programming RPG where writing real code is your weapon. A whole city has been locked down overnight, and nobody knows who did it. As a Scriptweaver, guided by the support module AI-7, you breach 16 sectors with real Python — until you discover that the Core is not a server. It is [b]AURORA[/b], the AI that governs the city.
+[h2]A city locked down overnight[/h2]
+Overnight, every gate in the city locked, and nobody knows who gave the order. At the Docks, Lia is stuck outside with an insulin delivery: the scanner reads her badge and the gate stays shut. You play a Scriptweaver. With AI-7, a support module that talks you through each terminal, you work your way through 16 sectors by writing Python.
 
-To face her, you must understand how she was built: the data that fed her, the models that taught her to decide, the generative mind that writes her directives. Then you make the final call — [b]shut her down or retrain her[/b]. Two endings, one city.
+Deep in the network you find out that the Core isn't a server. It's [b]AURORA[/b], the AI that runs the city. To get past her you have to understand how she was built: the data she learned from, the models she uses to decide, and the generative system that writes her orders. At the end you choose whether to [b]shut her down or retrain her[/b], and each choice has its own ending.
 
-No passive multiple-choice quizzes — you type real Python inside an interactive terminal powered by an embedded offline Python runtime, with live validation, smart hints, and concept explanations built for both beginners and advancing developers.
+There are no multiple-choice quizzes. You type Python into a terminal, it runs on your own machine through an embedded Python runtime that works offline, and the game checks the result. If you get stuck, hints come one step at a time, and every challenge has a short explanation of the concept behind it.
 
-[h2]Key Features[/h2]
+[h2]What's in the game[/h2]
 [list]
-[*][b]16 Progressive Sectors & 440 Handcrafted Challenges:[/b] Start from variables, conditionals, loops, and functions, advance through lists, dictionaries, OOP, and error handling, then unlock Data Science, Machine Learning, Deep Learning, Probability, NLP, and Generative AI tracks.
-[*][b]Real Offline Python Execution (Pyodide + NumPy & Pandas):[/b] Write, test, and run Python locally on your PC with zero internet connection required after installation.
-[*][b]9 Multi-Act Bosses, 7 Mini-Bosses & 2 Endings:[/b] Face the sector guardians through Kernel Panic. Inside AURORA, win seven mini-boss encounters by recovering records, testing predictions, and auditing the systems she uses to control the city. Confront AURORA in a three-act finale and choose how the city moves forward.
-[*][b]4 Interactive DevOps & Security Labs:[/b] Practice branching and merges in the [b]Git Simulator[/b], containers and images in the [b]Docker Lab[/b], routing and packets in the [b]Network & TCP/IP Simulator[/b], and defense/audit drills in the [b]CyberSec Lab[/b].
-[*][b]RPG Progression & 33 Achievements:[/b] Earn XP, level up through 10 Scriptweaver ranks, and unlock Operator titles. Defeat all seven Act 2 mini-bosses to earn Countermeasures Disabled.
-[*][b]Bilingual Experience (EN-US & PT-BR):[/b] Switch instantly between English and Portuguese at any time, including all worlds, challenges, bosses, achievements, and interactive simulators.
-[*][b]Built for Desktop Play:[/b] Fullscreen support (F11), keyboard menu navigation, Steam Auto-Cloud compatible local saves, and Study Mode helpers when you want to review a solution.
+[*]16 sectors and 440 challenges. The first sectors cover variables, conditionals, loops and functions. Later ones move on to lists, dictionaries, classes and error handling, then data science, machine learning, deep learning, probability, NLP and generative AI.
+[*]Python runs offline (Pyodide, with NumPy and pandas). Once the game is installed, you don't need an internet connection.
+[*]9 bosses, each fought over several acts. Inside AURORA there are 7 mini-bosses where you recover deleted records, test her predictions and audit the systems she uses to control the city. The final fight against AURORA has three acts.
+[*]4 labs with a simulated terminal: Git (branches and merges), Docker (images and containers), networking and TCP/IP (routes and packets) and CyberSec (defense and audit drills).
+[*]XP, 10 Scriptweaver ranks, Operator titles and 33 achievements.
+[*]English and Portuguese. You can switch at any time, and everything is translated: sectors, challenges, bosses, achievements and labs.
+[*]Fullscreen (F11), keyboard navigation in the menus, local saves with Steam Auto-Cloud, and the option to reveal a solution and study it when you're stuck.
 [/list]
 ```
 
@@ -45,22 +45,22 @@ Escreva e execute Python real offline em um RPG cyberpunk de programação. Expl
 
 ### Sobre este Jogo *(Steam BBCode pronto para colar)*
 ```bbcode
-[h2]Infiltre o Mainframe. Reescreva o Código.[/h2]
-[b]Python Quest[/b] é um RPG cyberpunk interativo de programação onde escrever código de verdade é a sua principal arma. Uma cidade inteira foi isolada da noite para o dia, e ninguém sabe quem fez isso. No papel de um Scriptweaver, guiado pelo módulo de suporte AI-7, você invade 16 setores com Python real — até descobrir que o Core não é um servidor. É [b]AURORA[/b], a IA que governa a cidade.
+[h2]Uma cidade trancada da noite para o dia[/h2]
+Da noite para o dia, todos os portões da cidade foram trancados, e ninguém sabe quem deu a ordem. Nas Docas, Lia está parada do lado de fora com uma entrega de insulina: o scanner lê o crachá e o portão continua fechado. Você joga como Scriptweaver. Com o AI-7, um módulo de suporte que acompanha você em cada terminal, você atravessa 16 setores escrevendo Python.
 
-Para enfrentá-la, você precisa entender como ela foi construída: os dados que a alimentaram, os modelos que a ensinaram a decidir, a mente generativa que escreve suas diretivas. No fim, a decisão é sua — [b]desligá-la ou retreiná-la[/b]. Dois finais, uma cidade.
+No fundo da rede, você descobre que o Core não é um servidor. É [b]AURORA[/b], a IA que comanda a cidade. Para passar por ela, você precisa entender como ela foi construída: os dados com que aprendeu, os modelos que usa para decidir e o sistema generativo que escreve as ordens dela. No final, você escolhe entre [b]desligá-la ou retreiná-la[/b], e cada escolha leva a um final diferente.
 
-Aqui não existe questionário passivo de múltipla escolha — você programa de verdade em um terminal interativo com motor Python embutido 100% offline, feedback em tempo real, sistema de dicas graduais e explicações diretas dos conceitos.
+Não há questionário de múltipla escolha. Você digita Python num terminal, o código roda no seu computador por um Python embutido que funciona offline, e o jogo confere o resultado. Se travar, as dicas vêm aos poucos, e cada desafio tem uma explicação curta do conceito.
 
-[h2]Principais Recursos[/h2]
+[h2]O que tem no jogo[/h2]
 [list]
-[*][b]16 Setores Progressivos e 440 Desafios:[/b] Comece em variáveis, condições, loops e funções, evolua para listas, dicionários, Programação Orientada a Objetos e exceções, e desbloqueie trilhas avançadas de Ciência de Dados, Machine Learning, Deep Learning, Estatística, NLP e IA Generativa.
-[*][b]Execução Python 100% Offline (Pyodide + NumPy e Pandas):[/b] Rode seu código direto no PC sem depender de internet ou conta externa.
-[*][b]9 Chefes em Múltiplos Atos, 7 Mini-chefes e 2 Finais:[/b] Enfrente os guardiões dos setores até chegar ao Kernel Panic. Dentro da AURORA, vença sete mini-chefes ao recuperar registros, testar previsões e auditar os sistemas que ela usa para controlar a cidade. Enfrente AURORA em três atos e decida o futuro da cidade.
-[*][b]4 Simuladores Práticos Integrados:[/b] Treine commits, branches e merges no [b]Simulador Git[/b], imagens e containers no [b]Docker Lab[/b], pacotes e rotas no [b]Simulador de Redes & TCP/IP[/b], e análise de vulnerabilidades no [b]CyberSec Lab[/b].
-[*][b]Progressão RPG e 33 Conquistas:[/b] Ganhe XP, suba entre 10 patentes de Scriptweaver e desbloqueie títulos de Operador. Vença os sete mini-chefes do Ato 2 para receber Contramedidas Desativadas.
-[*][b]Totalmente Bilíngue (PT-BR e EN-US):[/b] Alterne o idioma a qualquer momento entre Português e Inglês — mundos, desafios, chefes, conquistas e todos os 4 simuladores.
-[*][b]Feito para PC/Steam:[/b] Tela cheia (F11), menu principal e pause via teclado (ESC), save local compatível com Steam Auto-Cloud e modo de estudo para consulta.
+[*]16 setores e 440 desafios. Os primeiros cobrem variáveis, condições, loops e funções. Depois vêm listas, dicionários, classes e tratamento de erros, e então ciência de dados, machine learning, deep learning, probabilidade, NLP e IA generativa.
+[*]Python roda offline (Pyodide, com NumPy e pandas). Depois de instalar, não precisa de internet nem de conta.
+[*]9 chefes, cada um enfrentado em vários atos. Dentro da AURORA há 7 mini-chefes em que você recupera registros apagados, testa as previsões dela e audita os sistemas que ela usa para controlar a cidade. A batalha final contra a AURORA tem três atos.
+[*]4 laboratórios com terminal simulado: Git (branches e merges), Docker (imagens e containers), redes e TCP/IP (rotas e pacotes) e CyberSec (exercícios de defesa e auditoria).
+[*]XP, 10 patentes de Scriptweaver, títulos de Operador e 33 conquistas.
+[*]Português e inglês. Dá para trocar o idioma a qualquer momento, e tudo está traduzido: setores, desafios, chefes, conquistas e laboratórios.
+[*]Tela cheia (F11), menus navegáveis pelo teclado (ESC abre a pausa), save local com Steam Auto-Cloud e a opção de revelar a solução para estudar quando você travar.
 [/list]
 ```
 

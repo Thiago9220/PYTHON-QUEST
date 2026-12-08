@@ -5,7 +5,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     introStory: "Operator... the Bunker logs don't lie. The Core is AURORA, the intelligence that governs the city, and she's the one who isolated the sectors. To reach her, we need to understand how she was built. It all started here, at the Refinery, with the citizens' data.",
     "title": "The First DataFrame",
     "description": "Import pandas as pd. Create a DataFrame from the dictionary 'dados' and print it.",
-    "narrative": "Welcome to the Refinery. Raw data here is useless: you need to structure it into a DataFrame, the fundamental building block of data science.",
+    "narrative": "The Refinery stored three operators’ access levels in lists. Arrange the records in a table so they can be compared.",
     "concept": "DataFrames",
     "conceptExplanation": "The DataFrame is the central data structure in pandas. Think of an Excel spreadsheet or SQL table: rows (records) and columns (attributes), with an automatic numeric index. When built from a dictionary, each key becomes a column name and each list becomes the column data. DataFrames are where 90% of data analysis work happens in Python: the standard input for visualization (matplotlib, seaborn) and ML (sklearn).",
     "hints": [
@@ -13,7 +13,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Pass the dictionary directly to pd.DataFrame(...). Each dictionary key becomes a column name; the values (lists) become the column data.",
       "import pandas as pd\ndf = pd.DataFrame(dados)\nprint(df)"
     ],
-    "successStory": "DataFrame initialized. The raw data stream now follows a rigid structure."
+    "successStory": "Each operator now has a row in the table, with their level alongside it."
   },
   "ds-pandas-02": {
     "title": "Select Column",
@@ -57,7 +57,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-05": {
     "title": "Derived Column",
     "description": "Create the column 'Saldo' = Ataques - Defesas and print the DataFrame.",
-    "narrative": "Analysts need to evaluate each operative's combat net balance.",
+    "narrative": "Lia and Vicente logged incidents at two posts. Calculate the difference between Ataques and Defesas for each record.",
     "concept": "Feature Engineering",
     "conceptExplanation": "Feature engineering means creating new variables from existing ones: often the single step that yields the biggest ML performance boost. In pandas, every arithmetic operation between columns is vectorized: calculations happen in C element by element, without manual loops. Assigning to a new key creates the column; an existing key is overwritten. You can chain operations (df['A'] * df['B'] + 10), apply functions (df['A'].apply(lambda x: x**2)), or use conditionals (np.where).",
     "hints": [
@@ -65,7 +65,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Operations between columns are vectorized: df['A'] - df['B'] returns a Series computed row by row, with no explicit loop.",
       "df['Saldo'] = df['Ataques'] - df['Defesas']\nprint(df)"
     ],
-    "successStory": "Metric created. Real-time net balance computed."
+    "successStory": "The Saldo column contains the differences for Lia and Vicente."
   },
   "ds-pandas-06": {
     "title": "GroupBy",
@@ -278,7 +278,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-22": {
     "title": "Merge (JOIN)",
     "description": "Merge usuarios and compras on id, save to relatorio, and print the sum of column valor.",
-    "narrative": "Cross-reference operative user profiles with transactional purchase logs: a classic relational JOIN.",
+    "narrative": "The Docks counter stored orders separately from the customer register. Match the two tables using each person’s ID.",
     "concept": "Merge (Relational JOIN)",
     "conceptExplanation": "pd.merge() implements SQL-style JOINs: combines rows from two DataFrames based on a shared key. Parameter how governs join strategy: 'inner' (default, matches found in both), 'left' (all keys from left), 'right' (all keys from right), 'outer' (full outer union, NaN for unmatched records). Parameter 'on' specifies the join key; left_on/right_on handle differing column names. Concat glues matrices; merge performs relational relational alignment. It is the cornerstone for consolidating transaction databases, user registries, and event logs.",
     "hints": [
@@ -286,7 +286,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Then sum relatorio['valor'].",
       "relatorio = pd.merge(usuarios, compras, on='id')\nprint(relatorio['valor'].sum())"
     ],
-    "successStory": "Relational records joined. Consolidated report generated."
+    "successStory": "Both orders were matched to the register. Their combined value is 300."
   },
   "ds-pandas-23": {
     "title": "Pivot Table",

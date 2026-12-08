@@ -547,7 +547,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "The final tuple should be (params['p'], params['d'], params['q']).",
       "params = {'p': 1, 'd': 1, 'q': 1}\nprint((params['p'], params['d'], params['q']))"
     ],
-    "successStory": "ARIMA trinity mastered."
+    "successStory": "The ARIMA order is set."
   },
   "ds-ts-13": {
     "title": "Train ARIMA",

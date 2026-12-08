@@ -42,7 +42,7 @@ export const ACHIEVEMENTS_ROOT: Achievement[] = [
   { id: "hints_used_1", title: "Curioso", description: "Use sua primeira dica", icon: "/achievements/first_hint.png", unlocked: false, titleReward: "Buscador" },
   { id: "no_hints_10", title: "Processamento Puro", description: "Complete 10 desafios sem usar dicas", icon: "/achievements/no_hints_10.png", unlocked: false, titleReward: "Mente Focada" },
   { id: "four_worlds_complete", title: "Vetor Principal", description: "Complete 4 mundos inteiros", icon: "/achievements/four_worlds.png", unlocked: false, titleReward: "Comandante de Setor" },
-  { id: "perfect_3_worlds", title: "Trindade do Código", description: "Complete 3 mundos sem usar dicas", icon: "/achievements/trinity.png", unlocked: false, titleReward: "Arquiteto Neo" },
+  { id: "perfect_3_worlds", title: "Três Setores sem Dicas", description: "Complete 3 mundos sem usar dicas", icon: "/achievements/trinity.png", unlocked: false, titleReward: "Guardião do Distrito" },
   { id: "all_perfect_worlds", title: "Nirvana Digital", description: "Complete todos os mundos disponíveis sem usar dicas", icon: "/achievements/nirvana.png", unlocked: false, titleReward: "O Iluminado" },
   { id: "boss_kernel_panic", title: "Fim do Ato 1", description: "Derrote o Kernel Panic no Bunker de Exceções", icon: "/achievements/kernel_panic.png", unlocked: false, titleReward: "Rompe-Bunker" },
   { id: "boss_aurora_minibosses", title: "Contramedidas Desativadas", description: "Derrote os sete mini-chefes do Ato 2", icon: "/achievements/aurora_minibosses.png", unlocked: false, titleReward: "Operador do Core" },
@@ -54,6 +54,8 @@ export const LEGACY_TITLE_REWARDS: Record<string, string> = {
   "Aprendiz Aurora": "Aprendiz do Core",
   "Navegador Aurora": "Navegador da Rede",
   "Técnico da Vila": "Técnico Alpha",
+  "Arquiteto Neo": "Guardião do Distrito",
+  "Neo Architect": "Guardião do Distrito",
 };
 
 export function getAchievementConditions(state: any) {

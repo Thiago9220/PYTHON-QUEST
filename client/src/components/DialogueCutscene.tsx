@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ChevronRight, Radio } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -100,15 +100,7 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
               />
             </div>
 
-            <div className="mt-4 text-center">
-              <div 
-                className="inline-block rounded-full px-2.5 py-0.5 text-[7px] font-black uppercase tracking-[0.2em] text-white"
-                style={{ backgroundColor: `${themeColor}33` }} // 20% opacity hex
-              >
-                {t("cutsceneTransmission")}
-              </div>
-              <div className="mt-2 text-base font-black text-white leading-tight">{npc}</div>
-            </div>
+            <div className="mt-4 text-center text-base font-black leading-tight text-white">{npc}</div>
           </div>
 
           {/* Main Text Content */}
@@ -127,14 +119,7 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-3">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 font-mono text-[8px] uppercase tracking-widest text-slate-500">
-                  <Radio className="h-2 w-2 animate-pulse text-slate-400" />
-                  Signal v1.0
-                </div>
-              </div>
-              
+            <div className="mt-5 flex items-center justify-end border-t border-white/5 pt-3">
               <Button 
                 onClick={handleNext}
                 className="group h-7 rounded-lg bg-white/10 px-3 text-[9px] font-black uppercase tracking-widest text-slate-300 border border-white/10 transition-all hover:bg-white hover:text-slate-900"

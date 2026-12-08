@@ -250,15 +250,15 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-dict-01": {
     introStory: "The Vault Keeper gave us the key to Lia's record. Risk flagged. Justification blank. For a moment, I remembered someone tapping the desk and asking me to leave that field blank. The memory has no date.",
     title: "Vault Initialization",
-    description: "Create a dictionary named `usuario` with the keys 'nome' (value 'Neo') and 'nivel' (value 5). Print the dictionary.",
-    narrative: "To organize operative telemetry in a structured hash store, instantiate a dictionary mapping each identity attribute to its value.",
+    description: "Create a dictionary named `usuario` with the keys 'nome' (value 'Lia') and 'nivel' (value 5). Print the dictionary.",
+    narrative: "The Docks register has a name and an access level. Use a dictionary to store both fields in Lia’s record.",
     concept: "Dictionaries (dict)",
     conceptExplanation: "A dictionary is a data structure storing key-value pairs. Instead of using numeric indices (like lists), you look up items using unique associative keys.",
     hints: [
       "Dictionaries use curly braces `{}`. Syntax: `{'key': 'value'}`.",
-      "usuario = {'nome': 'Neo', 'nivel': 5}",
+      "usuario = {'nome': 'Lia', 'nivel': 5}",
     ],
-    successStory: "Data vault initialized. Operative attributes mapped successfully into local memory.",
+    successStory: "Lia’s record now has both the nome and nivel fields.",
   },
   "py-dict-02": {
     title: "Key Lookup Access",
@@ -285,15 +285,15 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     successStory: "Crash averted. The runtime handled the missing token smoothly.",
   },
   "py-dict-04": {
-    title: "Metadata Insertion",
+    title: "Missing Profile Field",
     description: "Add the key 'role' with value 'admin' to the dictionary `perfil` and print the entire dictionary.",
-    narrative: "The intercepted access profile lacks privilege tier flags. Inject the administrator key directly into the active memory structure.",
+    narrative: "The copied record for Vicente is missing its role field. Complete the sample record before printing it.",
     concept: "Inserting and Updating Entries",
     conceptExplanation: "Dictionaries are mutable structures. Assigning to an existing key updates its value; assigning to a nonexistent key inserts it immediately.",
     hints: [
       "Add or update keys directly using assignment: `dictionary['new_key'] = value`.",
     ],
-    successStory: "Privilege injection successful. The profile now holds root-level administrative access.",
+    successStory: "Vicente’s dictionary now includes the role key.",
   },
   "py-dict-05": {
     title: "Key Schema Extractor",
@@ -414,13 +414,13 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-dict-15": {
     title: "Vault Census (len)",
     description: "Use the `len()` function to determine how many keys the dictionary `usuarios` contains and print that count.",
-    narrative: "How many operators are registered in the active vault? Query the built-in census function for instantaneous O(1) evaluation.",
+    narrative: "The Vault kept a copy of the shift roster. Use len() to count its records.",
     concept: "len() on Dictionaries",
     conceptExplanation: "`len()` calculates collection magnitude across lists, sets, and mappings. On dictionaries, it returns the number of key-value pairs in constant O(1) time.",
     hints: [
       "`len(dictionary)` returns the total count of key-value pairs.",
     ],
-    successStory: "Census complete. 4 operative nodes registered in the active vault.",
+    successStory: "The shift roster has four entries.",
   },
   "py-dict-16": {
     title: "Alphabetical Key Sorting",

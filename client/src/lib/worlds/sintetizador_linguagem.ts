@@ -331,7 +331,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       ],
       xpReward: 900,
       concept: "Named Entity Recognition",
-      conceptExplanation: "NER (Named Entity Recognition) extrai entidades nomeadas de texto: PERSON ('Neo'), GPE/LOC (Geo-Political Entity: 'Brasil'), ORG ('Anthropic'), DATE ('2026-05-13'), MONEY ('R$ 1000'), PRODUCT. Transforma texto livre em dados estruturados, o que ajuda em análise de notícias, extração de informação de contratos, automação de CRM, análise de currículos. spaCy: doc = nlp(texto); for ent in doc.ents: print(ent.text, ent.label_). Para português: spacy.load('pt_core_news_lg'). Modelos Transformer (BERT NER) atingem performance ainda maior: Hugging Face tem dezenas prontos.",
+      conceptExplanation: "NER (Named Entity Recognition) extrai entidades nomeadas de texto: PERSON ('Lia'), GPE/LOC (Geo-Political Entity: 'Brasil'), ORG ('Anthropic'), DATE ('2026-05-13'), MONEY ('R$ 1000'), PRODUCT. Transforma texto livre em dados estruturados, o que ajuda em análise de notícias, extração de informação de contratos, automação de CRM, análise de currículos. spaCy: doc = nlp(texto); for ent in doc.ents: print(ent.text, ent.label_). Para português: spacy.load('pt_core_news_lg'). Modelos Transformer (BERT NER) atingem performance ainda maior: Hugging Face tem dezenas prontos.",
       successNpc: "Linguista Quântico",
       successStory: "Entidades isoladas.",
       solution: "entidades = [('OpenAI', 'ORG'), ('Brasil', 'LOC'), ('Ana', 'PER')]\norgs = [texto for texto, label in entidades if label == 'ORG']\nprint(orgs)",
