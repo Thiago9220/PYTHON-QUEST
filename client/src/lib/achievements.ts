@@ -10,6 +10,8 @@ export type Achievement = {
   titleReward?: string;
 };
 
+const MINIBOSS_IDS = WORLDS.flatMap(({ boss }) => boss?.isMini ? [boss.id] : []);
+
 export const ACHIEVEMENTS_ROOT: Achievement[] = [
   { id: "first_query", title: "Primeiro Script", description: "Complete seu primeiro desafio Python", icon: "/achievements/first_query.png", unlocked: false, titleReward: "Aprendiz do Core" },
   { id: "xp_250_explorer", title: "Primeiros Pontos", description: "Acumule 250 XP", icon: "/achievements/xp_bronze.png", unlocked: false, titleReward: "Visitante do Porto" },
@@ -29,7 +31,7 @@ export const ACHIEVEMENTS_ROOT: Achievement[] = [
   { id: "two_worlds_complete", title: "Explorador Duplo", description: "Complete 2 mundos inteiros", icon: "/achievements/double_explorer.png", unlocked: false, titleReward: "Navegador da Rede" },
   { id: "all_worlds_started", title: "Passaporte Carimbado", description: "Complete pelo menos 1 desafio em cada mundo", icon: "/achievements/passport.png", unlocked: false, titleReward: "Viajante Python" },
   { id: "all_complete", title: "Mestre do Protocolo", description: "Complete todos os desafios do jogo", icon: "/achievements/master.png", unlocked: false, titleReward: "Mestre do Protocolo" },
-  { id: "streak_3", title: "Hacker Persistente", description: "Mantenha uma sequência de 3 dias ativos", icon: "/achievements/streak.png", unlocked: false, titleReward: "Infiltrador" },
+  { id: "streak_3", title: "Operador Persistente", description: "Mantenha uma sequência de 3 dias ativos", icon: "/achievements/streak.png", unlocked: false, titleReward: "Infiltrador" },
   { id: "streak_7", title: "Fantasma do Sistema", description: "Mantenha uma sequência de 7 dias ativos", icon: "/achievements/ghost.png", unlocked: false, titleReward: "Sombra do Core" },
   { id: "streak_14", title: "Lenda Viva", description: "Mantenha uma sequência de 14 dias ativos", icon: "/achievements/streak_14.png", unlocked: false, titleReward: "Lenda Viva" },
   { id: "streak_30", title: "Operador do Mês", description: "Mantenha uma sequência de 30 dias ativos", icon: "/achievements/streak_30.png", unlocked: false, titleReward: "Viciado no Core" },
@@ -43,6 +45,7 @@ export const ACHIEVEMENTS_ROOT: Achievement[] = [
   { id: "perfect_3_worlds", title: "Trindade do Código", description: "Complete 3 mundos sem usar dicas", icon: "/achievements/trinity.png", unlocked: false, titleReward: "Arquiteto Neo" },
   { id: "all_perfect_worlds", title: "Nirvana Digital", description: "Complete todos os mundos disponíveis sem usar dicas", icon: "/achievements/nirvana.png", unlocked: false, titleReward: "O Iluminado" },
   { id: "boss_kernel_panic", title: "Fim do Ato 1", description: "Derrote o Kernel Panic no Bunker de Exceções", icon: "/achievements/kernel_panic.png", unlocked: false, titleReward: "Rompe-Bunker" },
+  { id: "boss_aurora_minibosses", title: "Contramedidas Desativadas", description: "Derrote os sete mini-chefes do Ato 2", icon: "/achievements/aurora_minibosses.png", unlocked: false, titleReward: "Operador do Core" },
   { id: "boss_aurora", title: "Diretiva Reescrita", description: "Derrote AURORA no Oráculo Generativo", icon: "/achievements/aurora.png", unlocked: false, titleReward: "Operador Lendário" },
 ];
 
@@ -88,6 +91,8 @@ export function getAchievementConditions(state: any) {
     no_hints_10: noHintsCompleted.length >= 10,
     hints_used_1: hintsUsedCompleted.length >= 1,
     boss_kernel_panic: Boolean(state.bossProgress?.["boss-bunker-excecoes"]?.defeated),
+    boss_aurora_minibosses: MINIBOSS_IDS.length > 0 &&
+      MINIBOSS_IDS.every((id) => Boolean(state.bossProgress?.[id]?.defeated)),
     boss_aurora: Boolean(state.bossProgress?.["boss-oraculo-generativo"]?.defeated),
     all_worlds_started: WORLDS.every((world) =>
       world.challenges.some((c) => completedIds.includes(c.id))

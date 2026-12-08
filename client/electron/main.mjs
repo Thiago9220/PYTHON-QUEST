@@ -230,7 +230,7 @@ function getAppIconPath() {
       height: 900,
       minWidth: 1024,
       minHeight: 700,
-      title: "Python Quest — A Ascensão do Scriptweaver",
+      title: "Python Quest",
       icon: iconPath,
       backgroundColor: "#020617",
       autoHideMenuBar: true,

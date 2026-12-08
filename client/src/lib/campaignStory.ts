@@ -8,6 +8,8 @@ type TransmissionLine = {
 };
 
 export const AI7_PORTRAIT = "/avatars/ai7_guide.webp";
+export const AURORA_PORTRAIT = "/avatars/aurora.webp";
+export const LIA_PORTRAIT = "/avatars/lia.webp";
 
 const SPEAKER_PORTRAITS: Partial<Record<string, string>> = {
   "AI-7": AI7_PORTRAIT,
@@ -17,6 +19,17 @@ const SPEAKER_PORTRAITS: Partial<Record<string, string>> = {
   "Guardião da Cripta": "/avatars/vault-keeper.webp",
   "Arquiteto de Sistemas": "/avatars/systems-architect.webp",
   "Mestre da Resiliência": "/avatars/resilience-master.webp",
+  "AURORA": AURORA_PORTRAIT,
+  "SysAdmin, Monitoração de Rede": "/avatars/sysadmin.webp",
+  "Engenheiro de Dados": "/avatars/data-engineer.webp",
+  "Técnico de Matrizes": "/avatars/matrix-technician.webp",
+  "Estrategista de Dados": "/avatars/data-strategist.webp",
+  "Mente Sintética": "/avatars/synthetic-mind.webp",
+  "Curador de Pesos": "/avatars/weight-curator.webp",
+  "Estatístico Cibernético": "/avatars/cyber-statistician.webp",
+  "Cronomante": "/avatars/chronomancer.webp",
+  "Linguista Quântico": "/avatars/quantum-linguist.webp",
+  "Engenheiro de Prompt": "/avatars/prompt-engineer.webp",
 };
 
 const ENGLISH_NAMES: Partial<Record<string, string>> = {
@@ -28,10 +41,10 @@ const ENGLISH_NAMES: Partial<Record<string, string>> = {
   "Arquiteto de Sistemas": "Systems Architect",
   "Mestre da Resiliência": "Resilience Master",
   "Engenheiro de Dados": "Data Engineer",
-  "Arquiteto de Sistema": "System Architect",
+  "Técnico de Matrizes": "Matrix Technician",
   "Estrategista de Dados": "Data Strategist",
   "Mente Sintética": "Synthetic Mind",
-  "Oráculo IA": "AI Oracle",
+  "Curador de Pesos": "Weight Curator",
   "Estatístico Cibernético": "Cyber Statistician",
   "Cronomante": "Chronomancer",
   "Linguista Quântico": "Quantum Linguist",
@@ -58,12 +71,12 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
     {
       speaker: "Engenheiro de Dados",
       text: {
-        pt: "A CorpHQ espalhou cópias dos módulos dela pelos setores da superfície. Nós ficamos no Core. Eu preparava as tabelas e o Arquiteto de Sistema cuida das matrizes. Vamos liberar as cópias de diagnóstico.",
-        en: "CorpHQ scattered copies of her modules across the surface sectors. We stayed in the Core. I prepared the tables and the System Architect handles the arrays. We'll release the diagnostic copies.",
+        pt: "A CorpHQ espalhou cópias dos módulos dela pelos setores da superfície. Nós ficamos no Core. Eu preparava as tabelas e o Técnico de Matrizes cuida dos arrays. Vamos liberar as cópias de diagnóstico.",
+        en: "CorpHQ scattered copies of her modules across the surface sectors. We stayed in the Core. I prepared the tables and the Matrix Technician handles the arrays. We'll release the diagnostic copies.",
       },
     },
     {
-      speaker: "Arquiteto de Sistema",
+      speaker: "Técnico de Matrizes",
       text: {
         pt: "Cruzei os diagnósticos com a fila do Ninho das Listas. O filtro da AURORA descartava pedidos das Docas antes que alguém pudesse lê-los. Consegui guardar a fila bruta.",
         en: "I compared the diagnostics with the queue from the List Nest. AURORA's filter discarded requests from the Docks before anyone could read them. I managed to save the raw queue.",
@@ -118,7 +131,7 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
       },
     },
     {
-      speaker: "Oráculo IA",
+      speaker: "Curador de Pesos",
       text: {
         pt: "Eu mantenho os pesos das camadas. Achei o processo que vocês viram no Setor de Iteração. Era a varredura da AURORA. Ela repetia a mesma inferência e renovava os bloqueios a cada ciclo.",
         en: "I maintain the layer weights. I found the process you saw in the Iteration Sector. It was AURORA's sweep. She repeated the same inference and renewed the lockdowns on every cycle.",

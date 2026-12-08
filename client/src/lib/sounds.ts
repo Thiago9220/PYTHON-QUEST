@@ -1,6 +1,5 @@
 /**
- * Gerenciador de Áudio com Web Audio API
- * Gera sons proceduralmente para evitar carregamento de arquivos externos (MP3/WAV)
+ * Reproduz a trilha em MP3 e usa a Web Audio API para efeitos e ambiente de reserva.
  */
 
 /** Climas de trilha: cada tela do jogo escolhe um. */
@@ -31,7 +30,8 @@ class SoundEngine {
   private isAmbientPlaying = false;
   private currentMusicUrl: string | null = null;
   private currentContext: MusicContext | null = null;
-  private fadeInterval: any = null;
+  private fadeInInterval: ReturnType<typeof setInterval> | null = null;
+  private fadeOutInterval: ReturnType<typeof setInterval> | null = null;
   private _volume = loadSavedVolume();
 
   get volume() { return this._volume; }
@@ -42,7 +42,7 @@ class SoundEngine {
     } catch {
       // armazenamento indisponível: o volume vale só nesta sessão
     }
-    if (this.tavernAudio) {
+    if (this.tavernAudio && this.fadeInInterval === null && this.fadeOutInterval === null) {
       this.tavernAudio.volume = this._volume;
     }
     if (this.musicGain && this.ctx) {
@@ -207,7 +207,7 @@ class SoundEngine {
     }, 200);
   }
 
-  // Trilhas por contexto. Coloque os MP3 (em loop) em client/public/music/.
+  // Trilhas da ElevenMusic em client/public/music/, reproduzidas em loop.
   // Se o arquivo não existir ou falhar, toca o ambiente procedural do contexto.
   private static TRACKS: Record<MusicContext, string> = {
     menu: "/music/menu.mp3",
@@ -246,7 +246,8 @@ class SoundEngine {
     audio.addEventListener(
       "error",
       () => {
-        if (this.tavernAudio !== audio) return;
+        if (this.tavernAudio !== audio || this.fadeOutInterval !== null) return;
+        this.clearFadeIn();
         this.tavernAudio = null;
         this.currentMusicUrl = null;
         this.isAmbientPlaying = false;
@@ -258,14 +259,12 @@ class SoundEngine {
     );
 
     const fadeIn = () => {
-      let v = 0;
-      const target = this._volume;
-      const step = target / 30;
-      const interval = setInterval(() => {
-        v = Math.min(target, v + step);
-        if (this.tavernAudio === audio) audio.volume = v;
-        else { clearInterval(interval); return; }
-        if (v >= target) clearInterval(interval);
+      if (this.tavernAudio !== audio || this.fadeOutInterval !== null) return;
+      let steps = 0;
+      this.fadeInInterval = setInterval(() => {
+        steps += 1;
+        audio.volume = this._volume * (steps / 30);
+        if (steps === 30) this.clearFadeIn();
       }, 50);
     };
 
@@ -352,8 +351,15 @@ class SoundEngine {
     });
   }
 
+  private clearFadeIn() {
+    if (this.fadeInInterval !== null) clearInterval(this.fadeInInterval);
+    this.fadeInInterval = null;
+  }
+
   public stopAmbientMusic(callback?: () => void) {
-    if (this.fadeInterval) clearInterval(this.fadeInterval);
+    this.clearFadeIn();
+    if (this.fadeOutInterval !== null) clearInterval(this.fadeOutInterval);
+    this.fadeOutInterval = null;
 
     // Para as camadas procedurais (fade de 1s, depois libera os nós).
     const t = this.ctx?.currentTime || 0;
@@ -383,20 +389,28 @@ class SoundEngine {
     }
 
     const audio = this.tavernAudio;
+    const finish = () => {
+      this.tavernAudio = null;
+      this.currentMusicUrl = null;
+      this.isAmbientPlaying = false;
+      if (this.fadeOutInterval !== null) clearInterval(this.fadeOutInterval);
+      this.fadeOutInterval = null;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      callback?.();
+    };
+
+    if (!this.enabled) {
+      finish();
+      return;
+    }
+
     let vol = audio.volume;
-    this.fadeInterval = setInterval(() => {
+    this.fadeOutInterval = setInterval(() => {
       vol -= 0.1;
       audio.volume = Math.max(vol, 0);
-      if (vol <= 0) {
-        audio.pause();
-        audio.src = "";
-        this.tavernAudio = null;
-        this.currentMusicUrl = null;
-        this.isAmbientPlaying = false;
-        clearInterval(this.fadeInterval);
-        this.fadeInterval = null;
-        if (callback) callback();
-      }
+      if (vol <= 0) finish();
     }, 60);
   }
 }

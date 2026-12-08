@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { getPreferredLanguage } from "../lib/platform";
 
 export type AppLanguage = "pt" | "en";
@@ -649,6 +649,13 @@ const LanguageContext = createContext<LanguageContextType | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<AppLanguage>(getSavedLanguage);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en-US" : "pt-BR";
+    document.title = lang === "en"
+      ? "Python Quest — The Rise of the Scriptweaver"
+      : "Python Quest — A Ascensão do Scriptweaver";
+  }, [lang]);
 
   const setLang = (next: AppLanguage) => {
     setLangState(next);

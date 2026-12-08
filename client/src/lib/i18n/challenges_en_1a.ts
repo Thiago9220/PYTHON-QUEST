@@ -18,7 +18,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-02": {
     "title": "Memory Allocation",
     "description": "Declare a variable named nome with the value 'Python' and print it to the console.",
-    "narrative": "A hacker doesn't just manipulate raw data, but named addresses in RAM. Store the system identifier in a variable and read its content.",
+    "narrative": "The console reuses the system identifier throughout the session. Store that value in a variable and read it back.",
     "concept": "Data Addressing (Variables)",
     "conceptExplanation": "Think of a variable as a labeled 'box' where you store information for later use. To create one, simply name the label and use the '=' sign to store the value inside.\n\nFor example:\nidade = 25\n\nThis creates a box named 'idade' holding the number 25. Later, you can reference that name in your code and the computer will remember what's inside!",
     "hints": [
@@ -83,7 +83,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-07": {
     "title": "Identity Injection",
     "description": "Use an f-string to print the message: 'Operador: [nome], Nivel: [nivel]'.",
-    "narrative": "Hackers use rapid templates to inject data payloads. f-strings are the modern, high-speed standard for formatting logs and system messages.",
+    "narrative": "The terminal combines readings from different sources into one message. Format the sensor reading with an f-string.",
     "concept": "String Formatting (f-strings)",
     "conceptExplanation": "f-strings (Formatted String Literals) make it seamless to construct text containing variables. Simply prefix the string with 'f' and enclose variables within {curly_braces}.",
     "hints": [
@@ -217,7 +217,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-18": {
     "title": "Dynamic Obfuscation",
     "description": "The variable 'ip' contains '10.0.0.1'. Use .replace('.', '[dot]') to obfuscate the IP and print the result.",
-    "narrative": "When posting logs to darknet bulletin boards, hackers defang IP addresses to evade automated crawler detection. Replace dots with [dot].",
+    "narrative": "The Docks report needs to display the address as plain text without creating a clickable link. Replace dots with [dot].",
     "concept": ".replace() Method",
     "conceptExplanation": "Replaces all occurrences of a target substring with a replacement substring. Essential for rapid data sanitization.",
     "hints": [
@@ -316,7 +316,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "successStory": "Synchronization restored. The Core is waiting for packet 100."
 },
   "py-27": {
-    "title": "Hacker Log Sanitization",
+    "title": "Terminal Log Sanitization",
     "description": "The variable 'log_bruto' contains '  error:failure:critical  '. Strip spaces, replace ':' with ' > ', convert to UPPERCASE, and print the result.",
     "narrative": "Raw system logs are messy. Transform the raw trace into an operational report for your analyst unit.",
     "concept": "Method Chaining",

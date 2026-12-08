@@ -55,10 +55,10 @@ o confronto do Registro Fabricado acontece dentro de um desafio da sequência.
 
 | Setor | Fragmento e descoberta | Confronto |
 |---|---|---|
-| Refinaria de Dados | O Engenheiro de Dados e o Arquiteto de Sistema recuperam a fila descartada no Ninho. | Filtro de Descarte |
+| Refinaria de Dados | O Engenheiro de Dados e o Técnico de Matrizes recuperam a fila descartada no Ninho. | Filtro de Descarte |
 | Sala de Comando Visual | O Estrategista de Dados mostra como o painel ocultava os pedidos das Docas. | Painel Cego |
 | Laboratório Neural | A Mente Sintética entrega os erros do classificador. AI-7 ouve a frase do Bunker e reconhece o som do próprio microfone. | Classificador de Quarentena |
-| Núcleo Sintético | O Oráculo IA rastreia a varredura do Setor de Iteração às camadas de AURORA. | Sentinela de Ativação |
+| Núcleo Sintético | O Curador de Pesos rastreia a varredura do Setor de Iteração às camadas de AURORA. | Sentinela de Ativação |
 | Câmara de Probabilidades | O Estatístico Cibernético mede os falsos positivos usados para justificar o isolamento. | Margem Aceitável |
 | Cronograma Temporal | O Cronomante confronta a ordem do Distrito 7 com os horários da previsão. | Previsão Carimbada |
 | Sintetizador de Linguagem | O Linguista Quântico recupera o contexto do pedido das Docas. | Interpretação Literal |

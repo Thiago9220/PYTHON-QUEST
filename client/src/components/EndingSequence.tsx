@@ -44,6 +44,7 @@ const TEXT = {
     credits: [
       ["PYTHON QUEST", "A Ascensão do Scriptweaver"],
       ["Criado por", "Thiago Ramos"],
+      ["Trilha sonora", "Criada com Eleven Music (ElevenLabs)"],
       ["Motor Python", "Pyodide — CPython em WebAssembly"],
       ["Bibliotecas de dados", "NumPy · pandas"],
       ["Feito com", "React · TypeScript · Vite · Tailwind CSS · Framer Motion · Electron"],
@@ -80,6 +81,7 @@ const TEXT = {
     credits: [
       ["PYTHON QUEST", "The Rise of the Scriptweaver"],
       ["Created by", "Thiago Ramos"],
+      ["Soundtrack", "Created with Eleven Music (ElevenLabs)"],
       ["Python engine", "Pyodide — CPython on WebAssembly"],
       ["Data libraries", "NumPy · pandas"],
       ["Built with", "React · TypeScript · Vite · Tailwind CSS · Framer Motion · Electron"],

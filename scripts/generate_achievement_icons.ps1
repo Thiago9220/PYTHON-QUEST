@@ -356,6 +356,7 @@ $items = @(
   @{ File = "trinity.png"; Kind = "core"; Accent = "#a855ff"; Hot = "#ffd166"; Main = "3"; MainSize = 70; Sub = "PURO" },
   @{ File = "nirvana.png"; Kind = "crown"; Accent = "#f5fbff"; Hot = "#ff47d6"; Main = "ALL"; MainSize = 48; Sub = "PURO" },
   @{ File = "kernel_panic.png"; Kind = "core"; Bg = "exception_bunker.png"; Accent = "#ff477e"; Hot = "#ffd166"; Main = "1"; MainSize = 70; Sub = "ATO" },
+  @{ File = "aurora_minibosses.png"; Kind = "core"; Accent = "#61e3e9"; Hot = "#ffbd67"; Main = "7"; MainSize = 70; Sub = "" },
   @{ File = "aurora.png"; Kind = "crown"; Bg = "generative_oracle.png"; Accent = "#c084fc"; Hot = "#18d8ff"; Main = ""; Sub = "AURORA" }
 )
 

@@ -53,7 +53,7 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[120] overflow-hidden bg-slate-950/40 backdrop-blur-[8px] flex items-end justify-center p-6 md:p-10 select-none"
+      className="fixed inset-0 z-[120] overflow-hidden bg-slate-950/25 flex items-end justify-center p-4 md:p-10 select-none"
       onClick={handleNext}
     >
       <div className="absolute inset-0 pointer-events-none">
@@ -66,14 +66,14 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: 20 }}
         transition={{ type: "spring", damping: 25, stiffness: 150 }}
-        className="relative w-full max-w-2xl overflow-hidden rounded-[1.5rem] border border-white/20 bg-slate-950/60 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.8)] backdrop-blur-[32px]"
+        className="relative w-full max-w-3xl overflow-hidden rounded-[1.5rem] border border-white/20 bg-slate-950/95 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.8)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="grid md:grid-cols-[180px_1fr]">
+        <div className="grid md:grid-cols-[208px_1fr]">
           {/* Avatar Section */}
           <div className="flex flex-col items-center justify-center border-b border-white/10 bg-white/5 p-5 md:border-b-0 md:border-r">
             <div 
-              className="relative h-24 w-24 overflow-hidden rounded-xl border-2 shadow-[0_0_20px_rgba(56,189,248,0.2)]"
+              className="relative size-24 overflow-hidden rounded-xl border-2 shadow-[0_0_20px_rgba(56,189,248,0.2)] md:size-32"
               style={{ borderColor: `${themeColor}4d` }} // 30% opacity hex
             >
               {isImageAvatar ? (

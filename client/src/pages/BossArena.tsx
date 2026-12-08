@@ -18,6 +18,7 @@ import { useGame } from "@/contexts/GameContext";
 import { useLanguage, isScreenShakeEnabled } from "@/contexts/LanguageContext";
 import { getLocalizedWorld } from "@/lib/i18n/localize";
 import { useBossEngine } from "@/hooks/useBossEngine";
+import { AURORA_PORTRAIT } from "@/lib/campaignStory";
 import { getWorldById } from "@/lib/challenges";
 import { BossIntroModal } from "@/components/BossIntroModal";
 import { BossVictoryModal } from "@/components/BossVictoryModal";
@@ -150,6 +151,10 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
       >
         {/* Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden">
+          {world.bgImage && (
+            <img src={world.bgImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[64%_45%] opacity-50" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/25 via-slate-950/45 to-slate-950/90" />
           <div
             className="absolute inset-0 opacity-15"
             style={{
@@ -161,7 +166,7 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
 
         {/* Header */}
         <header className="relative z-20 border-b border-rose-500/20 bg-slate-950/70 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="max-w-[1440px] mx-auto px-4 md:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <Button
                 variant="ghost"
@@ -175,13 +180,15 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
               <div className="h-6 w-px bg-white/10 hidden md:block" />
               <div className="flex items-center gap-3">
                 <div
-                  className="h-9 w-9 rounded-lg flex items-center justify-center border"
+                  className="size-10 overflow-hidden rounded-lg flex items-center justify-center border"
                   style={{
                     backgroundColor: `${themeColor}22`,
                     borderColor: `${themeColor}50`,
                   }}
                 >
-                  <Skull className="w-4 h-4" style={{ color: themeColor }} />
+                  {boss.isFinal
+                    ? <img src={AURORA_PORTRAIT} alt="" className="size-full object-cover" />
+                    : <Skull className="w-4 h-4" style={{ color: themeColor }} />}
                 </div>
                 <div>
                   <div
@@ -237,14 +244,14 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
           </div>
         </header>
 
-        <div className="relative z-10 flex-1 max-w-7xl mx-auto w-full px-4 py-4 grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-4">
+        <div className="relative z-10 flex-1 max-w-[1440px] mx-auto w-full px-4 md:px-6 py-5 grid grid-cols-1 lg:grid-cols-[410px_1fr] gap-5">
           {/* LEFT: Act narrative + objectives */}
           <div className="space-y-4">
             <motion.div
               key={engine.currentActIndex}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden shadow-xl"
+              className="bg-slate-900/85 border border-white/20 rounded-2xl overflow-hidden shadow-xl"
             >
               <div
                 className="px-5 py-3 border-b border-white/5 flex items-center justify-between"
@@ -434,7 +441,7 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
             )}
 
             {/* Active editor for current act */}
-            <div className="flex-1 bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden shadow-xl flex flex-col min-h-[300px]">
+            <div className="flex-1 bg-slate-900/80 border border-white/20 rounded-2xl overflow-hidden shadow-xl flex flex-col min-h-[300px]">
               <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900/40 border-b border-white/5">
                 <div className="flex items-center gap-2">
                   <div

@@ -10,7 +10,7 @@
 `Python Quest`
 
 ### Short Description *(Máx. 300 caracteres — verificado: 235 caracteres)*
-Master Python, Data Science, Git, Docker, Networking, and Cybersecurity in a cyberpunk programming RPG. Write and run real Python 100% offline across 16 sectors, 440 challenges, 9 boss battles, and 4 interactive engineering simulators.
+Write and run real Python offline in a cyberpunk programming RPG. Explore 16 sectors, solve 440 challenges, face 9 bosses and 7 mini-bosses, and learn with 4 interactive engineering simulators.
 
 ### About This Game *(Steam BBCode pronto para colar)*
 ```bbcode
@@ -25,9 +25,9 @@ No passive multiple-choice quizzes — you type real Python inside an interactiv
 [list]
 [*][b]16 Progressive Sectors & 440 Handcrafted Challenges:[/b] Start from variables, conditionals, loops, and functions, advance through lists, dictionaries, OOP, and error handling, then unlock Data Science, Machine Learning, Deep Learning, Probability, NLP, and Generative AI tracks.
 [*][b]Real Offline Python Execution (Pyodide + NumPy & Pandas):[/b] Write, test, and run Python locally on your PC with zero internet connection required after installation.
-[*][b]9 Multi-Act Boss Battles & 2 Endings:[/b] Face sector guardians like Cerberus, Chronos, the Buffer Hydra, the OOP Colossus and Kernel Panic, then confront AURORA herself in a three-act finale.
+[*][b]9 Multi-Act Bosses, 7 Mini-Bosses & 2 Endings:[/b] Face the sector guardians through Kernel Panic. Inside AURORA, win seven mini-boss encounters by recovering records, testing predictions, and auditing the systems she uses to control the city. Confront AURORA in a three-act finale and choose how the city moves forward.
 [*][b]4 Interactive DevOps & Security Labs:[/b] Practice branching and merges in the [b]Git Simulator[/b], containers and images in the [b]Docker Lab[/b], routing and packets in the [b]Network & TCP/IP Simulator[/b], and defense/audit drills in the [b]CyberSec Lab[/b].
-[*][b]RPG Progression & 32 Achievements:[/b] Earn XP, level up through 10 Scriptweaver ranks, unlock equippable Operator titles, and track your stats in your Operator Dossier.
+[*][b]RPG Progression & 33 Achievements:[/b] Earn XP, level up through 10 Scriptweaver ranks, and unlock Operator titles. Defeat all seven Act 2 mini-bosses to earn Countermeasures Disabled.
 [*][b]Bilingual Experience (EN-US & PT-BR):[/b] Switch instantly between English and Portuguese at any time, including all worlds, challenges, bosses, achievements, and interactive simulators.
 [*][b]Built for Desktop Play:[/b] Fullscreen support (F11), keyboard menu navigation, Steam Auto-Cloud compatible local saves, and Study Mode helpers when you want to review a solution.
 [/list]
@@ -41,7 +41,7 @@ No passive multiple-choice quizzes — you type real Python inside an interactiv
 `Python Quest`
 
 ### Descrição Curta *(Máx. 300 caracteres — verificado: 223 caracteres)*
-Domine Python, Ciência de Dados, Git, Docker, Redes e Cibersegurança em um RPG cyberpunk de programação. Escreva e execute Python real 100% offline em 16 setores, 440 desafios, 9 chefes e 4 simuladores práticos interativos.
+Escreva e execute Python real offline em um RPG cyberpunk de programação. Explore 16 setores, resolva 440 desafios, enfrente 9 chefes e 7 mini-chefes e aprenda com 4 simuladores interativos.
 
 ### Sobre este Jogo *(Steam BBCode pronto para colar)*
 ```bbcode
@@ -56,9 +56,9 @@ Aqui não existe questionário passivo de múltipla escolha — você programa d
 [list]
 [*][b]16 Setores Progressivos e 440 Desafios:[/b] Comece em variáveis, condições, loops e funções, evolua para listas, dicionários, Programação Orientada a Objetos e exceções, e desbloqueie trilhas avançadas de Ciência de Dados, Machine Learning, Deep Learning, Estatística, NLP e IA Generativa.
 [*][b]Execução Python 100% Offline (Pyodide + NumPy e Pandas):[/b] Rode seu código direto no PC sem depender de internet ou conta externa.
-[*][b]9 Batalhas de Chefe em Múltiplos Atos e 2 Finais:[/b] Enfrente guardiões como Cerberus, Chronos, a Hidra de Buffers, o Colosso OOP e o Kernel Panic, e depois a própria AURORA em um confronto final de três atos.
+[*][b]9 Chefes em Múltiplos Atos, 7 Mini-chefes e 2 Finais:[/b] Enfrente os guardiões dos setores até chegar ao Kernel Panic. Dentro da AURORA, vença sete mini-chefes ao recuperar registros, testar previsões e auditar os sistemas que ela usa para controlar a cidade. Enfrente AURORA em três atos e decida o futuro da cidade.
 [*][b]4 Simuladores Práticos Integrados:[/b] Treine commits, branches e merges no [b]Simulador Git[/b], imagens e containers no [b]Docker Lab[/b], pacotes e rotas no [b]Simulador de Redes & TCP/IP[/b], e análise de vulnerabilidades no [b]CyberSec Lab[/b].
-[*][b]Progressão RPG e 32 Conquistas:[/b] Ganhe XP, suba entre 10 patentes de Scriptweaver, desbloqueie títulos equipáveis e acompanhe sua evolução no Perfil de Operador.
+[*][b]Progressão RPG e 33 Conquistas:[/b] Ganhe XP, suba entre 10 patentes de Scriptweaver e desbloqueie títulos de Operador. Vença os sete mini-chefes do Ato 2 para receber Contramedidas Desativadas.
 [*][b]Totalmente Bilíngue (PT-BR e EN-US):[/b] Alterne o idioma a qualquer momento entre Português e Inglês — mundos, desafios, chefes, conquistas e todos os 4 simuladores.
 [*][b]Feito para PC/Steam:[/b] Tela cheia (F11), menu principal e pause via teclado (ESC), save local compatível com Steam Auto-Cloud e modo de estudo para consulta.
 [/list]
@@ -88,15 +88,15 @@ Aqui não existe questionário passivo de múltipla escolha — você programa d
 - `library/library_capsule_600x900.png` — Capa Vertical da Biblioteca (`600×900`)
 - `library/library_hero_3840x1240.png` — Banner Hero da Biblioteca sem texto (`3840×1240`)
 - `library/library_logo_1280x420.png` — Logo transparente da Biblioteca (`1280×420`)
-- `achievements/color_256/*.png` — 32 ícones coloridos `256×256` para conquistas desbloqueadas
-- `achievements/locked_bw_256/*.png` — 32 ícones em escala de cinza `256×256` para conquistas bloqueadas
+- `achievements/color_256/*.png` — 33 ícones coloridos `256×256` para conquistas desbloqueadas
+- `achievements/locked_bw_256/*.png` — 33 ícones em escala de cinza `256×256` para conquistas bloqueadas
 
 - `screenshots/*.jpg` — seis capturas de gameplay a 1920×1080, em inglês
 - `trailer/python-quest-gameplay-en.mp4` — trailer de gameplay em inglês a 1920×1080, 30 fps, H.264 e AAC estéreo
 - `community/app_icon_184x184.jpg` — ícone para a comunidade Steam
 - `store/page_background_1438x810.jpg` — fundo da página da loja
 
-As cápsulas usam a mesma ilustração de base com recortes específicos para cada formato. A marca e o título foram desenhados separadamente e renderizados com tipografia, e o logo da biblioteca tem fundo transparente. O hero de 3840×1240 combina dois painéis ilustrados na escala de origem sobre uma composição feita na resolução de entrega.
+As cápsulas usam a mesma ilustração de base com recortes específicos para cada formato. A marca e o título foram desenhados separadamente, e o logo da biblioteca tem fundo transparente. O hero de 3840×1240 deriva de uma única ilustração panorâmica em que o Core fica perto do centro.
 
 As capturas vêm do jogo offline com um save de teste. O trailer começa pelo editor de Python e mostra o mapa, uma transmissão de AURORA, um filtro em pandas e a resolução de um mini-chefe. A trilha eletrônica foi sintetizada para o vídeo.
 
@@ -120,6 +120,7 @@ Use case: stylized-concept. Make an asset atlas for the original game Python Que
 | API Name | Nome (PT / EN) | Ícone |
 |---|---|---|
 | `boss_kernel_panic` | Fim do Ato 1 / End of Act 1 | `kernel_panic.png` |
+| `boss_aurora_minibosses` | Contramedidas Desativadas / Countermeasures Disabled | `aurora_minibosses.png` |
 | `boss_aurora` | Diretiva Reescrita / Directive Rewritten | `aurora.png` |
 
 Títulos renomeados no jogo (atualize também no Steamworks se já tiverem sido cadastrados): `Vila Organizada` → `Alpha Liberado`, `Vale Mapeado` → `Nó Mapeado`, `Montanha Sincronizada` → `Ciclos Sincronizados`, `Floresta Entregue` → `Repositório Completo`.
@@ -127,6 +128,8 @@ Títulos renomeados no jogo (atualize também no Steamworks se já tiverem sido 
 ---
 
 ## 5. Configuração Steam Auto-Cloud & Checklist Rápido de Envio
+
+Os MP4 em `trailer/` usam Git LFS. Em uma cópia do repositório com os arquivos LFS ausentes, `git lfs pull` baixa o vídeo para o kit. As versões gravadas em commits anteriores à regra continuam no histórico do Git.
 
 - **Steam Auto-Cloud (App Admin -> Steam Cloud):**
   - Root: `WinAppDataRoaming`

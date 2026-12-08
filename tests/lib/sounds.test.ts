@@ -48,11 +48,14 @@ const audios: FakeAudio[] = [];
 class FakeAudio {
   loop = false;
   volume = 0;
+  paused = false;
   listeners: Record<string, (() => void)[]> = {};
   constructor(public src: string) { audios.push(this); }
   addEventListener(type: string, fn: () => void) { (this.listeners[type] ??= []).push(fn); }
   play() { return new Promise<void>(() => {}); }
-  pause() {}
+  pause() { this.paused = true; }
+  removeAttribute(attribute: string) { if (attribute === "src") this.src = ""; }
+  load() {}
   fail() { (this.listeners.error ?? []).forEach((fn) => fn()); }
 }
 
@@ -125,6 +128,52 @@ describe("trilha sonora", () => {
     sound.setVolume(0.5);
     const master = created.gains.find((g) => g.gain.targets.includes(0.5));
     expect(master).toBeDefined();
+  });
+});
+
+describe("reprodução dos MP3", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.spyOn(FakeAudio.prototype, "play").mockResolvedValue(undefined);
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it("toca em loop, respeita mudanças de volume durante o fade e troca de faixa", async () => {
+    const { soundManager } = await import("../../client/src/lib/sounds");
+    soundManager.startAmbientMusic("ato1");
+    await vi.advanceTimersByTimeAsync(550);
+    const first = audios.at(-1)!;
+    expect(first.src).toBe("/music/ato1.mp3");
+    expect(first.loop).toBe(true);
+
+    soundManager.setVolume(0.2);
+    soundManager.startAmbientMusic("ato1");
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(audios.at(-1)).toBe(first);
+    expect(first.volume).toBe(0.2);
+
+    soundManager.startAmbientMusic("final");
+    await vi.advanceTimersByTimeAsync(1800);
+    expect(first.paused).toBe(true);
+    expect(audios.at(-1)?.src).toBe("/music/final.mp3");
+    expect(audios.at(-1)?.volume).toBe(0.2);
+  });
+
+  it("retoma a faixa ao dessilenciar imediatamente", async () => {
+    const { soundManager } = await import("../../client/src/lib/sounds");
+    soundManager.startAmbientMusic("menu");
+    await vi.advanceTimersByTimeAsync(550);
+    const first = audios.at(-1)!;
+
+    soundManager.enabled = false;
+    expect(first.paused).toBe(true);
+    soundManager.enabled = true;
+    await vi.advanceTimersByTimeAsync(1550);
+
+    expect(audios.at(-1)).not.toBe(first);
+    expect(audios.at(-1)?.src).toBe("/music/menu.mp3");
+    expect(audios.at(-1)?.volume).toBe(soundManager.volume);
   });
 });
 

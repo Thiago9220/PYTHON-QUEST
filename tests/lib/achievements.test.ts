@@ -12,6 +12,7 @@ import {
   getAchievementConditions,
 } from "../../client/src/lib/achievements";
 import { ACHIEVEMENTS_EN } from "../../client/src/lib/i18n/worlds_en";
+import { WORLDS } from "../../client/src/lib/challenges";
 
 const publicDir = path.resolve(import.meta.dirname, "../../client/public");
 const emptyState = { ...INITIAL_STATE, challengeProgress: {}, bossProgress: {} };
@@ -40,6 +41,20 @@ describe("conquistas da campanha", () => {
     };
     expect(getAchievementConditions(won).boss_kernel_panic).toBe(true);
     expect(getAchievementConditions(won).boss_aurora).toBe(true);
+  });
+
+  it("libera uma conquista após vencer os sete mini-chefes", () => {
+    const ids = WORLDS.flatMap(({ boss }) => boss?.isMini ? [boss.id] : []);
+    expect(ids).toHaveLength(7);
+
+    const bossProgress = Object.fromEntries(
+      ids.slice(0, -1).map((id) => [id, { defeated: true, totalHintsUsed: 0 }])
+    );
+    expect(getAchievementConditions({ ...emptyState, bossProgress }).boss_aurora_minibosses).toBe(false);
+
+    const lastId = ids[ids.length - 1];
+    bossProgress[lastId] = { defeated: true, totalHintsUsed: 0 };
+    expect(getAchievementConditions({ ...emptyState, bossProgress }).boss_aurora_minibosses).toBe(true);
   });
 });
 

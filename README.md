@@ -136,7 +136,8 @@ Ao escrever um `testCode`:
 
 ## 🎵 Trilha sonora
 
-Cada tela escolhe um clima de música (`menu`, `ato1`, `ato2`, `chefe`, `final`) em
+As cinco faixas instrumentais de 40 segundos foram criadas com Eleven Music (ElevenLabs)
+e são reproduzidas em loop. Cada tela escolhe um clima de música (`menu`, `ato1`, `ato2`, `chefe`, `final`) em
 [`App.tsx`](client/src/App.tsx). O jogo procura os arquivos abaixo e, se algum não
 existir, toca um ambiente sintetizado do mesmo clima:
 
@@ -147,8 +148,6 @@ existir, toca um ambiente sintetizado do mesmo clima:
 | `client/public/music/ato2.mp3` | Setores de Ciência de Dados e IA (Ato 2) |
 | `client/public/music/chefe.mp3` | Batalhas de chefe |
 | `client/public/music/final.mp3` | Chefe final (AURORA) e créditos |
-
-Use faixas instrumentais que fechem em loop e confira a licença de uso comercial.
 
 ## 🎮 Demo (Steam Next Fest)
 

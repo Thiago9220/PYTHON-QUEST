@@ -654,7 +654,7 @@ export const ACHIEVEMENTS_EN: Record<
   two_worlds_complete: { title: "Double Explorer", description: "Complete 2 entire sectors", titleReward: "Network Navigator" },
   all_worlds_started: { title: "Stamped Passport", description: "Complete at least 1 challenge in every sector", titleReward: "Python Traveler" },
   all_complete: { title: "Protocol Master", description: "Complete every challenge in the game", titleReward: "Protocol Master" },
-  streak_3: { title: "Persistent Hacker", description: "Maintain a 3-day active streak", titleReward: "Infiltrator" },
+  streak_3: { title: "Persistent Operator", description: "Maintain a 3-day active streak", titleReward: "Infiltrator" },
   streak_7: { title: "System Ghost", description: "Maintain a 7-day active streak", titleReward: "Core Shadow" },
   streak_14: { title: "Living Legend", description: "Maintain a 14-day active streak", titleReward: "Living Legend" },
   streak_30: { title: "Operator of the Month", description: "Maintain a 30-day active streak", titleReward: "Core Addict" },
@@ -669,6 +669,7 @@ export const ACHIEVEMENTS_EN: Record<
   all_perfect_worlds: { title: "Digital Nirvana", description: "Complete all available sectors without using hints", titleReward: "The Enlightened" },
   boss_kernel_panic: { title: "End of Act 1", description: "Defeat Kernel Panic in the Exception Bunker", titleReward: "Bunker Breaker" },
   boss_aurora: { title: "Directive Rewritten", description: "Defeat AURORA at the Generative Oracle", titleReward: "Legendary Operator" },
+  boss_aurora_minibosses: { title: "Countermeasures Disabled", description: "Defeat all seven Act 2 mini-bosses", titleReward: "Core Operator" },
 };
 
 export const LEVEL_TITLES_EN: Record<string, string> = {

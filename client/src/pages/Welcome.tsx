@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Compass, Map, Play, Terminal, Trophy, Zap, Globe } from "lucide-react";
 import { WORLDS, getAllChallenges } from "@/lib/challenges";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
-import { AI7_PORTRAIT } from "@/lib/campaignStory";
+import { AI7_PORTRAIT, LIA_PORTRAIT } from "@/lib/campaignStory";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Welcome({ onStart }: { onStart: () => void }) {
@@ -29,21 +29,21 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         {
           npc: "Lia · Docks",
           text: "Anyone on this channel? I'm at the gate with an insulin delivery. The scanner turned green and the gate stayed shut. The clinic radio has been silent for twenty minutes.",
-          avatar: "L",
+          avatar: LIA_PORTRAIT,
         },
         {
           npc: "AI-7",
-          text: "To bypass the firewall, you must master Python. Every sector contains a corrupted module that must be rewritten.",
+          text: "I caught Lia's signal. The gate logged her badge, then dropped the delivery request. We can trace what happened through the city terminals.",
           avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
-          text: "Your first destination is Terminal Alpha. There you will learn memory allocation and run your first intrusion scripts.",
+          text: "Terminal Alpha is still responding. Send a line of Python through the console. If it comes back, we can start following the records.",
           avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
-          text: "Later, once you earn enough XP, your Clearance Level will unlock the advanced Data Science and Machine Learning protocols.",
+          text: "The records will tell us where the lockdown orders came from. Keep a copy of anything someone tried to erase.",
           avatar: AI7_PORTRAIT,
         },
         {
@@ -61,21 +61,21 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         {
           npc: "Lia · Docas",
           text: "Alguém está neste canal? Estou no portão com uma remessa de insulina. O leitor ficou verde e o portão continuou fechado. Faz vinte minutos que a enfermaria não responde no rádio.",
-          avatar: "L",
+          avatar: LIA_PORTRAIT,
         },
         {
           npc: "AI-7",
-          text: "Para contornar o firewall, você deve dominar a linguagem Python. Cada setor guarda um módulo corrompido que precisa ser reescrito.",
+          text: "Captei o sinal da Lia. O portão registrou o crachá e descartou o pedido de entrega. Podemos rastrear o que aconteceu pelos terminais da cidade.",
           avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
-          text: "Seu primeiro destino é o Terminal Alpha. Lá, você aprenderá a alocar memória e a executar seus primeiros scripts de invasão.",
+          text: "O Terminal Alpha ainda responde. Envie uma linha de Python pelo console. Se ela voltar, podemos começar a seguir os registros.",
           avatar: AI7_PORTRAIT,
         },
         {
           npc: "AI-7",
-          text: "Mais tarde, caso obtenha XP suficiente, seu Nível de Acesso permitirá explorar os protocolos avançados de Ciência de Dados e Machine Learning.",
+          text: "Os registros vão mostrar de onde vieram as ordens de bloqueio. Guarde uma cópia de tudo que alguém tentou apagar.",
           avatar: AI7_PORTRAIT,
         },
         {
@@ -97,7 +97,7 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         {/* Cyberpunk Background Image */}
         <img 
           src="/assets/images/mainframe.webp"
-          alt="Cyberpunk Hacker Background" 
+          alt=""
           className="absolute inset-0 w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/80 via-[#020617]/40 to-[#020617]" />
@@ -127,7 +127,7 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
               <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-2 backdrop-blur-md shadow-2xl">
                 <div className="h-2 w-2 animate-pulse rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
                 <span className="font-mono text-[10px] font-black uppercase tracking-[0.3em] text-sky-200/80">
-                  {isEn ? "System Online: Hacker Protocol" : "Sistema Iniciado: Hacker Protocol"}
+                  {isEn ? "Emergency Channel Online" : "Canal de Emergência Ativo"}
                 </span>
               </div>
 

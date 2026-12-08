@@ -153,6 +153,11 @@ export function SettingsModal({ isOpen, onClose }: Props) {
                   onChange={(e) => handleVolumeChange(Number(e.target.value))}
                   className="w-full accent-sky-400 cursor-pointer disabled:opacity-40"
                 />
+                <p className="text-xs text-slate-400">
+                  {lang === "en"
+                    ? "Soundtrack created with Eleven Music (ElevenLabs)."
+                    : "Trilha sonora criada com Eleven Music (ElevenLabs)."}
+                </p>
               </div>
 
               {/* Screen Shake Toggle */}

@@ -108,8 +108,8 @@ const MISSIONS: Record<string, MiniBossMission> = {
     pt: {
       title: "Sentinela de Ativação",
       codename: "Varredura recorrente",
-      intro: "O Oráculo IA duplicou o neurônio que dispara a varredura. AURORA tenta apagar a cópia. Reproduza a saída para congelar a prova.",
-      finalStory: "A cópia reproduziu o disparo da varredura. O Oráculo IA preservou o cálculo e isolou o canal de diagnóstico. AURORA perdeu acesso a esse canal.",
+      intro: "O Curador de Pesos duplicou o neurônio que dispara a varredura. AURORA tenta apagar a cópia. Reproduza a saída para congelar a prova.",
+      finalStory: "A cópia reproduziu o disparo da varredura. O Curador de Pesos preservou o cálculo e isolou o canal de diagnóstico. AURORA perdeu acesso a esse canal.",
       actTitle: "Reproduzir a ativação",
       narrative: "Escreva `ativar(entradas, pesos, vies)`: some os produtos de cada entrada pelo peso correspondente e adicione o viés. A saída ReLU é 0 se o resultado for negativo. Imprima a ativação do neurônio fornecido.",
       objectives: ["Reproduz a saída do neurônio", "Aplica a ReLU a valores positivos e negativos"],
@@ -118,8 +118,8 @@ const MISSIONS: Record<string, MiniBossMission> = {
     en: {
       title: "Activation Sentinel",
       codename: "Recurring Sweep",
-      intro: "The AI Oracle copied the neuron that triggers the sweep. AURORA tries to erase the copy. Reproduce its output to preserve the evidence.",
-      finalStory: "The copy reproduced the sweep trigger. The AI Oracle preserved the calculation and isolated the diagnostic channel. AURORA lost access to that channel.",
+      intro: "The Weight Curator copied the neuron that triggers the sweep. AURORA tries to erase the copy. Reproduce its output to preserve the evidence.",
+      finalStory: "The copy reproduced the sweep trigger. The Weight Curator preserved the calculation and isolated the diagnostic channel. AURORA lost access to that channel.",
       actTitle: "Reproduce the activation",
       narrative: "Write `ativar(entradas, pesos, vies)`: add the products of each input and its corresponding weight, then add the bias. The ReLU output is 0 if the result is negative. Print the activation for the supplied neuron.",
       objectives: ["Reproduces the neuron's output", "Applies ReLU to positive and negative values"],

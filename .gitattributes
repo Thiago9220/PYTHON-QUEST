@@ -1,0 +1,1 @@
+steam-store-kit/trailer/*.mp4 filter=lfs diff=lfs merge=lfs -text

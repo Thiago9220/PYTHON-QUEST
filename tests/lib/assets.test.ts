@@ -7,7 +7,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { normalizeProfileAvatar, PROFILE_AVATARS } from "../../client/src/lib/profileAvatar";
-import { getSpeakerAvatar } from "../../client/src/lib/campaignStory";
+import { getSpeakerAvatar, SECTOR_TRANSMISSIONS } from "../../client/src/lib/campaignStory";
+import { WORLDS } from "../../client/src/lib/challenges";
 
 const clientDir = path.resolve(import.meta.dirname, "../../client");
 const publicDir = path.join(clientDir, "public");
@@ -65,4 +66,20 @@ describe("avatar retirado do catálogo", () => {
     const npcs = ["Iter-8, Autômato de Ciclos", "Mestre da Resiliência", "Proxy-01, Validador de Pacotes", "Guardião da Cripta"];
     expect(new Set(npcs.map((npc) => getSpeakerAvatar(npc, "pt"))).size).toBe(npcs.length);
   });
+});
+
+it("usa retratos nas transmissões e mensagens de acerto de todos os NPCs da campanha", () => {
+  const speakers = new Set([
+    ...Object.values(SECTOR_TRANSMISSIONS).flatMap((lines) => lines?.map(({ speaker }) => speaker) ?? []),
+    ...WORLDS.flatMap(({ challenges }) => challenges.flatMap(({ successNpc, introNpc }) =>
+      [successNpc, introNpc].filter((npc): npc is string => Boolean(npc))
+    )),
+  ]);
+
+  for (const speaker of speakers) {
+    const portrait = getSpeakerAvatar(speaker, "pt");
+    expect(portrait, speaker).toMatch(/^\/avatars\/.+\.webp$/);
+    expect(existsSync(path.join(publicDir, portrait)), speaker).toBe(true);
+    expect(getSpeakerAvatar(speaker, "en"), speaker).toBe(portrait);
+  }
 });
