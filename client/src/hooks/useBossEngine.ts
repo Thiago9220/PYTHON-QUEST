@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import confetti from "canvas-confetti";
 import {
   initPython,
   runBossExecution,
@@ -172,12 +171,6 @@ export function useBossEngine(
       soundManager.playSuccess();
       if (idx === acts.length - 1 && !dispatchedRef.current) {
         dispatchedRef.current = true;
-        confetti({
-          particleCount: 240,
-          spread: 110,
-          origin: { y: 0.6 },
-          colors: ["#0ea5e9", "#22c55e", "#f97316", "#facc15", "#a855f7"],
-        });
         const durationSec = Math.max(
           1,
           Math.round((Date.now() - state.startedAt) / 1000)

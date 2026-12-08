@@ -3,7 +3,6 @@ import { toast } from "sonner";
 import { initPython, validatePythonChallenge } from "@/lib/pythonEngine";
 import { getSavedLanguage } from "@/contexts/LanguageContext";
 import { soundManager } from "@/lib/sounds";
-import confetti from "canvas-confetti";
 import { Challenge } from "@/lib/types";
 
 type EngineState = {
@@ -54,12 +53,10 @@ export function useChallengeEngine(
   });
 
   const lastChallengeIdRef = useRef<string | null>(null);
-  const confettiFiredRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (challenge?.id && lastChallengeIdRef.current !== challenge.id) {
       lastChallengeIdRef.current = challenge.id;
-      confettiFiredRef.current = null;
       setState((prev) => ({
         ...prev,
         code: challenge?.starterCode ?? "",
@@ -109,15 +106,6 @@ export function useChallengeEngine(
 
       if (validation.correct) {
         soundManager.playSuccess();
-        if (confettiFiredRef.current !== challenge.id) {
-          confetti({
-            particleCount: 120,
-            spread: 70,
-            origin: { y: 0.6 },
-            colors: ["#0ea5e9", "#22c55e", "#f97316", "#facc15"],
-          });
-          confettiFiredRef.current = challenge.id;
-        }
 
         if (!state.wasAlreadyCompleted) {
           dispatch({
