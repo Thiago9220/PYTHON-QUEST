@@ -14,6 +14,7 @@ export type Challenge = {
   difficulty: Difficulty;
   setupCode: string;
   expectedOutput: string;
+  simulatedLibrary?: boolean;
   testCode: string;
   starterCode: string;
   hints: Hint[];

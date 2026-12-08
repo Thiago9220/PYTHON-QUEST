@@ -91,7 +91,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Place variables inside braces within the string: {variavel}.",
         "print(f'Operador: {nome}, Nivel: {nivel}')"
     ],
-    "successStory": "Credentials formatted and injected into the central log. Display stream optimized."
+    "successStory": "The operator name and level appear on the same line."
 },
   "py-08": {
     "title": "Numeric Decoder",
@@ -120,17 +120,17 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "successStory": "Remainder isolated. This leftover 'bit' is critical for our upcoming bypass key."
 },
   "py-10": {
-    "title": "Cell Division",
-    "description": "Perform an integer division of 25 by 4 using '//' and print the result.",
-    "narrative": "When carving large packets into fixed memory slots, decimal fractions cause memory leaks. Use floor division to obtain the exact integer quotient.",
+    "title": "Floor Division",
+    "description": "Divide 25 by 4 with the // operator and print the result.",
+    "narrative": "The terminal needs to count how many complete blocks of 4 units fit into a 25-unit packet.",
     "concept": "Floor Division (//)",
-    "conceptExplanation": "Standard division (/) of 25 by 4 yields 6.25. Floor division (//) truncates the .25 and returns just 6. This is essential when you need whole-number results without floating-point overhead.",
+    "conceptExplanation": "The // operator rounds the quotient down. So 25 // 4 is 6, while -25 // 4 is -7. With two integers, the result is an int. With a float, as in 25.0 // 4, the result is the float 6.0.",
     "hints": [
-        "The // operator divides and truncates everything after the decimal point.",
-        "Unlike /, // always yields a whole number without decimals.",
+        "// rounds the quotient down.",
+        "For comparison, 25 / 4 is 6.25.",
         "print(25 // 4)"
     ],
-    "successStory": "Memory slots allocated. The remainder was discarded to preserve block alignment."
+    "successStory": "Six complete blocks of four units fit in the packet."
 },
   "py-11": {
     "title": "Signal Amplification",
@@ -143,7 +143,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "base ** exponent.",
         "print(2 ** 10)"
     ],
-    "successStory": "Signal amplified! 1024 terahertz struck the firewall. The barrier is flickering."
+    "successStory": "The terminal recorded the result of the exponentiation, 1024."
 },
   "py-12": {
     "title": "Integrity Scan",
@@ -190,7 +190,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "len(text) returns the number of characters in a string."
     ],
-    "successStory": "Length verified. It is a standard 32-character MD5 hash."
+    "successStory": "The identifier is 32 characters long."
 },
   "py-16": {
     "title": "System Shout",

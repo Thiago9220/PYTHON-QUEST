@@ -1,6 +1,45 @@
 import { World } from "../types";
 import { AURORA_MINIBOSSES } from "../bosses/aurora_minibosses";
 
+const LINEAR_REGRESSION_SETUP = `class LinearRegression:
+    def fit(self, X, y):
+        values = [row[0] for row in X]
+        mean_x = sum(values) / len(values)
+        mean_y = sum(y) / len(y)
+        variance_x = sum((x - mean_x) ** 2 for x in values)
+        covariance = sum((x - mean_x) * (target - mean_y) for x, target in zip(values, y))
+        self.coef_ = [covariance / variance_x if variance_x else 0.0]
+        self.intercept_ = mean_y - self.coef_[0] * mean_x
+        return self
+
+    def predict(self, X):
+        return [self.coef_[0] * row[0] + self.intercept_ for row in X]
+
+    def score(self, X, y):
+        predictions = self.predict(X)
+        mean_y = sum(y) / len(y)
+        squared_error = sum((target - predicted) ** 2 for target, predicted in zip(y, predictions))
+        total_variation = sum((target - mean_y) ** 2 for target in y)
+        if total_variation == 0:
+            return 1.0 if squared_error == 0 else 0.0
+        return 1 - squared_error / total_variation
+
+X = [[1], [2], [3]]
+y = [10, 20, 30]`;
+
+const TRAIN_TEST_SPLIT_SETUP = `from math import ceil
+from random import Random
+
+def train_test_split(X, y, test_size=0.2):
+    indices = list(range(len(X)))
+    Random(42).shuffle(indices)
+    cutoff = len(indices) - ceil(len(indices) * test_size)
+    train, test = indices[:cutoff], indices[cutoff:]
+    return [X[i] for i in train], [X[i] for i in test], [y[i] for i in train], [y[i] for i in test]
+
+X = list(range(10))
+y = [10 * x for x in X]`;
+
 export const LABORATORIO_NEURAL_WORLD: World = {
   id: "laboratorio-neural",
   title: "Laboratório Neural",
@@ -18,56 +57,56 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       introNpc: "AI-7",
       worldId: "laboratorio-neural",
       title: "Treinamento Supervisionado",
-      description: "Importe LinearRegression. Crie 'modelo' e treine com modelo.fit(X, y).",
-      narrative: "Inicialize um modelo de regressão linear para prever a intensidade de ataques.",
+      description: "Crie modelo = LinearRegression(), ajuste a reta com modelo.fit(X, y) e imprima a primeira previsão de modelo.predict([[4]]).",
+      narrative: "Encontre uma reta que relacione a leitura do sensor ao nível de atividade nas Docas.",
       difficulty: "intermediario",
-      setupCode: "class LinearRegression:\n    def fit(self, X, y): print('Treinado.')\nX = [[1], [2], [3]]\ny = [10, 20, 30]",
-      expectedOutput: "Treinado.",
-      testCode: "assert 'LinearRegression' in code and 'fit' in code\nassert output.strip() == 'Treinado.'",
-      starterCode: "from sklearn.linear_model import LinearRegression\n# Crie instância e fit\n",
+      setupCode: LINEAR_REGRESSION_SETUP,
+      expectedOutput: "40",
+      testCode: "assert isinstance(modelo, LinearRegression)\nassert abs(modelo.coef_[0] - 10) <= 1e-9\nassert abs(modelo.intercept_) <= 1e-9\nassert abs(float(output.strip()) - modelo.predict([[4]])[0]) <= 1e-9",
+      starterCode: "# LinearRegression, X e y já estão disponíveis.\n# Ajuste a reta e imprima uma previsão para [[4]].\n",
       hints: [
-        { text: "Em sklearn, cada algoritmo é uma classe: importe, instancie com (), depois chame .fit().", cost: 20 },
-        { text: ".fit(X, y) recebe X (features 2D — lista de listas) e y (respostas 1D).", cost: 25 },
-        { text: "modelo = LinearRegression()\\nmodelo.fit(X, y)", cost: 30 },
+        { text: "Crie uma instância com modelo = LinearRegression().", cost: 20 },
+        { text: "Ajuste a reta com modelo.fit(X, y). .predict([[4]]) retorna uma lista.", cost: 25 },
+        { text: "modelo = LinearRegression()\nmodelo.fit(X, y)\nprint(modelo.predict([[4]])[0])", cost: 30 },
       ],
       xpReward: 700,
-      concept: "Scikit-Learn API",
-      conceptExplanation: "Scikit-learn é a biblioteca padrão de ML clássico em Python. A API é UNIFORME para TODOS os modelos: (1) instancia algoritmo = Classe(parametros); (2) treina com .fit(X, y); (3) prediz com .predict(X_novo). LinearRegression encontra a melhor reta entre X (features) e y (alvo contínuo). X SEMPRE 2D — lista de listas — mesmo com uma única feature. É a base de toda intuição sobre ML supervisionado.",
+      concept: "Regressão linear simples",
+      conceptExplanation: "Nesta implementação em Python, .fit(X, y) calcula a inclinação e o intercepto da reta que minimiza a soma dos erros ao quadrado. .predict(X) usa esses coeficientes para prever novos valores. Cada linha de X contém uma única variável neste exemplo. Já y contém os valores observados.",
       successNpc: "Mente Sintética",
-      successStory: "Modelo ajustado.",
-      solution: "from sklearn.linear_model import LinearRegression\nmodelo = LinearRegression()\nmodelo.fit(X, y)",
+      successStory: "Reta ajustada aos dados. Para uma leitura de 4, a previsão é 40.",
+      solution: "modelo = LinearRegression()\nmodelo.fit(X, y)\nprint(modelo.predict([[4]])[0])",
     },
     {
       id: "ds-ml-02",
       worldId: "laboratorio-neural",
       title: "Divisão Treino/Teste",
-      description: "Use train_test_split(X, y, test_size=0.2) e imprima 'Split realizado.'.",
-      narrative: "Reserve 20% para validar o modelo.",
+      description: "Divida X e y com train_test_split(X, y, test_size=0.2). Imprima o número de exemplos de treino e de teste na mesma linha.",
+      narrative: "Separe uma parte das leituras para avaliar o modelo depois do treino.",
       difficulty: "intermediario",
-      setupCode: "def train_test_split(X, y, test_size=0.2): return X[:8], X[8:], y[:8], y[8:]\nX = list(range(10))\ny = list(range(10))",
-      expectedOutput: "Split realizado.",
-      testCode: "assert 'train_test_split' in code and 'test_size' in code\nassert output.strip() == 'Split realizado.'",
-      starterCode: "from sklearn.model_selection import train_test_split\n# Faça o split e confirme\n",
+      setupCode: TRAIN_TEST_SPLIT_SETUP,
+      expectedOutput: "8 2",
+      testCode: "assert len(X_train) == len(y_train) == 8\nassert len(X_test) == len(y_test) == 2\nassert sorted(zip(X_train + X_test, y_train + y_test)) == list(zip(X, y))\nassert output.strip() == f'{len(X_train)} {len(X_test)}'",
+      starterCode: "# train_test_split, X e y já estão disponíveis.\n# Faça a divisão e conte os exemplos de cada conjunto.\n",
       hints: [
-        { text: "train_test_split retorna QUATRO valores: X_train, X_test, y_train, y_test. Desempacote com vírgulas.", cost: 20 },
-        { text: "test_size=0.2 reserva 20% para teste. Para reprodutibilidade: random_state=42.", cost: 25 },
-        { text: "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\\nprint('Split realizado.')", cost: 30 },
+        { text: "Desempacote os quatro valores em X_train, X_test, y_train, y_test.", cost: 20 },
+        { text: "Use len(X_train) e len(X_test) para contar as amostras.", cost: 25 },
+        { text: "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nprint(len(X_train), len(X_test))", cost: 30 },
       ],
       xpReward: 750,
       concept: "Train/Test Split",
-      conceptExplanation: "Regra MAIS IMPORTANTE de ML: separe dados em treino e teste antes do fit. Sem isso, você não tem como saber se o modelo generaliza ou apenas memoriza (overfitting). train_test_split embaralha e divide. Parâmetros úteis: random_state=42 (reprodutibilidade), stratify=y (mantém proporção de classes — importante em classes desbalanceadas). Tipicamente 20-30% para teste. Para validação mais robusta, use cross_val_score (várias divisões).",
+      conceptExplanation: "Separe os dados antes do treino para poder avaliar o modelo em exemplos que ele nunca viu. A função local embaralha os índices com uma semente fixa e usa os mesmos índices para separar X e y, preservando cada par. Com 10 exemplos e test_size=0.2, ficam 8 para treino e 2 para teste.",
       successNpc: "Mente Sintética",
-      successStory: "Conjunto de validação isolado.",
-      solution: "from sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nprint('Split realizado.')",
+      successStory: "Oito exemplos para o treino, dois reservados para o teste.",
+      solution: "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nprint(len(X_train), len(X_test))",
     },
     {
       id: "ds-ml-03",
       worldId: "laboratorio-neural",
       title: "Previsão",
       description: "Use modelo.predict([[4]]), salve em previsao e imprima apenas o primeiro valor.",
-      narrative: "Aplique o modelo treinado a um novo dado.",
+      narrative: "A reta já foi ajustada com as leituras de treino. Use-a para prever o nível de atividade em uma nova leitura.",
       difficulty: "intermediario",
-      setupCode: "class Modelo:\n    def predict(self, X): return [v[0] * 10 for v in X]\nmodelo = Modelo()",
+      setupCode: LINEAR_REGRESSION_SETUP + "\nmodelo = LinearRegression().fit(X, y)",
       expectedOutput: "40",
       testCode: "assert 'modelo.predict' in code and 'previsao' in code and '[0]' in code\n_esperado = [40.0]\n_obtido = [float(t) for t in output.split()]\nassert len(_obtido) == len(_esperado) and all(abs(a - b) <= 1e-6 * max(1.0, abs(b)) for a, b in zip(_obtido, _esperado))",
       starterCode: "# previsao = modelo.predict([[4]])\n# imprima o primeiro valor\n",
@@ -80,19 +119,19 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Inferência",
       conceptExplanation: "Inferência (ou predição) é quando você APLICA o modelo a dados novos — após o treino. .predict() recebe X em 2D (mesmo formato do treino, mesmo para um único exemplo — pegadinha clássica). Regressão retorna números contínuos; classificação retorna rótulos. Para classificação, .predict_proba() retorna probabilidades por classe — útil quando você precisa da CONFIANÇA, não só do label. Em produção, predict é chamado milhões de vezes — frequentemente gargalo de performance.",
       successNpc: "Mente Sintética",
-      successStory: "Previsão entregue.",
+      successStory: "Para a leitura de 4, o modelo previu 40.",
       solution: "previsao = modelo.predict([[4]])\nprint(previsao[0])",
     },
     {
       id: "ds-ml-04",
       worldId: "laboratorio-neural",
-      title: "Score",
-      description: "Calcule score = modelo.score(X_test, y_test). Imprima se ele e pelo menos 0.9.",
-      narrative: "Valide o modelo antes do deploy.",
+      title: "R² em dados de teste",
+      description: "Calcule score = modelo.score(X_test, y_test). Imprima se R² é pelo menos 0.9.",
+      narrative: "Compare as previsões da reta com duas leituras que ficaram fora do treino.",
       difficulty: "avancado",
-      setupCode: "class Modelo:\n    def score(self, X, y): return 0.95\nmodelo = Modelo()\nX_test = [[1], [2]]\ny_test = [10, 20]",
+      setupCode: LINEAR_REGRESSION_SETUP + "\nmodelo = LinearRegression().fit(X, y)" + "\nX_test = [[4], [5]]\ny_test = [38, 52]",
       expectedOutput: "True",
-      testCode: "assert 'modelo.score' in code and 'score' in code and '>= 0.9' in code\nassert output.strip() == 'True'",
+      testCode: "assert abs(score - modelo.score(X_test, y_test)) <= 1e-9\nassert output.strip() == str(score >= 0.9)",
       starterCode: "# calcule o score e teste se passou do limiar 0.9\n",
       hints: [
         { text: "Guarde o retorno de modelo.score em uma variavel.", cost: 20 },
@@ -100,10 +139,10 @@ export const LABORATORIO_NEURAL_WORLD: World = {
         { text: "score = modelo.score(X_test, y_test)\nprint(score >= 0.9)", cost: 30 },
       ],
       xpReward: 850,
-      concept: "Métricas Padrão (score)",
-      conceptExplanation: ".score() retorna métrica padrão de qualidade — sempre em DADOS DE TESTE (no treino, mede memorização). Regressão: R² (1=perfeito, 0=igual à média, negativo=pior que média). Classificação: acurácia (% de acertos, 0 a 1). Atenção: acurácia ENGANA em classes desbalanceadas — em dataset 95% 'normal', modelo que sempre diz 'normal' tem 95% acurácia mas é inútil. Para análise profunda, use sklearn.metrics: precision, recall, F1, confusion_matrix, roc_auc.",
+      concept: "Coeficiente de determinação (R²)",
+      conceptExplanation: "R² é 1 menos a razão entre a soma dos erros ao quadrado e a soma dos desvios ao quadrado em relação à média de y_test. R² igual a 1 indica previsões exatas. R² igual a 0 empata com a previsão pela média, e um valor negativo fica abaixo desse referencial. Nestes dois exemplos, a reta prevê 40 e 50, enquanto os valores observados são 38 e 52.",
       successNpc: "Mente Sintética",
-      successStory: "Acurácia validada.",
+      successStory: "R² de aproximadamente 0,918 no conjunto de teste, acima do limiar de 0,9.",
       solution: "score = modelo.score(X_test, y_test)\nprint(score >= 0.9)",
     },
     {

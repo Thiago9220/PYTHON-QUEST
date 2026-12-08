@@ -4,34 +4,34 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   "ds-ml-01": {
     introStory: "This is where AURORA learned to decide. Every isolated sector came from a model trained in this lab. Train your own and pay attention to the mistakes they make. We'll need that.",
     title: "Supervised Training",
-    description: "Import LinearRegression. Create 'modelo' and train with modelo.fit(X, y).",
-    narrative: "Initialize a linear regression model to predict incoming attack intensity.",
-    concept: "Scikit-Learn API",
-    conceptExplanation: "Scikit-learn is the standard classical ML library in Python. Its API is UNIFORM across ALL models: (1) instantiate algorithm = Class(parameters); (2) train with .fit(X, y); (3) predict with .predict(X_new). LinearRegression finds the line of best fit between X (features) and y (continuous target). X must ALWAYS be 2D — a list of lists — even with a single feature. It forms the foundation of all supervised ML intuition.",
+    description: "Create modelo = LinearRegression(), fit the line with modelo.fit(X, y), and print the first prediction from modelo.predict([[4]]).",
+    narrative: "Find a line that relates a sensor reading to activity at the Docks.",
+    concept: "Simple Linear Regression",
+    conceptExplanation: "In this Python implementation, .fit(X, y) computes the slope and intercept of the line that minimizes the sum of squared errors. .predict(X) uses those coefficients to predict new values. Each row of X contains a single feature in this exercise. The observed values are in y.",
     hints: [
-          "In sklearn, every algorithm is a class: import it, instantiate with (), then call .fit().",
-          ".fit(X, y) takes X (2D features — list of lists) and y (1D target answers).",
-          "modelo = LinearRegression()\nmodelo.fit(X, y)"
+          "Create an instance with modelo = LinearRegression().",
+          "Fit the line with modelo.fit(X, y). .predict([[4]]) returns a list.",
+          "modelo = LinearRegression()\nmodelo.fit(X, y)\nprint(modelo.predict([[4]])[0])"
     ],
-    successStory: "Model fitted.",
+    successStory: "Line fitted to the data. The prediction for an input of 4 is 40.",
   },
   "ds-ml-02": {
     title: "Train/Test Split",
-    description: "Use train_test_split(X, y, test_size=0.2) and print 'Split realizado.'.",
-    narrative: "Reserve 20% of telemetry to validate the model's accuracy.",
+    description: "Split X and y with train_test_split(X, y, test_size=0.2). Print the number of training and test samples on the same line.",
+    narrative: "Set aside some readings to evaluate the model after training.",
     concept: "Train/Test Split",
-    conceptExplanation: "The MOST IMPORTANT rule in ML: separate your data into train and test sets before fitting. Without this split, there is no way to tell whether the model truly generalizes or merely memorizes the training data (overfitting). train_test_split shuffles and splits the dataset. Key parameters: random_state=42 (reproducibility), stratify=y (preserves class proportions — critical for imbalanced classes). Typically 20-30% is reserved for testing. For more robust validation, use cross_val_score across multiple folds.",
+    conceptExplanation: "Split the data before training so you can evaluate the model on examples it has never seen. The local function shuffles the indices with a fixed seed and uses the same indices to split X and y, keeping each pair together. With 10 examples and test_size=0.2, 8 go to training and 2 to testing.",
     hints: [
-          "train_test_split returns FOUR values: X_train, X_test, y_train, y_test. Unpack them with commas.",
-          "test_size=0.2 reserves 20% for testing. For reproducibility, set random_state=42.",
-          "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nprint('Split realizado.')"
+          "Unpack the four return values into X_train, X_test, y_train, y_test.",
+          "Count the samples with len(X_train) and len(X_test).",
+          "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nprint(len(X_train), len(X_test))"
     ],
-    successStory: "Validation set isolated.",
+    successStory: "Eight samples for training, two held back for testing.",
   },
   "ds-ml-03": {
     title: "Prediction",
     description: "Use modelo.predict([[4]]), save to previsao, and print only the first value.",
-    narrative: "Deploy the trained model against incoming operational sensor data.",
+    narrative: "The line is already fitted to the training readings. Use it to predict the activity level for a new reading.",
     concept: "Inference",
     conceptExplanation: "Inference (or prediction) is when you APPLY the model to unseen data after training. .predict() expects X in 2D format (the exact same shape as training, even for a single sample — a classic pitfall). Regression tasks return continuous values; classification tasks return labels. For classification, .predict_proba() yields class probability distributions — crucial when you need CONFIDENCE levels rather than just raw labels. In production systems, predict is invoked millions of times and often becomes the primary performance bottleneck.",
     hints: [
@@ -39,20 +39,20 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Store the returned array in a variable and access index zero.",
           "previsao = modelo.predict([[4]])\nprint(previsao[0])"
     ],
-    successStory: "Prediction delivered.",
+    successStory: "For an input of 4, the model predicted 40.",
   },
   "ds-ml-04": {
-    title: "Model Score",
-    description: "Calculate score = modelo.score(X_test, y_test). Print whether it is at least 0.9.",
-    narrative: "Validate the predictive model before pushing it to production nodes.",
-    concept: "Default Metrics (score)",
-    conceptExplanation: ".score() returns the default evaluation metric — always evaluated on TEST DATA (running it on training data only measures memorization). For regression: R² (1 = perfect, 0 = baseline mean, negative = worse than average). For classification: accuracy (percentage of correct predictions from 0 to 1). Note: accuracy can be MISLEADING on imbalanced classes — in a dataset where 95% is 'benign', a model predicting 'benign' every time scores 95% accuracy while remaining entirely useless. For deep diagnostic analysis, use sklearn.metrics: precision, recall, F1, confusion_matrix, and roc_auc.",
+    title: "R² on Test Data",
+    description: "Calculate score = modelo.score(X_test, y_test). Print whether R² is at least 0.9.",
+    narrative: "Compare the line’s predictions with two readings held out from training.",
+    concept: "Coefficient of Determination (R²)",
+    conceptExplanation: "R² is 1 minus the ratio of squared prediction errors to squared deviations from the mean of y_test. An R² of 1 means exact predictions. An R² of 0 ties the mean baseline, and a negative value falls below it. The line predicts 40 and 50 for these two examples, whose observed values are 38 and 52.",
     hints: [
           "Store the return value of modelo.score in a variable.",
           "Comparisons such as score >= 0.9 evaluate to True or False.",
           "score = modelo.score(X_test, y_test)\nprint(score >= 0.9)"
     ],
-    successStory: "Accuracy validated.",
+    successStory: "R² on the test set is about 0.918, above the 0.9 threshold.",
   },
   "ds-ml-05": {
     title: "Logistic Classification",

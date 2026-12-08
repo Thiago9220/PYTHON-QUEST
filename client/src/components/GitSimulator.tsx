@@ -1,3 +1,4 @@
+import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -1383,45 +1384,38 @@ export function GitSimulator({ onBack }: Props) {
                 ? "When you edit a file, it goes through three stages before becoming part of history:"
                 : "Quando você edita um arquivo, ele passa por três estágios antes de virar parte do histórico:"}
             </p>
-            <div className="grid md:grid-cols-3 gap-3 mb-6">
-              <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">1. Working Directory</div>
-                <p className="text-base text-slate-300 leading-relaxed mb-3">
-                  {isEn
-                    ? 'The files you are editing right now. Changes here are "volatile" until saved.'
-                    : 'Os arquivos que você está editando agora. Mudanças aqui são "voláteis" até serem salvas.'}
-                </p>
-                <code className="text-xs text-amber-300 font-mono">{isEn ? "edit file.js" : "edita arquivo.js"}</code>
-              </div>
-              <div className="bg-sky-500/5 border border-sky-500/20 rounded-2xl p-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">
-                  {isEn ? "2. Staging (Index)" : "2. Staging (Índice)"}
-                </div>
-                <p className="text-base text-slate-300 leading-relaxed mb-3">
-                  {isEn
-                    ? "Waiting room. Here you mark what will be included in the next commit (snapshot)."
-                    : "Sala de espera. Você marca aqui o que vai entrar no próximo commit (snapshot)."}
-                </p>
-                <code className="text-xs text-sky-300 font-mono">{isEn ? "git add file.js" : "git add arquivo.js"}</code>
-              </div>
-              <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-2xl p-5">
-                <div className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">3. Repository</div>
-                <p className="text-base text-slate-300 leading-relaxed mb-3">
-                  {isEn
-                    ? "Permanent history. Each commit is an immutable snapshot with a unique hash."
-                    : "Histórico permanente. Cada commit é uma fotografia imutável com hash único."}
-                </p>
-                <code className="text-xs text-emerald-300 font-mono">git commit -m "msg"</code>
-              </div>
-            </div>
-
-            <div className="bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden">
-              <img 
-                src="/assets/images/git_edu.webp"
-                alt={isEn ? "Educational Infographic: The 3 areas of Git" : "Infográfico Educativo: As 3 áreas do Git"} 
-                className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity"
-              />
-            </div>
+            <TutorialDiagram
+              title={isEn ? "From edit to commit" : "Da edição ao commit"}
+              steps={[
+                {
+                  icon: Folder,
+                  title: isEn ? "Working tree" : "Diretório de trabalho",
+                  description: isEn ? "Edit and save the file as usual." : "Edite e salve o arquivo normalmente.",
+                  detail: "notas.txt",
+                },
+                {
+                  icon: FileCode,
+                  title: isEn ? "Index (staging area)" : "Índice (staging area)",
+                  description: isEn
+                    ? "Stage the current contents of the file for the next commit."
+                    : "Prepare o conteúdo atual do arquivo para o próximo commit.",
+                  detail: "git add notas.txt",
+                },
+                {
+                  icon: GitCommit,
+                  title: isEn ? "Repository" : "Repositório",
+                  description: isEn
+                    ? "Save a snapshot of the index in the repository history."
+                    : "Grave no histórico um snapshot do que está no índice.",
+                  detail: isEn ? 'git commit -m "Update notes"' : 'git commit -m "Atualizar notas"',
+                },
+              ]}
+              caption={
+                isEn
+                  ? "Edited the file after staging it? Run git add again to include the latest edits in the commit."
+                  : "Editou o arquivo depois de preparar o commit? Rode git add de novo para incluir as últimas alterações."
+              }
+            />
           </section>
         ),
       },

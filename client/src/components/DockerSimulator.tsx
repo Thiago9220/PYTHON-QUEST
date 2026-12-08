@@ -1,3 +1,4 @@
+import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -1666,32 +1667,40 @@ export function DockerSimulator({ onBack }: Props) {
             <h2 className="text-xs font-black uppercase tracking-[0.3em] text-sky-400 mb-6 flex items-center gap-2">
               <BookOpen className="w-4 h-4" /> {isEn ? introEn.steps.imgVsCtrTitle : "Imagem vs Container"}
             </h2>
-            <div className="grid md:grid-cols-2 gap-3 mb-6">
-              <div className="bg-slate-900/60 border border-sky-500/20 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-sky-400 text-sm font-bold uppercase tracking-widest mb-3">
-                  <Package className="w-3.5 h-3.5" /> {isEn ? introEn.steps.imgCardTitle : "Imagem (template)"}
-                </div>
-                <p className="text-base text-slate-300 leading-relaxed mb-3">{isEn ? introEn.steps.imgCardDesc : "Receita imutável e somente-leitura. Define qual SO, quais arquivos e qual comando rodar. Você baixa do Docker Hub ou constrói via Dockerfile."}</p>
-                <p className="text-xs text-slate-500 font-mono">{isEn ? introEn.steps.imgCardMeta : "Estática · Versionada por tag · Compartilhável"}</p>
-              </div>
-              <div className="bg-slate-900/60 border border-emerald-500/20 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold uppercase tracking-widest mb-3">
-                  <ContainerIcon className="w-3.5 h-3.5" /> {isEn ? introEn.steps.ctrCardTitle : "Container (instância)"}
-                </div>
-                <p className="text-base text-slate-300 leading-relaxed mb-3">{isEn ? introEn.steps.ctrCardDesc : "Processo isolado rodando a partir de uma imagem. É descartável: você pode parar, reiniciar, deletar e criar dezenas a partir da mesma imagem."}</p>
-                <p className="text-xs text-slate-500 font-mono">{isEn ? introEn.steps.ctrCardMeta : "Dinâmico · Tem estado · Efêmero"}</p>
-              </div>
-            </div>
-            
-            <div className="bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden mb-4">
-              <img 
-                src="/assets/images/docker_edu.webp"
-                alt={isEn ? introEn.steps.infographicAlt : "Infográfico Educativo: Imagem vs Container"} 
-                className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity"
-              />
-            </div>
-            
-            <p className="text-sm text-slate-500 text-center italic">{isEn ? introEn.steps.analogy : "Analogia: Imagem é a classe, Container é a instância. Ou: Imagem é a receita, Container é o bolo assado."}</p>
+            <TutorialDiagram
+              title={isEn ? "From Dockerfile to running app" : "Do Dockerfile ao aplicativo em execução"}
+              steps={[
+                {
+                  icon: FileCode,
+                  title: "Dockerfile",
+                  description: isEn
+                    ? "Define the steps for building the image."
+                    : "Defina as instruções para construir a imagem.",
+                  detail: "docker build -t app-local .",
+                },
+                {
+                  icon: Package,
+                  title: isEn ? "Image" : "Imagem",
+                  description: isEn
+                    ? "The build packages the app and its dependencies into read-only layers."
+                    : "O build empacota o aplicativo e suas dependências em camadas somente leitura.",
+                  detail: "app-local:latest",
+                },
+                {
+                  icon: ContainerIcon,
+                  title: "Container",
+                  description: isEn
+                    ? "Run an isolated instance of the image with its own writable layer."
+                    : "Execute uma instância isolada da imagem, com sua própria camada gravável.",
+                  detail: "docker run app-local",
+                },
+              ]}
+              caption={
+                isEn
+                  ? "Removing a container discards its writable layer. Use a volume for data you want to keep."
+                  : "Remover o container descarta sua camada gravável. Use um volume para guardar os dados que devem persistir."
+              }
+            />
           </section>
         ),
       },

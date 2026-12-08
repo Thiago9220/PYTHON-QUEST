@@ -296,8 +296,8 @@ self.onmessage = async (event) => {
           result: {
             correct: true,
             feedback: lang === "en"
-              ? "Awesome! Your code worked perfectly."
-              : "Incrível! Seu código funcionou perfeitamente.",
+              ? "Your code passed the checks for this mission."
+              : "Seu código passou nas verificações da missão.",
             output: userOutput,
           },
         });
@@ -314,8 +314,8 @@ self.onmessage = async (event) => {
             feedback: customDetail
               ? (lang === "en" ? \`Almost there: \${customDetail}\` : \`Quase lá: \${customDetail}\`)
               : (lang === "en"
-                  ? "Code ran, but the output did not match expectations. Check your output and mission requirements!"
-                  : "O código rodou, mas o resultado não é o esperado. Verifique a saída e os requisitos da missão!"),
+                  ? "Check the output and make sure your code meets the mission requirements."
+                  : "Confira a saída e verifique se o código atende aos requisitos da missão."),
             output: userOutput,
           },
         });

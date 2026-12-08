@@ -1,6 +1,18 @@
 import { World } from "../types";
 import { AURORA_FINAL_BOSS } from "../bosses/aurora_final";
 
+const CHAT_CLIENT_SETUP = `from types import SimpleNamespace
+
+class Completions:
+    ultima_requisicao = None
+
+    def create(self, *, model, messages):
+        self.ultima_requisicao = (model, messages)
+        message = SimpleNamespace(content='Pedido de teste recebido.')
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+cliente = SimpleNamespace(chat=SimpleNamespace(completions=Completions()))`;
+
 export const ORACULO_GENERATIVO_WORLD: World = {
   id: "oraculo-generativo",
   title: "Oráculo Generativo",
@@ -18,47 +30,49 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       introNpc: "AI-7",
       worldId: "oraculo-generativo",
       title: "Cliente OpenAI",
-      description: "Crie cliente = OpenAI() e imprima 'Cliente inicializado.'.",
-      narrative: "O primeiro passo: estabelecer conexão com o modelo.",
+      description: "Crie cliente = OpenAI() e imprima o nome da classe com type(cliente).__name__.",
+      narrative: "O Oráculo preparou um cliente de teste local para você ensaiar a integração.",
       difficulty: "intermediario",
-      setupCode: "class OpenAI:\n    def __init__(self): pass",
-      expectedOutput: "Cliente inicializado.",
-      testCode: "assert 'OpenAI()' in code\nassert output.strip() == 'Cliente inicializado.'",
-      starterCode: "from openai import OpenAI\n# Crie cliente e imprima confirmação\n",
+      simulatedLibrary: true,
+      setupCode: "class OpenAI:\n    pass",
+      expectedOutput: "OpenAI",
+      testCode: "assert isinstance(cliente, OpenAI)\nassert output.strip() == type(cliente).__name__",
+      starterCode: "from openai import OpenAI\n# Crie o objeto e imprima o nome da classe.\n",
       hints: [
-        { text: "OpenAI() sem argumentos lê OPENAI_API_KEY da variável de ambiente.", cost: 20 },
-        { text: "Imprima 'Cliente inicializado.' após criar.", cost: 25 },
-        { text: "cliente = OpenAI()\\nprint('Cliente inicializado.')", cost: 30 },
+        { text: "OpenAI é a classe. Use OpenAI() para instanciá-la.", cost: 20 },
+        { text: "type(cliente) devolve a classe do objeto. Obtenha seu nome com .__name__.", cost: 25 },
+        { text: "cliente = OpenAI()\nprint(type(cliente).__name__)", cost: 30 },
       ],
       xpReward: 600,
       concept: "Cliente OpenAI",
-      conceptExplanation: "OpenAI é a biblioteca oficial Python para a API da OpenAI (GPT-4, GPT-4o, o3). Inicialização: cliente = OpenAI() lê automaticamente OPENAI_API_KEY do ambiente — NUNCA hardcode a chave no código. Para passar explicitamente: OpenAI(api_key='...'). Bibliotecas alternativas: anthropic para Claude (modelos Anthropic — frequentemente superior em raciocínio e código), google-generativeai para Gemini, biblioteca litellm que abstrai todos os provedores em interface unificada. Em projetos sérios, abstraia o cliente — permite trocar provedor sem reescrever código.",
+      conceptExplanation: "OpenAI() cria um cliente Python. Aqui, a classe de teste roda no terminal do jogo sem credenciais. Em uma integração real, armazene a chave fora do código. A requisição acontece quando você chama um método do cliente, como chat.completions.create().",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Canal com o modelo aberto.",
-      solution: "from openai import OpenAI\ncliente = OpenAI()\nprint('Cliente inicializado.')",
+      successStory: "Cliente de teste criado no terminal.",
+      solution: "from openai import OpenAI\ncliente = OpenAI()\nprint(type(cliente).__name__)",
     },
     {
       id: "ds-llm-02",
       worldId: "oraculo-generativo",
       title: "Chamada de Chat",
-      description: "Faça cliente.chat.completions.create(model='gpt-4', messages=[...]). Imprima 'Resposta recebida.'.",
-      narrative: "A chamada fundamental — você envia mensagens, recebe resposta.",
+      description: "Chame cliente.chat.completions.create com model='modelo-local' e uma mensagem de usuário. Salve o retorno em resposta e imprima resposta.choices[0].message.content.",
+      narrative: "Envie uma mensagem ao cliente de teste e leia o campo de texto que ele devolve.",
       difficulty: "intermediario",
-      setupCode: "class Completions:\n    def create(self, model, messages): print('Resposta recebida.'); return None\nclass Chat:\n    completions = Completions()\nclass Cliente:\n    chat = Chat()\ncliente = Cliente()",
-      expectedOutput: "Resposta recebida.",
-      testCode: "assert 'completions.create' in code and 'messages' in code\nassert output.strip() == 'Resposta recebida.'",
-      starterCode: "# cliente.chat.completions.create(model='gpt-4', messages=[{'role':'user','content':'Olá'}])\n",
+      simulatedLibrary: true,
+      setupCode: CHAT_CLIENT_SETUP,
+      expectedOutput: "Pedido de teste recebido.",
+      testCode: "_model, _messages = cliente.chat.completions.ultima_requisicao\nassert _model == 'modelo-local'\nassert isinstance(_messages, list) and len(_messages) == 1\nassert _messages[0]['role'] == 'user' and isinstance(_messages[0]['content'], str) and _messages[0]['content'].strip()\nassert resposta.choices[0].message.content == 'Pedido de teste recebido.'\nassert output.strip() == resposta.choices[0].message.content",
+      starterCode: "# cliente já está disponível.\n# Envie uma mensagem e imprima o texto da primeira resposta.\n",
       hints: [
-        { text: "Estrutura: cliente.chat.completions.create(model='nome', messages=[...]).", cost: 25 },
-        { text: "messages é LISTA de dicts {'role': 'user'|'system'|'assistant', 'content': '...'}.", cost: 30 },
-        { text: "cliente.chat.completions.create(model='gpt-4', messages=[{'role':'user','content':'Olá'}])", cost: 35 },
+        { text: "Passe o nome do modelo e uma lista de mensagens para .create().", cost: 25 },
+        { text: "Use {'role': 'user', 'content': 'Olá'}. O texto retornado fica em resposta.choices[0].message.content.", cost: 30 },
+        { text: "resposta = cliente.chat.completions.create(\n    model='modelo-local',\n    messages=[{'role': 'user', 'content': 'Olá'}],\n)\nprint(resposta.choices[0].message.content)", cost: 35 },
       ],
       xpReward: 750,
       concept: "Chat Completions API",
-      conceptExplanation: "A Chat Completions API é o endpoint principal moderno: você envia LISTA de mensagens, recebe resposta gerada. Estrutura de uma mensagem: {'role': 'system'|'user'|'assistant', 'content': '...'}. Sequência típica: [system + user] → resposta do assistant. Para multi-turn (conversa contínua), inclua histórico completo. Resposta vem em response.choices[0].message.content. Tokens consumidos: response.usage.total_tokens — base do faturamento. Para Anthropic (Claude), a interface é parecida mas o cliente é client.messages.create() com a API Messages.",
+      conceptExplanation: "Chat Completions recebe uma lista de mensagens. Cada mensagem tem um papel (role) e um conteúdo (content). O campo choices[0].message.content contém o texto da primeira resposta. O cliente local registra os argumentos e devolve um objeto de exemplo com texto fixo para praticar a leitura desse campo.",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Diálogo inicial estabelecido.",
-      solution: "cliente.chat.completions.create(model='gpt-4', messages=[{'role':'user','content':'Olá'}])",
+      successStory: "Você extraiu o texto da resposta do cliente de teste.",
+      solution: "resposta = cliente.chat.completions.create(\n    model='modelo-local',\n    messages=[{'role': 'user', 'content': 'Olá'}],\n)\nprint(resposta.choices[0].message.content)",
     },
     {
       id: "ds-llm-03",

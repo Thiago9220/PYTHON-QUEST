@@ -1,3 +1,4 @@
+import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
   ArrowLeft, Wifi, ChevronDown, Lock, Trophy, Globe, Server, Shield, Lightbulb, BookOpen, Radio,
@@ -2488,8 +2489,8 @@ export function NetworkSimulator({ onBack }: Props) {
                 <p className="text-base font-bold text-white mb-2">{isEn ? "Debugging & SRE" : "Debug & SRE"}</p>
                 <p className="text-sm text-slate-400 leading-relaxed">
                   {isEn
-                    ? '"Why is this service not responding?" 80% of the time it is networking. Knowing how to probe saves hours.'
-                    : '"Por que esse serviço não responde?" 80% das vezes é rede. Saber sondar economiza horas.'}
+                    ? 'When a service stops responding, check name resolution and connectivity before investigating the application.'
+                    : 'Quando um serviço para de responder, verifique a resolução de nomes e a conectividade antes de investigar a aplicação.'}
                 </p>
               </div>
             </div>
@@ -2530,13 +2531,40 @@ export function NetworkSimulator({ onBack }: Props) {
               ))}
             </div>
 
-            <div className="bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden">
-              <img
-                src="/assets/images/network_edu.webp"
-                alt={isEn ? "Educational Infographic: Network Packet Flow" : "Infográfico Educativo: Fluxo de Pacotes na Rede"}
-                className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity"
-              />
-            </div>
+            <TutorialDiagram
+              title={isEn ? "How NAT routes a reply back to the client" : "Como o NAT devolve a resposta ao cliente"}
+              steps={[
+                {
+                  icon: Laptop,
+                  title: isEn ? "Client" : "Cliente",
+                  description: isEn
+                    ? "Send a request to the server from a private address."
+                    : "Envia a requisição ao servidor a partir de um endereço privado.",
+                  detail: "192.168.1.5",
+                },
+                {
+                  icon: Router,
+                  title: isEn ? "Router (NAT)" : "Roteador (NAT)",
+                  description: isEn
+                    ? "On the way out, replace the source address with the router’s external address."
+                    : "Na saída, troca o endereço de origem pelo endereço externo do roteador.",
+                  detail: "203.0.113.10",
+                },
+                {
+                  icon: Server,
+                  title: isEn ? "Server" : "Servidor",
+                  description: isEn
+                    ? "Receive the request and reply to the router’s external address."
+                    : "Recebe a requisição e responde ao endereço externo do roteador.",
+                  detail: "198.51.100.20",
+                },
+              ]}
+              caption={
+                isEn
+                  ? "On the way back, the router uses the recorded mapping to replace the reply’s destination with 192.168.1.5, the client’s private address."
+                  : "Na volta, o roteador usa o mapeamento registrado para trocar o destino da resposta por 192.168.1.5, o endereço privado do cliente."
+              }
+            />
           </section>
         ),
       },

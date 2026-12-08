@@ -68,6 +68,9 @@ export function MissionPanel({
               />
               <h3 className="text-white/50 text-[9px] font-black uppercase tracking-[0.25em] mb-2">{t("operatorDirectiveLabel")}</h3>
               <p className="text-white leading-relaxed font-bold text-base tracking-tight">{challenge.description}</p>
+              {challenge.simulatedLibrary && (
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{t("simulatedLibraryNotice")}</p>
+              )}
             </div>
 
             {hintsUsed > 0 && (

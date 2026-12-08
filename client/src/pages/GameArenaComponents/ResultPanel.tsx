@@ -72,7 +72,7 @@ export function ResultPanel({
           >
             <div className="flex items-center gap-2 mb-1.5 font-black text-xs uppercase tracking-wider">
               {isCorrect ? <CheckCircle2 size={16} className="animate-bounce" /> : <XCircle size={16} />}
-              <span>{isCorrect ? t("systemIntactSuccess") : t("compilationFailed")}</span>
+              <span>{isCorrect ? t("missionTestsPassed") : t("missionCheckFailed")}</span>
             </div>
             <p className="text-xs font-medium leading-relaxed opacity-90">{feedback}</p>
           </motion.div>
