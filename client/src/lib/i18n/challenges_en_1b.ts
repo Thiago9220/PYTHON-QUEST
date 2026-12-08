@@ -216,7 +216,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given the list 'codigo', reverse the order of its elements using slicing [::-1] and print the resulting list.",
     "narrative": "The transmission was intercepted in reverse order. Flip the buffer to reconstruct the payload's original sequence.",
     "concept": "Reverse Slicing",
-    "conceptExplanation": "Slicing accepts three parameters: [start:end:step]. When step is -1, Python traverses the list from tail to head, producing a reversed copy.\n\nIt is one of Python's most elegant and idiomatic ways to reverse a sequence.",
+    "conceptExplanation": "Slicing accepts three parameters: [start:end:step]. When step is -1, Python traverses the list from tail to head, producing a reversed copy.\n\nIt is the most common idiomatic way to reverse a sequence in Python.",
     "hints": [
       "In slicing, the third parameter is the step. Using -1 reverses the sequence.",
       "lista[::-1] creates a new reversed list without mutating the original."
@@ -228,7 +228,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use list comprehension to generate a new list 'dobrados' with each value from 'numeros' multiplied by 2, and print it.",
     "narrative": "Data packets must have their header value doubled to bypass the updated validation filter. Compress the entire transformation into a single expression.",
     "concept": "List Comprehension",
-    "conceptExplanation": "List comprehension is a concise and powerful way to build lists from other iterables in a single line.\n\nSyntax: [expression for item in lista if condition]\n\nThis replaces an entire for loop with append(): faster, cleaner, and idiomatic in Python.",
+    "conceptExplanation": "List comprehension is a concise way to build lists from other iterables in a single line.\n\nSyntax: [expression for item in lista if condition]\n\nThis replaces an entire for loop with append(): faster, cleaner, and idiomatic in Python.",
     "hints": [
       "Syntax: [expression for item in lista]",
       "dobrados = [n * 2 for n in numeros]"
@@ -288,7 +288,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Use the .clear() method to empty the list 'cache' completely, then print the list (should display []).",
     "narrative": "The cache contains sensitive payloads. Flush it completely before the audit system synchronizes with backup storage.",
     "concept": "clear() Method",
-    "conceptExplanation": "clear() empties the list while keeping the original object intact (same memory address). Unlike 'cache = []', which assigns a new list: crucial when other references or structures point to the same object.",
+    "conceptExplanation": "clear() empties the list while keeping the original object intact (same memory address). Unlike 'cache = []', which assigns a new list. This matters when other references point to the same object.",
     "hints": [
       "lista.clear() removes ALL items without destroying the variable reference.",
       "cache.clear()\nprint(cache)"
@@ -348,7 +348,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "description": "Given 'pacote', use starred unpacking with '*' to separate the first element into 'header' and the REST into 'corpo' (list). Print header (line 1) and corpo (line 2).",
     "narrative": "The first byte is the protocol header; the remainder is payload. Split them in a single expression using the star operator.",
     "concept": "Starred Unpacking",
-    "conceptExplanation": "The * operator in unpacking captures a variable number of elements into a list. It can appear anywhere: 'a, *middle, b = lista' captures first, last, and middle into a list. A powerful idiom for data parsing.",
+    "conceptExplanation": "The * operator in unpacking captures a variable number of elements into a list. It can appear anywhere: 'a, *middle, b = lista' captures first, last, and middle into a list. Handy when parsing data.",
     "hints": [
       "Syntax: a, *rest = lista (a becomes first item, rest becomes list of remaining items).",
       "header, *corpo = pacote\nprint(header)\nprint(corpo)"
@@ -726,7 +726,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "concept": "Nested Comprehension",
     "conceptExplanation": "List comprehensions can be nested inside one another, generating multi-dimensional arrays in one pass. Evaluation reads outside-in: the outermost for governs the outer structure while the inner loop builds each row. Use judiciously: nesting can reduce readability.",
     "hints": [
-      "You need two 'for' clauses: outer: iterate over column indices; inner: pull elements from each row.",
+      "You need two 'for' clauses. The outer one iterates over column indices; the inner one takes the element from each row.",
       "transposta = [[linha[i] for linha in matriz] for i in range(len(matriz[0]))]"
     ],
     "successStory": "Transposed matrix generated in a single expression. The Iteration Sector registers you as Cycle Master."

@@ -83,7 +83,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       const next = completedFocusRef.current + 1;
       setCompletedFocus(next);
       const nextMode: PomodoroMode = next % 4 === 0 ? "longBreak" : "shortBreak";
-      toast.success(isEn ? "Time to take a break, warrior!" : "É hora de descansar, guerreiro!", {
+      toast.success(isEn ? "Break time." : "Hora da pausa.", {
         description: isEn
           ? `You finished a focus session. Time for a ${nextMode === "longBreak" ? "long break" : "short break"}.`
           : `Você concluiu uma sessão de foco. Tempo para ${
@@ -95,8 +95,8 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     } else {
       toast.success(isEn ? "Break finished!" : "Pausa concluída!", {
         description: isEn
-          ? "Get back to focus when you're ready, warrior."
-          : "Volte ao foco quando estiver pronto, guerreiro.",
+          ? "Come back when you're ready."
+          : "Volte quando estiver pronto.",
       });
       setMode("focus");
       setSecondsLeft(POMODORO_DURATIONS.focus);

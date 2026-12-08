@@ -91,64 +91,64 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-intro",
           title: "Python Quest",
-          content: "Welcome to the system. Here you don't just learn Python: you master the tools powering the modern internet.",
+          content: "This is the city map. Each sector is a set of Python challenges that brings part of the city back online.",
         },
         {
           targetId: "tutorial-worlds",
-          title: "Python Cores",
-          content: "Explore each sector to master logic, loops, and functions. Every breached node unlocks deeper knowledge.",
+          title: "Sectors",
+          content: "The first sectors cover the basics: variables, conditionals, loops and functions.",
         },
         {
           targetId: "tutorial-ds",
           title: "Data Science",
-          content: "Unlock Data Science and Machine Learning (AI) modules as you gain XP and raise your Access Level.",
+          content: "The data science and machine learning sectors open as you earn XP and raise your access level.",
         },
         {
           targetId: "tutorial-simulators",
-          title: "Tactical Modules",
-          content: "The edge: live interactive simulators for Git, Docker, Networking, and CyberSec, zero setup required.",
+          title: "Labs",
+          content: "Git, Docker, network and CyberSec simulators. You type the commands in a simulated terminal, with nothing to install.",
         },
         {
           targetId: "tutorial-codex",
-          title: "Knowledge Base",
-          content: "The Codex holds all the technical reference you need for your missions. Consult it anytime.",
+          title: "Codex",
+          content: "The Codex has a reference for every command and concept in the game. Open it whenever you need.",
         },
         {
           targetId: "tutorial-profile",
           title: "Access Level",
-          content: "Earn XP and achievements to rank up as an Operator and unlock new sectors.",
+          content: "XP and achievements raise your Operator rank and open new sectors.",
         },
       ]
     : [
         {
           targetId: "tutorial-intro",
-          title: "Protocolo Python",
-          content: "Bem-vindo ao sistema. Aqui você não apenas aprende Python, mas domina as ferramentas que sustentam a internet moderna.",
+          title: "Python Quest",
+          content: "Este é o mapa da cidade. Cada setor é um conjunto de desafios em Python que traz uma parte da cidade de volta.",
         },
         {
           targetId: "tutorial-worlds",
-          title: "Núcleos Python",
-          content: "Explore as ilhas para aprender lógica, loops e funções. Cada node invadido libera novos conhecimentos.",
+          title: "Setores",
+          content: "Os primeiros setores cobrem o básico: variáveis, condições, loops e funções.",
         },
         {
           targetId: "tutorial-ds",
           title: "Ciência de Dados",
-          content: "Desbloqueie os módulos de Ciência de Dados e Machine Learning (IA) ao acumular XP e subir seu Nível de Acesso.",
+          content: "Os setores de ciência de dados e machine learning abrem conforme você ganha XP e sobe seu nível de acesso.",
         },
         {
           targetId: "tutorial-simulators",
-          title: "Módulos Táticos",
-          content: "O diferencial: Simuladores reais de Git, Docker e Redes. Pratique comandos reais sem instalar nada.",
+          title: "Laboratórios",
+          content: "Simuladores de Git, Docker, Redes e CyberSec. Você digita os comandos num terminal simulado, sem instalar nada.",
         },
         {
           targetId: "tutorial-codex",
-          title: "Banco de Dados",
-          content: "O Codex contém toda a documentação técnica necessária para suas missões. Consulte sempre que precisar.",
+          title: "Codex",
+          content: "O Codex reúne a referência de todos os comandos e conceitos do jogo. Abra quando precisar.",
         },
         {
           targetId: "tutorial-profile",
           title: "Nível de Acesso",
-          content: "Ganhe XP e conquistas para subir seu nível de Operador e desbloquear novos setores.",
+          content: "XP e conquistas sobem sua patente de Operador e abrem novos setores.",
         },
       ];
 

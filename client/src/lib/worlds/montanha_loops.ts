@@ -667,7 +667,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       testCode: "assert 'for' in code and code.count('for') >= 2 and transposta == [[1, 4], [2, 5], [3, 6]] and output.strip() == str(transposta)",
       starterCode: "matriz = [[1, 2, 3], [4, 5, 6]]\n# transposta = [[linha[i] for linha in matriz] for i in range(len(matriz[0]))]\n",
       hints: [
-        { text: "Você precisa de dois 'for': externo: cada coluna (índice); interno: cada linha.", cost: 25 },
+        { text: "Você precisa de dois 'for'. O externo percorre cada coluna (índice); o interno, cada linha.", cost: 25 },
         { text: "transposta = [[linha[i] for linha in matriz] for i in range(len(matriz[0]))]", cost: 40 },
       ],
       xpReward: 1500,

@@ -44,7 +44,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-func-04": {
     title: "Default Port Configuration",
     description: "Create a function `conectar` that receives `ip` and `porta`. Give `porta` a default value of 80. The function must print 'Conectando em [ip]:[porta]'. Call it passing only the IP '192.168.1.1'.",
-    narrative: "To streamline network handshakes, most target hosts listen on port 80 by default. Build a routine that defaults to this port unless explicitly overridden by the operator.",
+    narrative: "Most target hosts listen on port 80 by default. Build a routine that defaults to this port unless explicitly overridden by the operator.",
     concept: "Default Arguments",
     conceptExplanation: "Default arguments let you establish fallback values for parameters. If the caller does not supply that argument, Python automatically falls back to your predefined value.",
     hints: [
@@ -100,7 +100,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "`**kwargs` gathers arbitrary keyword arguments into a dictionary.",
       "for chave, valor in kwargs.items(): print(f'{chave}={valor}')",
     ],
-    successStory: "Dynamic configuration active. The module seamlessly ingests any parameters injected by the operator.",
+    successStory: "Dynamic configuration active. The module accepts any parameter the operator passes in.",
   },
   "py-func-09": {
     title: "Anonymous Subroutine (Lambda)",
@@ -309,7 +309,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-dict-06": {
     title: "Key-Value Pair Scan",
     description: "Use a `for` loop together with the `.items()` method to print 'Chave: [c] -> Valor: [v]' for each item in the dictionary `sistema`.",
-    narrative: "For a comprehensive audit log, format each system parameter and its associated metric into standardized human-readable telemetry lines.",
+    narrative: "For the audit log, format each system parameter and its associated metric into standardized human-readable telemetry lines.",
     concept: "The .items() Method",
     conceptExplanation: "`.items()` is the idiomatic Python mechanism for iterating over dictionaries. It yields `(key, value)` tuples on each iteration, eliminating repetitive lookups.",
     hints: [
@@ -346,7 +346,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the dictionary `estoque`, use `.values()` to retrieve all values, convert them into a list, and print it.",
     narrative: "Server hardware capacity needs tallying: we need raw quantities, ignoring component labels. Extract the numeric values for processing.",
     concept: "The .values() Method",
-    conceptExplanation: "While `.keys()` extracts labels, `.values()` retrieves the associated values. Crucial when aggregating metrics with built-ins like `sum()`, `max()`, or `min()`.",
+    conceptExplanation: "While `.keys()` extracts labels, `.values()` retrieves the associated values. Useful when you aggregate metrics with built-ins like `sum()`, `max()` or `min()`.",
     hints: [
       "The `.values()` method provides a dynamic view of all values in the dictionary.",
       "print(list(estoque.values()))",
@@ -402,7 +402,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-dict-14": {
     title: "Compact Constructor (Dict Comprehension)",
     description: "Given the list `nums = [1, 2, 3, 4]`, use a dict comprehension to create a dictionary where each number is the key and its square is the value. Print the result.",
-    narrative: "Building hash lookups manually is inefficient. Leverage dictionary comprehension syntax to generate key-value mappings inline from an iterable source.",
+    narrative: "Building hash lookups manually is inefficient. Use a dictionary comprehension to build the key-value pairs in one line.",
     concept: "Dictionary Comprehensions",
     conceptExplanation: "Mirroring list comprehensions, dict comprehensions produce associative structures: `{key: value for item in iterable}`. It is the idiomatic standard for transforming iterables into lookup tables.",
     hints: [
@@ -475,7 +475,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the list `eventos`, create a dictionary `contagem` where each key is an event string and each value is the number of times it occurs. Use a loop. Print the dictionary.",
     narrative: "The event log contains repetitive intrusion alerts. Construct a frequency histogram to pinpoint which incident category triggers with the highest severity.",
     concept: "Manual Counter Pattern",
-    conceptExplanation: "Frequency counting is a foundational dictionary pattern. Using `.get(key, 0)` provides an elegant fallback: if the key does not yet exist, it defaults to 0, allowing an immediate `+ 1` increment.",
+    conceptExplanation: "Frequency counting is a foundational dictionary pattern. Using `.get(key, 0)` gives you a default: if the key does not yet exist, it defaults to 0, allowing an immediate `+ 1` increment.",
     hints: [
       "For each event in the collection: `contagem[evento] = contagem.get(evento, 0) + 1`",
       "for evento in eventos:\n    contagem[evento] = contagem.get(evento, 0) + 1\nprint(contagem)",

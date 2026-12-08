@@ -33,7 +33,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Use stats.norm.pdf(0, loc=0, scale=1) to compute the probability density at 0 for the standard normal distribution. Print it.",
     "narrative": "The bell curve governs half of classical statistics.",
     "concept": "Normal Distribution",
-    "conceptExplanation": "The normal (Gaussian) distribution is the cornerstone of statistics: a symmetric bell curve defined by two parameters: μ (mean, center) and σ (standard deviation, spread). It emerges across natural phenomena (height, measurement noise), in the Central Limit Theorem, and underpins parametric tests (t-tests, ANOVA, regression). scipy.stats.norm provides: pdf (density), cdf (cumulative probability), ppf (inverse quantiles), and rvs (random sampling). Standard normal: μ=0, σ=1. Standardizing data with a z-score maps it directly onto this curve.",
+    "conceptExplanation": "The normal (Gaussian) distribution is the most important one in statistics. It is a symmetric bell curve defined by two parameters: μ (mean, center) and σ (standard deviation, spread). It emerges across natural phenomena (height, measurement noise), in the Central Limit Theorem, and underpins parametric tests (t-tests, ANOVA, regression). scipy.stats.norm provides: pdf (density), cdf (cumulative probability), ppf (inverse quantiles), and rvs (random sampling). Standard normal: μ=0, σ=1. Standardizing data with a z-score maps it directly onto this curve.",
     "hints": [
       "stats.norm is the normal distribution. PDF (probability density function) is evaluated at a point.",
       "loc is the mean (μ), scale is the standard deviation (σ). Standard normal: loc=0, scale=1.",
@@ -254,7 +254,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Compute sem = desvio / sqrt(n) with desvio=10 and n=25. Print it.",
     "narrative": "Precision of your estimated mean scales with the square root of sample size.",
     "concept": "Standard Error of the Mean (SEM)",
-    "conceptExplanation": "SEM quantifies the uncertainty of the sample mean, not the spread of individual points. Formula: SEM = σ/√n. Crucial distinction: σ (standard deviation) describes data dispersion; SEM describes precision of your estimate. Growing N shrinks SEM toward zero while σ stays roughly constant. Never plot SEM bars while pretending they represent data spread, SEM bars look dramatically narrower and can mislead readers.",
+    "conceptExplanation": "SEM quantifies the uncertainty of the sample mean, not the spread of individual points. Formula: SEM = σ/√n. The difference: σ (standard deviation) describes data dispersion; SEM describes precision of your estimate. Growing N shrinks SEM toward zero while σ stays roughly constant. Never plot SEM bars while pretending they represent data spread, SEM bars look dramatically narrower and can mislead readers.",
     "hints": [
       "SEM (Standard Error of the Mean) = σ / √n. Larger N shrinks SEM.",
       "Use math.sqrt(n) for the square root.",
@@ -280,7 +280,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Compute required per-group n using the rule-of-thumb approximation n = ceil(16 / efeito**2) for efeito=0.5. Print n.",
     "narrative": "How many observations do you need before launching an experiment?",
     "concept": "Power Analysis & Sample Size",
-    "conceptExplanation": "Before collecting telemetry, compute required sample size: otherwise you risk: (1) underpowered sample → missing real effects (Type II error); (2) oversized sample → wasted resources. Power Analysis links 4 quantities (fix 3, solve for 1): effect size (d), α level (usually 0.05), power (usually 0.80), and sample size N. For medium Cohen's d=0.5, α=0.05, power=0.80 → N ≈ 64 per group. Use statsmodels.stats.power in production A/B planning.",
+    "conceptExplanation": "Before collecting telemetry, compute the required sample size. Otherwise you risk: (1) underpowered sample → missing real effects (Type II error); (2) oversized sample → wasted resources. Power Analysis links 4 quantities (fix 3, solve for 1): effect size (d), α level (usually 0.05), power (usually 0.80), and sample size N. For medium Cohen's d=0.5, α=0.05, power=0.80 → N ≈ 64 per group. Use statsmodels.stats.power in production A/B planning.",
     "hints": [
       "Use math.ceil to round up to the nearest integer.",
       "Exponentiation in Python uses **2.",
@@ -474,7 +474,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
   "ds-ts-07": {
     "title": "Shift / Lag",
     "description": "Create feature lag1 = serie.shift(1) and print 'Lag criado.'.",
-    "narrative": "Harness past values as predictive features: the foundation of temporal feature engineering.",
+    "narrative": "Use past values as predictive features. This is the basis of time series feature engineering.",
     "concept": "Shift / Lag",
     "conceptExplanation": "shift(N) creates 'lag features': feeding past observations as feature inputs to forecast the present. In classical models (ARIMA, AR) and temporal ML: y[t] = f(y[t-1], y[t-2], y[t-7], y[t-30]). Watch out for data leakage: never use a negative shift in feature inputs (which would be 'peeking into the future'). Negative shift(-N) is strictly reserved for constructing future targets (forecasting the next N horizons). In pandas, pct_change() = (serie/serie.shift(1))-1 returns percentage changes. A standard pipeline combines lag features + rolling statistics + datetime components.",
     "hints": [
@@ -502,7 +502,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Use plot_acf(serie) and print 'ACF plotada.'.",
     "narrative": "How strongly does the signal correlate with its own past echoes?",
     "concept": "ACF / Autocorrelation",
-    "conceptExplanation": "ACF (Autocorrelation Function) measures the correlation of a series with lagged versions of itself. For each lag k, it calculates the correlation between y[t] and y[t-k]. Lag 0 is always 1.0 (correlation with itself). Common patterns: exponential decay suggests an AR process; sharp cutoff suggests an MA process; recurring spikes at multiples of 12 suggest annual seasonality in monthly data. Use plot_acf for visual diagnostics. PACF (Partial ACF) strips out intermediate lag effects, especially useful for identifying AR orders. Together, ACF and PACF are crucial for selecting ARIMA parameters (p, q).",
+    "conceptExplanation": "ACF (Autocorrelation Function) measures the correlation of a series with lagged versions of itself. For each lag k, it calculates the correlation between y[t] and y[t-k]. Lag 0 is always 1.0 (correlation with itself). Common patterns: exponential decay suggests an AR process; sharp cutoff suggests an MA process; recurring spikes at multiples of 12 suggest annual seasonality in monthly data. Use plot_acf for visual diagnostics. PACF (Partial ACF) strips out intermediate lag effects, especially useful for identifying AR orders. Together, ACF and PACF guide the choice of ARIMA parameters (p, q).",
     "hints": [
       "plot_acf plots autocorrelation coefficients across different lag intervals.",
       "High spikes at specific lags indicate seasonality or underlying AR/MA orders.",
@@ -541,7 +541,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Create a dictionary params with p=1, d=1, q=1 and print the tuple (p, d, q).",
     "narrative": "The classic time series model: understand its three core pillars.",
     "concept": "ARIMA",
-    "conceptExplanation": "ARIMA(p, d, q) is the benchmark statistical model for time series: combining three components: AR(p), AutoRegressive: y[t] depends linearly on p past values (y[t-1], y[t-2]...y[t-p]); I(d), Integrated: applies d rounds of differencing to make the series stationary; MA(q), Moving Average: y[t] depends on q past error terms (residuals). Workflow: (1) plot the series, identify trend/seasonality; (2) difference until stationary (fixing d); (3) inspect ACF/PACF to choose p and q; (4) fit using auto_arima or statsmodels; (5) validate residuals (must resemble white noise). For seasonality: SARIMA(p,d,q)(P,D,Q,s).",
+    "conceptExplanation": "ARIMA(p, d, q) is the classic statistical model for time series. It combines three components: AR(p) (AutoRegressive), where y[t] depends linearly on p past values (y[t-1], y[t-2]...y[t-p]); I(d) (Integrated), which applies d rounds of differencing to make the series stationary; and MA(q) (Moving Average), where y[t] depends on q past error terms (residuals). Workflow: (1) plot the series, identify trend/seasonality; (2) difference until stationary (fixing d); (3) inspect ACF/PACF to choose p and q; (4) fit using auto_arima or statsmodels; (5) validate residuals (must resemble white noise). For seasonality: SARIMA(p,d,q)(P,D,Q,s).",
     "hints": [
       "Use a dict: params = {'p': 1, 'd': 1, 'q': 1}.",
       "The final tuple should be (params['p'], params['d'], params['q']).",
@@ -775,7 +775,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Given vendas={'norte':[100,120], 'sul':[80,90]}, calculate forecast_total by summing the last value of each region. Print forecast_total.",
     "narrative": "Multi-tiered forecasting: node level, cluster level, network total, mathematically reconciled.",
     "concept": "Hierarchical Forecasting",
-    "conceptExplanation": "When forecasting across multiple hierarchical levels (SKU level, store level, regional level, global total), reconciliation coherence becomes paramount: forecasts at lower levels must sum precisely to aggregate level forecasts. Classical paradigms: (1) Bottom-UP: forecast each leaf node individually and sum upwards (captures granular dynamics, but aggregates residual noise); (2) Top-down: forecast aggregate totals and distribute downward via historical proportions (smooth macro forecast, but blunts local variances); (3) Middle-out: forecast at an intermediate tier; (4) Optimal reconciliation: generate forecasts across all levels and project them into a coherent subspace (e.g. MinT). Ecosystem: statsforecast / hierarchicalforecast (Nixtla) and hts.",
+    "conceptExplanation": "When forecasting across multiple hierarchical levels (SKU level, store level, regional level, global total), the forecasts must be coherent: forecasts at lower levels must sum precisely to aggregate level forecasts. Classical paradigms: (1) Bottom-up: forecast each leaf node individually and sum upwards (captures granular dynamics, but aggregates residual noise); (2) Top-down: forecast aggregate totals and distribute downward via historical proportions (smooth macro forecast, but blunts local variances); (3) Middle-out: forecast at an intermediate tier; (4) Optimal reconciliation: generate forecasts across all levels and project them into a coherent subspace (e.g. MinT). Ecosystem: statsforecast / hierarchicalforecast (Nixtla) and hts.",
     "hints": [
       "Use dictionary values to access each regional list.",
       "The last item in a list is accessed with list[-1].",

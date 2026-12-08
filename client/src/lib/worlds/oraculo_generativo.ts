@@ -538,7 +538,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       ],
       xpReward: 900,
       concept: "Contagem de Tokens",
-      conceptExplanation: "Contar tokens antes de enviar é crucial: (1) garantir que cabe no context window; (2) Estimar custo antes da chamada; (3) decidir estratégia de chunking. tiktoken é a biblioteca da OpenAI: encodings: cl100k_base (GPT-3.5/4), o200k_base (GPT-4o). Para Anthropic Claude, use client.count_tokens(text) (deprecated) ou a biblioteca anthropic-tokenizer. Regra empírica: 1 token ≈ 4 chars em inglês, ~3 em português. Para custo: tokens_input × preço_input + tokens_output × preço_output. Em produção, instrumente cada chamada: métricas de tokens são tão importantes quanto métricas de qualidade.",
+      conceptExplanation: "Conte os tokens antes de enviar para: (1) garantir que cabe no context window; (2) estimar o custo antes da chamada; (3) decidir estratégia de chunking. tiktoken é a biblioteca de tokenização da OpenAI. Encodings: cl100k_base (GPT-3.5/4), o200k_base (GPT-4o). Para Anthropic Claude, use client.count_tokens(text) (deprecated) ou a biblioteca anthropic-tokenizer. Regra empírica: 1 token ≈ 4 chars em inglês, ~3 em português. Para custo: tokens_input × preço_input + tokens_output × preço_output. Em produção, instrumente cada chamada: métricas de tokens são tão importantes quanto métricas de qualidade.",
       successNpc: "Engenheiro de Prompt",
       successStory: "O exercício verificou a chamada ao codificador de teste.",
       solution: "import tiktoken\nenc = tiktoken.get_encoding('cl100k_base')\nenc.encode('Olá mundo')",

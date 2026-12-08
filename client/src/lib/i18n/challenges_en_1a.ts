@@ -85,7 +85,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use an f-string to print the message: 'Operador: [nome], Nivel: [nivel]'.",
     "narrative": "The terminal combines readings from different sources into one message. Format the sensor reading with an f-string.",
     "concept": "String Formatting (f-strings)",
-    "conceptExplanation": "f-strings (Formatted String Literals) make it seamless to construct text containing variables. Simply prefix the string with 'f' and enclose variables within {curly_braces}.",
+    "conceptExplanation": "f-strings (Formatted String Literals) make it easy to build text that contains variables. Simply prefix the string with 'f' and enclose variables within {curly_braces}.",
     "hints": [
         "Prefix the string with f before the quotes: f'Text'.",
         "Place variables inside braces within the string: {variavel}.",
@@ -296,7 +296,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "input() receives a string containing '  1024  '. 1. Strip whitespace with .strip(). 2. Convert to integer. 3. Multiply by 2. 4. Print with an f-string: 'Carga Máxima: [resultado]'.",
     "narrative": "This is the ultimate trial of Terminal Alpha. Intercept the firewall's dirty payload, filter interference, double raw capacity, and feed it into the core.",
     "concept": "Method Chaining & Advanced Formatting",
-    "conceptExplanation": "Here you combine string methods, user input, casting, and formatting into a concise, powerful pipeline.",
+    "conceptExplanation": "Here you combine string methods, user input, casting, and formatting into one short pipeline.",
     "hints": [
         "You can chain methods: valor = int(input().strip())",
         "Then simply print f'Carga Máxima: {valor * 2}'"
@@ -320,7 +320,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "The variable 'log_bruto' contains '  error:failure:critical  '. Strip spaces, replace ':' with ' > ', convert to UPPERCASE, and print the result.",
     "narrative": "Raw system logs are messy. Transform the raw trace into an operational report for your analyst unit.",
     "concept": "Method Chaining",
-    "conceptExplanation": "In Python, you can chain multiple methods consecutively on a single line for elegant text processing pipelines.",
+    "conceptExplanation": "In Python, you can chain multiple methods consecutively on a single line to process text in steps.",
     "hints": [
         "You can chain the methods: log.strip().replace(':', ' > ').upper()"
     ],
@@ -353,12 +353,12 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Final Challenge: input() receives ' user:ADMIN_V1 '. 1. Strip outer whitespace. 2. Split into two variables using ':'. 3. Convert value to lowercase. 4. Print: 'Usuario: [valor], ID: [tamanho_do_valor]'.",
     "narrative": "You have arrived at the gate of the Core. Every skill acquired across Terminal Alpha will now be required to generate the master clearance token.",
     "concept": "Variable and String Mastery",
-    "conceptExplanation": "Congratulations! You have mastered the fundamentals of Python variables and string processing. You are now prepared to traverse the realm of conditions and loops.",
+    "conceptExplanation": "This challenge combines everything you used in Terminal Alpha: variables, strings, type conversion and formatting. If you get stuck, go back to the earlier challenges in this sector.",
     "hints": [
         "Combine strip(), split(':'), and lower().",
         "Remember: prefixo, valor = entrada.strip().split(':')"
     ],
-    "successStory": "ACCESS GRANTED. Terminal Alpha has been completely overridden. The Core is unlocked. Welcome to the next tier of Python Quest."
+    "successStory": "ACCESS GRANTED. Terminal Alpha is responding again, and the route to the next sector is open."
 },
   "py-cond-01": {
     introStory: "Proxy-01 handles triage at this node. He showed me two packets with the same address and different destinations. The request from the Docks hit the discard rule. Proxy-01 left a copy of that rule in your terminal.",
@@ -366,7 +366,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use an if statement to check if idade is greater than or equal to 18. If so, print 'Acesso Permitido'.",
     "narrative": "A primary firewall protects internal server clusters. Only connections carrying a valid 'Access Age' token may pass. Construct the validation script.",
     "concept": "The 'if' Logical Gate",
-    "conceptExplanation": "The 'if' statement empowers code to make autonomous decisions based on conditional logic.\n\nFor example:\nif idade >= 18:\n    print('Entrada Liberada')\n\nThis instructs the program: 'If idade is 18 or greater, execute the indented statement below'. Indented blocks only trigger when the condition evaluates to True.",
+    "conceptExplanation": "The 'if' statement lets your code make decisions based on a condition.\n\nFor example:\nif idade >= 18:\n    print('Entrada Liberada')\n\nThis instructs the program: 'If idade is 18 or greater, execute the indented statement below'. Indented blocks only trigger when the condition evaluates to True.",
     "hints": [
         "The structure begins with if condition: followed by a newline.",
         "The print call must be indented to belong to the if block.",
@@ -379,7 +379,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use if and else. If energia is greater than 50, print 'Correr'. Otherwise, print 'Descansar'.",
     "narrative": "To optimize Node execution, you must balance power draw. If battery levels are high, the system accelerates; if low, it initiates hibernation.",
     "concept": "Branching Paths (if/else)",
-    "conceptExplanation": "While 'if' dictates action when a condition is met, 'else' handles the alternative when it is false. It creates diverging execution paths!\n\nFor example:\nif chover:\n    print('Leve o guarda-chuva')\nelse:\n    print('Leve óculos de sol')\n\nThe interpreter always picks exactly one branch.",
+    "conceptExplanation": "While 'if' says what to do when a condition is true, 'else' handles the alternative when it is false. It creates diverging execution paths!\n\nFor example:\nif chover:\n    print('Leve o guarda-chuva')\nelse:\n    print('Leve óculos de sol')\n\nThe interpreter always picks exactly one branch.",
     "hints": [
         "The else clause does not take a new condition.",
         "Ensure consistent indentation in both branches.",
@@ -442,7 +442,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Check if 'porta' is between 1024 and 65535 (inclusive). If so, print 'Porta de Usuario'.",
     "narrative": "System ports are segmented into distinct tiers. Upper ranges are reserved for userland processes. Determine if packet ingress originates from these ports.",
     "concept": "Chained Comparisons",
-    "conceptExplanation": "Python elegantly allows chained comparisons identical to standard mathematics: `10 < x < 20`. This keeps relational logic clean, readable, and concise.",
+    "conceptExplanation": "Python lets you chain comparisons the way you would in math: `10 < x < 20`. This keeps relational logic clean, readable, and concise.",
     "hints": [
         "You can combine conditions with 'and' or use chained syntax: min <= x <= max.",
         "if porta >= 1024 and porta <= 65535:"
@@ -466,7 +466,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use the '!=' operator. If 'sinal' is not equal to 'ERRO', print 'Transmissao Limpa'.",
     "narrative": "A listener scans the comms channel 24/7. Any transmission that is not explicitly flagged as 'ERRO' is valid for deep packet inspection.",
     "concept": "Inequality Operator (!=)",
-    "conceptExplanation": "While `==` tests for equality, `!=` verifies inequality. It is crucial for detecting state deviations and anomalous spikes.\n\nExample:\nif status != 'offline':\n    print('Sistema ativo')\n\nThe block only fires if status is not 'offline'.",
+    "conceptExplanation": "While `==` tests for equality, `!=` verifies inequality. It is useful for spotting state changes and anomalies.\n\nExample:\nif status != 'offline':\n    print('Sistema ativo')\n\nThe block only fires if status is not 'offline'.",
     "hints": [
         "The '!=' operator stands for 'not equal to'.",
         "if sinal != 'ERRO':",
@@ -492,7 +492,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Compare 'hash_recebido' against 'hash_oficial'. If identical, print 'Integridade OK'. Python strings are case-sensitive.",
     "narrative": "An encrypted packet has landed. To verify cryptographic authenticity, perform an exact match between the received hash and the server's registered checksum.",
     "concept": "String Comparison",
-    "conceptExplanation": "In Python, strings are compared character-by-character using `==` and `!=`. The evaluation is strictly case-sensitive: 'Senha' is distinct from 'senha'.\n\nThis strict check is paramount in cryptographic and auth systems where a single mismatched byte invalidates the payload.",
+    "conceptExplanation": "In Python, strings are compared character-by-character using `==` and `!=`. The evaluation is strictly case-sensitive: 'Senha' is distinct from 'senha'.\n\nThis strict check matters in cryptography and authentication, where one wrong byte invalidates the payload.",
     "hints": [
         "Strings can be compared directly using '=='.",
         "if hash_recebido == hash_oficial:"
@@ -529,7 +529,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use the ternary conditional operator. Assign to the variable 'status' the value 'Online' if 'ping' is less than 100, otherwise 'Offline'. Then, print 'status'.",
     "narrative": "In ultra-low-latency networks, clean and concise code matters. Compress your branching decision into a single line with Python's conditional expression.",
     "concept": "Ternary Operator",
-    "conceptExplanation": "Python enables writing an entire if/else construct as a single-line expression when assigning values.\n\nSyntax:\nresultado = valor_A if condicao else valor_B\n\nRead as: 'assign valor_A if condition is True, else assign valor_B'. Streamlines assignments for straightforward binary decisions.",
+    "conceptExplanation": "Python enables writing an entire if/else construct as a single-line expression when assigning values.\n\nSyntax:\nresultado = valor_A if condicao else valor_B\n\nRead as: 'assign valor_A if condition is True, else assign valor_B'. Handy for simple either/or assignments.",
     "hints": [
         "The syntax is: <true_value> if <condition> else <false_value>",
         "status = 'Online' if ping < 100 else 'Offline'"
@@ -553,7 +553,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use match/case. For 'comando' = 'start', print 'Iniciando'. For 'stop', print 'Parando'. For 'reboot', print 'Reiniciando'. For any other, print 'Comando Desconhecido'.",
     "narrative": "The Central System terminal receives administrative directives. Implement a dispatcher that routes commands to corresponding actions using Python's structural pattern matching.",
     "concept": "Pattern Matching (match/case)",
-    "conceptExplanation": "Since Python 3.10, `match/case` provides native structural pattern matching: replacing unwieldy `if/elif/else` ladders with clean pattern dispatch.\n\nBasic syntax:\nmatch valor:\n    case 'a':\n        ...\n    case 'b':\n        ...\n    case _:\n        ... # default case\n\nThe wildcard underscore `_` acts as a catch-all default branch.",
+    "conceptExplanation": "Since Python 3.10, `match/case` lets you compare a value against several patterns, replacing long `if/elif/else` chains.\n\nBasic syntax:\nmatch valor:\n    case 'a':\n        ...\n    case 'b':\n        ...\n    case _:\n        ... # default case\n\nThe wildcard underscore `_` acts as a catch-all default branch.",
     "hints": [
         "Syntax: match variable: followed by indented 'case value:' branches.",
         "Use 'case _:' as the fallback default handler.",
@@ -564,7 +564,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-17": {
     "title": "Empty Buffer Detector",
     "description": "In Python, empty lists are considered 'falsy'. If the list 'fila' is empty (without using len()), print 'Buffer Vazio'. Otherwise, print 'Buffer com Dados'.",
-    "narrative": "Before batch processing, the pipeline must know if tasks await execution. Leverage Python's implicit truthiness: an empty list naturally evaluates to False.",
+    "narrative": "Before batch processing, the pipeline must know if tasks await execution. Use Python's truthiness: an empty list evaluates to False.",
     "concept": "Truthy and Falsy Values",
     "conceptExplanation": "In Python, various empty values evaluate as falsy in boolean contexts: 0, '', [], {}, None, and False. Everything else evaluates as truthy. This allows clean, idiomatic idioms like `if not fila:` instead of verbose checks like `if len(fila) == 0:`.",
     "hints": [
@@ -614,7 +614,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use bool() to convert the value 'dado' (an empty string) and print the result. Next, do the same with 'outro' (the string 'ok'). Expected output: False / True.",
     "narrative": "To determine if a payload field was populated, explicitly cast it to a boolean flag. Empty strings become False; populated strings become True.",
     "concept": "bool() Built-in Function",
-    "conceptExplanation": "The bool() function casts any value to a boolean according to Python's truth value testing rules. Crucial when serializing, logging, or storing explicit True/False flags. Note: bool(0) → False, bool(1) → True, bool([]) → False.",
+    "conceptExplanation": "The bool() function casts any value to a boolean according to Python's truth value testing rules. Useful when you need to log or store an explicit True/False flag. Note: bool(0) → False, bool(1) → True, bool([]) → False.",
     "hints": [
         "bool('') evaluates to False; bool('text') evaluates to True following truthy/falsy rules.",
         "print(bool(dado))\nprint(bool(outro))"
@@ -636,7 +636,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-23": {
     "title": "All Sensors OK (all)",
     "description": "The list 'checks' contains the status flags of critical systems. Use all() to confirm that ALL systems are operational. If so, print 'Sistema Pronto'. Otherwise, print 'Falha Detectada'.",
-    "narrative": "Before initiating payload injection, EVERY subsystem must report green simultaneously. Perform a comprehensive check using all().",
+    "narrative": "Before initiating payload injection, EVERY subsystem must report green simultaneously. Check every item with all().",
     "concept": "all() Function",
     "conceptExplanation": "all(iterable) functions as a collective 'AND' gate: returning True only if every element in the collection is truthy. Note: an empty iterable returns True (vacuous truth). Keep this edge case in mind.",
     "hints": [
@@ -672,7 +672,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-26": {
     "title": "Inline Capture (Walrus)",
     "description": "Use the walrus operator ':=' to assign 'len(dados)' to the variable 'n' directly within the if condition. If n > 5, print f'Pacotes:{n}'. Expected output: 'Pacotes:7'.",
-    "narrative": "Streamline execution: evaluate and assign packet buffer count in a single expression. The walrus operator cuts redundancy in intermediate calculations.",
+    "narrative": "Keep it short: evaluate and assign the packet buffer count in a single expression. The walrus operator cuts redundancy in intermediate calculations.",
     "concept": "Walrus Operator (:=)",
     "conceptExplanation": "Introduced in Python 3.8, the assignment expression ':=' allows assigning and evaluating within the same expression. Helpful when the calculated value is needed both in the conditional check and inside the body.",
     "hints": [

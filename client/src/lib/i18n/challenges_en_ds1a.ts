@@ -7,7 +7,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Import pandas as pd. Create a DataFrame from the dictionary 'dados' and print it.",
     "narrative": "Welcome to the Refinery. Raw data here is useless: you need to structure it into a DataFrame, the fundamental building block of data science.",
     "concept": "DataFrames",
-    "conceptExplanation": "The DataFrame is the central data structure in pandas: think of an Excel spreadsheet or SQL table: rows (records) and columns (attributes), with an automatic numeric index. When built from a dictionary, each key becomes a column name and each list becomes the column data. DataFrames are where 90% of data analysis work happens in Python: the standard input for visualization (matplotlib, seaborn) and ML (sklearn).",
+    "conceptExplanation": "The DataFrame is the central data structure in pandas. Think of an Excel spreadsheet or SQL table: rows (records) and columns (attributes), with an automatic numeric index. When built from a dictionary, each key becomes a column name and each list becomes the column data. DataFrames are where 90% of data analysis work happens in Python: the standard input for visualization (matplotlib, seaborn) and ML (sklearn).",
     "hints": [
       "Import the library using the standard alias: 'import pandas as pd'. This 'pd' alias is a universal convention across all pandas documentation.",
       "Pass the dictionary directly to pd.DataFrame(...). Each dictionary key becomes a column name; the values (lists) become the column data.",
@@ -33,9 +33,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Select and print the columns 'IP' and 'Risco' simultaneously.",
     "narrative": "Analysts requested a subset with IPs and risk scores. Other columns are mere noise in this report.",
     "concept": "Multiple Column Selection",
-    "conceptExplanation": "When you want more than one column, pass a list of column names: hence the double brackets: df[['a', 'b']]. The outer pair is the indexing operator; the inner pair is the Python list. The return value is a new DataFrame (not a Series), preserving the 2D tabular shape. This is the standard way to create views of a DataFrame with only the relevant columns before analysis or plotting.",
+    "conceptExplanation": "When you want more than one column, pass a list of column names. Hence the double brackets: df[['a', 'b']]. The outer pair is the indexing operator; the inner pair is the Python list. The return value is a new DataFrame (not a Series), preserving the 2D tabular shape. This is the standard way to create views of a DataFrame with only the relevant columns before analysis or plotting.",
     "hints": [
-      "For multiple columns, pass a LIST of names inside brackets: note the double brackets: df[[...]].",
+      "For multiple columns, pass a list of names inside the brackets. Note the double brackets: df[[...]].",
       "Unlike a single column (which returns a Series), selecting multiple columns returns a DataFrame.",
       "print(df[['IP', 'Risco']])"
     ],
@@ -85,7 +85,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "DataFrame 'df' has 100 rows. Print only the first 5 rows using .head().",
     "narrative": "Before processing a massive dataset, always inspect its first few rows to understand its structure.",
     "concept": "Initial Inspection",
-    "conceptExplanation": "Data analysis always begins with inspection: head() (first rows) and tail() (last rows) reveal structure without flooding the console. On massive datasets (millions of rows), never print the entire DataFrame: head() is your first reflex. Pair it with df.shape (dimensions), df.columns (names), df.dtypes (types), and df.info() (comprehensive summary) to grasp the data layout.",
+    "conceptExplanation": "Data analysis always begins with inspection: head() (first rows) and tail() (last rows) reveal structure without flooding the console. On massive datasets (millions of rows), never print the entire DataFrame: head() is your first reflex. Pair it with df.shape (dimensions), df.columns (names), df.dtypes (types), and df.info() (full summary) to understand the data layout.",
     "hints": [
       "df.head() returns the first N rows. Without arguments, it defaults to 5. The equivalent for the end is df.tail().",
       "For a specific count: df.head(10) returns 10 rows.",
@@ -96,7 +96,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-08": {
     "title": "Statistical Summary",
     "description": "Use .describe() to print summary statistics for the DataFrame.",
-    "narrative": "Before conducting any analysis, standard procedure dictates examining the mean, standard deviation, and quartiles of numerical columns.",
+    "narrative": "Before any analysis, check the mean, standard deviation and quartiles of the numeric columns.",
     "concept": "Descriptive Statistics (describe)",
     "conceptExplanation": "describe() is the fastest way to get a numerical overview of a DataFrame: it returns count (non-nulls), mean, std (standard deviation), min, max, and quartiles (25%, 50% median, 75%) for each numerical column. On unfamiliar datasets, it is one of the very first commands to run: exposing scale, spread, and potential outliers. For categorical columns, use describe(include=['object']) to view count, unique, top, and freq.",
     "hints": [
@@ -150,7 +150,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use df.isna().sum() to count nulls in each column and print the result.",
     "narrative": "Dirty data riddled with missing fields is an analyst's nightmare. Locate every gap.",
     "concept": "Missing Value Detection",
-    "conceptExplanation": "Missing values (NaN, None, NaT) are ubiquitous in raw real-world data. df.isna() returns a boolean DataFrame flagging null locations. Paired with .sum(), it tallies nulls per column; .sum().sum() produces the overall total. For percentage rates: df.isna().mean() * 100. Feeding unhandled nulls into ML models almost always triggers crashes: detect first, then choose: impute (fillna), drop (dropna), or treat as a distinct category.",
+    "conceptExplanation": "Missing values (NaN, None, NaT) are ubiquitous in raw real-world data. df.isna() returns a boolean DataFrame flagging null locations. Paired with .sum(), it tallies nulls per column; .sum().sum() produces the overall total. For percentage rates: df.isna().mean() * 100. Feeding unhandled nulls into ML models almost always causes errors. Detect them first, then choose: impute (fillna), drop (dropna), or treat as a distinct category.",
     "hints": [
       "df.isna() returns a boolean DataFrame (True where values are NaN/None). Note that 'isnull' is an identical alias.",
       "Sum the booleans per column using .sum(): True counts as 1, False as 0. Result: count of nulls per column.",
@@ -205,7 +205,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "conceptExplanation": "astype() converts a Series data type. Common targets: 'int', 'float', 'str', 'bool', 'category', 'datetime64[ns]'. Pandas infers types when ingesting data (CSV, JSON) but frequently defaults to object/string if unexpected characters appear. For robust string-to-number parsing with error handling, use pd.to_numeric(col, errors='coerce'): invalid tokens become NaN instead of crashing. For dates: pd.to_datetime(col).",
     "hints": [
       "Series.astype(type) converts the data type: int, float, str, 'category'. Reassign: df['Valor'] = df['Valor'].astype(int).",
-      "To print the resulting type: print(df['Valor'].dtype), note: dtype (singular attribute), not dtypes.",
+      "To print the resulting type, use print(df['Valor'].dtype). Note: dtype (singular attribute), not dtypes.",
       "df['Valor'] = df['Valor'].astype(int)\nprint(df['Valor'].dtype)"
     ],
     "successStory": "Types corrected. Numeric pipeline unblocked."
@@ -228,7 +228,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use value_counts(normalize=True) on the Status column, save to proporcoes, and print round(proporcoes['OK'], 2).",
     "narrative": "How many packets were dropped versus allowed? value_counts provides the fastest diagnosis.",
     "concept": "value_counts",
-    "conceptExplanation": "value_counts() is the workhorse method in exploratory data analysis: in one call, it yields the frequency distribution of a categorical column: unique values sorted from most to least frequent. It equals groupby + count, but executed directly. Useful parameters: normalize=True (computes relative proportions instead of raw counts); dropna=False (includes NaNs in distribution); ascending=True (reverses ordering). For multi-column frequency grids, use pd.crosstab() or groupby.size().",
+    "conceptExplanation": "value_counts() is the most used method in exploratory data analysis. In one call, it gives the frequency distribution of a categorical column: unique values sorted from most to least frequent. It equals groupby + count, but executed directly. Useful parameters: normalize=True (computes relative proportions instead of raw counts); dropna=False (includes NaNs in distribution); ascending=True (reverses ordering). For multi-column frequency grids, use pd.crosstab() or groupby.size().",
     "hints": [
       "value_counts(normalize=True) returns relative proportions.",
       "The proportion for OK is located at proporcoes['OK'].",
@@ -437,7 +437,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Plot points with x=[1,2,3,4], y=[10,15,13,20] using scatter. Display the chart.",
     "narrative": "Each coordinate represents an intercepted operator. Scatter reveals clustering and anomalies.",
     "concept": "Scatter Plot",
-    "conceptExplanation": "Scatter plots map relationships between two numerical variables: positive correlation (y increases with x), negative correlation (y decreases), or absence of correlation. In data science, they are paramount for detecting isolated outliers and spotting dense clusters. Expressive parameters: c=colors (encodes a 3rd dimension via color map), s=sizes (encodes a 4th dimension via point radius), alpha=0.5 (transparency, vital when handling overlapping scatter points).",
+    "conceptExplanation": "Scatter plots map relationships between two numerical variables: positive correlation (y increases with x), negative correlation (y decreases), or absence of correlation. In data science, they are the go-to plot for spotting outliers and clusters. Expressive parameters: c=colors (encodes a 3rd dimension via color map), s=sizes (encodes a 4th dimension via point radius), alpha=0.5 (transparency, vital when handling overlapping scatter points).",
     "hints": [
       "plt.scatter(x, y) plots one point per (x[i], y[i]) coordinate pair. Unlike plot(), it does NOT connect points with lines.",
       "It is the standard diagnostic tool for examining correlation between dual numeric features.",
@@ -515,7 +515,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Plot [1,2,3] with linestyle='--' (dashed). Display it.",
     "narrative": "Dashed lines demarcate baseline forecasts and security thresholds distinct from observed data.",
     "concept": "Line Styles",
-    "conceptExplanation": "linestyle dictates line rendering patterns: '-' (solid), '--' (dashed), ':' (dotted), '-.' (dash-dot). Combine with color and markers to distinguish concurrent series: plt.plot(x, y, '--r') renders a red dashed line. Standard DS conventions: dashed = projection/baseline/target, dotted = threshold boundary, solid = empirical telemetry. When designing accessible visualizations for colorblind users, alternating line styles alongside color guarantees readability.",
+    "conceptExplanation": "linestyle sets the line pattern: '-' (solid), '--' (dashed), ':' (dotted), '-.' (dash-dot). Combine with color and markers to distinguish concurrent series: plt.plot(x, y, '--r') renders a red dashed line. Standard DS conventions: dashed = projection/baseline/target, dotted = threshold boundary, solid = empirical telemetry. When designing accessible visualizations for colorblind users, alternating line styles alongside color guarantees readability.",
     "hints": [
       "Pass linestyle='--' for dashed line rendering. Alternatives: '-' (solid, default), ':' (dotted), '-.' (dash-dot).",
       "Shorthand syntax: pass formatting as a positional string: plt.plot(dados, '--').",
@@ -552,7 +552,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-13": {
     "title": "Grid",
     "description": "Plot [1,2,3], add plt.grid(True), and display.",
-    "narrative": "Background coordinate grids streamline precise metric readings for field technicians.",
+    "narrative": "A background grid makes the values easier to read for the field technicians.",
     "concept": "Grid",
     "conceptExplanation": "plt.grid(True) draws horizontal and vertical reference lines aligned with coordinate axis ticks: aiding precise value estimation from visual plots. Parameters: axis='x' or 'y' (single direction), linestyle/color to tailor aesthetic, alpha=0.3 to keep gridlines unobtrusive. Enable grids on charts where exact numeric interpolation matters (time series, sensor readings); omit on high-density displays (heatmaps, massive scatter plots) where lines clutter visual comprehension.",
     "hints": [
@@ -567,7 +567,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Plot [1,2,3] and force the Y-axis bounds between 0 and 10 with plt.ylim(0, 10). Display it.",
     "narrative": "Anchor axis boundaries to avoid misleading visual distortion.",
     "concept": "Axis Limits (xlim/ylim)",
-    "conceptExplanation": "plt.xlim(min, max) and plt.ylim(min, max) enforce fixed coordinate boundaries. By default, matplotlib auto-scales tightly to the data envelope, but fixed limits are crucial: (1) when comparing adjacent charts with different scales to maintain a uniform frame of reference; (2) to prevent misleading visualizations where microscopic fluctuations appear monumental due to auto-zoom; (3) ensuring baseline zero is visible (essential for bar charts, where non-zero baselines distort relative magnitude perception).",
+    "conceptExplanation": "plt.xlim(min, max) and plt.ylim(min, max) enforce fixed coordinate boundaries. By default, matplotlib auto-scales tightly to the data envelope, but fixed limits matter: (1) when comparing adjacent charts with different scales to maintain a uniform frame of reference; (2) to prevent misleading visualizations where microscopic fluctuations appear monumental due to auto-zoom; (3) ensuring baseline zero is visible (essential for bar charts, where non-zero baselines distort relative magnitude perception).",
     "hints": [
       "plt.ylim(min, max) locks Y-axis boundaries; plt.xlim(min, max) locks X-axis boundaries.",
       "By default, matplotlib auto-scales to data bounds. Enforcing limits is vital for standardizing comparison across charts.",
@@ -645,7 +645,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use plt.yscale('log') to set the Y-axis to a logarithmic scale.",
     "narrative": "Telemetry spanning multiple orders of magnitude requires a logarithmic scale for clear interpretation.",
     "concept": "Logarithmic Scale",
-    "conceptExplanation": "plt.yscale('log') (or xscale) converts the axis to logarithmic scaling: each grid increment signifies multiplication by a factor of 10. Crucial when observations span vast magnitudes (1, 10, 100, 1000): on linear axes, low-magnitude variations compress into flat lines; in log scale, full dynamic range is revealed. Common in heavy-tailed distributions (network traffic bursts, population densities, financial balances, algorithm complexity runtimes). Caution: log(0) is -infinity, and log of negatives is undefined, filter invalid values first. For symmetric log with negative support, use 'symlog'.",
+    "conceptExplanation": "plt.yscale('log') (or xscale) converts the axis to logarithmic scaling: each grid increment signifies multiplication by a factor of 10. Useful when observations span several orders of magnitude (1, 10, 100, 1000): on linear axes, low-magnitude variations compress into flat lines; in log scale, full dynamic range is revealed. Common in heavy-tailed distributions (network traffic bursts, population densities, financial balances, algorithm complexity runtimes). Caution: log(0) is -infinity, and log of negatives is undefined, filter invalid values first. For symmetric log with negative support, use 'symlog'.",
     "hints": [
       "plt.yscale('log') switches the Y-axis to logarithmic scaling. Equivalent for horizontal: plt.xscale('log').",
       "Vital when data spans several orders of magnitude (1 to 1,000,000): on linear axes, smaller values flatten out completely.",
@@ -656,7 +656,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-21": {
     "title": "Heatmap (Seaborn)",
     "description": "Use sns.heatmap(matriz, annot=True, cmap='coolwarm'), display it, and print cell [0][1].",
-    "narrative": "Survey correlation patterns across 50 telemetry variables in a single comprehensive matrix.",
+    "narrative": "Check correlations across 50 telemetry variables in a single matrix.",
     "concept": "Seaborn Heatmap",
     "conceptExplanation": "Seaborn is a statistical visualization library built on matplotlib: producing publication-grade figures with concise syntax and refined default aesthetics. Heatmap is the definitive tool for 2D matrix inspection: feature correlation (df.corr()), confusion matrices, and gridded tabular intensity. Core arguments: annot=True (overlays numeric values in cells), cmap='coolwarm' (diverging palette: warm red for positive correlation, cool blue for negative), fmt='.2f' (number precision formatting), vmin/vmax (normalizes color boundary range). Standard idiom: sns.heatmap(df.corr(), annot=True, cmap='coolwarm').",
     "hints": [
@@ -697,7 +697,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Plot data with sns.histplot using bins=3. Then print the range max(dados)-min(dados).",
     "narrative": "Modern histogram charting with enhanced statistical smoothing compared to basic matplotlib.",
     "concept": "Seaborn Histplot",
-    "conceptExplanation": "sns.histplot is Seaborn's modern distribution plot: cleaner and more versatile than plt.hist. Key capabilities: kde=True overlays a smooth continuous Kernel Density Estimation curve, hue='category' stratifies distributions across subgroups with distinct color fills, multiple='stack'/'dodge'/'fill' dictates overlapping bar layout. For pure density curves without bins, use sns.kdeplot. Indispensable for comparing cohort distributions visually.",
+    "conceptExplanation": "sns.histplot is Seaborn's modern distribution plot: cleaner and more versatile than plt.hist. Key capabilities: kde=True overlays a smooth continuous Kernel Density Estimation curve, hue='category' stratifies distributions across subgroups with distinct color fills, multiple='stack'/'dodge'/'fill' sets how overlapping bars are drawn. For pure density curves without bins, use sns.kdeplot. Indispensable for comparing cohort distributions visually.",
     "hints": [
       "Pass bins=3 inside sns.histplot(...).",
       "Range is the difference between maximum and minimum values.",
@@ -749,7 +749,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use sns.scatterplot(x=[1,2,3], y=[4,5,6]) and display it.",
     "narrative": "Seaborn scatter mapping supports multi-dimensional visual feature encoding.",
     "concept": "Seaborn Scatterplot",
-    "conceptExplanation": "sns.scatterplot elevates plt.scatter with direct statistical aesthetic mappings: hue='col' (colors points according to a 3rd feature), size='col' (scales point radius to a 4th feature), style='col' (modifies marker glyphs). Ideal for visualizing up to four data dimensions on a flat 2D projection. Natively accepts DataFrames and automatically compiles comprehensive legends for all mapped aesthetics. For exploratory bivariate analysis with categorical stratification, it is the primary chart to deploy.",
+    "conceptExplanation": "sns.scatterplot extends plt.scatter with direct mappings from columns to visual properties: hue='col' (colors points according to a 3rd feature), size='col' (scales point radius to a 4th feature), style='col' (modifies marker glyphs). Ideal for visualizing up to four data dimensions on a flat 2D projection. Natively accepts DataFrames and builds the legends for every mapped property automatically. For exploratory bivariate analysis with categorical stratification, it is the primary chart to deploy.",
     "hints": [
       "sns.scatterplot(x=..., y=...): Seaborn's scatter implementation. Accepts hue, size, and style to map features to aesthetics.",
       "Using DataFrames: sns.scatterplot(data=df, x='col1', y='col2', hue='category').",
@@ -762,7 +762,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use sns.pairplot(df, hue='classe') and print how many columns exist in df.",
     "narrative": "In a single command, render all pairwise feature interactions. The ultimate exploratory diagnostic.",
     "concept": "Pairplot",
-    "conceptExplanation": "sns.pairplot(df) stands among the most powerful exploratory tools in data science: it constructs an n×n matrix of subplots evaluating every column pair. Off-diagonal cells display bivariate scatter plots, while the diagonal showcases univariate histograms or KDE density curves. In a single execution, you inspect all correlations, distributions, and cluster separations. Supplying hue='category' colors points by target class: revealing class separability for machine learning classifiers. For wide datasets, select a focused subset first (df[['a', 'b', 'c']]).",
+    "conceptExplanation": "sns.pairplot(df) is one of the most useful exploratory tools in data science: it constructs an n×n matrix of subplots evaluating every column pair. Off-diagonal cells display bivariate scatter plots, while the diagonal showcases univariate histograms or KDE density curves. In a single execution, you inspect all correlations, distributions, and cluster separations. Supplying hue='category' colors points by target class: revealing class separability for machine learning classifiers. For wide datasets, select a focused subset first (df[['a', 'b', 'c']]).",
     "hints": [
       "hue='classe' stratifies points by class color.",
       "Since df here is a dictionary, len(df) counts the keys/columns.",

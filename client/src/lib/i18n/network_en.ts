@@ -214,7 +214,7 @@ export const NETWORK_LEVELS_EN: Record<number, LevelTextEn> = {
     missions: {
       discover: { title: "Discover all active hosts on the subnet" },
       scan: { title: "Scan the ports on the web server" },
-      version: { title: "Detect service versions (crucial for finding vulnerabilities)" },
+      version: { title: "Detect service versions (needed to find vulnerabilities)" },
     },
   },
   4: {

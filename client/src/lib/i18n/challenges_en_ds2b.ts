@@ -20,7 +20,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use nltk.word_tokenize('Olá, mundo!') and print.",
     narrative: "A professional tokenizer that separates punctuation correctly.",
     concept: "NLTK Tokenizer",
-    conceptExplanation: "NLTK (Natural Language Toolkit) is the classic NLP library in Python: vast coverage: tokenization, POS tagging, parsing, classifiers, corpora. word_tokenize is more robust than split: it handles punctuation, contractions ('don\\'t' → ['do', \"n't\"]), and abbreviations. To get started: nltk.download('punkt') once. Modern alternatives: spaCy (faster, production-focused) and Hugging Face tokenizers (BPE, WordPiece, required for Transformer models). NLTK remains an academic reference and excellent for experimentation.",
+    conceptExplanation: "NLTK (Natural Language Toolkit) is the classic NLP library in Python, with broad coverage: tokenization, POS tagging, parsing, classifiers, corpora. word_tokenize is more robust than split: it handles punctuation, contractions ('don\\'t' → ['do', \"n't\"]), and abbreviations. To get started: nltk.download('punkt') once. Modern alternatives: spaCy (faster, production-focused) and Hugging Face tokenizers (BPE, WordPiece, required for Transformer models). NLTK remains an academic reference and excellent for experimentation.",
     hints: [
       "nltk.word_tokenize separates words AND punctuation into distinct tokens.",
       "Unlike split, it captures 'Olá' and ',' as separate tokens.",
@@ -74,7 +74,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     concept: "Lemmatization",
     conceptExplanation: "Lemmatization is the sophisticated sibling of stemming: it reduces words to their canonical dictionary form (lemma) considering morphological context. 'running' → 'run', 'better' → 'good', 'mice' → 'mouse'. Differences vs stemming: (1) lemma is always a valid word; (2) requires a POS tag (what part of speech?); (3) slower but significantly more accurate. NLTK: WordNetLemmatizer; spaCy performs lemmatization automatically via token.lemma_. For Portuguese, spaCy + pt_core_news is the standard route. Generally, lemmatization > stemming when linguistic precision matters; stemming is faster and adequate for search indexing/clustering.",
     hints: [
-      "lemmatize(palavra, pos): pos is the POS tag: 'v' for verb, 'n' for noun, 'a' for adjective.",
+      "In lemmatize(palavra, pos), pos is the POS tag: 'v' for verb, 'n' for noun, 'a' for adjective.",
       "Unlike stemming, it returns a true DICTIONARY form (lemma).",
       "print(lemmatizer.lemmatize('running', 'v'))",
     ],
@@ -176,7 +176,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Filter only ORG entities from entidades=[('OpenAI','ORG'), ('Brasil','LOC'), ('Ana','PER')]. Print the orgs list.",
     narrative: "Named Entity Recognition converts raw, unstructured text into structured records.",
     concept: "Named Entity Recognition",
-    conceptExplanation: "NER (Named Entity Recognition) detects and extracts named entities from text: PERSON ('Neo'), GPE/LOC (Geo-Political Entity: 'Brasil'), ORG ('Anthropic'), DATE ('2026-05-13'), MONEY ('R$ 1000'), PRODUCT. It transforms unstructured prose into structured data: essential for news analysis, contract parsing, CRM automation, and resume processing. spaCy syntax: doc = nlp(text); for ent in doc.ents: print(ent.text, ent.label_). For Portuguese: spacy.load('pt_core_news_lg'). Transformer models (BERT NER) achieve state-of-the-art accuracy: Hugging Face hosts dozens of pre-trained checkpoints.",
+    conceptExplanation: "NER (Named Entity Recognition) detects and extracts named entities from text: PERSON ('Neo'), GPE/LOC (Geo-Political Entity: 'Brasil'), ORG ('Anthropic'), DATE ('2026-05-13'), MONEY ('R$ 1000'), PRODUCT. It turns free text into structured data, which helps with news analysis, contract parsing, CRM automation, and resume processing. spaCy syntax: doc = nlp(text); for ent in doc.ents: print(ent.text, ent.label_). For Portuguese: spacy.load('pt_core_news_lg'). Transformer models (BERT NER) achieve state-of-the-art accuracy: Hugging Face hosts dozens of pre-trained checkpoints.",
     hints: [
       "Each item has text and a label.",
       "Use a list comprehension filtering by label == 'ORG'.",
@@ -215,7 +215,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Calculate basic cosine similarity between rei=[1,0] and rainha=[0.8,0.6]. Print round(sim, 2).",
     narrative: "Embeddings map words into geometry: the breakthrough that transformed modern NLP.",
     concept: "Word Embeddings",
-    conceptExplanation: "Word embeddings revolutionized NLP (2013): Mikolov's Word2Vec demonstrated that training a shallow network to predict neighboring words forces the resulting weight vectors to encode semantics: 'rei' - 'homem' + 'mulher' ≈ 'rainha' ('king' - 'man' + 'woman' ≈ 'queen'). Semantically related words cluster geometrically in high-dimensional space (typically 300 dimensions). Classic architectures: Word2Vec (Skip-gram, CBOW), GloVe (global co-occurrence matrix factorization), FastText (subword character n-grams, robust against OOV words). In Python: gensim. The core limitation: static embeddings, 'banco' in financial vs park bench shares the exact same vector. Resolved by contextual embeddings (ELMo, BERT) where representations shift with sentence context.",
+    conceptExplanation: "Word embeddings changed NLP in 2013. Mikolov's Word2Vec showed that training a shallow network to predict neighboring words makes the resulting vectors encode meaning: 'rei' - 'homem' + 'mulher' ≈ 'rainha' ('king' - 'man' + 'woman' ≈ 'queen'). Semantically related words cluster geometrically in high-dimensional space (typically 300 dimensions). Classic architectures: Word2Vec (Skip-gram, CBOW), GloVe (global co-occurrence matrix factorization), FastText (subword character n-grams, robust against OOV words). In Python: gensim. The core limitation: static embeddings, 'banco' in financial vs park bench shares the exact same vector. Resolved by contextual embeddings (ELMo, BERT) where representations shift with sentence context.",
     hints: [
       "dot = sum of a*b for paired components across both vectors.",
       "norm = sqrt(sum of squares).",
@@ -267,7 +267,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create classifier = pipeline('sentiment-analysis') and print 'Pipeline criado.'.",
     narrative: "Hugging Face: the GitHub of NLP models. Instantiate ready-to-use models in one line.",
     concept: "Hugging Face Transformers",
-    conceptExplanation: "Hugging Face is the platform for modern NLP: hosting 500k+ pre-trained models (BERT, GPT, T5, LLaMA, etc.) and providing the transformers library to leverage them. pipeline() is the highest-level abstraction: specify just the task name and it automatically pulls the default weights, tokenizes inputs, executes inference, and formats output. All in a single line. Supported tasks: sentiment-analysis, ner, translation, summarization, question-answering, fill-mask, zero-shot-classification, text-generation. To run a dedicated model: pipeline('sentiment-analysis', model='nome-do-modelo'). It functions like a self-hosted AI API.",
+    conceptExplanation: "Hugging Face is the main platform for modern NLP. It hosts 500k+ pre-trained models (BERT, GPT, T5, LLaMA, etc.) and provides the transformers library to use them. pipeline() is the highest-level abstraction: specify just the task name and it automatically pulls the default weights, tokenizes inputs, executes inference, and formats output. All in a single line. Supported tasks: sentiment-analysis, ner, translation, summarization, question-answering, fill-mask, zero-shot-classification, text-generation. To run a dedicated model: pipeline('sentiment-analysis', model='nome-do-modelo'). It functions like a self-hosted AI API.",
     hints: [
       "pipeline(task) downloads and caches the standard pre-trained checkpoint for the specified task.",
       "Available tasks: 'sentiment-analysis', 'translation', 'summarization', 'ner', 'qa', and dozens more.",
@@ -334,7 +334,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     concept: "Zero-Shot Classification",
     conceptExplanation: "Zero-shot classification enables sorting text into arbitrary categories never seen during supervised training: you supply labels at inference time. Underlying mechanism: Natural Language Inference (NLI), where the model evaluates whether the premise implies the hypothesis 'This text is about {label}'. Benefits: zero labeled training data needed, complete label flexibility. Trade-offs: slower inference (each label requires a separate inference pass) and lower top-line accuracy than domain-fine-tuned heads. Default model: bart-large-mnli. Common applications: ticket triage, ad-hoc topic tagging, intent routing. For steady, high-throughput pipelines with fixed taxonomies, a dedicated fine-tuned classifier is preferred.",
     hints: [
-      "Zero-shot classification requires zero domain training data: it leverages textual entailment.",
+      "Zero-shot classification needs no domain training data. It works through textual entailment.",
       "Usage: classifier(texto, candidate_labels=['esporte','política','tech']).",
       "classifier = pipeline('zero-shot-classification')",
     ],
@@ -371,7 +371,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Given topicos={0:['seguranca','rede'], 1:['modelo','token']}, print a list of strings formatted as '0: seguranca, rede'.",
     narrative: "What latent themes reside buried across 100,000 unread documents?",
     concept: "Topic Modeling",
-    conceptExplanation: "Topic modeling discovers latent themes across unannotated document collections: unsupervised exploratory text analytics. LDA (Latent Dirichlet Allocation) is the foundational probabilistic method: it posits that every document is a mixture of latent topics, and every topic is a mixture of vocabulary words. You declare K (number of topics); the algorithm infers word distributions per topic. Implementations: gensim (LDA, LSI), scikit-learn (LatentDirichletAllocation). Modern alternative: BERTopic (leveraging Transformer embeddings + UMAP dimensionality reduction + HDBSCAN clustering), frequently outperforming LDA on short texts. Applications: social listening, media analysis, contract clustering.",
+    conceptExplanation: "Topic modeling discovers latent themes across unannotated document collections: unsupervised exploratory text analytics. LDA (Latent Dirichlet Allocation) is the foundational probabilistic method: it posits that every document is a mixture of latent topics, and every topic is a mixture of vocabulary words. You declare K (number of topics); the algorithm infers word distributions per topic. Implementations: gensim (LDA, LSI), scikit-learn (LatentDirichletAllocation). Modern alternative: BERTopic (Transformer embeddings + UMAP dimensionality reduction + HDBSCAN clustering), frequently outperforming LDA on short texts. Applications: social listening, media analysis, contract clustering.",
     hints: [
       "Use topicos.items() to iterate over topic IDs and word lists.",
       "', '.join(palavras) joins word tokens with comma separation.",
@@ -426,7 +426,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     concept: "System Prompt",
     conceptExplanation: "A system prompt is the root instruction placed before user interactions: framing persona, expertise, behavioral guidelines, and output formatting. Typical structure: 'You are an expert [persona] in [domain]. Always [rule 1]. Never [rule 2]. Output format: [examples].' Think of it as agent firmware. Best practices: be explicit, provide concrete examples, specify expected response structure, define safety boundaries, declare when to decline queries. In Claude, instructions benefit from XML tags (<instructions>, <example>). In GPT, clean markdown formatting excels. A well-crafted system prompt drastically reduces per-turn prompt engineering.",
     hints: [
-      "The system message ALWAYS COMES FIRST. It dictates tone, persona, and boundaries.",
+      "The system message ALWAYS COMES FIRST. It sets tone, persona and limits.",
       "Print 'Configurado.' after assembling the messages list.",
       "messages = [{'role':'system','content':'Você é um assistente.'}, {'role':'user','content':'Oi'}]\\nprint('Configurado.')",
     ],
@@ -541,7 +541,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create a passos list with 3 reasoning steps and a final answer. Print ' -> '.join(passos).",
     narrative: "Models achieve superior accuracy when formulating intermediate reasoning steps.",
     concept: "Chain of Thought (CoT)",
-    conceptExplanation: "Chain of thought (CoT) dramatically enhances reasoning accuracy: instead of querying for an immediate conclusion, prompt the model to think step-BY-STEP before answering. 'Think step by step before outputting the final answer' or 'Let us break this down incrementally'. In mathematical, symbolic, and multi-hop reasoning, CoT frequently doubles benchmark accuracy. Zero-shot CoT: simply append 'Think step by step' to your prompt. Few-shot CoT: provide examples illustrating step-by-step reasoning trajectories. Reasoning models (o1, o3, Claude extended thinking) elevate CoT into dedicated test-time compute.",
+    conceptExplanation: "Chain of thought (CoT) dramatically enhances reasoning accuracy: instead of querying for an immediate conclusion, prompt the model to think step-BY-STEP before answering. 'Think step by step before outputting the final answer' or 'Let us break this down incrementally'. In mathematical, symbolic, and multi-hop reasoning, CoT frequently doubles benchmark accuracy. Zero-shot CoT: simply append 'Think step by step' to your prompt. Few-shot CoT: provide examples illustrating step-by-step reasoning trajectories. Reasoning models (o1, o3, Claude extended thinking) build CoT into dedicated test-time compute.",
     hints: [
       "Chain-of-thought decomposes problem solving into sequential reasoning steps.",
       "Use ' -> '.join(passos).",
@@ -606,7 +606,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create chain = LLMChain(llm=llm, prompt=template) and print 'Chain criada.'.",
     narrative: "Compose LLMs and templates into reusable, executable pipelines.",
     concept: "LangChain Chains & LCEL",
-    conceptExplanation: "A chain orchestrates sequential execution steps: prompt → model → output parser. LLMChain represents the classic object paradigm. In modern LangChain, the recommended pattern is LCEL (LangChain Expression Language) leveraging Unix-style pipe operators: chain = prompt | llm | output_parser. LCEL advantages: out-of-the-box streaming, async concurrency, batching, and distributed tracing. Standard pipeline patterns: RetrievalQA (standard RAG), ConversationalRetrievalChain (RAG with conversation memory), MapReduceDocumentsChain (long-context summarization). For stateful, cyclic agent workflows, prefer LangGraph.",
+    conceptExplanation: "A chain orchestrates sequential execution steps: prompt → model → output parser. LLMChain represents the classic object paradigm. In modern LangChain, the recommended pattern is LCEL (LangChain Expression Language) which uses Unix-style pipe operators: chain = prompt | llm | output_parser. LCEL advantages: out-of-the-box streaming, async concurrency, batching, and distributed tracing. Standard pipeline patterns: RetrievalQA (standard RAG), ConversationalRetrievalChain (RAG with conversation memory), MapReduceDocumentsChain (long-context summarization). For stateful, cyclic agent workflows, prefer LangGraph.",
     hints: [
       "LLMChain links an LLM model with a PromptTemplate. Execute via: chain.invoke({'var': 'valor'}).",
       "In modern LangChain (LCEL), chain components using the pipe operator |: chain = template | llm.",
@@ -632,7 +632,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create escolher_tool(pergunta): return 'calculadora' if the question contains digits, otherwise 'busca'. Test with 'quanto e 2+2?'.",
     narrative: "Rather than following rigid chains, the LLM autonomously determines each subsequent step.",
     concept: "Agents",
-    conceptExplanation: "Agents are LLMs empowered to autonomously select tools and execute iterative actions to achieve an objective: moving beyond static sequential pipelines. Canonical ReAct loop: Reason → Act (invoke tool) → Observe (read result) → Reason → ... → Final Answer. Standard tool suites: web retrieval, Python REPL, database querying, calculator, third-party APIs. Leading frameworks: LangGraph (state machine paradigm, highly controllable and recommended), CrewAI (collaborative multi-agent swarms), AutoGen (Microsoft). Production challenges: compounding multi-step errors, unbounded loops, latency, cost. Mitigations: max_iterations limits, human-in-the-loop checkpoints, deterministic tracing, unit eval suites.",
+    conceptExplanation: "Agents are LLMs that choose their own tools and act in a loop until they reach a goal, instead of following a fixed sequence of steps. Canonical ReAct loop: Reason → Act (invoke tool) → Observe (read result) → Reason → ... → Final Answer. Standard tool suites: web retrieval, Python REPL, database querying, calculator, third-party APIs. Leading frameworks: LangGraph (state machine paradigm, highly controllable and recommended), CrewAI (collaborative multi-agent swarms), AutoGen (Microsoft). Production challenges: compounding multi-step errors, unbounded loops, latency, cost. Mitigations: max_iterations limits, human-in-the-loop checkpoints, deterministic tracing, unit eval suites.",
     hints: [
       "Agents dynamically route between available tools based on task requirements.",
       "any(ch.isdigit() for ch in pergunta) checks whether digits are present.",
@@ -671,7 +671,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use tiktoken to count tokens. Print 'Tokens contados.'.",
     narrative: "Tokens dictate cost boundaries and context capacity: always audit your token budget.",
     concept: "Token Counting",
-    conceptExplanation: "Pre-calculating token usage prior to API dispatch is critical: (1) verifies payloads stay within context windows; (2) estimates request expenditure ahead of execution; (3) guides document chunking boundaries. tiktoken is OpenAI's BPE tokenization library: token encodings: cl100k_base (GPT-3.5/4), o200k_base (GPT-4o). For Anthropic Claude, use the anthropic token counting API or tokenizer utility. Rough rule of thumb: 1 token ≈ 4 characters in English, ~3 in Portuguese due to diacritics. Pricing calculus: tokens_input × price_input + tokens_output × price_output. In production systems, track token consumption per tenant as a primary operational metric.",
+    conceptExplanation: "Pre-calculating token usage prior to API dispatch is critical: (1) verifies payloads stay within context windows; (2) estimates request expenditure ahead of execution; (3) guides document chunking boundaries. tiktoken is OpenAI's BPE tokenization library. Encodings: cl100k_base (GPT-3.5/4), o200k_base (GPT-4o). For Anthropic Claude, use the anthropic token counting API or tokenizer utility. Rough rule of thumb: 1 token ≈ 4 characters in English, ~3 in Portuguese due to diacritics. Pricing calculus: tokens_input × price_input + tokens_output × price_output. In production systems, track token consumption per tenant as a primary operational metric.",
     hints: [
       "tiktoken.get_encoding('cl100k_base') provides the encoding for GPT-3.5/4. For GPT-4o use 'o200k_base'.",
       "enc.encode(string) returns a list of integer token IDs. len() gives the exact token count.",
@@ -710,7 +710,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Separate prompt into prefixo_estatico and pergunta_variavel. Build chave_cache with a simplified hash based on len(prefixo_estatico). Print chave_cache.",
     narrative: "Pay the processing overhead for long prompts only on the initial request.",
     concept: "Prompt Caching",
-    conceptExplanation: "Prompt caching reuses pre-computed KV-CACHE states for repeated prompt prefixes across consecutive calls: the provider caches attention activations and processes only new suffix tokens. In Anthropic Claude (via cache_control blocks), caching slashes input costs by ~90% and dramatically reduces time-to-first-token. In OpenAI, prefix caching triggers automatically for prompts exceeding 1024 tokens. High-leverage use cases: comprehensive system instructions, tool definitions, dynamic few-shot libraries, multi-turn RAG context. Structural rule: always position static context first. Variable user inputs must remain at the tail to maximize cache hits.",
+    conceptExplanation: "Prompt caching reuses pre-computed KV-CACHE states for repeated prompt prefixes across consecutive calls: the provider caches attention activations and processes only new suffix tokens. In Anthropic Claude (via cache_control blocks), caching slashes input costs by ~90% and dramatically reduces time-to-first-token. In OpenAI, prefix caching triggers automatically for prompts exceeding 1024 tokens. Good use cases: long system instructions, tool definitions, dynamic few-shot libraries, multi-turn RAG context. Structural rule: always position static context first. Variable user inputs must remain at the tail to maximize cache hits.",
     hints: [
       "Caching is most effective when the immutable prompt prefix is decoupled from dynamic user inputs.",
       "Use f'cache:{len(prefixo_estatico)}'.",
@@ -762,7 +762,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create a trace dict with model, tokens, and latencia_ms. Calculate custo = tokens * 0.00001 and print round(custo, 2).",
     narrative: "Without deep observability, debugging production LLMs is virtually impossible.",
     concept: "LLM Observability",
-    conceptExplanation: "In production, LLM observability differs radically from traditional APM: you must record prompts, completions, token counts, latencies, costs, and tool invocations across hierarchical call traces. Tooling ecosystem: Langfuse (open-source, self-hostable), LangSmith (LangChain managed platform), Helicone (caching and logging proxy), Phoenix (Arize AI), W&B Weave. Key capabilities: nested call tree tracing, automated quality evaluations, golden regression test suites, prompt version control, and cost allocation per user/feature. Operating LLMs in production without comprehensive telemetry makes diagnosing quality degradation or prompt regressions impossible.",
+    conceptExplanation: "In production, LLM observability differs radically from traditional APM: you must record prompts, completions, token counts, latencies, costs, and tool invocations across hierarchical call traces. Tooling ecosystem: Langfuse (open-source, self-hostable), LangSmith (LangChain managed platform), Helicone (caching and logging proxy), Phoenix (Arize AI), W&B Weave. Key capabilities: nested call tree tracing, automated quality evaluations, golden regression test suites, prompt version control, and cost allocation per user/feature. Running LLMs in production without good telemetry makes diagnosing quality degradation or prompt regressions impossible.",
     hints: [
       "Observability captures token usage, cost, model checkpoints, and latency per request.",
       "Extract token count via trace['tokens'].",
@@ -775,7 +775,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Calculate the average score of avaliacoes=[1,0,1,1] and print round(score, 2).",
     narrative: "How do you evaluate system quality when there is no single deterministic ground truth?",
     concept: "LLM Evaluation",
-    conceptExplanation: "Evaluating LLMs is an open engineering frontier: open-ended textual generation defies simple classification accuracy metrics. Methodologies: (1) Deterministic heuristics, regex validation, output schema assertions; (2) Traditional metrics, BLEU, ROUGE (n-gram overlap, weak for modern generation), BERTScore (semantic similarity); (3) LLM-AS-A-JUDGE, leveraging frontier models to grade outputs against rubrics (watch for position and verbosity biases); (4) Human evaluation, the gold standard, though costly and low-throughput; (5) Domain eval datasets, curating curated test suites reflecting real customer workloads. Standard tooling: Promptfoo, DeepEval, OpenAI Evals, LangSmith.",
+    conceptExplanation: "Evaluating LLMs is an open engineering frontier: open-ended textual generation defies simple classification accuracy metrics. Methodologies: (1) Deterministic heuristics, regex validation, output schema assertions; (2) Traditional metrics, BLEU, ROUGE (n-gram overlap, weak for modern generation), BERTScore (semantic similarity); (3) LLM-as-a-judge: frontier models grade outputs against rubrics (watch for position and verbosity biases); (4) Human evaluation, the gold standard, though costly and low-throughput; (5) Domain eval datasets, curating curated test suites reflecting real customer workloads. Standard tooling: Promptfoo, DeepEval, OpenAI Evals, LangSmith.",
     hints: [
       "Evals quantify generative quality into trackable performance metrics.",
       "Mean score = sum(avaliacoes) / len(avaliacoes).",

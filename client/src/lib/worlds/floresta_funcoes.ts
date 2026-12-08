@@ -265,7 +265,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       worldId: "floresta-funcoes",
       title: "Recursão: Cálculo Fatorial",
       description: "Implemente 'fatorial(n)' usando recursão (a função chama a si mesma). Para n=0 ou n=1, retorne 1. Caso contrário, retorne n * fatorial(n-1). Imprima fatorial(5).",
-      narrative: "Algumas operações criptográficas se decompõem em problemas menores idênticos. A recursão é a faca elegante para esses casos: a função invoca a si mesma até atingir o caso base.",
+      narrative: "Algumas operações criptográficas se decompõem em problemas menores idênticos. A recursão serve bem para esses casos: a função invoca a si mesma até atingir o caso base.",
       difficulty: "avancado",
       setupCode: "",
       expectedOutput: "120",

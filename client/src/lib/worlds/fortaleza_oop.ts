@@ -248,7 +248,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       ],
       xpReward: 900,
       concept: "@property",
-      conceptExplanation: "@property transforma um método em um 'atributo calculado'. O usuário acessa sem parênteses (objeto.atributo) mas por trás roda código. É a forma pythônica de criar getters elegantes e até atributos somente leitura.",
+      conceptExplanation: "@property transforma um método em um 'atributo calculado'. O usuário acessa sem parênteses (objeto.atributo) mas por trás roda código. É a forma pythônica de criar getters e até atributos somente leitura.",
       successNpc: "Arquiteto de Sistemas",
       successStory: "Conversão térmica encapsulada. A API ficou limpa, sem expor a fórmula de cálculo.",
       solution: "class Reator:\n    def __init__(self, temp_celsius):\n        self.temp_celsius = temp_celsius\n    @property\n    def fahrenheit(self):\n        return self.temp_celsius * 9/5 + 32\n\nr = Reator(100)\nprint(r.fahrenheit)",

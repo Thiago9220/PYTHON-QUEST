@@ -65,17 +65,17 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
 
   const motivationalMessage = (() => {
     if (lang === "en") {
-      if (completedCount === 0) return "Initiate the breach protocol and restore the system Core.";
-      if (completionPct === 100) return "Full sector mastery achieved! All modules have been rewritten.";
-      if (completionPct >= 75) return `Almost there: only ${remaining} script${remaining > 1 ? "s" : ""} left for the final bypass.`;
-      if (completionPct >= 50) return "Your sync with the Protocol is growing stronger.";
-      return "A solid start. Python knowledge awaits your determination.";
+      if (completedCount === 0) return "Sector locked down. Start with the first script.";
+      if (completionPct === 100) return "Sector cleared. Every script here has run.";
+      if (completionPct >= 75) return `${remaining} script${remaining > 1 ? "s" : ""} left to clear this sector.`;
+      if (completionPct >= 50) return "Half the sector is responding again.";
+      return "The sector has started responding.";
     }
-    if (completedCount === 0) return "Inicie o protocolo de invasão e restaure o Core do sistema.";
-    if (completionPct === 100) return "Domínio total do setor alcançado! Todos os módulos foram reescritos.";
-    if (completionPct >= 75) return `Quase lá: restam apenas ${remaining} script${remaining > 1 ? "s" : ""} para o bypass final.`;
-    if (completionPct >= 50) return "Sua sincronia com o Protocolo está se fortalecendo.";
-    return "Um bom começo. O conhecimento Python aguarda sua determinação.";
+    if (completedCount === 0) return "Setor bloqueado. Comece pelo primeiro script.";
+    if (completionPct === 100) return "Setor liberado. Todos os scripts daqui já rodaram.";
+    if (completionPct >= 75) return `Falta${remaining > 1 ? "m" : ""} ${remaining} script${remaining > 1 ? "s" : ""} para liberar o setor.`;
+    if (completionPct >= 50) return "Metade do setor já voltou a responder.";
+    return "O setor começou a responder.";
   })();
 
   return (

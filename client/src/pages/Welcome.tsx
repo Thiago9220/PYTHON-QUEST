@@ -48,7 +48,7 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         },
         {
           npc: "AI-7",
-          text: "The console will be your primary interface. Tell me: what codename shall we log in the network?",
+          text: "One last thing: what codename should I put in the network logs?",
           avatar: AI7_PORTRAIT,
         },
       ]
@@ -80,7 +80,7 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
         },
         {
           npc: "AI-7",
-          text: "O console será sua principal interface. Diga-me, qual será o seu codinome nos registros da rede?",
+          text: "Uma última coisa: que codinome eu coloco nos registros da rede?",
           avatar: AI7_PORTRAIT,
         },
       ];

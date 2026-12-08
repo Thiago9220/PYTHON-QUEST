@@ -31,7 +31,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "In class Bot, add a method named 'atacar' (which takes self) and prints '[nome] está atacando!'. Create bot 'Zeta' and call the atacar() method.",
     "narrative": "Now that the Bot has an identity, teach it to act. Add a method so it can execute attack subroutines using its own identity.",
     "concept": "Class Methods",
-    "conceptExplanation": "Methods are simply functions that belong to a class. The crucial detail is that the first parameter of any instance method is always `self`. This allows the method to access attributes (such as `self.nome`) belonging to that specific instance.",
+    "conceptExplanation": "Methods are simply functions that belong to a class. The important detail is that the first parameter of any instance method is always `self`. This allows the method to access attributes (such as `self.nome`) belonging to that specific instance.",
     "hints": [
       "def atacar(self):\n    print(f'{self.nome} está atacando!')",
       "Instantiate: b = Bot('Zeta'). Then call: b.atacar()"
@@ -124,7 +124,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "Create 'Reator' with __init__ taking 'temp_celsius'. Add a @property named 'fahrenheit' that returns 'self.temp_celsius * 9/5 + 32'. Instantiate with 100 and print 'reator.fahrenheit' (without parentheses!).",
     "narrative": "Exposing a derived metric as a standard attribute, while encapsulating computation logic, is the hallmark of a clean interface.",
     "concept": "@property",
-    "conceptExplanation": "The `@property` decorator transforms a method into a computed attribute. Consumers access it without parentheses (`object.attribute`), while execution happens behind the scenes. It is the idiomatic Python mechanism for elegant getters and read-only properties.",
+    "conceptExplanation": "The `@property` decorator transforms a method into a computed attribute. Consumers access it without parentheses (`object.attribute`), while execution happens behind the scenes. It is the Pythonic way to write getters and read-only properties.",
     "hints": [
       "@property turns a method into a computed attribute — accessed without ().",
       "@property\ndef fahrenheit(self):\n    return self.temp_celsius * 9/5 + 32"
@@ -432,7 +432,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-17": {
     "title": "System Timestamp (datetime)",
     "description": "Import 'datetime' from the 'datetime' module. Call datetime.now() and store it in 'agora'. Print type(agora): it should display datetime.datetime.",
-    "narrative": "Every operational payload requires an immutable timestamp. Leverage the standard library module to query the current system time with precision.",
+    "narrative": "Every operational payload requires an immutable timestamp. Use the standard library module to read the current system time.",
     "concept": "The datetime Module",
     "conceptExplanation": "The `datetime` module provides classes for managing dates and time series. `datetime.now()` returns the current local timestamp. Other utilities include `date.today()`, `timedelta` for intervals, and `strftime` for custom serialization.",
     "hints": [
@@ -470,7 +470,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "description": "Import the 'sys' module. Print type(sys.version): it should output '<class \\'str\\'>' (since sys.version is a string representing interpreter version metadata).",
     "narrative": "Production systems must query their host runtime environment. The `sys` module exposes internal interpreter parameters and execution flags.",
     "concept": "The sys Module",
-    "conceptExplanation": "The `sys` module provides access to variables and functions that interact directly with the Python runtime: `sys.version`, `sys.argv` (CLI arguments), `sys.exit()` (termination), and `sys.path` (module search paths). Crucial for scripts adapting dynamically to host environments.",
+    "conceptExplanation": "The `sys` module provides access to variables and functions that interact directly with the Python runtime: `sys.version`, `sys.argv` (CLI arguments), `sys.exit()` (termination), and `sys.path` (module search paths). Useful for scripts that adapt to the machine they run on.",
     "hints": [
       "sys.version is a string containing full Python version details.",
       "import sys\nprint(type(sys.version))"

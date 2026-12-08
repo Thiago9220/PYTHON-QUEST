@@ -189,8 +189,8 @@ export function useChallengeEngine(
         ...prev,
         isCorrect: true,
         feedback: getSavedLanguage() === "en"
-        ? "Awesome! Your code worked perfectly. (DEV BYPASS)"
-        : "Incrível! Seu código funcionou perfeitamente. (DEV BYPASS)",
+        ? "Mission cleared by dev mode. (DEV BYPASS)"
+        : "Missão liberada pelo modo dev. (DEV BYPASS)",
         output: challenge.expectedOutput || "Bypass Output",
       }));
       setTimeout(() => {

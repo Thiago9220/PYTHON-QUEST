@@ -168,8 +168,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 <BookOpen className="text-sky-400" /> Mainframe Access
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
-                Your clearance is that of a <strong className="text-sky-400">Systems Operator</strong>. 
-                The city Core has been isolated. Python is the native language capable of bypassing the firewalls and restoring control.
+                Your clearance is <strong className="text-sky-400">Systems Operator</strong>. 
+                The city's systems were locked down overnight, and the terminals that still answer run Python. That is how you get them back.
               </p>
             </div>
             
@@ -178,7 +178,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 <Zap size={16} /> Why Python?
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium mb-8">
-                Designed to be readable by humans, not just machines. Python lets you focus on intrusion logic instead of heavy legacy boilerplate. It turned everyday operators into <strong className="text-sky-400">Network Architects</strong>.
+                Python reads almost like plain English, so you spend your time on the problem instead of the syntax. It runs everything from short automation scripts to the <strong className="text-sky-400">data and AI systems</strong> that run the city.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
@@ -186,12 +186,12 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                   <p className="text-sm text-slate-400 leading-relaxed">Lean scripts. What takes 100 lines in C can often be solved in 10 lines of Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Compute Power</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">From Machine Learning to bypass AI systems to massive web infrastructure.</p>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Range</h4>
+                  <p className="text-sm text-slate-400 leading-relaxed">Data analysis, machine learning, web servers and automation all use Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">The Network</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">The largest open-source ecosystem on Earth with battle-tested libraries ready to deploy.</p>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Community</h4>
+                  <p className="text-sm text-slate-400 leading-relaxed">A huge open-source community. There is almost always a library for what you need.</p>
                 </div>
               </div>
             </div>
@@ -206,8 +206,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 <BookOpen className="text-sky-400" /> Acesso à Mainframe
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
-                Sua credencial é de um <strong className="text-sky-400">Operador de Sistemas</strong> (Hacker). 
-                O núcleo da cidade (Core) foi isolado. Python é a linguagem nativa capaz de fazer o bypass nos firewalls e restaurar o controle.
+                Sua credencial é de <strong className="text-sky-400">Operador de Sistemas</strong>. 
+                Os sistemas da cidade foram bloqueados durante a madrugada, e os terminais que ainda respondem rodam Python. É por eles que você vai reabrir a cidade.
               </p>
             </div>
             
@@ -216,7 +216,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 <Zap size={16} /> Por que Python?
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium mb-8">
-                Criada para ser lida por humanos, não apenas por máquinas. O Python permite que você foque na lógica da intrusão, e não na sintaxe pesada dos sistemas legados. É a linguagem que transformou usuários comuns em <strong className="text-sky-400">Aritetos da Rede</strong>.
+                Python se lê quase como inglês, então você gasta seu tempo no problema, e não na sintaxe. Ele roda desde scripts curtos de automação até os <strong className="text-sky-400">sistemas de dados e IA</strong> que controlam a cidade.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
@@ -224,12 +224,12 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                   <p className="text-sm text-slate-400 leading-relaxed">Scripts enxutos. O que levava 100 linhas em C, você resolve com 10 no terminal Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Poder Computacional</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">Desde Machine Learning para driblar IAs até servidores web massivos.</p>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Alcance</h4>
+                  <p className="text-sm text-slate-400 leading-relaxed">Análise de dados, machine learning, servidores web e automação usam Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">A Rede (Comunidade)</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">A maior rede colaborativa do planeta. Sempre há módulos open-source prontos para uso.</p>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Comunidade</h4>
+                  <p className="text-sm text-slate-400 leading-relaxed">Uma comunidade open source enorme. Quase sempre existe uma biblioteca pronta para o que você precisa.</p>
                 </div>
               </div>
             </div>

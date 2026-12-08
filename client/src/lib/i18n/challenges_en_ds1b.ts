@@ -33,7 +33,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use modelo.predict([[4]]), save to previsao, and print only the first value.",
     narrative: "The line is already fitted to the training readings. Use it to predict the activity level for a new reading.",
     concept: "Inference",
-    conceptExplanation: "Inference (or prediction) is when you apply the model to unseen data after training. .predict() expects X in 2D format (the exact same shape as training, even for a single sample: a classic pitfall). Regression tasks return continuous values; classification tasks return labels. For classification, .predict_proba() yields class probability distributions: crucial when you need confidence levels rather than just raw labels. In production systems, predict is invoked millions of times and often becomes the primary performance bottleneck.",
+    conceptExplanation: "Inference (or prediction) is when you apply the model to unseen data after training. .predict() expects X in 2D format (the exact same shape as training, even for a single sample: a classic pitfall). Regression tasks return continuous values; classification tasks return labels. For classification, .predict_proba() returns class probabilities, which you need when you want confidence levels rather than just raw labels. In production systems, predict is invoked millions of times and often becomes the primary performance bottleneck.",
     hints: [
           "predict returns a list of predictions, even when passed a single sample.",
           "Store the returned array in a variable and access index zero.",
@@ -111,7 +111,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import SVC, create 'svm', and train it.",
     narrative: "Support Vector Machine: maximize decision margins across encrypted vector spaces.",
     concept: "Support Vector Machine",
-    conceptExplanation: "Support Vector Machines seek the decision hyperplane that maximizes the margin between target classes: establishing the widest possible separation boundary. The sample coordinates closest to this boundary are known as 'support vectors' and directly define the resulting decision model. By leveraging kernel tricks (linear, RBF, polynomial), SVM projects inputs into higher-dimensional representations to untangle non-linear separations. Excels on small-to-medium datasets containing numerous features. Downsides: scales poorly on large datasets (>50k rows) and is hyper-sensitive to unscaled features, always scale inputs first.",
+    conceptExplanation: "Support Vector Machines seek the decision hyperplane that maximizes the margin between target classes: establishing the widest possible separation boundary. The sample coordinates closest to this boundary are known as 'support vectors' and directly define the resulting decision model. Using kernel tricks (linear, RBF, polynomial), SVM projects inputs into higher-dimensional representations to untangle non-linear separations. Excels on small-to-medium datasets containing numerous features. Downsides: scales poorly on large datasets (>50k rows) and is hyper-sensitive to unscaled features, always scale inputs first.",
     hints: [
           "SVC (Support Vector Classifier) lives in sklearn.svm. Use SVR for regression.",
           "The kernel parameter accepts 'linear', 'rbf' (default, non-linear), or 'poly'. C governs regularization strength.",
@@ -150,7 +150,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import Lasso, create 'lasso' with alpha=0.1, and train it.",
     narrative: "L1 regularization zeroes out redundant weights: automated feature elimination.",
     concept: "L1 Regularization (Lasso)",
-    conceptExplanation: "Lasso (Least Absolute Shrinkage and Selection Operator) applies an L1 penalty: summing the absolute values of model weights. The fundamental difference compared to Ridge: Lasso drives coefficients of non-contributing features entirely to zero, executing automated feature selection. Ideal when you hypothesize that only a sparse subset of features truly matters. Highly favored when model interpretability and lean parameter counts are mandatory. To combine L1 and L2 penalties simultaneously, leverage ElasticNet. As with Ridge, alpha controls regularization strength.",
+    conceptExplanation: "Lasso (Least Absolute Shrinkage and Selection Operator) applies an L1 penalty: summing the absolute values of model weights. The fundamental difference compared to Ridge: Lasso drives coefficients of non-contributing features entirely to zero, executing automated feature selection. Ideal when you hypothesize that only a sparse subset of features truly matters. Highly favored when model interpretability and lean parameter counts are mandatory. To combine L1 and L2 penalties, use ElasticNet. As with Ridge, alpha controls regularization strength.",
     hints: [
           "Lasso applies an L1 penalty (sum of ABSOLUTE weight values). It actively ZEROES out non-informative weights.",
           "Identical API to Ridge, only the underlying penalty formula differs.",
@@ -243,7 +243,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     concept: "Accuracy",
     conceptExplanation: "accuracy_score measures the ratio of correct predictions over total predictions: true predictions / total samples. While it is the most intuitive metric for classification, it can be dangerously misleading on skewed class distributions. Example: a dataset containing 95% spam and 5% legitimate messages. A model predicting 'spam' unconditionally scores 95% accuracy while remaining entirely dysfunctional. In imbalanced scenarios, rely instead on precision, recall, F1-score, or roc-auc. For balanced classifications (50/50 splits), accuracy remains a clear reflection of performance.",
     hints: [
-          "accuracy_score(y_real, y_pred) computes the proportion of correct predictions: parameter order is symmetric.",
+          "accuracy_score(y_real, y_pred) computes the proportion of correct predictions. The order of the arguments doesn't matter here.",
           "Returns a float between 0.0 and 1.0. Multiply by 100 to get percentage.",
           "print(accuracy_score(y_real, y_pred))"
     ],
@@ -267,7 +267,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use classification_report(y_real, y_pred) and print the result.",
     narrative: "Generate an exhaustive diagnostic dossier: precision, recall, and F1 across all classes.",
     concept: "Classification Report",
-    conceptExplanation: "classification_report generates an ASCII summary displaying precision, recall, F1-score, and support (sample count) for each individual class in a single call: providing an immediate comprehensive diagnostic overview. It additionally provides aggregated summaries: 'macro avg' (unweighted average across classes, treating every category equally) and 'weighted avg' (average weighted by support count, emphasizing dominant classes). In imbalanced datasets, macro average provides the most rigorous assessment. For executive reports: classification_report(y, y_pred, target_names=['benign', 'threat']) replaces numeric indices with descriptive labels.",
+    conceptExplanation: "classification_report generates an ASCII summary displaying precision, recall, F1-score, and support (sample count) for each individual class in a single call, which gives a quick overview of the model. It additionally provides aggregated summaries: 'macro avg' (unweighted average across classes, treating every category equally) and 'weighted avg' (average weighted by support count, emphasizing dominant classes). In imbalanced datasets, macro average provides the most rigorous assessment. For executive reports: classification_report(y, y_pred, target_names=['benign', 'threat']) replaces numeric indices with descriptive labels.",
     hints: [
           "classification_report returns a formatted string containing precision, recall, F1, and support for EACH class.",
           "The fastest way to gain full visibility into model performance. Pipe it straight into print().",
@@ -319,7 +319,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create a Pipeline with scaler and clf. Then print how many steps the pipeline has.",
     narrative: "Encapsulate feature preprocessing and model inference into a unified pipeline object.",
     concept: "Pipelines",
-    conceptExplanation: "Pipeline chains together a sequence of data transformers culminating in a final estimator within a unified object. Crucial benefits: (1) eliminates data leakage by guaranteeing transformations (scaling, imputation) compute statistics solely on train folds; (2) streamlines code into a single object with unified .fit() and .predict() methods; (3) facilitates joint hyperparameter tuning across preprocessing and models simultaneously inside GridSearchCV. Syntax: Pipeline([('scaler', StandardScaler()), ('model', LogisticRegression())]). For quick construction without naming steps, use make_pipeline.",
+    conceptExplanation: "Pipeline chains data transformers and a final estimator into a single object. Benefits: (1) prevents data leakage by guaranteeing transformations (scaling, imputation) compute statistics solely on train folds; (2) keeps the code in a single object with unified .fit() and .predict() methods; (3) facilitates joint hyperparameter tuning across preprocessing and models simultaneously inside GridSearchCV. Syntax: Pipeline([('scaler', StandardScaler()), ('model', LogisticRegression())]). For quick construction without naming steps, use make_pipeline.",
     hints: [
           "Pipeline accepts a list of tuples via the steps argument.",
           "In this simulator, steps are stored in pipe.s.",
@@ -398,7 +398,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Assemble a dictionary config with camadas_ocultas=3 and tensores=128. Print config['tensores'].",
     narrative: "Initialize the deep neural matrix architecture.",
     concept: "Deep Learning Frameworks",
-    conceptExplanation: "TensorFlow (Google) and PyTorch (Meta) stand as the two dominant Deep Learning frameworks: virtually all contemporary AI relies on one of the two. Both manipulate tensors (generalized multidimensional arrays: 0D scalar, 1D vector, 2D matrix, 3D RGB volume, 4D video batch). Both provide automatic differentiation: tracing operations dynamically to compute exact gradients. The mathematical engine driving backpropagation. TensorFlow + Keras excels in scalable production deployments; PyTorch dominates research and modern LLM development. Both harness GPU/TPU acceleration to achieve 50-100x performance gains.",
+    conceptExplanation: "TensorFlow (Google) and PyTorch (Meta) stand as the two dominant Deep Learning frameworks: virtually all contemporary AI relies on one of the two. Both manipulate tensors (generalized multidimensional arrays: 0D scalar, 1D vector, 2D matrix, 3D RGB volume, 4D video batch). Both provide automatic differentiation: tracing operations dynamically to compute exact gradients. The mathematical engine driving backpropagation. TensorFlow + Keras excels in scalable production deployments; PyTorch dominates research and modern LLM development. Both use GPU/TPU acceleration, often 50-100x faster than a CPU.",
     hints: [
           "Use a Python dictionary to define the neural network configuration parameters.",
           "Access dictionary elements using key indexing: config['tensores'].",
@@ -411,7 +411,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create modelo = Sequential([Dense(64), Dense(10)]) and print how many layers it contains.",
     narrative: "Stack feedforward layers to construct the neural network topology.",
     concept: "Sequential API and Dense Layers",
-    conceptExplanation: "Sequential is Keras' streamlined linear model interface: supply an ordered list of layers, and signal feeds forward through them automatically. Dense (fully connected) is the foundational neural building block: every neuron receives incoming connections from all neurons in the preceding layer. Hidden layers commonly utilize 32, 64, 128, or 256 units based on task complexity. The final layer is strictly constrained by the objective: 1 neuron for scalar regression, N neurons for N-class categorization. For branching or multi-input graphs (Transformers, ResNets), use the Functional API. Other common layers: Conv2D, LSTM, Dropout.",
+    conceptExplanation: "Sequential is Keras' simple linear model interface: supply an ordered list of layers, and signal feeds forward through them automatically. Dense (fully connected) is the foundational neural building block: every neuron receives incoming connections from all neurons in the preceding layer. Hidden layers commonly utilize 32, 64, 128, or 256 units based on task complexity. The final layer is strictly constrained by the objective: 1 neuron for scalar regression, N neurons for N-class categorization. For branching or multi-input graphs (Transformers, ResNets), use the Functional API. Other common layers: Conv2D, LSTM, Dropout.",
     hints: [
           "Sequential takes a list of layer instances.",
           "In this simulation environment, layers are stored in modelo.l.",
@@ -502,7 +502,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Dropout(0.5) and print 'Dropout ativo.'.",
     narrative: "Regularization: randomly deactivate neurons during training passes to eliminate co-adaptation.",
     concept: "Dropout",
-    conceptExplanation: "Dropout randomly deactivates a fraction of neurons (setting their activations to zero) on each training batch pass. This forces the network to learn redundant, robust representations rather than relying on brittle co-adaptations between specific neurons. Parameter rate specifies deactivation probability (commonly 0.2 to 0.5). Crucial behavior: Dropout operates solely during training (fit); during evaluation and inference (evaluate/predict), all neurons remain fully active, automatically scaled by (1 - rate). A cornerstone regularization technique for preventing deep network overfitting.",
+    conceptExplanation: "Dropout randomly deactivates a fraction of neurons (setting their activations to zero) on each training batch pass. This forces the network to learn redundant, robust representations rather than relying on brittle co-adaptations between specific neurons. Parameter rate specifies deactivation probability (commonly 0.2 to 0.5). Important: Dropout only runs during training (fit); during evaluation and inference (evaluate/predict), all neurons remain fully active, automatically scaled by (1 - rate). A cornerstone regularization technique for preventing deep network overfitting.",
     hints: [
           "Dropout(rate) accepts the probability of deactivating each neuron (float between 0 and 1).",
           "A rate of 0.5 is standard: 50% of units are silenced randomly per batch DURING TRAINING (all stay active during inference).",
@@ -557,7 +557,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     conceptExplanation: "Pooling reduces spatial dimensions between convolutional stages: lowering compute load and introducing spatial translation invariance. MaxPooling retains the maximum value within each window (preserving peak activations); AveragePooling computes the arithmetic mean (smoother response). Standard size: pool_size=(2,2) with default strides=(2,2), halving image width and height. Classic CNN pattern: Conv2D → ReLU → MaxPooling repeated progressively, capped by Flatten + Dense. In advanced modern architectures, pooling is often replaced by strided convolutions or GlobalAveragePooling.",
     hints: [
           "MaxPooling2D(pool_size=(2,2)) halves image dimensions by taking the MAXIMUM value across each 2x2 patch.",
-          "Always placed downstream of Conv2D: following the standard pattern: Conv → ReLU → Pool.",
+          "It always goes after Conv2D, in the usual pattern Conv → ReLU → Pool.",
           "pool = MaxPooling2D(pool_size=(2,2))\nprint('Pool ok.')"
     ],
     successStory: "You practiced setting up pooling with a 2 × 2 window.",
@@ -567,7 +567,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create LSTM(64) to process sequential streams. Print 'LSTM ativa.'.",
     narrative: "Recurrent networks retain memory across chronological time-series steps.",
     concept: "Recurrent Neural Networks (LSTM)",
-    conceptExplanation: "LSTM (Long Short-Term Memory) is the classic RNN architecture designed to process sequences (text tokens, acoustic audio, sensor time-series). Unlike feedforward networks, it maintains an internal hidden cell state across temporal steps: remembering past contexts. It solves the vanishing gradient problem of simple RNNs through gating mechanisms (forget gate, input gate, output gate). Variations: GRU (streamlined with fewer gates), Bidirectional (scans past and future directions). Note: in modern NLP, transformers (BERT, GPT) have largely superseded LSTMs due to full parallelization and superior long-range attention mechanisms.",
+    conceptExplanation: "LSTM (Long Short-Term Memory) is the classic RNN architecture designed to process sequences (text tokens, acoustic audio, sensor time-series). Unlike feedforward networks, it maintains an internal hidden cell state across temporal steps: remembering past contexts. It solves the vanishing gradient problem of simple RNNs through gating mechanisms (forget gate, input gate, output gate). Variations: GRU (simpler, with fewer gates), Bidirectional (scans past and future directions). Note: in modern NLP, transformers (BERT, GPT) have largely superseded LSTMs due to full parallelization and superior long-range attention mechanisms.",
     hints: [
           "LSTM(units) creates a recurrent layer. Essential for sequential data (text, time-series).",
           "Maintains an internal 'state' across sequence steps: bridging short-term and long-term memory.",
@@ -606,7 +606,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use modelo.evaluate(X_test, y_test), save to metricas, and print the accuracy.",
     narrative: "Compute loss functions and diagnostic metrics across the isolated holdout test split.",
     concept: "Evaluate",
-    conceptExplanation: "modelo.evaluate(X, y) calculates the loss and all compile-time metrics over the provided dataset: analogous to scikit-learn's .score(). Returns a list: [loss, metric1, metric2, ...]. To map metric names dynamically, inspect model.metrics_names. Always evaluate strictly on an isolated test set, never on training data. Unlike predict (which outputs raw per-sample inferences), evaluate produces aggregated summary evaluation metrics. Crucial for objectively benchmarking model iterations during A/B testing and release gates.",
+    conceptExplanation: "modelo.evaluate(X, y) calculates the loss and all compile-time metrics over the provided dataset: analogous to scikit-learn's .score(). Returns a list: [loss, metric1, metric2, ...]. To map metric names dynamically, inspect model.metrics_names. Always evaluate strictly on an isolated test set, never on training data. Unlike predict (which outputs raw per-sample inferences), evaluate produces aggregated summary evaluation metrics. Useful for comparing model versions in A/B tests and before releases.",
     hints: [
           "evaluate typically returns [loss, metrics...].",
           "In this setup, accuracy is located at index 1.",
@@ -658,7 +658,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Configure Adam(learning_rate=0.001) and print 'LR configurado.'.",
     narrative: "Learning rate governs parameter update step sizes: the most critical hyperparameter in deep learning.",
     concept: "Learning Rate",
-    conceptExplanation: "The learning rate (LR) dictates the step size taken along the negative loss gradient during parameter updates. Too high: updates overshoot loss minima, causing optimization divergence or instability; too low: optimization crawls slowly and gets trapped in suboptimal local minima. Instead of passing string 'adam' into compile(), explicitly instantiate Adam(learning_rate=0.001) to gain granular control. Typical initial ranges: 1e-3 (Adam default), 1e-4, or 1e-2. Modern pipelines leverage adaptive learning rate schedules (e.g. ReduceLROnPlateau or cosine annealing) to dynamically decay LR over epochs.",
+    conceptExplanation: "The learning rate (LR) sets the step size taken along the negative loss gradient during parameter updates. Too high: updates overshoot loss minima, causing optimization divergence or instability; too low: optimization crawls slowly and gets trapped in suboptimal local minima. Instead of passing string 'adam' into compile(), explicitly instantiate Adam(learning_rate=0.001) to gain granular control. Typical initial ranges: 1e-3 (Adam default), 1e-4, or 1e-2. Modern pipelines use adaptive learning rate schedules (e.g. ReduceLROnPlateau or cosine annealing) to dynamically decay LR over epochs.",
     hints: [
           "Instead of passing the 'adam' string to compile, instantiate Adam(learning_rate=X) for explicit step-size control.",
           "Typical values: 0.001 (standard Adam default), 0.01, 0.0001. Too high causes divergence; too low stalls training.",
@@ -697,7 +697,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import torch. Create t = torch.tensor([1, 2, 3]) and print it.",
     narrative: "Initialize computational tensors within the PyTorch deep learning runtime.",
     concept: "PyTorch Tensors",
-    conceptExplanation: "PyTorch represents the primary research and industry standard for cutting-edge deep learning, LLMs, and computer vision. In PyTorch, Tensors are the core data structures: n-dimensional arrays directly analogous to NumPy's ndarray, but engineered with GPU execution capabilities and automatic differentiation tracking. Creation patterns: torch.tensor([1, 2, 3]), torch.zeros((3, 3)), torch.randn((10, 5)). Conversion between frameworks is seamless: torch.from_numpy(arr) and t.numpy() share underlying memory buffers without data duplication.",
+    conceptExplanation: "PyTorch is the standard framework in research and in much of the industry for deep learning, LLMs and computer vision. In PyTorch, Tensors are the core data structures: n-dimensional arrays directly analogous to NumPy's ndarray, but engineered with GPU execution capabilities and automatic differentiation tracking. Creation patterns: torch.tensor([1, 2, 3]), torch.zeros((3, 3)), torch.randn((10, 5)). Converting between the two is easy: torch.from_numpy(arr) and t.numpy() share underlying memory buffers without data duplication.",
     hints: [
           "Import without an alias: simply write 'import torch'.",
           "torch.tensor(list) parallels NumPy's np.array(), backed by hardware acceleration features.",
@@ -710,7 +710,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create linear = nn.Linear(in_features=10, out_features=5) and print 'Linear pronta.'.",
     narrative: "PyTorch's fully connected linear projection layer: mapping input features to latent targets.",
     concept: "PyTorch Layers (nn.Linear)",
-    conceptExplanation: "nn.Linear(in_features, out_features) represents PyTorch's fully connected layer (equivalent to Keras' Dense). Computes y = xA^T + b. Crucial architectural distinction: while Keras automatically infers input dimensions from preceding layers, PyTorch requires explicit declaration of both in_features (input dimension) and out_features (output dimension). If passing input tensor x shaped (batch, 10), linear(x) outputs a tensor shaped (batch, 5). Houses internal trainable weight and bias parameters (linear.weight, linear.bias).",
+    conceptExplanation: "nn.Linear(in_features, out_features) represents PyTorch's fully connected layer (equivalent to Keras' Dense). Computes y = xA^T + b. One difference: while Keras automatically infers input dimensions from preceding layers, PyTorch requires explicit declaration of both in_features (input dimension) and out_features (output dimension). If passing input tensor x shaped (batch, 10), linear(x) outputs a tensor shaped (batch, 5). Houses internal trainable weight and bias parameters (linear.weight, linear.bias).",
     hints: [
           "nn.Linear(in, out) is PyTorch's direct equivalent to Keras Dense.",
           "Unlike Keras (which infers inputs dynamically), PyTorch explicitly requires in_features and out_features.",
@@ -736,7 +736,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create t = torch.tensor(2.0, requires_grad=True) and print 'Gradiente ativado.'.",
     narrative: "Activate PyTorch's automatic differentiation engine across active tensor operations.",
     concept: "Autograd (Automatic Differentiation)",
-    conceptExplanation: "Autograd is the core mathematical engine empowering neural network learning: it automatically traces all mathematical operations on tensors flagged with requires_grad=True, constructing an internal dynamic computational graph (DAG). When calling loss.backward(), PyTorch traverses this computational graph backward from loss to inputs (reverse-mode autodiff / backpropagation), evaluating partial derivatives (gradients) for every parameter with requires_grad=True. Computed gradients accumulate in tensor.grad, where optimizers consume them to update weights. Typically, nn.Module parameters have requires_grad=True enabled by default.",
+    conceptExplanation: "Autograd is the engine that lets neural networks learn: it automatically traces all mathematical operations on tensors flagged with requires_grad=True, constructing an internal dynamic computational graph (DAG). When calling loss.backward(), PyTorch traverses this computational graph backward from loss to inputs (reverse-mode autodiff / backpropagation), evaluating partial derivatives (gradients) for every parameter with requires_grad=True. Computed gradients accumulate in tensor.grad, where optimizers consume them to update weights. Typically, nn.Module parameters have requires_grad=True enabled by default.",
     hints: [
           "Pass requires_grad=True when creating the tensor: PyTorch will track all downstream operations.",
           "Subsequently calling .backward() computes gradients with respect to this tensor.",
@@ -749,7 +749,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create optim.Adam(parametros, lr=0.001) and print 'Optim Adam criado.'.",
     narrative: "Configure the optimizer responsible for updating weight matrices across each training step.",
     concept: "PyTorch Optimizers",
-    conceptExplanation: "torch.optim houses PyTorch's optimization algorithms: Adam, SGD, RMSprop, AdamW. Optimizers require model parameters (retrieved via model.parameters() as trainable tensors) and a learning rate (lr). The canonical PyTorch training step (far more explicit and transparent than Keras fit): (1) optimizer.zero_grad(), flushes gradients accumulated from preceding steps; (2) forward pass: outputs = model(inputs); (3) loss = criterion(outputs, targets); (4) loss.backward(), computes gradients via autograd; (5) optimizer.step(), applies parameter updates based on calculated gradients.",
+    conceptExplanation: "torch.optim houses PyTorch's optimization algorithms: Adam, SGD, RMSprop, AdamW. Optimizers require model parameters (retrieved via model.parameters() as trainable tensors) and a learning rate (lr). The canonical PyTorch training step (far more explicit and transparent than Keras fit): (1) optimizer.zero_grad(): clears the gradients from the previous step; (2) forward pass: outputs = model(inputs); (3) loss = criterion(outputs, targets); (4) loss.backward(): computes the gradients with autograd; (5) optimizer.step(): updates the weights using those gradients.",
     hints: [
           "optim.Adam takes model parameters (model.parameters()) and the target learning rate.",
           "Standard training loop: optimizer.zero_grad(), then loss.backward(), followed by optimizer.step().",
@@ -762,7 +762,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create t = Tensor(), move it to GPU with t.cuda(), and print the device of the returned tensor.",
     narrative: "Accelerate tensor matrix operations by dispatching computations directly to CUDA hardware cores.",
     concept: "GPU Acceleration in PyTorch",
-    conceptExplanation: "GPU acceleration is paramount in modern deep learning: networks that require days on CPUs execute in hours on CUDA cores. Idiomatic PyTorch device handling: device = 'cuda' if torch.cuda.is_available() else 'cpu'. Relocate tensors and models using tensor.to(device) or .cuda(). Unbreakable rule: all interacting entities must reside on the exact same device (inputs, targets, weights, and layers) otherwise PyTorch throws device mismatch exceptions. Best practices: allocate tensors directly on device (torch.tensor([1, 2], device='cuda')); configure DataLoader with pin_memory=True for fast host-to-device transfers. For multi-GPU scaling: DistributedDataParallel.",
+    conceptExplanation: "GPU acceleration is what makes modern deep learning practical: networks that require days on CPUs execute in hours on CUDA cores. Idiomatic PyTorch device handling: device = 'cuda' if torch.cuda.is_available() else 'cpu'. Relocate tensors and models using tensor.to(device) or .cuda(). Unbreakable rule: all interacting entities must reside on the exact same device (inputs, targets, weights, and layers) otherwise PyTorch throws device mismatch exceptions. Best practices: allocate tensors directly on device (torch.tensor([1, 2], device='cuda')); configure DataLoader with pin_memory=True for fast host-to-device transfers. For multi-GPU scaling: DistributedDataParallel.",
     hints: [
           "cuda() moves the tensor to GPU memory and returns the allocated tensor reference.",
           "Store the return value of t.cuda() before printing its device attribute.",
@@ -773,7 +773,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   "ds-dl-30": {
     title: "Transfer Learning",
     description: "Load base = ResNet50(weights='imagenet') and print the weights used.",
-    narrative: "Leverage pretrained weights trained on millions of images rather than training from scratch.",
+    narrative: "Start from weights pretrained on millions of images instead of training from scratch.",
     concept: "Transfer Learning",
     conceptExplanation: "Transfer Learning is the definitive methodology for real-world deep learning: rather than training networks from random initializations (requiring millions of labeled records and immense GPU budgets), you load weights pretrained on massive web-scale corpora (ImageNet for vision, BERT/GPT for language) and fine-tune them for your specific downstream task with modest data. Paradigms: (1) Feature Extraction, freeze all feature extraction backbones and train only the newly attached task head; (2) Fine-Tuning, unfreeze top backbone layers and train with minimal learning rates. In Keras: tf.keras.applications.ResNet50(weights='imagenet'). In PyTorch: torchvision.models. Underpins nearly all enterprise AI applications.",
     hints: [
