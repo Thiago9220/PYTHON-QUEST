@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  BookOpen, Code2, Copy, Play, X, Zap, History, Flame, LayoutList, Split, Cpu
+  Code2, Copy, Play, X, History, LayoutList, Split, Info, Terminal, Package, ListChecks
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -17,106 +17,108 @@ type TabId = "why_python" | "basics" | "control_flow" | "collections" | "functio
 
 const TABS_DATA = {
   pt: [
-    { id: "why_python", title: "Protocolo Zero", icon: Zap },
-    { id: "basics", title: "Comandos de Núcleo", icon: BookOpen },
-    { id: "control_flow", title: "Roteamento Lógico", icon: Split },
-    { id: "collections", title: "Bancos de Memória", icon: LayoutList },
-    { id: "functions", title: "Sub-rotinas", icon: Code2 },
-    { id: "cyber_tools", title: "Módulos Táticos", icon: Cpu },
-    { id: "history", title: "Logs do Sistema", icon: History },
-    { id: "clean_code", title: "Diretrizes de Segurança", icon: Flame },
+    { id: "why_python", title: "Por que Python", icon: Info },
+    { id: "basics", title: "Básico", icon: Terminal },
+    { id: "control_flow", title: "Condições e loops", icon: Split },
+    { id: "collections", title: "Listas e dicionários", icon: LayoutList },
+    { id: "functions", title: "Funções", icon: Code2 },
+    { id: "cyber_tools", title: "Módulos", icon: Package },
+    { id: "history", title: "História", icon: History },
+    { id: "clean_code", title: "Boas práticas", icon: ListChecks },
   ],
   en: [
-    { id: "why_python", title: "Protocol Zero", icon: Zap },
-    { id: "basics", title: "Core Commands", icon: BookOpen },
-    { id: "control_flow", title: "Control Flow", icon: Split },
-    { id: "collections", title: "Memory Banks", icon: LayoutList },
-    { id: "functions", title: "Subroutines", icon: Code2 },
-    { id: "cyber_tools", title: "Tactical Modules", icon: Cpu },
-    { id: "history", title: "System Logs", icon: History },
-    { id: "clean_code", title: "Security Guidelines", icon: Flame },
+    { id: "why_python", title: "Why Python", icon: Info },
+    { id: "basics", title: "Basics", icon: Terminal },
+    { id: "control_flow", title: "Conditions and loops", icon: Split },
+    { id: "collections", title: "Lists and dictionaries", icon: LayoutList },
+    { id: "functions", title: "Functions", icon: Code2 },
+    { id: "cyber_tools", title: "Modules", icon: Package },
+    { id: "history", title: "History", icon: History },
+    { id: "clean_code", title: "Best practices", icon: ListChecks },
   ],
 } as const;
+
+const INLINE_CODE = "rounded bg-slate-800 px-1.5 py-0.5 font-mono text-sm text-sky-200";
 
 const RITUALS_DATA = {
   pt: {
     basics: [
-      { title: "print()", desc: "Envia dados para a interface de saída (console). Seu primeiro sinal para o Core.", code: "print('Conexão estabelecida.')" },
-      { title: "input()", desc: "Abre um canal de entrada para receber comandos do usuário em tempo real.", code: "alvo = input('Digite o IP: ')\nprint('Escaneando', alvo)" },
-      { title: "Variáveis", desc: "Aloca blocos de memória para armazenar dados temporários na rede.", code: "operador = 'Lia'\nprint(operador)" },
-      { title: "Tipos Primitivos", desc: "Classificação de dados: int (inteiros), float (decimais), str (textos) e bool (booleanos).", code: "nivel = 5        # int\npeso = 72.5      # float\nnome = 'Alice'   # str\nativo = True     # bool" },
-      { title: "Operadores", desc: "Processamento aritmético com módulos +, -, *, /, //, %.", code: "criptografia = 10 + 5\nsobra = 10 % 3\nprint(criptografia, sobra)" },
-      { title: "F-Strings", desc: "Injeção dinâmica de variáveis dentro de strings (textos).", code: "porta = 8080\nprint(f'Atacando a porta {porta}!')" }
+      { title: "print()", desc: "Mostra um valor na saída (o console).", code: "print('Conexão estabelecida.')" },
+      { title: "input()", desc: "Pausa o programa e lê o que o usuário digitar. O resultado sempre chega como texto (str).", code: "alvo = input('Digite o IP: ')\nprint('Escaneando', alvo)" },
+      { title: "Variáveis", desc: "Um nome que guarda um valor para você usar depois.", code: "operador = 'Lia'\nprint(operador)" },
+      { title: "Tipos básicos", desc: "int (números inteiros), float (decimais), str (texto) e bool (True ou False).", code: "nivel = 5        # int\npeso = 72.5      # float\nnome = 'Alice'   # str\nativo = True     # bool" },
+      { title: "Operadores", desc: "Contas com +, -, * e /. Use // para a divisão inteira e % para o resto.", code: "total = 10 + 5\nresto = 10 % 3\nprint(total, resto)" },
+      { title: "f-strings", desc: "Coloca o valor de variáveis dentro de um texto, entre chaves.", code: "porta = 8080\nprint(f'Escaneando a porta {porta}')" }
     ],
     control_flow: [
-      { title: "if / elif / else", desc: "Bifurcação lógica múltipla. Avalia diferentes cenários sequencialmente.", code: "acesso = 2\nif acesso == 1:\n    print('Nível 1')\nelif acesso == 2:\n    print('Nível 2')\nelse:\n    print('Negado')" },
-      { title: "for (Loops)", desc: "Automatiza a execução de um script em massa para vários alvos.", code: "for i in range(3):\n    print('Bypass no Firewall...')" },
-      { title: "while (Loops)", desc: "Mantém a execução contínua enquanto uma condição for verdadeira.", code: "tentativas = 0\nwhile tentativas < 3:\n    print('Quebrando senha...')\n    tentativas += 1" },
-      { title: "break / continue", desc: "Interrompe totalmente um loop (break) ou pula para a próxima iteração (continue).", code: "for p in range(5):\n    if p == 2:\n        continue\n    print(f'Porta {p} aberta')" },
-      { title: "try / except", desc: "Bypass de Erros. Evita que o script pare se uma operação falhar (ex: conexão recusada).", code: "try:\n    print('Conectando...')\n    x = 10 / 0 # Erro proposital\nexcept:\n    print('Bypass: Erro detectado e ignorado.')" }
+      { title: "if / elif / else", desc: "Testa as condições em ordem e executa o bloco da primeira que for verdadeira.", code: "acesso = 2\nif acesso == 1:\n    print('Nível 1')\nelif acesso == 2:\n    print('Nível 2')\nelse:\n    print('Negado')" },
+      { title: "for", desc: "Repete um bloco para cada item de uma sequência, como uma lista ou um range().", code: "for i in range(3):\n    print('Tentativa', i)" },
+      { title: "while", desc: "Repete um bloco enquanto a condição for verdadeira. Mude algo dentro do loop, ou ele nunca para.", code: "tentativas = 0\nwhile tentativas < 3:\n    print('Testando senha...')\n    tentativas += 1" },
+      { title: "break / continue", desc: "break sai do loop na hora; continue pula para a próxima volta.", code: "for p in range(5):\n    if p == 2:\n        continue\n    print(f'Porta {p} aberta')" },
+      { title: "try / except", desc: "Trata um erro em vez de deixar o script parar. Diga qual erro você espera.", code: "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print('Não dá para dividir por zero.')" }
     ],
     collections: [
-      { title: "Listas", desc: "Vetores para carregar múltiplos pacotes de dados em uma ordem sequencial.", code: "modulos = ['Stealth', 'Scanner']\nmodulos.append('Rootkit')\nprint(modulos[0])" },
-      { title: "Dicionários", desc: "Banco de dados local associando chaves de registro aos seus valores.", code: "alvo = {'ip': '192.168.1.1', 'status': 'ativo'}\nprint(alvo['ip'])" },
-      { title: "Tuplas", desc: "Listas blindadas (imutáveis). Seus dados não podem ser alterados após a criação.", code: "coordenadas = (45.5, -22.3)\nprint(coordenadas[1])" },
-      { title: "Sets (Conjuntos)", desc: "Coleção de dados únicos não ordenados. Excelente para remover duplicatas.", code: "ips = {'10.0.0.1', '10.0.0.2', '10.0.0.1'}\nprint(ips) # O duplicado some" },
-      { title: "Slicing", desc: "Extrai fragmentos específicos de listas ou textos.", code: "hash = 'a3f9c1b7'\nprint(hash[0:4]) # a3f9" },
-      { title: "List Comprehension", desc: "Cria uma lista nova a partir de outra em uma única linha.", code: "alvos = [f'10.0.0.{i}' for i in range(5)]\nprint(alvos)" }
+      { title: "Listas", desc: "Guardam vários valores em ordem. A primeira posição é 0.", code: "modulos = ['Stealth', 'Scanner']\nmodulos.append('Rootkit')\nprint(modulos[0])" },
+      { title: "Dicionários", desc: "Guardam pares chave: valor. Você busca pelo nome da chave, não pela posição.", code: "alvo = {'ip': '192.168.1.1', 'status': 'ativo'}\nprint(alvo['ip'])" },
+      { title: "Tuplas", desc: "Parecidas com listas, mas não podem ser alteradas depois de criadas.", code: "coordenadas = (45.5, -22.3)\nprint(coordenadas[1])" },
+      { title: "Sets", desc: "Coleção sem ordem e sem itens repetidos. Útil para remover duplicatas.", code: "ips = {'10.0.0.1', '10.0.0.2', '10.0.0.1'}\nprint(ips) # O duplicado some" },
+      { title: "Fatiamento (slicing)", desc: "Pega um pedaço de uma lista ou de um texto com [início:fim]. O fim não entra.", code: "codigo = 'a3f9c1b7'\nprint(codigo[0:4]) # a3f9" },
+      { title: "List comprehension", desc: "Cria uma lista nova a partir de outra em uma única linha.", code: "alvos = [f'10.0.0.{i}' for i in range(5)]\nprint(alvos)" }
     ],
     functions: [
-      { title: "def (Definir)", desc: "Empacota uma sequência de comandos em uma sub-rotina reutilizável.", code: "def hackear():\n    print('Iniciando invasão...')\n\nhackear()" },
-      { title: "Parâmetros", desc: "Variáveis de entrada que a sub-rotina exige para funcionar.", code: "def atacar(ip):\n    print(f'Atacando {ip}')\n\natacar('192.168.1.1')" },
-      { title: "return (Retorno)", desc: "O resultado que a sub-rotina devolve para o sistema após a execução.", code: "def descriptografar(dado):\n    return dado + '_decrypted'\n\nresultado = descriptografar('senha')\nprint(resultado)" }
+      { title: "def", desc: "Cria uma função: um bloco de código com nome, que você chama quando precisar.", code: "def hackear():\n    print('Iniciando invasão...')\n\nhackear()" },
+      { title: "Parâmetros", desc: "Valores que a função recebe quando é chamada.", code: "def atacar(ip):\n    print(f'Atacando {ip}')\n\natacar('192.168.1.1')" },
+      { title: "return", desc: "Devolve um resultado para quem chamou a função.", code: "def descriptografar(dado):\n    return dado + '_decrypted'\n\nresultado = descriptografar('senha')\nprint(resultado)" }
     ],
     cyber_tools: [
-      { title: "import os (Sistema)", desc: "Acessa o núcleo do sistema operacional alvo para varredura e manipulação de diretórios.", code: "import os\n# Lista arquivos na raiz do sistema\nprint(os.listdir('.'))" },
+      { title: "import os", desc: "Conversa com o sistema operacional: listar pastas, criar diretórios, ler variáveis de ambiente.", code: "import os\n# Lista os arquivos da pasta atual\nprint(os.listdir('.'))" },
       { title: "import hashlib", desc: "Gera hashes (ex.: SHA-256), usados para conferir senhas e a integridade de arquivos.", code: "import hashlib\nalvo = hashlib.sha256(b'admin123').hexdigest()\nprint(f'Hash gerado: {alvo}')" },
-      { title: "import base64 (Ofuscação)", desc: "Codifica e decodifica payloads para ocultar o tráfego na rede e burlar firewalls.", code: "import base64\nmensagem = b'Acesso Root'\ncripto = base64.b64encode(mensagem)\nprint(cripto)" },
-      { title: "import socket (Rede)", desc: "Abre sockets TCP/UDP de baixo nível para port scanning e interceptação de pacotes.", code: "import socket\nrede = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('Socket TCP pronto.')" },
+      { title: "import base64", desc: "Transforma bytes em texto simples para transmitir, e volta. Não é criptografia: qualquer um decodifica.", code: "import base64\nmensagem = b'Acesso Root'\ncodificada = base64.b64encode(mensagem)\nprint(codificada)" },
+      { title: "import socket", desc: "Abre conexões de rede TCP ou UDP. Scanners de porta e outras ferramentas de rede são feitos com ele.", code: "import socket\nrede = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('Socket TCP pronto.')" },
       { title: "import random", desc: "Gera números aleatórios para sorteios, simulações e testes. Não use para senhas: para isso existe o módulo secrets.", code: "import random\nporta = random.randint(1024, 65535)\nprint(f'Porta: {porta}')" },
-      { title: "with open (Arquivos)", desc: "Acesso silencioso a arquivos. Garante que os vestígios (locks) sejam removidos.", code: "with open('logs.txt', 'w') as f:\n    f.write('Acesso: Admin')\nprint('Logs salvos.')" },
-      { title: "import json (Parser)", desc: "Decodifica dados interceptados em formato JSON de bancos de dados remotos.", code: "import json\ndado_raw = '{\"status\": \"ok\", \"id\": 1}'\ndata = json.loads(dado_raw)\nprint(f'ID: {data[\"id\"]}')" },
-      { title: "import sys (Argumentos)", desc: "Captura parâmetros passados via linha de comando ao executar seu script de ataque.", code: "import sys\n# Uso: script.py <ip>\nif len(sys.argv) > 1:\n    print(f'Injetando em: {sys.argv[1]}')" }
+      { title: "with open", desc: "Abre um arquivo e o fecha sozinho quando o bloco termina, mesmo se der erro.", code: "with open('logs.txt', 'w') as f:\n    f.write('Acesso: Admin')\nprint('Logs salvos.')" },
+      { title: "import json", desc: "Converte texto JSON em dicionários e listas do Python (json.loads) e faz o caminho inverso (json.dumps).", code: "import json\ndado_raw = '{\"status\": \"ok\", \"id\": 1}'\ndata = json.loads(dado_raw)\nprint(f'ID: {data[\"id\"]}')" },
+      { title: "import sys", desc: "Lê os argumentos passados na linha de comando e outras informações do interpretador.", code: "import sys\n# Uso: script.py <ip>\nif len(sys.argv) > 1:\n    print(f'Alvo: {sys.argv[1]}')" }
     ]
   },
   en: {
     basics: [
-      { title: "print()", desc: "Sends data to the output terminal (console). Your first signal to the Core.", code: "print('Connection established.')" },
-      { title: "input()", desc: "Opens an input channel to receive real-time user commands.", code: "target = input('Enter IP: ')\nprint('Scanning', target)" },
-      { title: "Variables", desc: "Allocates memory blocks to store temporary data on the network.", code: "operator = 'Lia'\nprint(operator)" },
-      { title: "Primitive Types", desc: "Data classification: int (integers), float (decimals), str (strings), and bool (booleans).", code: "level = 5        # int\nweight = 72.5    # float\nname = 'Alice'   # str\nactive = True    # bool" },
-      { title: "Operators", desc: "Arithmetic processing with +, -, *, /, //, %.", code: "cipher = 10 + 5\nremainder = 10 % 3\nprint(cipher, remainder)" },
-      { title: "F-Strings", desc: "Dynamic variable interpolation inside strings.", code: "port = 8080\nprint(f'Scanning port {port}!')" }
+      { title: "print()", desc: "Shows a value in the output (the console).", code: "print('Connection established.')" },
+      { title: "input()", desc: "Pauses the program and reads what the user types. The result is always text (str).", code: "target = input('Enter IP: ')\nprint('Scanning', target)" },
+      { title: "Variables", desc: "A name that holds a value so you can use it later.", code: "operator = 'Lia'\nprint(operator)" },
+      { title: "Basic types", desc: "int (whole numbers), float (decimals), str (text) and bool (True or False).", code: "level = 5        # int\nweight = 72.5    # float\nname = 'Alice'   # str\nactive = True    # bool" },
+      { title: "Operators", desc: "Math with +, -, * and /. Use // for integer division and % for the remainder.", code: "total = 10 + 5\nremainder = 10 % 3\nprint(total, remainder)" },
+      { title: "f-strings", desc: "Puts variable values inside a string, between curly braces.", code: "port = 8080\nprint(f'Scanning port {port}')" }
     ],
     control_flow: [
-      { title: "if / elif / else", desc: "Multi-way logical branching. Evaluates conditions sequentially.", code: "access = 2\nif access == 1:\n    print('Level 1')\nelif access == 2:\n    print('Level 2')\nelse:\n    print('Denied')" },
-      { title: "for (Loops)", desc: "Automates batch execution across sequences or multiple targets.", code: "for i in range(3):\n    print('Bypassing Firewall...')" },
-      { title: "while (Loops)", desc: "Keeps running continuously while a condition holds true.", code: "attempts = 0\nwhile attempts < 3:\n    print('Cracking key...')\n    attempts += 1" },
-      { title: "break / continue", desc: "Terminates a loop early (break) or skips to the next iteration (continue).", code: "for p in range(5):\n    if p == 2:\n        continue\n    print(f'Port {p} open')" },
-      { title: "try / except", desc: "Error Bypass. Prevents crashes when a risky operation fails.", code: "try:\n    print('Connecting...')\n    x = 10 / 0\nexcept:\n    print('Bypass: Error caught and handled.')" }
+      { title: "if / elif / else", desc: "Checks conditions in order and runs the block of the first one that is true.", code: "access = 2\nif access == 1:\n    print('Level 1')\nelif access == 2:\n    print('Level 2')\nelse:\n    print('Denied')" },
+      { title: "for", desc: "Repeats a block for each item in a sequence, like a list or a range().", code: "for i in range(3):\n    print('Attempt', i)" },
+      { title: "while", desc: "Repeats a block while the condition is true. Change something inside the loop, or it never stops.", code: "attempts = 0\nwhile attempts < 3:\n    print('Trying password...')\n    attempts += 1" },
+      { title: "break / continue", desc: "break leaves the loop right away; continue skips to the next round.", code: "for p in range(5):\n    if p == 2:\n        continue\n    print(f'Port {p} open')" },
+      { title: "try / except", desc: "Handles an error instead of letting the script stop. Name the error you expect.", code: "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Can't divide by zero.\")" }
     ],
     collections: [
-      { title: "Lists", desc: "Ordered mutable arrays for holding sequences of data packets.", code: "modules = ['Stealth', 'Scanner']\nmodules.append('Rootkit')\nprint(modules[0])" },
-      { title: "Dictionaries", desc: "Key-value local stores mapping record keys to their values.", code: "target = {'ip': '192.168.1.1', 'status': 'active'}\nprint(target['ip'])" },
-      { title: "Tuples", desc: "Armored (immutable) sequences. Data cannot be modified after creation.", code: "coords = (45.5, -22.3)\nprint(coords[1])" },
-      { title: "Sets", desc: "Unordered collection of unique items. Great for deduplication.", code: "ips = {'10.0.0.1', '10.0.0.2', '10.0.0.1'}\nprint(ips)" },
-      { title: "Slicing", desc: "Extracts specific sub-ranges from lists or strings.", code: "hash_val = 'a3f9c1b7'\nprint(hash_val[0:4]) # a3f9" },
-      { title: "List Comprehension", desc: "Builds a new list from another one in a single line.", code: "targets = [f'10.0.0.{i}' for i in range(5)]\nprint(targets)" }
+      { title: "Lists", desc: "Hold several values in order. The first position is 0.", code: "modules = ['Stealth', 'Scanner']\nmodules.append('Rootkit')\nprint(modules[0])" },
+      { title: "Dictionaries", desc: "Hold key: value pairs. You look values up by key, not by position.", code: "target = {'ip': '192.168.1.1', 'status': 'active'}\nprint(target['ip'])" },
+      { title: "Tuples", desc: "Like lists, but they can't be changed after they're created.", code: "coords = (45.5, -22.3)\nprint(coords[1])" },
+      { title: "Sets", desc: "Unordered collection with no repeated items. Handy for removing duplicates.", code: "ips = {'10.0.0.1', '10.0.0.2', '10.0.0.1'}\nprint(ips) # The duplicate is gone" },
+      { title: "Slicing", desc: "Takes a piece of a list or string with [start:end]. The end is not included.", code: "code = 'a3f9c1b7'\nprint(code[0:4]) # a3f9" },
+      { title: "List comprehension", desc: "Builds a new list from another one in a single line.", code: "targets = [f'10.0.0.{i}' for i in range(5)]\nprint(targets)" }
     ],
     functions: [
-      { title: "def (Define)", desc: "Packages a sequence of commands into a reusable subroutine.", code: "def breach():\n    print('Initiating breach...')\n\nbreach()" },
-      { title: "Parameters", desc: "Input variables a subroutine requires to execute.", code: "def scan(ip):\n    print(f'Scanning {ip}')\n\nscan('192.168.1.1')" },
-      { title: "return", desc: "Sends a computed result back to the caller after execution.", code: "def decrypt(data):\n    return data + '_decrypted'\n\nresult = decrypt('key')\nprint(result)" }
+      { title: "def", desc: "Creates a function: a named block of code you can call whenever you need it.", code: "def breach():\n    print('Initiating breach...')\n\nbreach()" },
+      { title: "Parameters", desc: "Values the function receives when it is called.", code: "def scan(ip):\n    print(f'Scanning {ip}')\n\nscan('192.168.1.1')" },
+      { title: "return", desc: "Sends a result back to whoever called the function.", code: "def decrypt(data):\n    return data + '_decrypted'\n\nresult = decrypt('key')\nprint(result)" }
     ],
     cyber_tools: [
-      { title: "import os (System)", desc: "Accesses OS interfaces to inspect directories and files.", code: "import os\nprint(os.listdir('.'))" },
-      { title: "import hashlib (Crypto)", desc: "Generates cryptographic hashes like SHA-256 for integrity verification.", code: "import hashlib\ndigest = hashlib.sha256(b'admin123').hexdigest()\nprint(f'Hash: {digest}')" },
-      { title: "import base64 (Encoding)", desc: "Encodes and decodes payloads into Base64 transport strings.", code: "import base64\nmsg = b'Root Access'\nencoded = base64.b64encode(msg)\nprint(encoded)" },
-      { title: "import socket (Network)", desc: "Low-level TCP/UDP sockets for port scanning and network transport.", code: "import socket\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('TCP Socket ready.')" },
+      { title: "import os", desc: "Talks to the operating system: list folders, create directories, read environment variables.", code: "import os\n# Lists the files in the current folder\nprint(os.listdir('.'))" },
+      { title: "import hashlib", desc: "Generates hashes (e.g. SHA-256), used to check passwords and file integrity.", code: "import hashlib\ndigest = hashlib.sha256(b'admin123').hexdigest()\nprint(f'Hash: {digest}')" },
+      { title: "import base64", desc: "Turns bytes into plain text for sending, and back. It is not encryption: anyone can decode it.", code: "import base64\nmsg = b'Root Access'\nencoded = base64.b64encode(msg)\nprint(encoded)" },
+      { title: "import socket", desc: "Opens TCP or UDP network connections. Port scanners and other network tools are built on it.", code: "import socket\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('TCP socket ready.')" },
       { title: "import random", desc: "Generates random numbers for simulations and tests. Don't use it for passwords; the secrets module is made for that.", code: "import random\nport = random.randint(1024, 65535)\nprint(f'Port: {port}')" },
-      { title: "with open (Files)", desc: "Safe context-managed file I/O guaranteeing clean resource closure.", code: "with open('logs.txt', 'w') as f:\n    f.write('Access: Admin')\nprint('Logs saved.')" },
-      { title: "import json (Parser)", desc: "Parses JSON payloads intercepted from APIs and remote nodes.", code: "import json\nraw = '{\"status\": \"ok\", \"id\": 1}'\ndata = json.loads(raw)\nprint(f'ID: {data[\"id\"]}')" },
-      { title: "import sys (Runtime)", desc: "Reads runtime state and CLI arguments passed to your script.", code: "import sys\nif len(sys.argv) > 1:\n    print(f'Target: {sys.argv[1]}')" }
+      { title: "with open", desc: "Opens a file and closes it for you when the block ends, even if something goes wrong.", code: "with open('logs.txt', 'w') as f:\n    f.write('Access: Admin')\nprint('Logs saved.')" },
+      { title: "import json", desc: "Turns JSON text into Python dictionaries and lists (json.loads), and back again (json.dumps).", code: "import json\nraw = '{\"status\": \"ok\", \"id\": 1}'\ndata = json.loads(raw)\nprint(f'ID: {data[\"id\"]}')" },
+      { title: "import sys", desc: "Reads command-line arguments and other details about the interpreter.", code: "import sys\nif len(sys.argv) > 1:\n    print(f'Target: {sys.argv[1]}')" }
     ]
   }
 } as const;
@@ -171,116 +173,82 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
       case "why_python":
         return lang === "en" ? (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-sky-500/20 rounded-xl bg-sky-500/5 relative overflow-hidden">
-              <h3 className="text-xl font-semibold text-white flex items-center gap-3 mb-4 relative">
-                <BookOpen className="text-sky-400" /> Mainframe Access
-              </h3>
-              <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
-                Your clearance is <strong className="text-sky-400">Systems Operator</strong>. 
-                The city's systems were locked down overnight, and the terminals that still answer run Python. That is how you get them back.
-              </p>
+            <p className="text-lg leading-relaxed text-slate-300">
+              The city's systems were locked down overnight, and the terminals that still answer run Python. That is how you get them back.
+            </p>
+            <p className="leading-relaxed text-slate-300">
+              Python reads almost like plain English, so you spend your time on the problem instead of the syntax. People use it for small automation scripts, data analysis, web servers and AI.
+            </p>
+            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <p className="mb-4 text-sm font-semibold text-slate-200">Three lines are enough to go through a whole list:</p>
+              <pre className="overflow-x-auto rounded-lg border border-white/5 bg-slate-950 p-5 font-mono text-sm text-sky-100">
+                {"passwords = ['1234', 'admin', 'dragon']\nfor password in passwords:\n    print('Trying', password)"}
+              </pre>
             </div>
-            
-            <div className="p-6 md:p-8 border border-white/5 rounded-xl bg-slate-900/50">
-              <h3 className="text-sm font-semibold text-sky-400 mb-4 flex items-center gap-2">
-                <Zap size={16} /> Why Python?
-              </h3>
-              <p className="text-slate-300 leading-relaxed font-medium mb-8">
-                Python reads almost like plain English, so you spend your time on the problem instead of the syntax. It runs everything from short automation scripts to the <strong className="text-sky-400">data and AI systems</strong> that run the city.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Efficiency</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">Lean scripts. What takes 100 lines in C can often be solved in 10 lines of Python.</p>
-                </div>
-                <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Range</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">Data analysis, machine learning, web servers and automation all use Python.</p>
-                </div>
-                <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Community</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">A huge open-source community. There is almost always a library for what you need.</p>
-                </div>
-              </div>
-            </div>
+            <p className="text-sm leading-relaxed text-slate-400">
+              The other sections are a quick reference. You can copy any example, and during a mission the Use button sends it straight to the editor.
+            </p>
           </div>
         ) : (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-sky-500/20 rounded-xl bg-sky-500/5 relative overflow-hidden">
-              <h3 className="text-xl font-semibold text-white flex items-center gap-3 mb-4 relative">
-                <BookOpen className="text-sky-400" /> Acesso ao Mainframe
-              </h3>
-              <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
-                Sua credencial é de <strong className="text-sky-400">Operador de Sistemas</strong>. 
-                Os sistemas da cidade foram bloqueados durante a madrugada, e os terminais que ainda respondem rodam Python. É por eles que você vai reabrir a cidade.
-              </p>
+            <p className="text-lg leading-relaxed text-slate-300">
+              Os sistemas da cidade foram bloqueados durante a madrugada, e os terminais que ainda respondem rodam Python. É por eles que você vai reabrir a cidade.
+            </p>
+            <p className="leading-relaxed text-slate-300">
+              Python se lê quase como inglês, então você gasta seu tempo no problema, e não na sintaxe. Ele é usado em scripts de automação, análise de dados, servidores web e IA.
+            </p>
+            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <p className="mb-4 text-sm font-semibold text-slate-200">Três linhas bastam para percorrer uma lista inteira:</p>
+              <pre className="overflow-x-auto rounded-lg border border-white/5 bg-slate-950 p-5 font-mono text-sm text-sky-100">
+                {"senhas = ['1234', 'admin', 'dragon']\nfor senha in senhas:\n    print('Testando', senha)"}
+              </pre>
             </div>
-            
-            <div className="p-6 md:p-8 border border-white/5 rounded-xl bg-slate-900/50">
-              <h3 className="text-sm font-semibold text-sky-400 mb-4 flex items-center gap-2">
-                <Zap size={16} /> Por que Python?
-              </h3>
-              <p className="text-slate-300 leading-relaxed font-medium mb-8">
-                Python se lê quase como inglês, então você gasta seu tempo no problema, e não na sintaxe. Ele roda desde scripts curtos de automação até os <strong className="text-sky-400">sistemas de dados e IA</strong> que controlam a cidade.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Eficiência</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">Scripts enxutos. O que levava 100 linhas em C, você resolve com 10 no terminal Python.</p>
-                </div>
-                <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Alcance</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">Análise de dados, machine learning, servidores web e automação usam Python.</p>
-                </div>
-                <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Comunidade</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">Uma comunidade open source enorme. Quase sempre existe uma biblioteca pronta para o que você precisa.</p>
-                </div>
-              </div>
-            </div>
+            <p className="text-sm leading-relaxed text-slate-400">
+              As outras seções são uma consulta rápida. Você pode copiar qualquer exemplo e, durante uma missão, o botão Usar manda o código direto para o editor.
+            </p>
           </div>
         );
 
       case "history":
         return lang === "en" ? (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 p-6 md:p-10 border border-white/5 rounded-xl bg-slate-900/50 relative overflow-hidden">
-            <h3 className="text-2xl font-semibold text-white mb-6">Architect's Archives</h3>
-            <div className="space-y-6 text-slate-300 leading-relaxed font-medium text-lg">
-              <p>
-                In the early network era of 1989, <strong className="text-white">Guido van Rossum</strong> built the first version of the language at CWI in the Netherlands to bridge humans and primordial machines.
-              </p>
-              <div className="p-5 border-l-4 border-sky-500 bg-sky-500/5 rounded-r-xl my-8">
-                <p className="text-sky-100">
-                  <strong className="text-sky-400">Fragmented Log:</strong> Despite the myth of a cyber-viper, Guido named the language after the British comedy group <em className="text-white">Monty Python's Flying Circus</em>.
-                </p>
-              </div>
-              <p>
-                Today, Operators follow the <strong className="text-sky-300">Zen of Python</strong> (PEP 20): 
-                <br/><br/>
-                <em className="text-slate-400 italic block pl-4 border-l-2 border-slate-700">"Beautiful is better than ugly."</em>
-                <em className="text-slate-400 italic block pl-4 border-l-2 border-slate-700 mt-2">"Explicit is better than implicit."</em>
-                <em className="text-slate-400 italic block pl-4 border-l-2 border-slate-700 mt-2">"Simple is better than complex."</em>
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 text-lg leading-relaxed text-slate-300">
+            <p>
+              Python was created by <strong className="font-semibold text-white">Guido van Rossum</strong>. He started it in late 1989 at CWI, a research institute in Amsterdam, and released the first version in 1991. Python 3, the version you use here, came out in 2008.
+            </p>
+            <p>
+              The name has nothing to do with the snake. While he was building the language, Guido was reading the scripts of <strong className="font-semibold text-white">Monty Python's Flying Circus</strong>, a British comedy show from the 1970s, and wanted a name that was short and a little mysterious.
+            </p>
+            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 text-base">
+              <h4 className="mb-2 font-semibold text-white">The Zen of Python</h4>
+              <p className="mb-4 text-slate-300">A list of 19 short principles for writing Python, written by Tim Peters (PEP 20). A few of them:</p>
+              <ul className="space-y-2 border-l-2 border-slate-700 pl-4 text-slate-400">
+                <li>Beautiful is better than ugly.</li>
+                <li>Explicit is better than implicit.</li>
+                <li>Simple is better than complex.</li>
+              </ul>
+              <p className="mt-4 text-sm text-slate-400">
+                To see the full list, run <code className={INLINE_CODE}>import this</code> in any Python.
               </p>
             </div>
           </div>
         ) : (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 p-6 md:p-10 border border-white/5 rounded-xl bg-slate-900/50 relative overflow-hidden">
-            <h3 className="text-2xl font-semibold text-white mb-6">Arquivos do Arquiteto</h3>
-            <div className="space-y-6 text-slate-300 leading-relaxed font-medium text-lg">
-              <p>
-                Nos primórdios da rede de 1989, <strong className="text-white">Guido van Rossum</strong> compilou a primeira versão da linguagem no Centrum Wiskunde & Informatica (CWI) na Holanda, para simplificar a comunicação entre humanos e as máquinas primordiais.
-              </p>
-              <div className="p-5 border-l-4 border-sky-500 bg-sky-500/5 rounded-r-xl my-8">
-                <p className="text-sky-100">
-                  <strong className="text-sky-400">Log Fragmentado:</strong> Ao contrário da lenda de que o nome veio de uma cobra peçonhenta cibernética, os registros apontam que Guido nomeou o sistema em homenagem ao programa britânico <em className="text-white">Monty Python's Flying Circus</em>.
-                </p>
-              </div>
-              <p>
-                Hoje, os Operadores seguem o <strong className="text-sky-300">Zen of Python</strong> (PEP 20), os 19 mandamentos hardcoded no sistema: 
-                <br/><br/>
-                <em className="text-slate-400 italic block pl-4 border-l-2 border-slate-700">"Bonito é melhor que feio."</em>
-                <em className="text-slate-400 italic block pl-4 border-l-2 border-slate-700 mt-2">"Explícito é melhor que implícito."</em>
-                <em className="text-slate-400 italic block pl-4 border-l-2 border-slate-700 mt-2">"Simples é melhor que complexo."</em>
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 text-lg leading-relaxed text-slate-300">
+            <p>
+              Python foi criado por <strong className="font-semibold text-white">Guido van Rossum</strong>. Ele começou o projeto no fim de 1989, no CWI, um instituto de pesquisa em Amsterdã, e lançou a primeira versão em 1991. O Python 3, que é o que você usa aqui, saiu em 2008.
+            </p>
+            <p>
+              O nome não tem nada a ver com a cobra. Enquanto criava a linguagem, Guido lia os roteiros de <strong className="font-semibold text-white">Monty Python's Flying Circus</strong>, série de comédia britânica dos anos 1970, e queria um nome curto e um pouco misterioso.
+            </p>
+            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 text-base">
+              <h4 className="mb-2 font-semibold text-white">O Zen do Python</h4>
+              <p className="mb-4 text-slate-300">Uma lista de 19 princípios curtos sobre como escrever Python, escrita por Tim Peters (PEP 20). Alguns deles:</p>
+              <ul className="space-y-2 border-l-2 border-slate-700 pl-4 text-slate-400">
+                <li>Bonito é melhor que feio.</li>
+                <li>Explícito é melhor que implícito.</li>
+                <li>Simples é melhor que complexo.</li>
+              </ul>
+              <p className="mt-4 text-sm text-slate-400">
+                Para ver a lista inteira (em inglês), rode <code className={INLINE_CODE}>import this</code> em qualquer Python.
               </p>
             </div>
           </div>
@@ -289,101 +257,67 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
       case "clean_code":
         return lang === "en" ? (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-red-500/20 rounded-xl bg-red-500/5 relative overflow-hidden">
-              <h3 className="text-sm font-semibold text-red-400 mb-4 flex items-center gap-2">
-                <X size={16} /> Common mistakes
-              </h3>
-              <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
-                Code that is hard to read is also hard to fix.
-                <br/><br/>
-                Wrong indentation inside a <code className="text-red-300">for</code> loop stops the script with an IndentationError. Names like <code className="text-red-300">x</code> don't cause errors, but they make it hard to tell what the code does.
-              </p>
-            </div>
-            
-            <div className="p-6 md:p-8 border border-emerald-500/20 rounded-xl bg-emerald-500/5">
-              <h3 className="text-sm font-semibold text-emerald-400 mb-6 flex items-center gap-2">
-                <Flame size={16} /> Clean code
-              </h3>
-              <ul className="space-y-6">
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Meaningful Variable Names</h4>
-                    <p className="text-slate-300 leading-relaxed">Always declare <strong className="text-white">descriptive names</strong> (e.g. <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">firewall_active</code>) for clarity.</p>
-                  </div>
-                </li>
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Indentation (PEP 8)</h4>
-                    <p className="text-slate-300 leading-relaxed">Python blocks depend strictly on indentation. Use <strong className="text-white">4 spaces</strong> per level.</p>
-                  </div>
-                </li>
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Comments</h4>
-                    <p className="text-slate-300 leading-relaxed">Explain <strong className="text-white">why</strong> ("Temporary bypass"), not what the code already states.</p>
-                  </div>
-                </li>
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Input Sanitization</h4>
-                    <p className="text-slate-300 leading-relaxed">Don't trust external input. Validate it and convert types (e.g. <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>).</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
+            <p className="text-lg leading-relaxed text-slate-300">
+              Code that is hard to read is also hard to fix.
+            </p>
+            <ul className="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/60">
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Names that say what they hold</h4>
+                <p className="leading-relaxed text-slate-300">
+                  Prefer <code className={INLINE_CODE}>firewall_active</code> to <code className={INLINE_CODE}>f</code>. Short names don't cause errors, but they make the code hard to follow later.
+                </p>
+              </li>
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Indent with 4 spaces</h4>
+                <p className="leading-relaxed text-slate-300">
+                  In Python, indentation defines the blocks. Use 4 spaces per level, as PEP 8 recommends. Wrong indentation inside a <code className={INLINE_CODE}>for</code> stops the script with an IndentationError.
+                </p>
+              </li>
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Comments explain why</h4>
+                <p className="leading-relaxed text-slate-300">
+                  Write why the code is there (<code className={INLINE_CODE}># the API allows only 3 attempts</code>), not what it already shows (<code className={INLINE_CODE}># loop 3 times</code>).
+                </p>
+              </li>
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Don't trust outside input</h4>
+                <p className="leading-relaxed text-slate-300">
+                  Everything that comes from <code className={INLINE_CODE}>input()</code> is text. Convert it with <code className={INLINE_CODE}>int()</code> or <code className={INLINE_CODE}>float()</code>, and use try/except for values that may be invalid.
+                </p>
+              </li>
+            </ul>
           </div>
         ) : (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-red-500/20 rounded-xl bg-red-500/5 relative overflow-hidden">
-              <h3 className="text-sm font-semibold text-red-400 mb-4 flex items-center gap-2">
-                <X size={16} /> Erros comuns
-              </h3>
-              <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
-                Código difícil de ler também é difícil de consertar.
-                <br/><br/>
-                Errar a indentação dentro de um <code className="text-red-300">for</code> faz o script parar com IndentationError. Nomes como <code className="text-red-300">x</code> não causam erro, mas deixam difícil entender o que o código faz.
-              </p>
-            </div>
-            
-            <div className="p-6 md:p-8 border border-emerald-500/20 rounded-xl bg-emerald-500/5">
-              <h3 className="text-sm font-semibold text-emerald-400 mb-6 flex items-center gap-2">
-                <Flame size={16} /> Código limpo
-              </h3>
-              <ul className="space-y-6">
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Nomes de variáveis</h4>
-                    <p className="text-slate-300 leading-relaxed">Sempre declare <strong className="text-white">nomes significativos</strong> (ex: <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">firewall_ativo</code>) para clareza. Evite <code className="bg-red-500/20 text-red-200 px-1.5 py-0.5 rounded text-sm">f</code>.</p>
-                  </div>
-                </li>
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Indentação (PEP 8)</h4>
-                    <p className="text-slate-300 leading-relaxed">Em Python, a indentação define os blocos. Use <strong className="text-white">4 espaços</strong> por nível.</p>
-                  </div>
-                </li>
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Comentários</h4>
-                    <p className="text-slate-300 leading-relaxed">Comente o <strong className="text-white">motivo</strong> ("Bypass temporário"), e não o óbvio ("Loop de 3"). A sintaxe já é autodescritiva.</p>
-                  </div>
-                </li>
-                <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
-                  <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Sanitização de Inputs</h4>
-                    <p className="text-slate-300 leading-relaxed">Nunca confie em dados externos. Valide e converta tipos (ex: <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>) para evitar erros com dados inesperados.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
+            <p className="text-lg leading-relaxed text-slate-300">
+              Código difícil de ler também é difícil de consertar.
+            </p>
+            <ul className="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/60">
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Nomes que dizem o que guardam</h4>
+                <p className="leading-relaxed text-slate-300">
+                  Prefira <code className={INLINE_CODE}>firewall_ativo</code> a <code className={INLINE_CODE}>f</code>. Nomes curtos não dão erro, mas deixam o código difícil de entender depois.
+                </p>
+              </li>
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Indentação de 4 espaços</h4>
+                <p className="leading-relaxed text-slate-300">
+                  Em Python, a indentação define os blocos. Use 4 espaços por nível, como recomenda o PEP 8. Errar a indentação dentro de um <code className={INLINE_CODE}>for</code> faz o script parar com IndentationError.
+                </p>
+              </li>
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Comentários explicam o motivo</h4>
+                <p className="leading-relaxed text-slate-300">
+                  Escreva por que o código está ali (<code className={INLINE_CODE}># a API aceita só 3 tentativas</code>), e não o que ele já mostra (<code className={INLINE_CODE}># loop de 3</code>).
+                </p>
+              </li>
+              <li className="p-6">
+                <h4 className="mb-2 font-semibold text-white">Não confie no que vem de fora</h4>
+                <p className="leading-relaxed text-slate-300">
+                  Tudo que chega por <code className={INLINE_CODE}>input()</code> é texto. Converta com <code className={INLINE_CODE}>int()</code> ou <code className={INLINE_CODE}>float()</code> e use try/except para valores que podem ser inválidos.
+                </p>
+              </li>
+            </ul>
           </div>
         );
 
@@ -396,18 +330,18 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
         
         const tabDesc = (lang === "en"
           ? {
-              basics: "Primary syntax for I/O and data processing. The operational core of Python.",
-              control_flow: "Decision structures and loops. Essential for conditional routing and automation.",
-              collections: "Data structures to store and manipulate multiple packets in memory.",
-              functions: "Package command sequences into reusable blocks to optimize and scale your scripts.",
-              cyber_tools: "Access core standard libraries and native modules as building blocks."
+              basics: "Showing and reading data, storing values in variables and doing math.",
+              control_flow: "How a program makes decisions (if) and repeats work (for, while).",
+              collections: "Ways to keep many values in one variable: lists, dictionaries, tuples and sets.",
+              functions: "Give a block of code a name so you can reuse it whenever you need it.",
+              cyber_tools: "Modules that come with Python. One import and they are ready to use."
             }
           : {
-              basics: "Sintaxe primária de interação e processamento de dados. O núcleo operacional da linguagem Python.",
-              control_flow: "Estruturas de decisão e loops. Essenciais para criar rotas lógicas condicionais e automatizar suas ferramentas.",
-              collections: "Vetores de armazenamento para organizar múltiplos pacotes de dados simultâneos na memória volátil do sistema.",
-              functions: "Empacote sequências de comandos em blocos reutilizáveis para otimizar seus scripts e escalar seus ataques.",
-              cyber_tools: "Acesse as bibliotecas fundamentais do sistema. Utilize estes módulos nativos como blocos de construção para invasões complexas."
+              basics: "Mostrar e ler dados, guardar valores em variáveis e fazer contas.",
+              control_flow: "Como o programa decide o que fazer (if) e repete tarefas (for, while).",
+              collections: "Formas de guardar vários valores numa variável só: listas, dicionários, tuplas e sets.",
+              functions: "Dê um nome a um bloco de código para reutilizá-lo sempre que precisar.",
+              cyber_tools: "Módulos que já vêm com o Python. Basta um import para usar."
             })[activeTab as keyof typeof RITUALS];
 
         return (
@@ -480,7 +414,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
                       aria-current={isActive ? "page" : undefined}
-                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
+                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 ${
                         isActive
                           ? "bg-white/10 text-white"
                           : "text-slate-400 hover:bg-white/5 hover:text-white"
