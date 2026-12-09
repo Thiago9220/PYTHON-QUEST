@@ -112,7 +112,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
               <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
                 <GitBranch size={120} />
               </div>
-              <h3 className="text-2xl font-black text-white flex items-center gap-3 mb-4 relative font-serif">
+              <h3 className="text-2xl font-semibold text-white flex items-center gap-3 mb-4 relative font-serif">
                 <Terminal className="text-emerald-400" /> {isEn ? GIT_CODEX_EN.conceptsTitle : "Como o Git funciona"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
@@ -131,12 +131,12 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             </div>
             
             <div className="p-6 md:p-8 border border-white/5 rounded-[1.5rem] bg-slate-900/50">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
+              <h3 className="text-xs font-semibold text-emerald-400 mb-6 flex items-center gap-2">
                 <Zap size={16} /> {isEn ? GIT_CODEX_EN.threeAreasHeading : "As 3 áreas do Git"}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">
+                  <h4 className="text-xs font-semibold text-sky-300 mb-3">
                     {isEn ? GIT_CODEX_EN.areas.workingDirTitle : "Working Directory"}
                   </h4>
                   <p className="text-sm text-slate-400 leading-relaxed">
@@ -146,7 +146,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   </p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-300 mb-3">
+                  <h4 className="text-xs font-semibold text-emerald-300 mb-3">
                     {isEn ? GIT_CODEX_EN.areas.stagingTitle : "Staging Area"}
                   </h4>
                   <p className="text-sm text-slate-400 leading-relaxed">
@@ -156,7 +156,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   </p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-fuchsia-300 mb-3">
+                  <h4 className="text-xs font-semibold text-fuchsia-300 mb-3">
                     {isEn ? GIT_CODEX_EN.areas.repoTitle : "Repository (.git)"}
                   </h4>
                   <p className="text-sm text-slate-400 leading-relaxed">
@@ -174,7 +174,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-red-500/20 rounded-[1.5rem] bg-red-500/5 relative overflow-hidden">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-red-400 mb-4 flex items-center gap-2">
+              <h3 className="text-xs font-semibold text-red-400 mb-4 flex items-center gap-2">
                 <X size={16} /> {isEn ? GIT_CODEX_EN.conflictAlertTitle : "Cuidado com o histórico compartilhado"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
@@ -197,12 +197,12 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             </div>
             
             <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
+              <h3 className="text-xs font-semibold text-emerald-400 mb-6 flex items-center gap-2">
                 <Flame size={16} /> {isEn ? GIT_CODEX_EN.commitProtocolsTitle : "Boas práticas de commit"}
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">
                       {isEn ? GIT_CODEX_EN.protocols.atomicTitle : "Commits Atômicos"}
@@ -223,7 +223,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">
                       {isEn ? GIT_CODEX_EN.protocols.imperativeTitle : "Mensagens Imperativas"}
@@ -236,7 +236,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">
                       {isEn ? GIT_CODEX_EN.protocols.gitignoreTitle : "O .gitignore"}
@@ -285,7 +285,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
               <div key={i} className="border border-white/10 rounded-2xl bg-slate-900/60 overflow-hidden hover:border-emerald-500/30 transition-all group">
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xl font-black text-emerald-400">{r.title}</h3>
+                    <h3 className="text-xl font-semibold text-emerald-400">{r.title}</h3>
                     <div className="flex gap-2">
                       <Button variant="ghost" size="icon" onClick={() => copyCode(r.code)} className="h-8 w-8 text-slate-500 hover:text-white bg-white/5 rounded-lg">
                         <Copy size={14} />
@@ -294,7 +294,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                         <Button onClick={() => {
                           onSendToTerminal(r.code.split('\n')[0]);
                           onClose();
-                        }} className="h-8 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black uppercase tracking-widest px-3 rounded-lg shadow-lg shadow-emerald-900/20">
+                        }} className="h-8 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 rounded-lg shadow-lg shadow-emerald-900/20">
                           <Play size={12} className="mr-1.5" /> {isEn ? GIT_CODEX_EN.injectBtn : "Usar"}
                         </Button>
                       )}
@@ -337,7 +337,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                 <div className="w-12 h-12 rounded-xl border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                   <GitCommit className="w-6 h-6" />
                 </div>
-                <h2 className="text-3xl font-black text-white font-mono tracking-tight uppercase">Manual.git</h2>
+                <h2 className="text-3xl font-semibold text-white font-mono tracking-tight">Manual.git</h2>
               </div>
               
               <div className="flex-1 overflow-y-auto px-6 py-2 space-y-2">
@@ -350,7 +350,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                       onClick={() => setActiveTab(tab.id)}
                       className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all ${
                         isActive 
-                          ? "bg-emerald-600 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] border border-emerald-500/50" 
+                          ? "bg-emerald-600 text-white border border-emerald-500/50" 
                           : "text-slate-400 hover:bg-white/5 hover:text-white border border-transparent"
                       }`}
                     >
@@ -364,7 +364,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
               <div className="p-6 mt-auto border-t border-white/5 hidden md:block">
                 <div className="flex items-center gap-3 text-emerald-500/50 hover:text-emerald-400 transition-colors cursor-default">
                   <Github className="w-4 h-4 shrink-0" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">
+                  <span className="text-xs font-semibold">
                     {isEn ? GIT_CODEX_EN.openSourceLabel : "O Git é open source"}
                   </span>
                 </div>
@@ -382,10 +382,10 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                     })()}
                   </div>
                   <div>
-                    <h2 className="text-3xl font-black text-white font-mono tracking-tight">
+                    <h2 className="text-3xl font-semibold text-white font-mono tracking-tight">
                       {tabs.find(t => t.id === activeTab)?.title}
                     </h2>
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500/50 mt-1">
+                    <p className="text-xs font-semibold text-emerald-500/50 mt-1">
                       {isEn ? GIT_CODEX_EN.memorySnapshotLabel : "Manual do Git"}
                     </p>
                   </div>
@@ -404,7 +404,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
               <div className="p-6 px-8 border-t border-white/5 flex justify-end shrink-0 bg-[#080b0f]/80 backdrop-blur-md">
                 <Button 
                   onClick={onClose}
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-8 py-6 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all hover:scale-105 active:scale-95 text-sm"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-6 rounded-xl transition-all hover:scale-105 active:scale-95 text-sm"
                 >
                   {isEn ? GIT_CODEX_EN.closeManualBtn : "Fechar Manual"}
                 </Button>

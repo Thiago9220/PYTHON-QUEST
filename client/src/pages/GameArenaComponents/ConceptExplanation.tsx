@@ -112,7 +112,7 @@ export function ConceptExplanation({
   return (
     <div className="bg-slate-900 p-6 rounded-2xl border border-sky-500/20 shadow-lg">
       <div
-        className="inline-flex items-center gap-2 px-3 py-1 font-bold uppercase tracking-wider text-[10px] rounded-full mb-5"
+        className="inline-flex items-center gap-2 px-3 py-1 font-bold text-xs rounded-full mb-5"
         style={{
           backgroundColor: `${themeColor}22`,
           color: themeColor,
@@ -148,7 +148,7 @@ export function ConceptExplanation({
                 {block.items.map((item, j) => (
                   <li key={j} className="flex gap-3 items-start">
                     <span
-                      className="flex shrink-0 h-5 w-5 items-center justify-center text-[10px] font-black rounded-md mt-0.5"
+                      className="flex shrink-0 h-5 w-5 items-center justify-center text-[10px] font-semibold rounded-md mt-0.5"
                       style={{
                         backgroundColor: `${themeColor}22`,
                         color: themeColor,

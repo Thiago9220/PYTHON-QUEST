@@ -33,68 +33,41 @@ export function BossIntroModal({ boss, themeColor, onAccept, onCancel }: Props) 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-2xl flex items-center justify-center p-6"
+        className="fixed inset-0 z-[100] bg-slate-950/90 flex items-center justify-center p-4 md:p-6"
       >
         <motion.div
-          initial={{ scale: 0.92, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.95, opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="relative max-w-3xl w-full bg-slate-900/80 border-2 rounded-[2rem] overflow-hidden shadow-2xl"
-          style={{ borderColor: `${themeColor}60`, boxShadow: `0 0 80px -10px ${themeColor}40` }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="boss-intro-title"
+          initial={{ y: 12, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 12, opacity: 0 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
+          style={{ borderTopColor: themeColor, borderTopWidth: 3 }}
         >
-          {/* Scanlines effect */}
-          <div className="absolute inset-0 pointer-events-none opacity-[0.04] [background:repeating-linear-gradient(0deg,#fff_0px,#fff_1px,transparent_1px,transparent_3px)]" />
-
-          {/* Glow corners */}
-          <div
-            className="absolute -top-32 -right-32 w-64 h-64 rounded-full blur-3xl opacity-30"
-            style={{ backgroundColor: themeColor }}
-          />
-          <div
-            className="absolute -bottom-32 -left-32 w-64 h-64 rounded-full blur-3xl opacity-20"
-            style={{ backgroundColor: themeColor }}
-          />
-
           <button
             onClick={onCancel}
-            className="absolute top-5 right-5 z-10 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition"
+            aria-label={lang === "en" ? "Close" : "Fechar"}
+            className="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="relative p-10 md:p-14">
-            <div className="flex items-center gap-3 mb-6">
-              <div
-                className="h-10 w-10 rounded-xl flex items-center justify-center border"
-                style={{ backgroundColor: `${themeColor}22`, borderColor: `${themeColor}50` }}
-              >
-                <Skull className="w-5 h-5" style={{ color: themeColor }} />
-              </div>
-              <div>
-                <div
-                  className="text-[10px] font-black uppercase tracking-[0.35em]"
-                  style={{ color: themeColor }}
-                >
-                  {boss.isMini ? (lang === "en" ? "Mini-boss" : "Mini-chefe") : t("bossEncounterTag")}
-                </div>
-                <div className="text-[9px] font-mono text-slate-500 uppercase tracking-widest">
-                  {t("bossClassifiedOp")}
-                </div>
-              </div>
-            </div>
-
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight leading-none">
-              {boss.title}
-            </h2>
-            <p
-              className="text-base md:text-lg font-bold mb-8 tracking-tight"
-              style={{ color: themeColor }}
-            >
-              » {boss.codename}
+          <div className="relative p-6 md:p-10">
+            <p className="mb-3 flex items-center gap-2 text-sm font-medium" style={{ color: themeColor }}>
+              <Skull className="size-4" aria-hidden="true" />
+              {boss.isMini ? (lang === "en" ? "Mini-boss" : "Mini-chefe") : t("bossEncounterTag")}
             </p>
 
-            <div className="bg-slate-950/60 border border-white/5 rounded-2xl p-6 mb-8 min-h-[160px] font-mono text-sm md:text-[15px] text-slate-300 leading-relaxed">
+            <h2 id="boss-intro-title" className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+              {boss.title}
+            </h2>
+            <p className="mt-1 mb-6 text-base text-slate-400">
+              {boss.codename}
+            </p>
+
+            <div className="mb-6 min-h-[140px] rounded-lg border border-slate-800 bg-slate-950 p-5 font-mono text-sm leading-relaxed text-slate-300 md:text-[15px]">
               <span className="text-emerald-400">AI-7&gt;</span>{" "}
               {boss.intro.slice(0, revealed)}
               {!fullyRevealed && (
@@ -106,44 +79,35 @@ export function BossIntroModal({ boss, themeColor, onAccept, onCancel }: Props) 
               )}
             </div>
 
-            <div className="grid grid-cols-3 gap-3 mb-8">
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
-                <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-1">
-                  {t("bossActsLabel")}
-                </div>
-                <div className="text-2xl font-black text-white">{boss.acts.length}</div>
+            <dl className="mb-8 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+              <div className="flex items-baseline gap-2">
+                <dt className="text-slate-400">{t("bossActsLabel")}</dt>
+                <dd className="font-semibold tabular-nums text-white">{boss.acts.length}</dd>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
-                <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-1">
-                  {t("bossXpRewardLabel")}
-                </div>
-                <div className="text-2xl font-black" style={{ color: themeColor }}>
-                  {boss.xpReward.toLocaleString()}
-                </div>
+              <div className="flex items-baseline gap-2">
+                <dt className="text-slate-400">{t("bossXpRewardLabel")}</dt>
+                <dd className="font-semibold tabular-nums text-white">{boss.xpReward.toLocaleString()} XP</dd>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
-                <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-1">
-                  {t("bossEstTimeLabel")}
-                </div>
-                <div className="text-2xl font-black text-white">{boss.isMini ? "~5m" : "~30m"}</div>
+              <div className="flex items-baseline gap-2">
+                <dt className="text-slate-400">{t("bossEstTimeLabel")}</dt>
+                <dd className="font-semibold tabular-nums text-white">{boss.isMini ? "~5 min" : "~30 min"}</dd>
               </div>
-            </div>
+            </dl>
 
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <Button
                 onClick={onCancel}
                 variant="ghost"
-                className="flex-1 h-12 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-black uppercase tracking-widest text-[10px] border border-white/10"
+                className="h-11 rounded-lg px-5 font-medium text-slate-300 hover:bg-white/10 hover:text-white"
               >
                 {t("bossDeclineBtn")}
               </Button>
               <Button
                 onClick={onAccept}
                 disabled={!fullyRevealed}
-                className="flex-1 h-12 text-white rounded-xl font-black uppercase tracking-widest text-[10px] shadow-lg transition disabled:opacity-50"
-                style={{ backgroundColor: themeColor }}
+                className="h-11 rounded-lg bg-slate-100 px-6 font-semibold text-slate-950 hover:bg-white disabled:opacity-50"
               >
-                {t("bossAcceptBtn")} <ChevronRight className="w-4 h-4 ml-2" />
+                {t("bossAcceptBtn")} <ChevronRight className="w-4 h-4 ml-1" aria-hidden="true" />
               </Button>
             </div>
           </div>

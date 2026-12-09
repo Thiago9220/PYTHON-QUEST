@@ -128,7 +128,7 @@ export const module1: CourseModule = {
             Cada camada faz o trabalho dela e <strong className="text-cyan-300">confia que a de baixo vai entregar</strong>. Se você troca o avião por um navio, a mensagem chega igual. Se você muda do português pro japonês, o avião não muda. <em>É essa independência que faz a internet escalar.</em>
           </p>
           <div className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-4">
-            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">Por que importa</p>
+            <p className="text-xs font-mono text-cyan-400 mb-2">Por que importa</p>
             <p className="text-sm text-slate-300">Quando algo quebra na rede, a primeira pergunta é "<em>em qual camada?</em>". Cabo desconectado é camada 1. ARP errado é camada 2. Roteamento ruim é camada 3. Firewall barrando porta é camada 4. Configuração de site é camada 7. Dividir o problema em camadas economiza horas de debug.</p>
           </div>
         </div>
@@ -161,7 +161,7 @@ export const module1: CourseModule = {
             ))}
           </div>
           <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-4">
-            <p className="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Mnemônica</p>
+            <p className="text-xs font-mono text-amber-400 mb-2">Mnemônica</p>
             <p className="text-sm text-slate-300 italic">"<strong>P</strong>essoas <strong>E</strong>stão <strong>R</strong>ealmente <strong>T</strong>entando <strong>S</strong>uportar <strong>P</strong>rogramadores <strong>A</strong>borrecidos" → Físico, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação (de baixo pra cima).</p>
           </div>
         </div>
@@ -177,7 +177,7 @@ export const module1: CourseModule = {
           <LayerStackDiagram />
           <div className="grid md:grid-cols-2 gap-3">
             <div className="bg-slate-900/40 border border-white/10 rounded-xl p-4">
-              <p className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">OSI (7)</p>
+              <p className="text-xs font-mono text-slate-500 mb-2">OSI (7)</p>
               <ol className="text-sm text-slate-300 space-y-1">
                 <li>7. Aplicação</li>
                 <li>6. Apresentação</li>
@@ -189,7 +189,7 @@ export const module1: CourseModule = {
               </ol>
             </div>
             <div className="bg-cyan-500/5 border border-cyan-500/30 rounded-xl p-4">
-              <p className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">TCP/IP (4)</p>
+              <p className="text-xs font-mono text-cyan-400 mb-2">TCP/IP (4)</p>
               <ol className="text-sm text-slate-300 space-y-1">
                 <li className="text-purple-300">Aplicação <span className="text-slate-500 text-xs">(funde 5+6+7 do OSI)</span></li>
                 <li className="text-cyan-300">Transporte <span className="text-slate-500 text-xs">(= 4 do OSI)</span></li>
@@ -223,7 +223,7 @@ export const module1: CourseModule = {
             No outro lado, o processo se inverte: o frame é desenvolvido até a aplicação ler o HTTP. Cada camada <strong className="text-cyan-300">só remove o seu próprio cabeçalho</strong>. Isso se chama <strong>desencapsulamento</strong>.
           </p>
           <div className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-4">
-            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">PDU (Protocol Data Unit) por camada</p>
+            <p className="text-xs font-mono text-cyan-400 mb-2">PDU (Protocol Data Unit) por camada</p>
             <ul className="text-sm text-slate-300 space-y-1 font-mono">
               <li>L7 → <span className="text-purple-300">data</span> (mensagem da aplicação)</li>
               <li>L4 → <span className="text-cyan-300">segment</span> (TCP) ou <span className="text-cyan-300">datagram</span> (UDP)</li>
@@ -263,7 +263,7 @@ export const module1: CourseModule = {
             ))}
           </div>
           <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-4">
-            <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">Pra fixar</p>
+            <p className="text-xs font-mono text-emerald-400 mb-2">Pra fixar</p>
             <p className="text-sm text-slate-300">Se um pacote precisa <em>sair</em> da sua rede local, ele <strong>obrigatoriamente</strong> passa por um equipamento que entenda L3 (roteador). Switch sozinho nunca conecta redes diferentes.</p>
           </div>
         </div>

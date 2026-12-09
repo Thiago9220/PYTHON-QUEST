@@ -57,7 +57,7 @@ export function DemoUpsellModal({ completed, onClose }: Props) {
       <motion.div
         initial={{ scale: 0.92, y: 16 }}
         animate={{ scale: 1, y: 0 }}
-        className="relative w-full max-w-lg rounded-[2rem] border border-sky-500/30 bg-slate-900/90 p-8 text-center shadow-[0_0_80px_-20px_rgba(14,165,233,0.6)]"
+        className="relative w-full max-w-lg rounded-[2rem] border border-sky-500/30 bg-slate-900/90 p-8 text-center"
       >
         <button
           onClick={onClose}
@@ -66,8 +66,8 @@ export function DemoUpsellModal({ completed, onClose }: Props) {
         >
           <X className="h-5 w-5" />
         </button>
-        <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.4em] text-sky-400">PYTHON QUEST</p>
-        <h2 className="mb-4 text-2xl font-black tracking-tight text-white sm:text-3xl">
+        <p className="mb-3 font-mono text-xs font-semibold text-sky-400">PYTHON QUEST</p>
+        <h2 className="mb-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
           {completed ? copy.titleDone : copy.titleLocked}
         </h2>
         <p className="mb-4 text-sm leading-relaxed text-slate-300">{completed ? copy.bodyDone : copy.bodyLocked}</p>
@@ -77,7 +77,7 @@ export function DemoUpsellModal({ completed, onClose }: Props) {
           {storeUrl ? (
             <Button
               onClick={() => window.open(storeUrl, "_blank", "noopener")}
-              className="h-12 rounded-xl bg-sky-600 font-black uppercase tracking-widest text-[11px] text-white hover:bg-sky-500"
+              className="h-12 rounded-xl bg-sky-600 font-semibold text-xs text-white hover:bg-sky-500"
             >
               <Heart className="mr-2 h-4 w-4" />
               {copy.wishlist}

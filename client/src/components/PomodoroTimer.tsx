@@ -50,7 +50,7 @@ export function PomodoroTimer() {
       >
         <Timer className="h-4 w-4" />
         {(isRunning || justCompleted) && (
-          <span className="font-mono text-[10px] font-black tracking-widest uppercase">
+          <span className="font-mono text-xs font-semibold">
             {justCompleted ? t("pomodoroRestLabel") : formatPomodoroTime(secondsLeft)}
           </span>
         )}
@@ -72,7 +72,7 @@ export function PomodoroTimer() {
             <div className={`p-1.5 rounded-lg ${mode === "focus" ? "bg-sky-500/10 text-sky-400" : "bg-emerald-500/10 text-emerald-400"}`}>
               <ModeIcon className="h-4 w-4" />
             </div>
-            <span className="text-xs font-black text-white uppercase tracking-[0.2em]">
+            <span className="text-xs font-semibold text-white">
               Pomodoro
             </span>
           </div>
@@ -92,8 +92,8 @@ export function PomodoroTimer() {
             animate={{ opacity: 1, scale: 1 }}
             className="mb-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5 text-center"
           >
-            <Trophy className="mx-auto mb-3 h-8 w-8 text-emerald-400 drop-shadow-[0_0_10px_rgba(16,185,129,0.3)]" />
-            <p className="mb-1 text-base font-black text-white uppercase tracking-tight">
+            <Trophy className="mx-auto mb-3 h-8 w-8 text-emerald-400 drop-" />
+            <p className="mb-1 text-base font-semibold text-white tracking-tight">
               {t("pomodoroSessionDoneTitle")}
             </p>
             <p className="text-[10px] font-medium text-slate-400 leading-relaxed">
@@ -104,7 +104,7 @@ export function PomodoroTimer() {
             <button
               type="button"
               onClick={dismissCompletion}
-              className="mt-4 w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-[10px] font-black uppercase tracking-widest text-white transition-all shadow-lg shadow-emerald-900/20"
+              className="mt-4 w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-xs font-semibold text-white transition-all shadow-lg shadow-emerald-900/20"
             >
               {t("pomodoroContinue")}
             </button>
@@ -117,7 +117,7 @@ export function PomodoroTimer() {
                   key={m}
                   type="button"
                   onClick={() => switchMode(m)}
-                  className={`flex-1 rounded-lg px-2 py-1.5 text-[9px] font-black uppercase tracking-widest transition-all ${
+                  className={`flex-1 rounded-lg px-2 py-1.5 text-[9px] font-semibold uppercase tracking-widest transition-all ${
                     mode === m
                       ? "bg-white/10 text-white shadow-inner"
                       : "text-slate-500 hover:text-slate-300"
@@ -130,7 +130,7 @@ export function PomodoroTimer() {
 
             <div className="mb-5 text-center">
               <div
-                className={`font-mono text-5xl font-black tracking-tighter mb-2 ${
+                className={`font-mono text-5xl font-semibold tracking-tighter mb-2 ${
                   mode === "focus" ? "text-sky-400" : "text-emerald-400"
                 }`}
               >
@@ -138,7 +138,7 @@ export function PomodoroTimer() {
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5 border border-white/5">
                 <motion.div
-                  className={`h-full transition-all duration-500 shadow-[0_0_10px_rgba(255,255,255,0.2)] ${
+                  className={`h-full transition-all duration-500 ${
                     mode === "focus" ? "bg-sky-500" : "bg-emerald-500"
                   }`}
                   animate={{ width: `${progress * 100}%` }}
@@ -150,7 +150,7 @@ export function PomodoroTimer() {
               <button
                 type="button"
                 onClick={toggleRun}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-[10px] font-black uppercase tracking-widest transition-all ${
+                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-[10px] font-semibold uppercase tracking-widest transition-all ${
                   isRunning
                     ? "border border-white/10 bg-white/5 text-white hover:bg-white/10"
                     : "bg-sky-600 text-white hover:bg-sky-500 shadow-lg shadow-sky-900/40"
@@ -179,8 +179,8 @@ export function PomodoroTimer() {
         )}
 
         <div className="flex items-center justify-between border-t border-white/5 pt-3">
-          <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">{t("pomodoroFocusSessions")}</span>
-          <span className="text-[10px] font-black text-sky-400 font-mono">{completedFocus}</span>
+          <span className="text-xs font-semibold text-slate-500">{t("pomodoroFocusSessions")}</span>
+          <span className="text-[10px] font-semibold text-sky-400 font-mono">{completedFocus}</span>
         </div>
       </motion.div>
     </AnimatePresence>

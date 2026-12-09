@@ -118,15 +118,15 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-rose-500/15 border border-rose-500/30 mb-4">
             <Lock className="w-8 h-8 text-rose-400" />
           </div>
-          <h2 className="text-2xl font-black text-white mb-2">{lang === "en" ? "Boss Locked" : "Boss Bloqueado"}</h2>
+          <h2 className="text-2xl font-semibold text-white mb-2">{lang === "en" ? "Boss locked" : "Chefe bloqueado"}</h2>
           <p className="text-slate-400 text-sm mb-6">
             {lang === "en"
-              ? `Complete at least ${Math.round(boss.unlockThreshold * 100)}% of the atomic challenges in ${world.title} to unlock this boss.`
-              : `Complete pelo menos ${Math.round(boss.unlockThreshold * 100)}% dos desafios atômicos do mundo ${world.title} para desbloquear o boss.`}
+              ? `Complete at least ${Math.round(boss.unlockThreshold * 100)}% of the missions in ${world.title} to unlock this boss.`
+              : `Complete pelo menos ${Math.round(boss.unlockThreshold * 100)}% das missões de ${world.title} para liberar o chefe.`}
           </p>
           <Button
             onClick={onBack}
-            className="bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-xl font-black uppercase tracking-widest text-[10px]"
+            className="rounded-lg bg-slate-100 font-semibold text-slate-950 hover:bg-white"
           >
             {lang === "en" ? "Back" : "Voltar"}
           </Button>
@@ -171,7 +171,7 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                 variant="ghost"
                 size="sm"
                 onClick={onBack}
-                className="h-9 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl px-3 font-bold"
+                className="h-9 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg px-3 font-medium"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 {t("abort")}
@@ -190,13 +190,10 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                     : <Skull className="w-4 h-4" style={{ color: themeColor }} />}
                 </div>
                 <div>
-                  <div
-                    className="text-[9px] font-black uppercase tracking-[0.3em]"
-                    style={{ color: themeColor }}
-                  >
+                  <div className="text-xs text-slate-400">
                     {boss.isMini ? (lang === "en" ? "Mini-boss" : "Mini-chefe") : t("bossEncounterTag")}
                   </div>
-                  <div className="text-base font-black text-white tracking-tight">
+                  <div className="text-base font-semibold text-white">
                     {boss.title}
                   </div>
                 </div>
@@ -204,24 +201,23 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg backdrop-blur-md">
-                <Clock className="w-3.5 h-3.5 text-amber-400" />
-                <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest font-mono">
+              <div className="flex items-center gap-2 text-sm text-slate-300" title={lang === "en" ? "Elapsed time" : "Tempo decorrido"}>
+                <Clock className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <span className="tabular-nums">
                   {String(minutes).padStart(2, "0")}:
                   {String(seconds).padStart(2, "0")}
                 </span>
               </div>
               <div className="flex flex-col gap-1.5 min-w-[230px]">
-                <div className="flex items-center justify-between text-[9px] font-black uppercase tracking-widest">
-                  <span className="text-rose-400 flex items-center gap-1.5">
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-rose-300">
                     {t("bossIntegrity")}
                   </span>
-                  <span className="font-mono text-white">
-                    {bossHpPct}% <span className="text-slate-500">({completedCount}/{boss.acts.length} {t("bossActs")})</span>
+                  <span className="tabular-nums text-slate-200">
+                    {bossHpPct}% <span className="text-slate-400">· {completedCount}/{boss.acts.length} {t("bossActs")}</span>
                   </span>
                 </div>
-                <div className="relative h-2.5 w-full bg-slate-900 rounded-full overflow-hidden border border-rose-500/30 shadow-inner">
+                <div className="relative h-2 w-full bg-slate-800 rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full"
                     initial={{ width: "100%" }}
@@ -234,7 +230,6 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                           : bossHpPct > 0
                             ? "linear-gradient(to right, #f97316, #eab308)"
                             : "#10b981",
-                      boxShadow: "0 0 14px rgba(244, 63, 94, 0.7)",
                     }}
                   />
                 </div>
@@ -250,35 +245,29 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
               key={engine.currentActIndex}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="bg-slate-900/85 border border-white/20 rounded-2xl overflow-hidden shadow-xl"
+              className="bg-slate-900/90 border border-slate-700 rounded-xl overflow-hidden shadow-xl"
             >
               <div
                 className="px-5 py-3 border-b border-white/5 flex items-center justify-between"
                 style={{ backgroundColor: `${themeColor}11` }}
               >
                 <div>
-                  <div
-                    className="text-[9px] font-black uppercase tracking-[0.25em]"
-                    style={{ color: themeColor }}
-                  >
-                    {lang === "en" ? "Act" : "Ato"} {engine.currentActIndex + 1} / {boss.acts.length}
+                  <div className="text-xs text-slate-400">
+                    {lang === "en" ? "Act" : "Ato"} {engine.currentActIndex + 1} {lang === "en" ? "of" : "de"} {boss.acts.length}
                   </div>
-                  <div className="text-sm font-black text-white tracking-tight">
+                  <div className="text-base font-semibold text-white">
                     {currentAct.title}
                   </div>
-                </div>
-                <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">
-                  {currentAct.objectives.length} obj.
                 </div>
               </div>
 
               <div className="p-5">
-                <p className="text-slate-300 text-sm leading-relaxed mb-5 italic border-l-2 pl-3" style={{ borderColor: `${themeColor}50` }}>
+                <p className="text-slate-300 text-sm leading-relaxed mb-5">
                   {currentAct.narrative}
                 </p>
 
                 <div className="space-y-2">
-                  <div className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-500 mb-2">
+                  <div className="text-sm font-semibold text-slate-100 mb-2">
                     {lang === "en" ? "Objectives" : "Objetivos"}
                   </div>
                   {currentAct.objectives.map((obj, i) => {
@@ -313,8 +302,8 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
 
                 {currentHints.length > 0 && (
                   <div className="mt-5 space-y-2">
-                    <div className="text-[9px] font-black uppercase tracking-[0.25em] text-amber-400 mb-1">
-                      {lang === "en" ? "Revealed Hints" : "Dicas Reveladas"}
+                    <div className="text-sm font-semibold text-amber-200 mb-1">
+                      {lang === "en" ? "Hints" : "Dicas"}
                     </div>
                     {currentHints.map((h, i) => (
                       <div
@@ -353,28 +342,29 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
               <Button
                 onClick={engine.handleRun}
                 disabled={!engine.pythonReady || engine.isRunning || engine.defeated}
-                className="h-12 text-white rounded-xl font-black uppercase tracking-widest text-[10px] shadow-lg transition disabled:opacity-50"
-                style={{ backgroundColor: themeColor }}
+                className="h-11 rounded-lg bg-sky-600 font-semibold text-white transition hover:bg-sky-500 disabled:opacity-50"
               >
-                <Play className="w-4 h-4 mr-2" />
+                <Play className="w-4 h-4 mr-2" aria-hidden="true" />
                 {engine.isRunning ? t("executing") : t("executeAct")}
               </Button>
               <div className="grid grid-cols-2 gap-2">
                 {engine.currentHintIdx < currentAct.hints.length && (
                   <Button
                     onClick={engine.handleHint}
-                    className="h-10 text-amber-400 bg-amber-400/5 hover:bg-amber-400/10 border border-amber-400/20 rounded-xl text-[9px] font-black uppercase tracking-widest"
+                    variant="outline"
+                    className="h-10 rounded-lg border-slate-700 bg-transparent font-medium text-slate-200 hover:bg-white/10 hover:text-white"
                   >
-                    <Lightbulb className="w-3.5 h-3.5 mr-1.5" />
-                    Hint -{currentAct.hints[engine.currentHintIdx].cost}
+                    <Lightbulb className="w-4 h-4 mr-1.5 text-amber-300" aria-hidden="true" />
+                    {lang === "en" ? "Hint" : "Dica"} <span className="ml-1 text-xs text-slate-400">−{currentAct.hints[engine.currentHintIdx].cost} XP</span>
                   </Button>
                 )}
                 <Button
                   onClick={engine.handleReset}
-                  className="h-10 text-slate-400 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest"
+                  variant="ghost"
+                  className="h-10 rounded-lg font-medium text-slate-300 hover:bg-white/10 hover:text-white"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
-                  Reset
+                  <RotateCcw className="w-4 h-4 mr-1.5" aria-hidden="true" />
+                  {lang === "en" ? "Restore code" : "Restaurar código"}
                 </Button>
               </div>
             </div>
@@ -392,7 +382,7 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                       key={act.id}
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="bg-slate-900/40 backdrop-blur-md border border-emerald-500/20 rounded-xl overflow-hidden"
+                      className="bg-slate-900/80 border border-slate-700 rounded-xl overflow-hidden"
                     >
                       <button
                         onClick={() =>
@@ -405,10 +395,10 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                             <Check className="w-3.5 h-3.5 text-emerald-300" />
                           </div>
                           <div className="text-left">
-                            <div className="text-[9px] font-black uppercase tracking-[0.25em] text-emerald-400">
+                            <div className="text-xs text-emerald-300">
                               {lang === "en" ? `Act ${idx + 1} completed` : `Ato ${idx + 1} concluído`}
                             </div>
-                            <div className="text-xs font-bold text-slate-300">
+                            <div className="text-sm font-medium text-slate-200">
                               {act.title}
                             </div>
                           </div>
@@ -440,22 +430,13 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
             )}
 
             {/* Active editor for current act */}
-            <div className="flex-1 bg-slate-900/80 border border-white/20 rounded-2xl overflow-hidden shadow-xl flex flex-col min-h-[300px]">
+            <div className="flex-1 bg-slate-900/90 border border-slate-700 rounded-xl overflow-hidden shadow-xl flex flex-col min-h-[300px]">
               <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900/40 border-b border-white/5">
-                <div className="flex items-center gap-2">
-                  <div
-                    className="h-1.5 w-1.5 rounded-full animate-pulse"
-                    style={{ backgroundColor: themeColor }}
-                  />
-                  <span
-                    className="text-[10px] font-mono uppercase tracking-[0.2em]"
-                    style={{ color: themeColor }}
-                  >
-                    {lang === "en"
-                      ? `Act ${engine.currentActIndex + 1} — Active Editor`
-                      : `Ato ${engine.currentActIndex + 1} — Editor Ativo`}
-                  </span>
-                </div>
+                <span className="text-sm font-medium text-slate-200">
+                  {lang === "en"
+                    ? `Act ${engine.currentActIndex + 1} code`
+                    : `Código do ato ${engine.currentActIndex + 1}`}
+                </span>
               </div>
               <PythonEditor
                 code={engine.actCodes[engine.currentActIndex] ?? ""}
@@ -470,16 +451,16 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
             </div>
 
             {/* Output */}
-            <div className="bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden">
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-900/40 border-b border-white/5">
-                <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-[10px] font-mono text-emerald-400/70 uppercase tracking-[0.2em]">
-                  Output
+            <div className="bg-slate-900/90 border border-slate-700 rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/5">
+                <Terminal className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <span className="text-sm font-medium text-slate-200">
+                  {t("consoleTerminal")}
                 </span>
               </div>
               <pre className="p-4 text-[12.5px] font-mono text-emerald-200/90 leading-relaxed whitespace-pre-wrap min-h-[80px] max-h-[200px] overflow-y-auto">
                 {engine.output || (
-                  <span className="text-slate-600">{lang === "en" ? "// awaiting execution..." : "// aguardando execução..."}</span>
+                  <span className="text-slate-500">{t("waitingExecutionOutput")}</span>
                 )}
               </pre>
             </div>

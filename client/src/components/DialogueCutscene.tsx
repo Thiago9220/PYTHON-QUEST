@@ -85,7 +85,7 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
                 />
               ) : (
                 <div 
-                  className="flex h-full w-full items-center justify-center text-2xl font-black text-white"
+                  className="flex h-full w-full items-center justify-center text-2xl font-semibold text-white"
                   style={{ backgroundColor: themeColor }}
                 >
                   {avatar === "PY" ? "PY" : avatar.charAt(0)}

@@ -8,7 +8,6 @@ import {
   Maximize2,
   Home,
   Power,
-  PauseCircle,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { isSteamMode, quitDesktopGame, toggleDesktopFullscreen } from "@/lib/platform";
@@ -85,40 +84,38 @@ export function PauseMenuModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[9992] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md select-none"
+            className="fixed inset-0 z-[9992] flex items-center justify-center bg-slate-950/85 p-4 select-none"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pause-title"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-3xl border border-sky-500/30 bg-slate-900/95 p-6 shadow-[0_0_60px_rgba(14,165,233,0.22)]"
+              className="w-full max-w-sm rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl"
             >
-              <div className="mb-5 flex items-center gap-3 border-b border-white/10 pb-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/15 text-sky-400">
-                  <PauseCircle className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-black tracking-tight text-white">
-                    {isEn ? "Game Paused" : "Jogo Pausado"}
-                  </h2>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                    {isEn ? "Press ESC to resume" : "Pressione ESC para continuar"}
-                  </p>
-                </div>
+              <div className="mb-4 flex items-baseline justify-between gap-3">
+                <h2 id="pause-title" className="text-lg font-semibold text-white">
+                  {isEn ? "Paused" : "Jogo pausado"}
+                </h2>
+                <p className="text-xs text-slate-400">
+                  {isEn ? "Esc to resume" : "Esc para continuar"}
+                </p>
               </div>
 
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col">
                 <button
                   type="button"
                   onClick={() => {
                     soundManager.playClick();
                     onClose();
                   }}
-                  className="flex items-center gap-3 rounded-xl border border-sky-400/50 bg-sky-500/20 px-4 py-3 text-sm font-black text-white hover:bg-sky-500/30 transition-colors"
+                  className="mb-2 flex min-h-11 items-center gap-3 rounded-md bg-[#f5e5c5] px-4 py-2 text-sm font-semibold text-[#16120b] transition-colors hover:bg-[#fff1d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5e5c5]"
                 >
-                  <Play className="h-4 w-4 text-sky-300" />
-                  {isEn ? "Resume Game" : "Continuar Jogo"}
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  {isEn ? "Resume" : "Continuar"}
                 </button>
 
                 {canReturnToMap && (
@@ -129,10 +126,10 @@ export function PauseMenuModal({
                       onClose();
                       onGoToMap();
                     }}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
                   >
-                    <Map className="h-4 w-4 text-emerald-400" />
-                    {isEn ? "World Map" : "Mapa de Mundos"}
+                    <Map className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    {isEn ? "Campaign map" : "Mapa da campanha"}
                   </button>
                 )}
 
@@ -142,9 +139,9 @@ export function PauseMenuModal({
                     soundManager.playClick();
                     setShowAchievements(true);
                   }}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 transition-colors"
+                  className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
                 >
-                  <AchievementIcon className="h-4 w-4 text-amber-400" />
+                  <AchievementIcon className="h-4 w-4 text-slate-400" />
                   {isEn ? "Achievements" : "Conquistas"}
                 </button>
 
@@ -154,9 +151,9 @@ export function PauseMenuModal({
                     soundManager.playClick();
                     setShowSettings(true);
                   }}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 transition-colors"
+                  className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
                 >
-                  <Settings className="h-4 w-4 text-sky-400" />
+                  <Settings className="h-4 w-4 text-slate-400" aria-hidden="true" />
                   {isEn ? "Settings" : "Configurações"}
                 </button>
 
@@ -166,13 +163,13 @@ export function PauseMenuModal({
                     soundManager.playClick();
                     void toggleDesktopFullscreen();
                   }}
-                  className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 transition-colors"
+                  className="flex items-center justify-between min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
                 >
                   <span className="flex items-center gap-3">
-                    <Maximize2 className="h-4 w-4 text-cyan-400" />
-                    {isEn ? "Toggle Fullscreen" : "Tela Cheia / Janela"}
+                    <Maximize2 className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    {isEn ? "Fullscreen / window" : "Tela cheia / janela"}
                   </span>
-                  <span className="font-mono text-[10px] text-slate-400">F11</span>
+                  <span className="text-xs text-slate-400">F11</span>
                 </button>
 
                 {onGoToMainMenu && (
@@ -183,10 +180,10 @@ export function PauseMenuModal({
                       onClose();
                       onGoToMainMenu();
                     }}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
                   >
-                    <Home className="h-4 w-4 text-slate-300" />
-                    {isEn ? "Main Menu" : "Menu Principal"}
+                    <Home className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    {isEn ? "Main menu" : "Menu principal"}
                   </button>
                 )}
 
@@ -197,10 +194,10 @@ export function PauseMenuModal({
                       soundManager.playClick();
                       void quitDesktopGame();
                     }}
-                    className="mt-1 flex items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm font-bold text-rose-300 hover:bg-rose-500/20 transition-colors"
+                    className="flex min-h-11 items-center gap-3 px-4 py-2 text-sm font-medium text-rose-300 transition-colors hover:bg-rose-500/10 focus-visible:outline-2 focus-visible:outline-sky-400"
                   >
-                    <Power className="h-4 w-4 text-rose-400" />
-                    {isEn ? "Quit to Desktop" : "Sair para a Área de Trabalho"}
+                    <Power className="h-4 w-4" aria-hidden="true" />
+                    {isEn ? "Quit to desktop" : "Sair para a área de trabalho"}
                   </button>
                 )}
               </div>

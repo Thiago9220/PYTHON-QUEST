@@ -42,7 +42,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
       text: "text-cyan-400",
       accent: "bg-cyan-600 hover:bg-cyan-500",
       shadow: "shadow-cyan-900/20",
-      glow: "shadow-[0_0_20px_rgba(6,182,212,0.3)]",
+      glow: "",
       active: "bg-cyan-600",
       pre: "text-cyan-100",
       selection: "selection:bg-cyan-500/30",
@@ -54,7 +54,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
       text: "text-rose-400",
       accent: "bg-rose-600 hover:bg-rose-500",
       shadow: "shadow-rose-900/20",
-      glow: "shadow-[0_0_20px_rgba(225,29,72,0.3)]",
+      glow: "",
       active: "bg-rose-600",
       pre: "text-rose-100",
       selection: "selection:bg-rose-500/30",
@@ -66,7 +66,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
       text: "text-emerald-400",
       accent: "bg-emerald-600 hover:bg-emerald-500",
       shadow: "shadow-emerald-900/20",
-      glow: "shadow-[0_0_20px_rgba(16,185,129,0.3)]",
+      glow: "",
       active: "bg-emerald-600",
       pre: "text-emerald-100",
       selection: "selection:bg-emerald-500/30",
@@ -78,7 +78,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
       text: "text-sky-400",
       accent: "bg-sky-600 hover:bg-sky-500",
       shadow: "shadow-sky-900/20",
-      glow: "shadow-[0_0_20px_rgba(14,165,233,0.3)]",
+      glow: "",
       active: "bg-sky-600",
       pre: "text-sky-100",
       selection: "selection:bg-sky-500/30",
@@ -90,7 +90,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
       text: "text-amber-400",
       accent: "bg-amber-600 hover:bg-amber-500",
       shadow: "shadow-amber-900/20",
-      glow: "shadow-[0_0_20px_rgba(245,158,11,0.3)]",
+      glow: "",
       active: "bg-amber-600",
       pre: "text-amber-100",
       selection: "selection:bg-amber-500/30",
@@ -130,7 +130,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
               <div className={`absolute top-0 right-0 p-8 opacity-10 pointer-events-none ${colors.text}`}>
                 <NetworkIcon size={120} />
               </div>
-              <h3 className="text-2xl font-black text-white flex items-center gap-3 mb-4 relative font-serif">
+              <h3 className="text-2xl font-semibold text-white flex items-center gap-3 mb-4 relative font-serif">
                 <Globe className={colors.text} /> {copy.net101.heading}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
@@ -140,11 +140,11 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-6 border border-white/5 rounded-2xl bg-white/5">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-400 mb-3">{copy.net101.ipTitle}</h4>
+                <h4 className="text-xs font-semibold text-sky-400 mb-3">{copy.net101.ipTitle}</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">{copy.net101.ipDesc}</p>
               </div>
               <div className="p-6 border border-white/5 rounded-2xl bg-white/5">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-400 mb-3">{copy.net101.portsTitle}</h4>
+                <h4 className="text-xs font-semibold text-emerald-400 mb-3">{copy.net101.portsTitle}</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">{copy.net101.portsDesc}</p>
               </div>
             </div>
@@ -168,7 +168,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
               <div key={i} className={`border border-white/10 rounded-2xl bg-slate-900/60 overflow-hidden hover:${colors.border.replace('500/20', '500/30')} transition-all group`}>
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className={`text-xl font-black ${colors.text}`}>{r.title}</h3>
+                    <h3 className={`text-xl font-semibold ${colors.text}`}>{r.title}</h3>
                     <div className="flex gap-2">
                       <Button variant="ghost" size="icon" onClick={() => copyCode(r.code)} className="h-8 w-8 text-slate-500 hover:text-white bg-white/5 rounded-lg">
                         <Copy size={14} />
@@ -177,7 +177,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
                         <Button onClick={() => {
                           onSendToTerminal(r.code);
                           onClose();
-                        }} className={`h-8 ${colors.accent} text-white text-[10px] font-black uppercase tracking-widest px-3 rounded-lg shadow-lg ${colors.shadow}`}>
+                        }} className={`h-8 ${colors.accent} text-white text-xs font-semibold px-3 rounded-lg shadow-lg ${colors.shadow}`}>
                           <Play size={12} className="mr-1.5" /> {copy.injectBtn}
                         </Button>
                       )}
@@ -220,7 +220,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
                 <div className={`w-12 h-12 rounded-xl border ${colors.border.replace('20', '30')} ${colors.bg.replace('5', '10')} flex items-center justify-center ${colors.text}`}>
                   <Wifi className="w-6 h-6" />
                 </div>
-                <h2 className="text-3xl font-black text-white font-mono tracking-tight uppercase leading-none">{copy.brandPrefix}<span className={colors.text}>{primaryColor === 'rose' ? 'Sec' : 'Ops'}</span></h2>
+                <h2 className="text-3xl font-semibold text-white font-mono tracking-tight leading-none">{copy.brandPrefix}<span className={colors.text}>{primaryColor === 'rose' ? 'Sec' : 'Ops'}</span></h2>
               </div>
               
               <div className="flex-1 overflow-y-auto px-6 py-2 space-y-2">
@@ -247,7 +247,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
               <div className="p-6 mt-auto border-t border-white/5 hidden md:block">
                 <div className={`flex items-center gap-3 ${colors.text} opacity-50 hover:opacity-100 transition-colors cursor-default`}>
                   <Terminal className="w-4 h-4 shrink-0" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">{copy.interceptActive}</span>
+                  <span className="text-xs font-semibold">{copy.interceptActive}</span>
                 </div>
               </div>
             </div>
@@ -263,10 +263,10 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
                     })()}
                   </div>
                   <div>
-                    <h2 className="text-3xl font-black text-white font-mono tracking-tight">
+                    <h2 className="text-3xl font-semibold text-white font-mono tracking-tight">
                       {copy.tabs[activeTab]}
                     </h2>
-                    <p className={`text-[10px] font-black uppercase tracking-[0.2em] ${colors.text} opacity-50 mt-1`}>
+                    <p className={`text-xs font-semibold ${colors.text} opacity-50 mt-1`}>
                       {primaryColor === 'rose' ? copy.subtitleRose : copy.subtitleDefault}
                     </p>
                   </div>
@@ -285,7 +285,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
               <div className="p-6 px-8 border-t border-white/5 flex justify-end shrink-0 bg-[#080b0f]/80 backdrop-blur-md">
                 <Button 
                   onClick={onClose}
-                  className={`${colors.accent} text-white font-black px-8 py-6 rounded-xl ${colors.glow} transition-all hover:scale-105 active:scale-95 text-sm`}
+                  className={`${colors.accent} text-white font-semibold px-8 py-6 rounded-xl ${colors.glow} transition-all hover:scale-105 active:scale-95 text-sm`}
                 >
                   {copy.closeBtn}
                 </Button>

@@ -31,11 +31,11 @@ import { MissionPanel } from "./GameArenaComponents/MissionPanel";
 import { ResultPanel } from "./GameArenaComponents/ResultPanel";
 
 const DIFFICULTY_LABELS = {
-  iniciante: { pt: "Iniciante", en: "Beginner", color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
-  intermediario: { pt: "Intermediário", en: "Intermediate", color: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
-  avancado: { pt: "Avançado", en: "Advanced", color: "text-red-400 bg-red-500/10 border-red-500/20" },
-  epico: { pt: "Épico", en: "Epic", color: "text-violet-400 bg-violet-500/10 border-violet-500/20" },
-  lendario: { pt: "Lendário", en: "Legendary", color: "text-fuchsia-400 bg-fuchsia-500/10 border-fuchsia-500/20" },
+  iniciante: { pt: "Iniciante", en: "Beginner", color: "text-emerald-300" },
+  intermediario: { pt: "Intermediário", en: "Intermediate", color: "text-amber-300" },
+  avancado: { pt: "Avançado", en: "Advanced", color: "text-red-300" },
+  epico: { pt: "Épico", en: "Epic", color: "text-fuchsia-300" },
+  lendario: { pt: "Lendário", en: "Legendary", color: "text-sky-300" },
 };
 
 type Props = {
@@ -192,38 +192,31 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
               <button className="group flex items-center gap-3" onClick={onBackToHome}>
                 <img
                   src="/assets/images/python-protocol-mark.png"
-                  alt="Python Quest"
-                  className="h-8 w-8 shrink-0 rounded-xl object-cover shadow-[0_0_15px_rgba(14,165,233,0.45)] ring-1 ring-cyan-300/25 transition-transform group-hover:scale-110"
+                  alt=""
+                  className="size-8 shrink-0 object-contain"
                 />
-                <span className="text-xl font-black tracking-tight text-white group-hover:text-sky-400 transition-colors">Python Quest</span>
+                <span className="text-base font-semibold text-slate-100">Python Quest</span>
               </button>
 
               <div className="h-6 w-px bg-white/10 hidden md:block" />
 
-              <div className="flex items-center gap-2">
-                <Button variant="ghost" size="sm" onClick={onBack} className="h-9 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl px-4 font-bold transition-all">
+              <div className="flex min-w-0 items-center gap-2">
+                <Button variant="ghost" size="sm" onClick={onBack} className="h-9 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg px-3 font-medium transition-colors">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   {world.title}
                 </Button>
-                <div className="flex items-center gap-3 px-4 py-1.5 bg-white/5 border border-white/10 rounded-xl backdrop-blur-md">
-                  <span className="text-white text-sm font-black tracking-tight">{challenge.title}</span>
-                  <span className="text-[9px] font-black text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-500/20 uppercase tracking-widest">
-                    {challengeNumber} / {totalChallenges}
-                  </span>
-                </div>
+                <span className="text-slate-600" aria-hidden="true">/</span>
+                <span className="truncate text-sm font-semibold text-slate-100">{challenge.title}</span>
+                <span className="shrink-0 text-xs tabular-nums text-slate-400">
+                  {challengeNumber}/{totalChallenges}
+                </span>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="hidden sm:flex items-center gap-4">
-                <span className={`text-[9px] uppercase tracking-[0.2em] px-3 py-1.5 rounded-lg border font-black ${diffStyle.color}`}>
-                  {lang === "en" ? diffStyle.en : diffStyle.pt}
-                </span>
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg">
-                  <Zap className="w-3.5 h-3.5 text-sky-400" />
-                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{xpEarned} XP</span>
-                </div>
-              </div>
+              <span className={`hidden sm:inline text-xs font-medium ${diffStyle.color}`}>
+                {lang === "en" ? diffStyle.en : diffStyle.pt}
+              </span>
 
               <div className="h-8 w-px bg-white/10 hidden md:block" />
 
@@ -231,10 +224,11 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 <button
                   onClick={() => setShowAchievements(true)}
                   aria-label={t("achievementsTooltip")}
-                  className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-1.5 rounded-xl transition-all border border-white/10 group backdrop-blur-md"
+                  title={t("achievementsTooltip")}
+                  className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl transition-colors border border-white/10"
                 >
                   <AchievementIcon className="size-4 text-amber-400" />
-                  <span className="text-xs font-black text-white">
+                  <span className="text-xs font-semibold tabular-nums text-white">
                     {gameState.achievements.filter((a) => a.unlocked).length}/{gameState.achievements.length}
                   </span>
                 </button>
@@ -268,7 +262,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 id="arena-editor"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden shadow-[0_0_50px_-12px_rgba(14,165,233,0.15)] flex flex-col backdrop-blur-xl"
+                className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden flex flex-col backdrop-blur-xl"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-white/5 bg-slate-900/80">
                   <h2 className="text-sm font-semibold text-slate-100">{t("codeChamber")}</h2>
@@ -315,7 +309,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                           }
                           setShowAnswerModal(true);
                         }}
-                        className="text-sky-400 h-10 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-sky-400/10 transition-all"
+                        className="text-sky-400 h-10 px-4 rounded-xl text-xs font-semibold hover:bg-sky-400/10 transition-all"
                       >
                         <HelpCircle className="w-4 h-4 mr-2" /> {lang === "en" ? "Answer" : "Resposta"}
                       </Button>
@@ -328,7 +322,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                           engine.setCode(answerCode);
                           engine.forceSuccess();
                         }}
-                        className="text-fuchsia-400 bg-fuchsia-400/10 hover:bg-fuchsia-400/20 border border-fuchsia-400/30 h-10 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all"
+                        className="text-fuchsia-400 bg-fuchsia-400/10 hover:bg-fuchsia-400/20 border border-fuchsia-400/30 h-10 px-4 rounded-xl text-xs font-semibold transition-all"
                       >
                         <Zap className="w-4 h-4 mr-2" /> Resolver (DEV)
                       </Button>
@@ -447,8 +441,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             ? [
                 {
                   targetId: "arena-mission",
-                  title: "Directives & Concepts",
-                  content: "Here you'll find the current mission objective. Switch to the 'Concept' tab to read the technical reference before coding.",
+                  title: "Mission and concept",
+                  content: "The current mission and its objective are here. Open the Concept tab to read about the topic before you write code.",
                   position: "right"
                 },
                 {
@@ -459,8 +453,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-terminal",
-                  title: "Terminal Console",
-                  content: "Track your execution output, interpreter errors, and attempts spent.",
+                  title: "Output",
+                  content: "Your program's output and any Python errors show up here, with the attempts you have used.",
                   position: "left"
                 },
                 {
@@ -471,16 +465,16 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-header",
-                  title: "Control Panel",
-                  content: "Check your current progress, view your achievements, or open the Codex for documentation anytime.",
+                  title: "Top bar",
+                  content: "See where you are in the sector, open your achievements or check the Python guide at any time.",
                   position: "bottom"
                 }
               ]
             : [
                 {
                   targetId: "arena-mission",
-                  title: "Diretrizes e Conceitos",
-                  content: "Aqui você encontra o objetivo da missão atual. Alterne para a aba 'Conceito' para ler a documentação teórica antes de codar.",
+                  title: "Missão e conceito",
+                  content: "Aqui ficam a missão atual e o objetivo. Abra a aba Conceito para ler sobre o assunto antes de escrever o código.",
                   position: "right"
                 },
                 {
@@ -491,8 +485,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-terminal",
-                  title: "Console Terminal",
-                  content: "Acompanhe os resultados da execução do seu código, erros do interpretador e as tentativas gastas.",
+                  title: "Saída",
+                  content: "A saída do seu programa e os erros do Python aparecem aqui, junto com as tentativas usadas.",
                   position: "left"
                 },
                 {
@@ -503,8 +497,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-header",
-                  title: "Painel de Controle",
-                  content: "Verifique sua progressão atual, acesse suas conquistas ou consulte o Codex para documentação a qualquer momento.",
+                  title: "Barra superior",
+                  content: "Veja em que ponto do setor você está, abra suas conquistas ou consulte o Guia Python a qualquer momento.",
                   position: "bottom"
                 }
               ]}

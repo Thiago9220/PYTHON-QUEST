@@ -150,6 +150,17 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
     }
   }, [activeTab]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
     toast.success(t("codexCopiedToast"));
@@ -160,11 +171,11 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
       case "why_python":
         return lang === "en" ? (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-sky-500/20 rounded-[1.5rem] bg-sky-500/5 relative overflow-hidden">
+            <div className="p-6 md:p-8 border border-sky-500/20 rounded-xl bg-sky-500/5 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
                 <Terminal size={120} />
               </div>
-              <h3 className="text-2xl font-black text-white flex items-center gap-3 mb-4 relative font-serif">
+              <h3 className="text-xl font-semibold text-white flex items-center gap-3 mb-4 relative">
                 <BookOpen className="text-sky-400" /> Mainframe Access
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
@@ -173,8 +184,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
               </p>
             </div>
             
-            <div className="p-6 md:p-8 border border-white/5 rounded-[1.5rem] bg-slate-900/50">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-sky-400 mb-4 flex items-center gap-2">
+            <div className="p-6 md:p-8 border border-white/5 rounded-xl bg-slate-900/50">
+              <h3 className="text-sm font-semibold text-sky-400 mb-4 flex items-center gap-2">
                 <Zap size={16} /> Why Python?
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium mb-8">
@@ -182,15 +193,15 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Efficiency</h4>
+                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Efficiency</h4>
                   <p className="text-sm text-slate-400 leading-relaxed">Lean scripts. What takes 100 lines in C can often be solved in 10 lines of Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Range</h4>
+                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Range</h4>
                   <p className="text-sm text-slate-400 leading-relaxed">Data analysis, machine learning, web servers and automation all use Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Community</h4>
+                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Community</h4>
                   <p className="text-sm text-slate-400 leading-relaxed">A huge open-source community. There is almost always a library for what you need.</p>
                 </div>
               </div>
@@ -198,11 +209,11 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
           </div>
         ) : (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-sky-500/20 rounded-[1.5rem] bg-sky-500/5 relative overflow-hidden">
+            <div className="p-6 md:p-8 border border-sky-500/20 rounded-xl bg-sky-500/5 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
                 <Terminal size={120} />
               </div>
-              <h3 className="text-2xl font-black text-white flex items-center gap-3 mb-4 relative font-serif">
+              <h3 className="text-xl font-semibold text-white flex items-center gap-3 mb-4 relative">
                 <BookOpen className="text-sky-400" /> Acesso ao Mainframe
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
@@ -211,8 +222,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
               </p>
             </div>
             
-            <div className="p-6 md:p-8 border border-white/5 rounded-[1.5rem] bg-slate-900/50">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-sky-400 mb-4 flex items-center gap-2">
+            <div className="p-6 md:p-8 border border-white/5 rounded-xl bg-slate-900/50">
+              <h3 className="text-sm font-semibold text-sky-400 mb-4 flex items-center gap-2">
                 <Zap size={16} /> Por que Python?
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium mb-8">
@@ -220,15 +231,15 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Eficiência</h4>
+                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Eficiência</h4>
                   <p className="text-sm text-slate-400 leading-relaxed">Scripts enxutos. O que levava 100 linhas em C, você resolve com 10 no terminal Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Alcance</h4>
+                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Alcance</h4>
                   <p className="text-sm text-slate-400 leading-relaxed">Análise de dados, machine learning, servidores web e automação usam Python.</p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-sky-300 mb-3">Comunidade</h4>
+                  <h4 className="text-sm font-semibold text-slate-100 mb-3">Comunidade</h4>
                   <p className="text-sm text-slate-400 leading-relaxed">Uma comunidade open source enorme. Quase sempre existe uma biblioteca pronta para o que você precisa.</p>
                 </div>
               </div>
@@ -238,9 +249,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
 
       case "history":
         return lang === "en" ? (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 p-6 md:p-10 border border-white/5 rounded-[1.5rem] bg-slate-900/50 relative overflow-hidden">
-            <div className="absolute top-4 right-8 text-8xl font-black text-white/[0.02] pointer-events-none font-serif">1991</div>
-            <h3 className="text-3xl font-black text-sky-400 mb-8 font-serif italic">Architect's Archives</h3>
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 p-6 md:p-10 border border-white/5 rounded-xl bg-slate-900/50 relative overflow-hidden">
+            <h3 className="text-2xl font-semibold text-white mb-6">Architect's Archives</h3>
             <div className="space-y-6 text-slate-300 leading-relaxed font-medium text-lg">
               <p>
                 In the early network era of 1989, <strong className="text-white">Guido van Rossum</strong> built the first version of the language at CWI in the Netherlands to bridge humans and primordial machines.
@@ -260,9 +270,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
             </div>
           </div>
         ) : (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 p-6 md:p-10 border border-white/5 rounded-[1.5rem] bg-slate-900/50 relative overflow-hidden">
-            <div className="absolute top-4 right-8 text-8xl font-black text-white/[0.02] pointer-events-none font-serif">1991</div>
-            <h3 className="text-3xl font-black text-sky-400 mb-8 font-serif italic">Arquivos do Arquiteto</h3>
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 p-6 md:p-10 border border-white/5 rounded-xl bg-slate-900/50 relative overflow-hidden">
+            <h3 className="text-2xl font-semibold text-white mb-6">Arquivos do Arquiteto</h3>
             <div className="space-y-6 text-slate-300 leading-relaxed font-medium text-lg">
               <p>
                 Nos primórdios da rede de 1989, <strong className="text-white">Guido van Rossum</strong> compilou a primeira versão da linguagem no Centrum Wiskunde & Informatica (CWI) na Holanda, para simplificar a comunicação entre humanos e as máquinas primordiais.
@@ -286,8 +295,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
       case "clean_code":
         return lang === "en" ? (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-red-500/20 rounded-[1.5rem] bg-red-500/5 relative overflow-hidden">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-red-400 mb-4 flex items-center gap-2">
+            <div className="p-6 md:p-8 border border-red-500/20 rounded-xl bg-red-500/5 relative overflow-hidden">
+              <h3 className="text-sm font-semibold text-red-400 mb-4 flex items-center gap-2">
                 <X size={16} /> Common mistakes
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
@@ -297,34 +306,34 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
               </p>
             </div>
             
-            <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
+            <div className="p-6 md:p-8 border border-emerald-500/20 rounded-xl bg-emerald-500/5">
+              <h3 className="text-sm font-semibold text-emerald-400 mb-6 flex items-center gap-2">
                 <Flame size={16} /> Clean code
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Meaningful Variable Names</h4>
                     <p className="text-slate-300 leading-relaxed">Always declare <strong className="text-white">descriptive names</strong> (e.g. <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">firewall_active</code>) for clarity.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Indentation (PEP 8)</h4>
                     <p className="text-slate-300 leading-relaxed">Python blocks depend strictly on indentation. Use <strong className="text-white">4 spaces</strong> per level.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Comments</h4>
                     <p className="text-slate-300 leading-relaxed">Explain <strong className="text-white">why</strong> ("Temporary bypass"), not what the code already states.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Input Sanitization</h4>
                     <p className="text-slate-300 leading-relaxed">Don't trust external input. Validate it and convert types (e.g. <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>).</p>
@@ -335,8 +344,8 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
           </div>
         ) : (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="p-6 md:p-8 border border-red-500/20 rounded-[1.5rem] bg-red-500/5 relative overflow-hidden">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-red-400 mb-4 flex items-center gap-2">
+            <div className="p-6 md:p-8 border border-red-500/20 rounded-xl bg-red-500/5 relative overflow-hidden">
+              <h3 className="text-sm font-semibold text-red-400 mb-4 flex items-center gap-2">
                 <X size={16} /> Erros comuns
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
@@ -346,34 +355,34 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
               </p>
             </div>
             
-            <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5">
-              <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
+            <div className="p-6 md:p-8 border border-emerald-500/20 rounded-xl bg-emerald-500/5">
+              <h3 className="text-sm font-semibold text-emerald-400 mb-6 flex items-center gap-2">
                 <Flame size={16} /> Código limpo
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Nomes de variáveis</h4>
                     <p className="text-slate-300 leading-relaxed">Sempre declare <strong className="text-white">nomes significativos</strong> (ex: <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">firewall_ativo</code>) para clareza. Evite <code className="bg-red-500/20 text-red-200 px-1.5 py-0.5 rounded text-sm">f</code>.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Indentação (PEP 8)</h4>
                     <p className="text-slate-300 leading-relaxed">Em Python, a indentação define os blocos. Use <strong className="text-white">4 espaços</strong> por nível.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Comentários</h4>
                     <p className="text-slate-300 leading-relaxed">Comente o <strong className="text-white">motivo</strong> ("Bypass temporário"), e não o óbvio ("Loop de 3"). A sintaxe já é autodescritiva.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Sanitização de Inputs</h4>
                     <p className="text-slate-300 leading-relaxed">Nunca confie em dados externos. Valide e converta tipos (ex: <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>) para evitar erros com dados inesperados.</p>
@@ -416,13 +425,13 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
               <div key={i} className="border border-white/10 rounded-2xl bg-slate-900/60 overflow-hidden hover:border-sky-500/30 transition-all group">
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xl font-black text-sky-400">{r.title}</h3>
+                    <h3 className="text-lg font-semibold text-slate-100">{r.title}</h3>
                     <div className="flex gap-2">
                       <Button variant="ghost" size="icon" onClick={() => copyCode(r.code)} className="h-8 w-8 text-slate-500 hover:text-white bg-white/5 rounded-lg">
                         <Copy size={14} />
                       </Button>
                       {onSendToEditor && (
-                        <Button onClick={() => onSendToEditor(r.code)} className="h-8 bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-black uppercase tracking-widest px-3 rounded-lg shadow-lg shadow-sky-900/20">
+                        <Button onClick={() => onSendToEditor(r.code)} className="h-8 rounded-lg bg-slate-100 px-3 text-xs font-semibold text-slate-950 hover:bg-white">
                           <Play size={12} className="mr-1.5" /> {t("codexInjectBtn")}
                         </Button>
                       )}
@@ -455,18 +464,20 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.98, opacity: 0, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1200px] h-[85vh] bg-[#0d1117] border border-white/10 rounded-[2rem] shadow-2xl flex flex-col md:flex-row overflow-hidden backdrop-blur-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="codex-title"
+            className="w-full max-w-[1200px] h-[85vh] bg-[#0d1117] border border-slate-700 rounded-xl shadow-2xl flex flex-col md:flex-row overflow-hidden"
           >
             {/* Sidebar */}
             <div className="w-full md:w-80 bg-[#080b0f] border-b md:border-b-0 md:border-r border-white/5 flex flex-col shrink-0">
-              <div className="p-8 pb-6 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl border border-sky-500/30 bg-sky-500/10 flex items-center justify-center text-sky-400">
-                  <Terminal className="w-6 h-6" />
-                </div>
-                <h2 className="text-3xl font-black text-white font-mono tracking-tight">MANUAL.OS</h2>
+              <div className="px-6 pt-6 pb-4">
+                <h2 id="codex-title" className="text-xl font-semibold text-white">
+                  {lang === "en" ? "Python guide" : "Guia Python"}
+                </h2>
               </div>
               
-              <div className="flex-1 overflow-y-auto px-6 py-2 space-y-2">
+              <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
                 {TABS.map((tab) => {
                   const isActive = activeTab === tab.id;
                   const Icon = tab.icon;
@@ -474,48 +485,30 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all ${
-                        isActive 
-                          ? "bg-sky-600 text-white shadow-[0_0_20px_rgba(14,165,233,0.3)] border border-sky-500/50" 
-                          : "text-slate-400 hover:bg-white/5 hover:text-white border border-transparent"
+                      aria-current={isActive ? "page" : undefined}
+                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
+                        isActive
+                          ? "bg-white/10 text-white"
+                          : "text-slate-400 hover:bg-white/5 hover:text-white"
                       }`}
                     >
-                      <Icon size={18} className={isActive ? "text-white" : "text-sky-500"} />
-                      <span className="font-bold text-[15px]">{tab.title}</span>
+                      <Icon size={16} className={isActive ? "text-sky-300" : "text-slate-500"} aria-hidden="true" />
+                      <span className="text-sm font-medium">{tab.title}</span>
                     </button>
                   );
                 })}
               </div>
               
-              <div className="p-6 mt-auto border-t border-white/5 hidden md:block">
-                <div className="flex items-center gap-3 text-sky-500/50 hover:text-sky-400 transition-colors cursor-default">
-                  <Zap className="w-4 h-4 shrink-0" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">{t("codexRootAccess")}</span>
-                </div>
-              </div>
             </div>
 
             {/* Content Area */}
             <div className="flex-1 flex flex-col relative bg-[#0f172a]/20">
-              <div className="p-8 pb-6 flex justify-between items-center border-b border-white/5 shrink-0">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400 border border-white/5">
-                    {(() => {
-                      const ActiveIcon = TABS.find(t => t.id === activeTab)?.icon || BookOpen;
-                      return <ActiveIcon size={20} />;
-                    })()}
-                  </div>
-                  <div>
-                    <h2 className="text-3xl font-black text-white font-mono tracking-tight">
-                      {TABS.find(t => t.id === activeTab)?.title}
-                    </h2>
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-500/50 mt-1">
-                      {t("codexDataRecord")}
-                    </p>
-                  </div>
-                </div>
-                <Button variant="ghost" size="icon" onClick={onClose} className="rounded-xl text-slate-500 hover:text-white hover:bg-white/5">
-                  <X className="w-6 h-6" />
+              <div className="px-8 py-5 flex justify-between items-center border-b border-white/5 shrink-0">
+                <h3 className="text-2xl font-semibold text-white">
+                  {TABS.find(t => t.id === activeTab)?.title}
+                </h3>
+                <Button variant="ghost" size="icon" onClick={onClose} aria-label={t("codexCloseWindow")} className="rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+                  <X className="w-5 h-5" />
                 </Button>
               </div>
 
@@ -529,10 +522,10 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 </div>
               </div>
               
-              <div className="p-6 px-8 border-t border-white/5 flex justify-end shrink-0 bg-[#080b0f]/80 backdrop-blur-md">
+              <div className="px-8 py-4 border-t border-white/5 flex justify-end shrink-0 bg-[#080b0f]">
                 <Button 
                   onClick={onClose}
-                  className="bg-sky-600 hover:bg-sky-500 text-white font-black px-8 py-6 rounded-xl shadow-[0_0_20px_rgba(14,165,233,0.3)] transition-all hover:scale-105 active:scale-95 text-sm"
+                  className="h-10 rounded-lg bg-slate-100 px-5 font-semibold text-slate-950 hover:bg-white"
                 >
                   {t("codexCloseWindow")}
                 </Button>

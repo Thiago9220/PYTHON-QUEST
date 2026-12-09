@@ -25,7 +25,7 @@ export function MissionPanel({
       <div className="flex bg-slate-900/60 border-b border-white/5 backdrop-blur-md">
         <button
           onClick={() => setActiveTab("mission")}
-          className={`flex items-center gap-2 px-6 py-4 text-[9px] font-black uppercase tracking-[0.2em] transition-all border-b-2`}
+          className="flex items-center gap-2 px-5 py-3 text-sm font-medium transition-colors border-b-2"
           style={{ 
             borderColor: activeTab === "mission" ? themeColor : "transparent",
             color: activeTab === "mission" ? themeColor : "#94a3b8"
@@ -36,7 +36,7 @@ export function MissionPanel({
         </button>
         <button
           onClick={() => setActiveTab("concept")}
-          className={`flex items-center gap-2 px-6 py-4 text-[9px] font-black uppercase tracking-[0.2em] transition-all border-b-2`}
+          className="flex items-center gap-2 px-5 py-3 text-sm font-medium transition-colors border-b-2"
           style={{ 
             borderColor: activeTab === "concept" ? themeColor : "transparent",
             color: activeTab === "concept" ? themeColor : "#94a3b8"

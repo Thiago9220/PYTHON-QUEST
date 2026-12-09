@@ -41,8 +41,8 @@ export function ResultPanel({
     <div id="arena-terminal" className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500`}>
       <div className="flex items-center justify-between px-4 py-3 bg-slate-950 text-sky-100 border-b border-white/5">
         <div className="flex items-center gap-2">
-          <Terminal size={14} className="text-sky-400" />
-          <span className="text-[10px] font-black uppercase tracking-[0.2em]">{t("consoleTerminal")}</span>
+          <Terminal size={14} className="text-slate-400" aria-hidden="true" />
+          <span className="text-sm font-medium text-slate-200">{t("consoleTerminal")}</span>
         </div>
         <button
           onClick={() => setIsExpanded(!isExpanded)}
@@ -75,20 +75,20 @@ export function ResultPanel({
           )}
         </div>
 
-        <div className="grid grid-cols-3 gap-2 text-center mb-4">
-          <div className="rounded-xl bg-white/5 border border-white/5 p-2.5 transition-colors hover:bg-white/10">
-            <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{t("attemptsCount")}</div>
-            <div className="text-sm font-black text-white">{attempts}</div>
+        <dl className="mb-4 flex items-center justify-between gap-3 text-sm">
+          <div className="flex items-baseline gap-1.5">
+            <dt className="text-slate-400">{t("attemptsCount")}</dt>
+            <dd className="font-semibold tabular-nums text-slate-100">{attempts}</dd>
           </div>
-          <div className="rounded-xl bg-white/5 border border-white/5 p-2.5 transition-colors hover:bg-white/10">
-            <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{t("hintsCount")}</div>
-            <div className="text-sm font-black text-amber-400">{hintsUsed}</div>
+          <div className="flex items-baseline gap-1.5">
+            <dt className="text-slate-400">{t("hintsCount")}</dt>
+            <dd className="font-semibold tabular-nums text-slate-100">{hintsUsed}</dd>
           </div>
-          <div className="rounded-xl bg-white/5 border border-white/5 p-2.5 transition-colors hover:bg-white/10">
-            <div className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{t("rewardCount")}</div>
-            <div className="text-sm font-black text-emerald-400">{xpEarned} XP</div>
+          <div className="flex items-baseline gap-1.5">
+            <dt className="text-slate-400">{t("rewardCount")}</dt>
+            <dd className="font-semibold tabular-nums text-emerald-300">{xpEarned} XP</dd>
           </div>
-        </div>
+        </dl>
 
         {showNextButton && (
           <Button 

@@ -15,25 +15,8 @@ import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { WORLD_TAGS } from "@/lib/worldTags";
 
-const WORLD_TAGS: Record<string, string> = {
-  "vila-variaveis": "print, variáveis, strings",
-  "vale-condicoes": "if, else",
-  "montanha-loops": "for, range",
-  "floresta-funcoes": "def, parâmetros",
-  "ninho-listas": "listas, matrizes",
-  "cripta-dicionarios": "dicionários, chave-valor",
-  "fortaleza-oop": "classes, objetos, POO",
-  "bunker-excecoes": "try, except, módulos",
-  "refinaria-dados": "pandas, numpy",
-  "sala-comando-visual": "matplotlib, seaborn",
-  "laboratorio-neural": "scikit-learn, ml",
-  "nucleo-sintetico": "tensorflow, pytorch",
-  "camara-probabilidades": "scipy, statsmodels",
-  "cronograma-temporal": "arima, prophet",
-  "sintetizador-linguagem": "nltk, spacy, transformers",
-  "oraculo-generativo": "openai, langchain, rag",
-};
 
 const DS_WORLD_IDS = new Set([
   "refinaria-dados",
@@ -164,23 +147,18 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
       (toastId) => (
         <div
           onClick={() => toast.dismiss(toastId)}
-          className="flex min-w-[320px] cursor-pointer items-start gap-3 rounded-xl border border-rose-400/40 bg-slate-950/95 px-4 py-3 shadow-[0_0_30px_rgba(244,63,94,0.2)] backdrop-blur-xl"
+          className="flex min-w-[320px] cursor-pointer items-start gap-3 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 shadow-xl"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rose-400/30 bg-rose-400/10">
-            <Lock className="w-4 h-4 text-rose-400" />
-          </div>
-          <div className="flex-1 leading-tight">
-            <div className="text-[10px] font-black uppercase tracking-[0.25em] text-rose-400 mb-1">
-              {lang === "en" ? "// Access Denied" : "// Acesso Negado"}
+          <Lock className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden="true" />
+          <div className="flex-1 leading-snug">
+            <div className="text-sm font-semibold text-white">
+              {lang === "en" ? "Sector locked" : "Setor bloqueado"}
             </div>
-            <div className="text-sm font-black text-white mb-0.5">
-              {lang === "en" ? "Sector Locked" : "Setor Bloqueado"}
-            </div>
-            <div className="text-[11px] font-mono text-slate-400">
+            <div className="mt-0.5 text-sm text-slate-400">
               {lang === "en" ? (
-                <>Requires <span className="text-rose-300 font-bold">{xpRequired.toLocaleString()} XP</span> to breach this core.</>
+                <>Reach <span className="font-semibold text-slate-200">{xpRequired.toLocaleString()} XP</span> to open it.</>
               ) : (
-                <>Requer <span className="text-rose-300 font-bold">{xpRequired.toLocaleString()} XP</span> para invadir este núcleo.</>
+                <>Chegue a <span className="font-semibold text-slate-200">{xpRequired.toLocaleString()} XP</span> para abrir.</>
               )}
             </div>
           </div>
@@ -278,7 +256,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl transition-all border border-white/10 shadow-sm group backdrop-blur-md"
             >
               <AchievementIcon className="size-4 text-amber-400" />
-              <span className="text-xs font-black text-white">{unlockedAchievements.length}/{state.achievements.length}</span>
+              <span className="text-xs font-semibold text-white">{unlockedAchievements.length}/{state.achievements.length}</span>
             </button>
 
             <div id="tutorial-simulators" className="flex items-center gap-2">
@@ -359,7 +337,9 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-slate-600 bg-slate-800 text-xs font-semibold">
                 {user?.avatarUrl
                   ? <img src={user.avatarUrl} alt="" className="size-full object-cover" />
-                  : (state.playerName || t("operator")).charAt(0).toUpperCase()}
+                  : user?.avatarEmoji?.startsWith("/")
+                    ? <img src={user.avatarEmoji} alt="" className="size-full object-cover" />
+                    : (state.playerName || t("operator")).charAt(0).toUpperCase()}
               </span>
             </button>
 

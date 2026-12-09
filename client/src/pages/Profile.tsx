@@ -339,7 +339,7 @@ export default function Profile({ onBack }: Props) {
               </Button>
               <Button
                 onClick={handleConfirmCertificateName}
-                className="flex-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 rounded-none font-mono text-xs uppercase tracking-widest"
+                className="flex-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 rounded-none font-mono text-xs"
               >
                 {t("profConfirm")}
               </Button>

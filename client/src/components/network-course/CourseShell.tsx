@@ -115,18 +115,18 @@ function ModuleList({ modules, progress, onSelect, onBack }: {
               <Wifi className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg font-black uppercase tracking-wider">Curso de Redes</h1>
-              <p className="text-[10px] text-cyan-400 font-mono uppercase tracking-[0.2em]">10 módulos · do cabo ao CTF</p>
+              <h1 className="text-lg font-semibold">Curso de Redes</h1>
+              <p className="text-xs text-cyan-400 font-mono">10 módulos · do cabo ao CTF</p>
             </div>
           </div>
           <div className="text-right">
-            <p className="text-[10px] text-slate-500 font-mono uppercase tracking-widest">Progresso</p>
-            <p className="text-lg font-black text-cyan-300 font-mono">{totalCompleted}/{realModules.length}</p>
+            <p className="text-xs text-slate-500 font-mono">Progresso</p>
+            <p className="text-lg font-semibold text-cyan-300 font-mono">{totalCompleted}/{realModules.length}</p>
           </div>
         </div>
 
         <div className="bg-gradient-to-br from-cyan-900/20 via-slate-900/40 to-purple-900/20 border border-cyan-500/20 rounded-2xl p-6 mb-6">
-          <p className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">Como funciona</p>
+          <p className="text-xs font-mono text-cyan-400 mb-2">Como funciona</p>
           <p className="text-sm text-slate-300 leading-relaxed">
             Cada módulo tem <strong className="text-white">lição teórica</strong> com diagramas, <strong className="text-white">prática</strong> em terminal real, <strong className="text-white">quiz</strong> de fixação e <strong className="text-white">missão final</strong>. Avance no seu ritmo. Seu progresso fica salvo automaticamente.
           </p>
@@ -148,7 +148,7 @@ function ModuleList({ modules, progress, onSelect, onBack }: {
                   "border-white/10 hover:border-white/30"
                 }`}
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-black text-lg shrink-0 ${
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-semibold text-lg shrink-0 ${
                   done ? "bg-emerald-500/15 border border-emerald-500/40 text-emerald-300" :
                   m.isLab ? "bg-red-500/15 border border-red-500/40 text-red-300" :
                   inProgress ? "bg-cyan-500/15 border border-cyan-500/40 text-cyan-300" :
@@ -163,9 +163,9 @@ function ModuleList({ modules, progress, onSelect, onBack }: {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="font-bold text-white">{m.title}</p>
-                    {m.isLab && <span className="text-[9px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-red-500/20 text-red-300">Lab CTF</span>}
-                    {m.comingSoon && <span className="text-[9px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-slate-800 text-slate-500">Em breve</span>}
-                    {done && <span className="text-[9px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Concluído</span>}
+                    {m.isLab && <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-red-500/20 text-red-300">Lab CTF</span>}
+                    {m.comingSoon && <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-500">Em breve</span>}
+                    {done && <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Concluído</span>}
                   </div>
                   <p className="text-xs text-slate-400 mt-0.5">{m.subtitle}</p>
                   {!m.comingSoon && (
@@ -209,8 +209,8 @@ function ModuleView({ mod, progress, phase, onPhaseChange, onUpdateProgress, onE
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div className="min-w-0">
-              <p className="text-[10px] text-cyan-400 font-mono uppercase tracking-[0.2em]">Módulo {mod.id}</p>
-              <h1 className="text-lg font-black uppercase tracking-wider truncate">{mod.title}</h1>
+              <p className="text-xs text-cyan-400 font-mono">Módulo {mod.id}</p>
+              <h1 className="text-lg font-semibold truncate">{mod.title}</h1>
             </div>
           </div>
         </div>
@@ -284,7 +284,7 @@ function LessonView({ mod, onComplete }: { mod: CourseModule; progress: ModulePr
     <div>
       <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 mb-4">
         <div className="flex items-center justify-between mb-4">
-          <p className="text-[10px] text-cyan-400 font-mono uppercase tracking-[0.2em]">
+          <p className="text-xs text-cyan-400 font-mono">
             Lição {idx + 1} de {mod.lessons.length}
           </p>
           <div className="flex gap-1">
@@ -295,7 +295,7 @@ function LessonView({ mod, onComplete }: { mod: CourseModule; progress: ModulePr
             ))}
           </div>
         </div>
-        <h2 className="text-2xl font-black mb-5">{screen.title}</h2>
+        <h2 className="text-2xl font-semibold mb-5">{screen.title}</h2>
         <AnimatePresence mode="wait">
           <motion.div key={idx} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.2 }}>
             {screen.body}
@@ -367,7 +367,7 @@ function PracticeView({ exercises, done, onClear, onAllDone }: {
   return (
     <div>
       <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-4 mb-4">
-        <p className="text-[10px] text-cyan-400 font-mono uppercase tracking-[0.2em] mb-2">
+        <p className="text-xs text-cyan-400 font-mono mb-2">
           Prática · {done.filter((d) => exercises.some((e) => e.id === d)).length}/{exercises.length} concluídos
         </p>
         <div className="flex flex-wrap gap-2">
@@ -458,7 +458,7 @@ function QuizView({ questions, onPass }: { questions: QuizQuestion[]; onPass: (s
         <div className={`inline-flex p-4 rounded-2xl mb-5 ${passed ? "bg-emerald-500/15 border border-emerald-500/40 text-emerald-400" : "bg-amber-500/15 border border-amber-500/40 text-amber-400"}`}>
           {passed ? <Trophy className="w-10 h-10" /> : <X className="w-10 h-10" />}
         </div>
-        <h2 className="text-2xl font-black mb-2">{passed ? "Aprovado!" : "Quase lá"}</h2>
+        <h2 className="text-2xl font-semibold mb-2">{passed ? "Aprovado!" : "Quase lá"}</h2>
         <p className="text-slate-400 mb-1">Você acertou <span className="text-cyan-300 font-bold">{score}</span> de {questions.length}.</p>
         <p className="text-xs text-slate-500 font-mono mb-6">Mínimo pra passar: {passingScore} ({Math.round(passingScore/questions.length*100)}%)</p>
         {passed ? (
@@ -500,7 +500,7 @@ function QuizView({ questions, onPass }: { questions: QuizQuestion[]; onPass: (s
   return (
     <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6">
       <div className="flex items-center justify-between mb-5">
-        <p className="text-[10px] text-cyan-400 font-mono uppercase tracking-[0.2em]">
+        <p className="text-xs text-cyan-400 font-mono">
           Pergunta {idx + 1} de {questions.length}
         </p>
         <div className="flex gap-1">
@@ -541,7 +541,7 @@ function QuizView({ questions, onPass }: { questions: QuizQuestion[]; onPass: (s
           className={`p-3 rounded-xl border mb-4 text-sm ${
             answers[idx] === q.correct ? "bg-emerald-500/5 border-emerald-500/30 text-emerald-200" : "bg-red-500/5 border-red-500/30 text-red-200"
           }`}>
-          <p className="text-xs font-mono uppercase tracking-widest mb-1">
+          <p className="text-xs font-mono mb-1">
             {answers[idx] === q.correct ? "Correto" : "Errado"}
           </p>
           <p className="text-slate-300">{q.explanation}</p>
@@ -594,8 +594,8 @@ function BossView({ boss, onComplete }: {
           <Flag className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-[10px] text-red-400 font-mono uppercase tracking-[0.2em]">Missão final</p>
-          <h2 className="text-xl font-black">{boss.title}</h2>
+          <p className="text-xs text-red-400 font-mono">Missão final</p>
+          <h2 className="text-xl font-semibold">{boss.title}</h2>
         </div>
       </div>
       <p className="text-sm text-slate-300 leading-relaxed mb-5">{boss.description}</p>
@@ -661,7 +661,7 @@ function DonePanel({ mod, onExit }: { mod: CourseModule; onExit: () => void }) {
       <div className="inline-flex p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 mb-5">
         <Trophy className="w-12 h-12" />
       </div>
-      <h2 className="text-3xl font-black mb-2">Módulo {mod.id} concluído!</h2>
+      <h2 className="text-3xl font-semibold mb-2">Módulo {mod.id} concluído!</h2>
       <p className="text-slate-300 mb-6">Você dominou: <strong className="text-white">{mod.title}</strong>.</p>
       <Button onClick={onExit} className="bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-bold">
         Voltar à lista de módulos <ChevronRight className="w-4 h-4 ml-1" />

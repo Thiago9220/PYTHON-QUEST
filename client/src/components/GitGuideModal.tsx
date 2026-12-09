@@ -69,7 +69,7 @@ export function GitGuideModal({ isOpen, onClose }: Props) {
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-5xl flex flex-col glass-dark border border-white/20 rounded-[2rem] overflow-hidden shadow-[0_0_100px_-20px_rgba(34,197,94,0.3)] max-h-[90vh]"
+          className="relative w-full max-w-5xl flex flex-col glass-dark border border-white/20 rounded-[2rem] overflow-hidden max-h-[90vh]"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 bg-slate-950/80 border-b border-white/10">
@@ -78,10 +78,10 @@ export function GitGuideModal({ isOpen, onClose }: Props) {
                 <GitBranch className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-xl font-black text-white uppercase tracking-wider">
+                <h2 className="text-xl font-semibold text-white">
                   {isEn ? GIT_GUIDE_EN.headerTitle : "Protocolo Git & GitHub"}
                 </h2>
-                <p className="text-xs text-emerald-400 font-mono uppercase tracking-[0.2em]">
+                <p className="text-xs text-emerald-400 font-mono">
                   {isEn ? GIT_GUIDE_EN.headerSubtitle : "Sincronização de Mainframe"}
                 </p>
               </div>
@@ -97,7 +97,7 @@ export function GitGuideModal({ isOpen, onClose }: Props) {
             {/* Intro */}
             <div className="mb-12 text-center max-w-3xl mx-auto">
               <Github className="w-16 h-16 text-white mx-auto mb-6 opacity-80" />
-              <h3 className="text-4xl font-black text-white mb-4">
+              <h3 className="text-4xl font-semibold text-white mb-4">
                 {isEn ? GIT_GUIDE_EN.introTitle : "A Máquina do Tempo do Código"}
               </h3>
               <p className="text-slate-400 leading-relaxed text-xl">
@@ -151,7 +151,7 @@ export function GitGuideModal({ isOpen, onClose }: Props) {
             </div>
 
             {/* Commands */}
-            <h3 className="text-xl font-black text-white mb-6 uppercase tracking-widest text-center">
+            <h3 className="text-xl font-semibold text-white mb-6 text-center">
               {isEn ? GIT_GUIDE_EN.commandsHeading : "Comandos de Invasão (Fluxo Básico)"}
             </h3>
             
@@ -192,7 +192,7 @@ export function GitGuideModal({ isOpen, onClose }: Props) {
                   </>
                 )}
               </p>
-              <Button onClick={() => setSimOpen(true)} className="bg-emerald-400 text-slate-950 hover:bg-emerald-300 font-black uppercase tracking-widest">
+              <Button onClick={() => setSimOpen(true)} className="bg-emerald-400 text-slate-950 hover:bg-emerald-300 font-semibold">
                 <Terminal className="w-4 h-4 mr-1" /> {isEn ? GIT_GUIDE_EN.openSimulatorBtn : "Abrir Simulador"}
               </Button>
             </div>

@@ -676,7 +676,7 @@ export function DockerSimulator({ onBack }: Props) {
   const [state, setState] = useState<State>(() => LEVELS[0].starter(lang));
   const [missionIdx, setMissionIdx] = useState(0);
   const [lines, setLines] = useState<Line[]>(() => [
-    { type: "info", text: isEn ? DOCKER_SIM_EN.terminal.initLine1 : "Docker Simulator iniciado. Digite 'help' para ver os comandos." },
+    { type: "info", text: isEn ? DOCKER_SIM_EN.terminal.initLine1 : "Simulador de Docker pronto. Digite 'help' para ver os comandos." },
     { type: "info", text: isEn ? DOCKER_SIM_EN.terminal.initLine2 : "⚠️ Nota: Estes comandos são simulados. Para usá-los no seu PC real, você precisará instalar o Docker Desktop (docker.com)." },
   ]);
   const [input, setInput] = useState("");
@@ -1626,8 +1626,7 @@ export function DockerSimulator({ onBack }: Props) {
             <div className="inline-flex p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 mb-5">
               <ContainerIcon className="w-10 h-10" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-white mb-3 tracking-tight">Docker Simulator</h1>
-            <p className="text-sky-400 font-mono text-sm uppercase tracking-[0.3em] mb-6">{isEn ? introEn.steps.welcomeSub : "Containerize sem dor de cabeça"}</p>
+            <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4 tracking-tight">{isEn ? "Docker simulator" : "Simulador de Docker"}</h1>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
               {isEn ? introEn.steps.welcomeDesc : "Aprenda Docker digitando comandos reais. Sem instalar Docker, sem WSL — tudo simulado no navegador. Veja imagens sendo baixadas, containers ligando, portas mapeadas e volumes persistindo."}
             </p>
@@ -1780,7 +1779,7 @@ export function DockerSimulator({ onBack }: Props) {
                 const s = levelStyles[i] ?? levelStyles[0];
                 return (
                   <div key={lv.id} className={`bg-slate-900/40 border ${s.border} rounded-xl p-4 flex items-start gap-4`}>
-                    <div className={`w-10 h-10 rounded-lg ${s.bg} border ${s.borderInner} ${s.text} flex items-center justify-center font-black text-base shrink-0`}>{lv.id}</div>
+                    <div className={`w-10 h-10 rounded-lg ${s.bg} border ${s.borderInner} ${s.text} flex items-center justify-center font-semibold text-base shrink-0`}>{lv.id}</div>
                     <div className="flex-1">
                       <p className="text-base font-bold text-white mb-1">{lv.title}</p>
                       <p className="text-sm text-slate-400 leading-relaxed">{lv.briefing}</p>
@@ -1810,7 +1809,7 @@ export function DockerSimulator({ onBack }: Props) {
             </div>
             <div className="text-center">
               <p className="text-base text-slate-300 mb-1">{isEn ? introEn.steps.readyLine : "Você está pronto."}</p>
-              <p className="text-xs text-slate-500 font-mono uppercase tracking-widest">{isEn ? introEn.steps.readySub : "Comece pelo Nível 1 — os outros desbloqueiam conforme você avança"}</p>
+              <p className="text-xs text-slate-500 font-mono">{isEn ? introEn.steps.readySub : "Comece pelo Nível 1 — os outros desbloqueiam conforme você avança"}</p>
             </div>
           </section>
         ),
@@ -1853,17 +1852,13 @@ export function DockerSimulator({ onBack }: Props) {
   const terminalPanel = (
     <div
       onClick={() => inputRef.current?.focus()}
-      className="bg-slate-950 border border-sky-500/40 rounded-2xl overflow-hidden flex flex-col h-[30rem] cursor-text shadow-[0_0_34px_-10px_rgba(56,189,248,0.55)] focus-within:border-sky-300 focus-within:shadow-[0_0_48px_-10px_rgba(56,189,248,0.8)] transition-all xl:h-[34rem]"
+      className="bg-slate-950 border border-sky-500/40 rounded-2xl overflow-hidden flex flex-col h-[30rem] cursor-text focus-within:border-sky-300 transition-all xl:h-[34rem]"
     >
       <div className="flex items-center gap-2 px-4 py-2 border-b border-white/5 bg-slate-900/80">
-        <div className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
-        <div className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
-        <span className="ml-2 text-[11px] text-slate-500 font-mono">{isEn ? uiEn.projectPrompt : "~/projeto $"}</span>
-        <span className="hidden min-w-0 flex-1 truncate text-[10px] text-sky-300 font-mono uppercase tracking-widest sm:block">
+        <span className="text-[11px] text-slate-500 font-mono">{isEn ? uiEn.projectPrompt : "~/projeto $"}</span>
+        <span className="hidden min-w-0 flex-1 truncate text-xs text-sky-300 font-mono sm:block">
           {levelDone ? (isEn ? uiEn.levelDoneBadge : "nível concluído") : mission.hint}
         </span>
-        <span className="text-[10px] text-sky-400 font-mono uppercase tracking-widest animate-pulse">{isEn ? uiEn.typeHere : "● digite aqui"}</span>
       </div>
       <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 font-mono text-xs space-y-0.5">
         {lines.map((l, i) => (
@@ -1909,15 +1904,14 @@ export function DockerSimulator({ onBack }: Props) {
               <ContainerIcon className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-white uppercase tracking-wider">Docker Simulator</h2>
-              <p className="text-[10px] text-sky-400 font-mono uppercase tracking-[0.2em]">{isEn ? uiEn.subtitle : "Containerize sem dor de cabeça"}</p>
+              <h2 className="text-lg font-semibold text-white">{isEn ? "Docker simulator" : "Simulador de Docker"}</h2>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={() => setIsManualOpen(true)} className="text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 text-xs">
               <BookOpen className="w-4 h-4 mr-2" /> {isEn ? uiEn.manualBtn : "Manual"}
             </Button>
-            <Button variant="ghost" size="sm" onClick={resetLevel} className="text-slate-400 hover:text-white text-xs">{isEn ? uiEn.resetLevelBtn : "Reset Nível"}</Button>
+            <Button variant="ghost" size="sm" onClick={resetLevel} className="text-slate-400 hover:text-white text-xs">{isEn ? uiEn.resetLevelBtn : "Reiniciar nível"}</Button>
           </div>
         </div>
 
@@ -1967,7 +1961,7 @@ export function DockerSimulator({ onBack }: Props) {
                         <motion.span 
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
-                          className="text-[10px] font-black uppercase tracking-widest whitespace-nowrap"
+                          className="text-xs font-semibold whitespace-nowrap"
                         >
                           {lv.title}
                         </motion.span>
@@ -1993,7 +1987,7 @@ export function DockerSimulator({ onBack }: Props) {
             <BookOpen className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[10px] uppercase tracking-widest text-sky-400 font-mono mb-1">{isEn ? uiEn.levelBriefing(level.id) : `Briefing do Nível ${level.id}`}</p>
+            <p className="text-xs text-sky-400 font-mono mb-1">{isEn ? uiEn.levelBriefing(level.id) : `Sobre o nível ${level.id}`}</p>
             <p className="text-sm text-slate-300 leading-relaxed">{level.briefing}</p>
           </div>
         </div>
@@ -2004,7 +1998,7 @@ export function DockerSimulator({ onBack }: Props) {
             {levelDone ? <Trophy className="w-6 h-6 text-emerald-400 shrink-0" /> :
               <div className="w-6 h-6 rounded-full bg-sky-500/30 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0">{missionIdx + 1}</div>}
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] uppercase tracking-widest text-slate-400 font-mono">
+              <p className="text-xs text-slate-400 font-mono">
                 {levelDone
                   ? (isEn ? uiEn.levelCompletedStatus(level.id) : `Nível ${level.id} concluído`)
                   : (isEn ? uiEn.levelMissionProgress(level.id, missionIdx + 1, level.missions.length) : `Nível ${level.id} • Missão ${missionIdx + 1} de ${level.missions.length}`)}
@@ -2014,7 +2008,7 @@ export function DockerSimulator({ onBack }: Props) {
             </div>
             {levelDone && levelIdx + 1 < localizedLevels.length && (
               <Button size="sm" onClick={() => loadLevel(levelIdx + 1)} className="bg-sky-400 text-slate-950 hover:bg-sky-300 font-bold text-xs">
-                {isEn ? uiEn.nextLevelBtn : "Próximo Nível →"}
+                {isEn ? uiEn.nextLevelBtn : "Próximo nível"}
               </Button>
             )}
           </div>
@@ -2027,7 +2021,7 @@ export function DockerSimulator({ onBack }: Props) {
           <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4">
             <div className="flex items-center gap-2 mb-3 text-fuchsia-400">
               <Cloud className="w-4 h-4" />
-              <h5 className="text-xs font-bold uppercase tracking-widest">Docker Hub (Registry)</h5>
+              <h5 className="text-xs font-bold">Docker Hub (Registry)</h5>
             </div>
             <div className="space-y-1 max-h-36 overflow-auto">
               {state.registry.map((i) => {
@@ -2046,7 +2040,7 @@ export function DockerSimulator({ onBack }: Props) {
           <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4">
             <div className="flex items-center gap-2 mb-3 text-sky-400">
               <Package className="w-4 h-4" />
-              <h5 className="text-xs font-bold uppercase tracking-widest">{isEn ? uiEn.localImages(state.images.length) : `Imagens Locais (${state.images.length})`}</h5>
+              <h5 className="text-xs font-bold">{isEn ? uiEn.localImages(state.images.length) : `Imagens Locais (${state.images.length})`}</h5>
             </div>
             <div className="space-y-1 max-h-36 overflow-auto">
               {state.images.length === 0 && <p className="text-[11px] text-slate-600 italic">{isEn ? uiEn.noImagesPulled : "(nenhuma imagem baixada)"}</p>}
@@ -2063,7 +2057,7 @@ export function DockerSimulator({ onBack }: Props) {
           <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4">
             <div className="flex items-center gap-2 mb-3 text-emerald-400">
               <ContainerIcon className="w-4 h-4" />
-              <h5 className="text-xs font-bold uppercase tracking-widest">Containers</h5>
+              <h5 className="text-xs font-bold">Containers</h5>
             </div>
             <div className="space-y-1 max-h-36 overflow-auto">
               {running.length === 0 && stopped.length === 0 && <p className="text-[11px] text-slate-600 italic">{isEn ? uiEn.noContainersPanel : "(nenhum container)"}</p>}
@@ -2126,12 +2120,12 @@ export function DockerSimulator({ onBack }: Props) {
           <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
             <div className="mb-3 flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] font-mono uppercase tracking-widest text-sky-400">{isEn ? uiEn.levelRoadmap : "Roteiro do Nível"}</p>
-                <h3 className="mt-1 text-sm font-black text-white">{level.title}</h3>
+                <p className="text-xs font-mono text-sky-400">{isEn ? uiEn.levelRoadmap : "Roteiro do Nível"}</p>
+                <h3 className="mt-1 text-sm font-semibold text-white">{level.title}</h3>
               </div>
               <div className="rounded-lg border border-sky-500/25 bg-sky-500/10 px-2.5 py-1 text-right">
-                <p className="text-[9px] font-mono uppercase tracking-widest text-sky-300">{isEn ? uiEn.progressLabel : "Progresso"}</p>
-                <p className="text-base font-black text-white">{completedMissionCount}/{level.missions.length}</p>
+                <p className="text-xs font-mono text-sky-300">{isEn ? uiEn.progressLabel : "Progresso"}</p>
+                <p className="text-base font-semibold text-white">{completedMissionCount}/{level.missions.length}</p>
               </div>
             </div>
 
@@ -2153,7 +2147,7 @@ export function DockerSimulator({ onBack }: Props) {
                     }`}
                   >
                     <div className="mb-2 flex items-start gap-2">
-                      <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-black ${
+                      <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${
                         done ? "bg-emerald-400 text-slate-950" :
                         current ? "bg-sky-400 text-slate-950" :
                         "bg-slate-800 text-slate-500"
@@ -2193,7 +2187,7 @@ export function DockerSimulator({ onBack }: Props) {
                 <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4">
               <div className="flex items-center gap-2 mb-3 text-violet-400">
                 <HardDrive className="w-4 h-4" />
-                <h5 className="text-xs font-bold uppercase tracking-widest">Volumes ({state.volumes.length})</h5>
+                <h5 className="text-xs font-bold">Volumes ({state.volumes.length})</h5>
                 <span className="ml-auto text-[10px] text-slate-600 font-mono">{isEn ? uiEn.volumesPersistent : "storage persistente"}</span>
               </div>
               <div className="space-y-1 max-h-32 overflow-auto">
@@ -2222,7 +2216,7 @@ export function DockerSimulator({ onBack }: Props) {
                 <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4">
               <div className="flex items-center gap-2 mb-3 text-cyan-400">
                 <Network className="w-4 h-4" />
-                <h5 className="text-xs font-bold uppercase tracking-widest">Networks ({state.networks.length})</h5>
+                <h5 className="text-xs font-bold">Networks ({state.networks.length})</h5>
                 <span className="ml-auto text-[10px] text-slate-600 font-mono">{isEn ? uiEn.networksIsolation : "isolamento de tráfego"}</span>
               </div>
               <div className="space-y-1 max-h-32 overflow-auto">
@@ -2254,7 +2248,7 @@ export function DockerSimulator({ onBack }: Props) {
             <div className="bg-slate-900/60 border border-cyan-500/20 rounded-2xl p-4">
               <div className="flex items-center gap-2 mb-3 text-cyan-400">
                 <Network className="w-4 h-4" />
-                <h5 className="text-xs font-bold uppercase tracking-widest">{isEn ? uiEn.networkTopology : "Topologia da Rede"}</h5>
+                <h5 className="text-xs font-bold">{isEn ? uiEn.networkTopology : "Topologia da Rede"}</h5>
                 <span className="ml-auto text-[10px] text-slate-600 font-mono">{isEn ? uiEn.internalDnsActive : "DNS interno ativo em redes custom"}</span>
               </div>
               <div className="space-y-3">
@@ -2320,7 +2314,7 @@ export function DockerSimulator({ onBack }: Props) {
               >
                 <div className="flex items-center gap-2 text-amber-400 mb-2">
                   <FileCode className="w-4 h-4" />
-                  <span className="text-xs font-bold uppercase tracking-widest">{showDockerfile ? "Dockerfile" : "docker-compose.yml"}</span>
+                  <span className="text-xs font-bold">{showDockerfile ? "Dockerfile" : "docker-compose.yml"}</span>
                   <span className="ml-auto text-[10px] text-slate-500 font-mono flex items-center gap-1">
                     <Edit3 className="w-3 h-3" /> {isEn ? uiEn.clickToEdit : "clique para editar"}
                   </span>
@@ -2341,11 +2335,11 @@ export function DockerSimulator({ onBack }: Props) {
           <motion.div
             initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }}
             transition={{ type: "spring", damping: 22, stiffness: 240 }}
-            className="fixed top-24 right-6 z-40 w-80 bg-slate-900/95 backdrop-blur-md border border-amber-500/40 rounded-2xl shadow-[0_0_50px_-10px_rgba(245,158,11,0.5)] overflow-hidden"
+            className="fixed top-24 right-6 z-40 w-80 bg-slate-900/95 backdrop-blur-md border border-amber-500/40 rounded-2xl overflow-hidden"
           >
             <div className="flex items-center gap-2 px-4 py-2.5 bg-amber-500/10 border-b border-amber-500/30">
               <Layers className="w-4 h-4 text-amber-400" />
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-300">{isEn ? uiEn.buildingImage : "Construindo Imagem"}</span>
+              <span className="text-xs font-bold text-amber-300">{isEn ? uiEn.buildingImage : "Construindo Imagem"}</span>
               {buildViz.isMultiStage && <span className="ml-auto text-[9px] font-mono text-fuchsia-300 bg-fuchsia-500/10 border border-fuchsia-500/30 px-1.5 py-0.5 rounded">multi-stage</span>}
             </div>
             <div className="p-3 space-y-1.5">
@@ -2376,8 +2370,8 @@ export function DockerSimulator({ onBack }: Props) {
                   transition={{ type: "spring", damping: 14 }}
                   className="mt-2 p-3 rounded-xl bg-gradient-to-br from-emerald-500/15 to-amber-500/10 border border-emerald-500/40 text-center"
                 >
-                  <p className="text-[9px] uppercase tracking-widest text-emerald-300 font-mono mb-1">{isEn ? uiEn.finalImage : "imagem final"}</p>
-                  <p className="text-2xl font-black text-white tabular-nums">{buildViz.finalSize}</p>
+                  <p className="text-xs text-emerald-300 font-mono mb-1">{isEn ? uiEn.finalImage : "imagem final"}</p>
+                  <p className="text-2xl font-semibold text-white tabular-nums">{buildViz.finalSize}</p>
                   {buildViz.isMultiStage && (
                     <p className="text-[10px] text-emerald-400 font-mono mt-1">{isEn ? uiEn.stagesDiscarded : "↓ stages descartados"}</p>
                   )}

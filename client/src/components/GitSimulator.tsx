@@ -492,8 +492,8 @@ export function GitSimulator({ onBack }: Props) {
     {
       type: "info",
       text: isEn
-        ? "Welcome to Git Simulator. Type 'help' to see available commands."
-        : "Bem-vindo ao Git Simulator. Digite 'help' para ver os comandos.",
+        ? "Welcome to the Git simulator. Type 'help' to see the commands."
+        : "Boas-vindas ao simulador de Git. Digite 'help' para ver os comandos.",
     },
     {
       type: "info",
@@ -1279,10 +1279,7 @@ export function GitSimulator({ onBack }: Props) {
             <div className="inline-flex p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mb-5">
               <Terminal className="w-10 h-10" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-white mb-3 tracking-tight">Git Simulator</h1>
-            <p className="text-emerald-400 font-mono text-sm uppercase tracking-[0.3em] mb-6">
-              {isEn ? "Practice without fear of breaking anything" : "Treine sem medo de quebrar nada"}
-            </p>
+            <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4 tracking-tight">{isEn ? "Git simulator" : "Simulador de Git"}</h1>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
               {isEn
                 ? "A simulated terminal for you to practice Git and GitHub by typing real commands. No installation required, featuring a live commit graph and missions that teach from scratch."
@@ -1339,7 +1336,7 @@ export function GitSimulator({ onBack }: Props) {
             </h2>
             <div className="grid md:grid-cols-2 gap-3">
               <div className="bg-slate-900/60 border border-emerald-500/20 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold uppercase tracking-widest mb-3">
+                <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold mb-3">
                   <Terminal className="w-3.5 h-3.5" /> {isEn ? "Git (program)" : "Git (programa)"}
                 </div>
                 <p className="text-base text-slate-300 leading-relaxed mb-3">
@@ -1352,7 +1349,7 @@ export function GitSimulator({ onBack }: Props) {
                 </p>
               </div>
               <div className="bg-slate-900/60 border border-sky-500/20 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-sky-400 text-sm font-bold uppercase tracking-widest mb-3">
+                <div className="flex items-center gap-2 text-sky-400 text-sm font-bold mb-3">
                   <Cloud className="w-3.5 h-3.5" /> {isEn ? "GitHub (website)" : "GitHub (site)"}
                 </div>
                 <p className="text-base text-slate-300 leading-relaxed mb-3">
@@ -1450,7 +1447,7 @@ export function GitSimulator({ onBack }: Props) {
                 const s = levelStyles[i] ?? levelStyles[0];
                 return (
                   <div key={lv.id} className={`bg-slate-900/40 border ${s.border} rounded-xl p-4 flex items-start gap-4`}>
-                    <div className={`w-10 h-10 rounded-lg ${s.bg} border ${s.borderInner} ${s.text} flex items-center justify-center font-black text-base shrink-0`}>{lv.id}</div>
+                    <div className={`w-10 h-10 rounded-lg ${s.bg} border ${s.borderInner} ${s.text} flex items-center justify-center font-semibold text-base shrink-0`}>{lv.id}</div>
                     <div className="flex-1">
                       <p className="text-base font-bold text-white mb-1">{lv.title}</p>
                       <p className="text-sm text-slate-400 leading-relaxed">{lv.briefing}</p>
@@ -1492,7 +1489,7 @@ export function GitSimulator({ onBack }: Props) {
             </div>
             <div className="text-center">
               <p className="text-base text-slate-300 mb-1">{isEn ? "You are ready." : "Você está pronto."}</p>
-              <p className="text-xs text-slate-500 font-mono uppercase tracking-widest">
+              <p className="text-xs text-slate-500 font-mono">
                 {isEn
                   ? "Start with Level 1 — the others unlock as you progress"
                   : "Comece pelo Nível 1 — os outros desbloqueiam conforme você avança"}
@@ -1543,10 +1540,7 @@ export function GitSimulator({ onBack }: Props) {
               <Terminal className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-white uppercase tracking-wider">Git Simulator</h2>
-              <p className="text-[10px] text-emerald-400 font-mono uppercase tracking-[0.2em]">
-                {isEn ? "Practice without fear of breaking anything" : "Treine sem medo de quebrar nada"}
-              </p>
+              <h2 className="text-lg font-semibold text-white">{isEn ? "Git simulator" : "Simulador de Git"}</h2>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -1554,7 +1548,7 @@ export function GitSimulator({ onBack }: Props) {
               <BookOpen className="w-4 h-4 mr-2" /> Manual
             </Button>
             <Button variant="ghost" size="sm" onClick={resetLevel} className="text-slate-400 hover:text-white text-xs">
-              {isEn ? "Reset Level" : "Reset Nível"}
+              {isEn ? "Restart level" : "Reiniciar nível"}
             </Button>
           </div>
         </div>
@@ -1605,7 +1599,7 @@ export function GitSimulator({ onBack }: Props) {
                         <motion.span 
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
-                          className="text-[10px] font-black uppercase tracking-widest whitespace-nowrap"
+                          className="text-xs font-semibold whitespace-nowrap"
                         >
                           {lv.title}
                         </motion.span>
@@ -1631,8 +1625,8 @@ export function GitSimulator({ onBack }: Props) {
             <BookOpen className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[10px] uppercase tracking-widest text-emerald-400 font-mono mb-1">
-              {isEn ? `Level ${level.id} Briefing` : `Briefing do Nível ${level.id}`}
+            <p className="text-xs text-emerald-400 font-mono mb-1">
+              {isEn ? `About level ${level.id}` : `Sobre o nível ${level.id}`}
             </p>
             <p className="text-sm text-slate-300 leading-relaxed">{level.briefing}</p>
           </div>
@@ -1644,7 +1638,7 @@ export function GitSimulator({ onBack }: Props) {
             {levelDone ? <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" /> :
               <div className="w-6 h-6 rounded-full bg-sky-500/30 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0">{missionIdx + 1}</div>}
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] uppercase tracking-widest text-slate-400 font-mono">
+              <p className="text-xs text-slate-400 font-mono">
                 {levelDone
                   ? isEn
                     ? `Level ${level.id} complete`
@@ -1665,7 +1659,7 @@ export function GitSimulator({ onBack }: Props) {
             </div>
             {levelDone && levelIdx + 1 < levels.length && (
               <Button size="sm" onClick={() => loadLevel(levelIdx + 1)} className="bg-emerald-400 text-slate-950 hover:bg-emerald-300 font-bold text-xs">
-                {isEn ? "Next Level →" : "Próximo Nível →"}
+                {isEn ? "Next level" : "Próximo nível"}
               </Button>
             )}
           </div>
@@ -1699,7 +1693,7 @@ export function GitSimulator({ onBack }: Props) {
           {/* Identidade Git (visível só se já configurada) */}
           {(repo.config.userName || repo.config.userEmail) && (
             <div className="bg-slate-900/40 border border-white/5 rounded-xl px-3 py-2 flex items-center gap-3 text-[11px] font-mono">
-              <span className="text-emerald-400 uppercase tracking-widest text-[9px]">git config</span>
+              <span className="text-emerald-400 text-xs">git config</span>
               <span className="text-slate-300">{repo.config.userName ?? (isEn ? "(no name)" : "(sem nome)")}</span>
               <span className="text-slate-600">·</span>
               <span className="text-slate-400">{repo.config.userEmail ?? (isEn ? "(no email)" : "(sem email)")}</span>
@@ -1712,7 +1706,7 @@ export function GitSimulator({ onBack }: Props) {
             <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4">
               <div className="flex items-center gap-2 mb-3 text-amber-400">
                 <Folder className="w-4 h-4" />
-                <h5 className="text-xs font-bold uppercase tracking-widest">Working Directory</h5>
+                <h5 className="text-xs font-bold">Working directory</h5>
                 <span className="text-[10px] text-slate-500 font-mono ml-auto">
                   {isEn ? "click to edit" : "clique p/ editar"}
                 </span>
@@ -1734,7 +1728,7 @@ export function GitSimulator({ onBack }: Props) {
                       className={`w-full flex items-center gap-2 text-xs rounded-md px-2 py-2 font-mono border transition-all hover:scale-[1.01] ${color}`}>
                       <FileCode className="w-3 h-3 shrink-0" />
                       <span className="truncate flex-1 text-left">{f}</span>
-                      <span className="text-[9px] uppercase shrink-0 opacity-70">{st === "clean" ? "" : st}</span>
+                      <span className="text-xs shrink-0 opacity-70">{st === "clean" ? "" : st}</span>
                       <Edit3 className="w-3 h-3 opacity-50 shrink-0" />
                     </button>
                   );
@@ -1746,7 +1740,7 @@ export function GitSimulator({ onBack }: Props) {
             <div className="bg-slate-900/60 border border-emerald-500/20 rounded-2xl p-4">
               <div className="flex items-center gap-2 mb-3 text-emerald-400">
                 <CheckCircle2 className="w-4 h-4" />
-                <h5 className="text-xs font-bold uppercase tracking-widest">Staging Area</h5>
+                <h5 className="text-xs font-bold">Staging area</h5>
                 <span className="text-[10px] text-slate-500 font-mono ml-auto">
                   {repo.staged ? Object.keys(repo.staged).length : 0} {isEn ? "staged" : "preparado(s)"}
                 </span>
@@ -1775,7 +1769,7 @@ export function GitSimulator({ onBack }: Props) {
                       <div key={f} className="flex items-center gap-2 text-xs rounded-md px-2 py-2 font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
                         <span className="text-emerald-500 text-[9px]">●</span>
                         <span className="truncate flex-1">{f}</span>
-                        <span className="text-[9px] uppercase opacity-70">{isNew ? "new" : "mod"}</span>
+                        <span className="text-xs opacity-70">{isNew ? "new" : "mod"}</span>
                       </div>
                     );
                   })
@@ -1793,8 +1787,8 @@ export function GitSimulator({ onBack }: Props) {
             <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4">
               <div className="flex items-center gap-2 mb-3 text-emerald-400">
                 <GitCommit className="w-4 h-4" />
-                <h5 className="text-xs font-bold uppercase tracking-widest">
-                  {isEn ? "Commit Graph" : "Grafo de Commits"}
+                <h5 className="text-xs font-bold">
+                  {isEn ? "Commit graph" : "Grafo de commits"}
                 </h5>
                 {repo.remote.enabled && <span className="ml-auto flex items-center gap-1 text-[10px] text-fuchsia-400 font-mono"><Github className="w-3 h-3" /> origin</span>}
               </div>
@@ -1883,7 +1877,7 @@ export function GitSimulator({ onBack }: Props) {
               <div className="bg-slate-900/60 border border-fuchsia-500/20 rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-3">
                   <Cloud className="w-4 h-4 text-fuchsia-400" />
-                  <h5 className="text-xs font-bold uppercase tracking-widest text-fuchsia-400">Remote · origin</h5>
+                  <h5 className="text-xs font-bold text-fuchsia-400">Remote · origin</h5>
                   <span className="text-[10px] text-slate-500 font-mono">
                     {isEn ? "github.com (simulated)" : "github.com (simulado)"}
                   </span>
@@ -1902,7 +1896,7 @@ export function GitSimulator({ onBack }: Props) {
                 </div>
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
-                    <p className="text-[10px] uppercase tracking-widest text-slate-500 font-mono mb-1">
+                    <p className="text-xs text-slate-500 font-mono mb-1">
                       {isEn ? "Remote branches" : "Branches no remote"}
                     </p>
                     <div className="space-y-1">
@@ -1927,7 +1921,7 @@ export function GitSimulator({ onBack }: Props) {
                     </div>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-widest text-slate-500 font-mono mb-1">
+                    <p className="text-xs text-slate-500 font-mono mb-1">
                       {isEn ? "Suggestion" : "Sugestão"}
                     </p>
                     <p className="text-[11px] text-slate-400 leading-relaxed">
@@ -1981,17 +1975,11 @@ export function GitSimulator({ onBack }: Props) {
           {/* Right column: terminal */}
           <div
             onClick={() => inputRef.current?.focus()}
-            className="bg-slate-950 border border-emerald-500/30 rounded-2xl overflow-hidden flex flex-col h-96 cursor-text shadow-[0_0_30px_-10px_rgba(34,197,94,0.4)] focus-within:border-emerald-400 focus-within:shadow-[0_0_40px_-10px_rgba(34,197,94,0.7)] transition-all"
+            className="bg-slate-950 border border-emerald-500/30 rounded-2xl overflow-hidden flex flex-col h-96 cursor-text focus-within:border-emerald-400 transition-all"
           >
             <div className="flex items-center gap-2 px-4 py-2 border-b border-white/5 bg-slate-900/80">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
-              <div className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
-              <span className="ml-2 text-[11px] text-slate-500 font-mono flex-1">
+              <span className="text-[11px] text-slate-500 font-mono flex-1">
                 {isEn ? "~/project" : "~/projeto"} ({headBranchName(repo) ?? "?"})
-              </span>
-              <span className="text-[10px] text-emerald-400 font-mono uppercase tracking-widest animate-pulse">
-                {isEn ? "● type here" : "● digite aqui"}
               </span>
             </div>
             <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 font-mono text-xs space-y-0.5">

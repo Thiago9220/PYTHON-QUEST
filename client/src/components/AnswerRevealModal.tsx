@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Copy, Check, Eye, Zap } from "lucide-react";
+import { X, Copy, Check, Eye } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { toast } from "sonner";
@@ -49,42 +49,42 @@ export function AnswerRevealModal({ isOpen, onClose, onConfirm, expectedCode, re
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-slate-950/80"
           />
 
           <motion.div
-            initial={{ scale: 0.95, opacity: 0, y: 16 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.95, opacity: 0, y: 16 }}
-            className="relative w-full max-w-lg bg-white border border-sky-200 rounded-2xl shadow-2xl overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="answer-reveal-title"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            className="relative w-full max-w-lg overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
           >
             <div className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2 text-sky-700">
-                  <Eye className="w-5 h-5" />
-                  <h2 className="text-xl font-bold">
+                <div className="flex items-center gap-2 text-slate-100">
+                  <Eye className="w-5 h-5 text-slate-400" aria-hidden="true" />
+                  <h2 id="answer-reveal-title" className="text-lg font-semibold">
                     {!isRevealed ? t("revealConfirmTitle") : t("revealStudyTitle")}
                   </h2>
                 </div>
-                <button onClick={onClose} className="text-slate-400 hover:text-slate-700 transition-colors">
-                  <X className="w-6 h-6" />
+                <button onClick={onClose} aria-label={t("cancel")} className="grid size-9 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-white">
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
               {!isRevealed ? (
                 <>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                  <p className="text-slate-300 text-sm mb-5 leading-relaxed">
                     {t("revealWarningDesc")}
                   </p>
 
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className="mt-0.5 text-amber-600 bg-amber-100 p-1.5 rounded-lg">
-                        <Zap className="w-4 h-4" />
-                      </div>
+                  <div className="mb-6 border-l-2 border-amber-400 pl-3">
+                    <div>
                       <div>
-                        <p className="text-amber-900 text-sm font-black uppercase tracking-tight">{t("revealPenaltyTitle")}</p>
-                        <p className="text-amber-800 text-xs leading-relaxed mt-0.5">
+                        <p className="text-sm font-semibold text-amber-200">{t("revealPenaltyTitle")}</p>
+                        <p className="mt-0.5 text-sm leading-relaxed text-slate-300">
                           {t("revealPenaltyDescPre")} <strong>{t("revealPenaltyZero")}</strong> {t("revealPenaltyDescPost")}
                         </p>
                       </div>
@@ -92,7 +92,7 @@ export function AnswerRevealModal({ isOpen, onClose, onConfirm, expectedCode, re
                   </div>
 
                   <div className="flex gap-3">
-                    <Button variant="ghost" onClick={onClose} className="flex-1 h-12 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl border border-slate-200">
+                    <Button variant="ghost" onClick={onClose} className="flex-1 h-11 rounded-lg font-medium text-slate-300 hover:bg-white/10 hover:text-white">
                       {t("cancel")}
                     </Button>
                     <Button 
@@ -100,7 +100,7 @@ export function AnswerRevealModal({ isOpen, onClose, onConfirm, expectedCode, re
                         setIsRevealed(true);
                         onConfirm?.();
                       }} 
-                      className="flex-1 h-12 bg-sky-600 hover:bg-sky-700 font-black uppercase tracking-widest text-xs rounded-xl shadow-lg shadow-sky-900/20"
+                      className="flex-1 h-11 rounded-lg bg-slate-100 font-semibold text-slate-950 hover:bg-white"
                     >
                       {t("revealConfirmBtn")}
                     </Button>
@@ -108,11 +108,11 @@ export function AnswerRevealModal({ isOpen, onClose, onConfirm, expectedCode, re
                 </>
               ) : (
                 <>
-                  <p className="text-slate-600 text-sm mb-4 leading-relaxed">
+                  <p className="text-slate-300 text-sm mb-4 leading-relaxed">
                     {t("revealCompareDesc")}
                   </p>
 
-                  <pre className="bg-slate-950 text-sky-100 border border-slate-800 rounded-xl p-5 font-mono text-sm whitespace-pre-wrap overflow-auto min-h-[120px] max-h-[300px]">
+                  <pre className="bg-slate-950 text-sky-100 border border-slate-800 rounded-lg p-5 font-mono text-sm whitespace-pre-wrap overflow-auto min-h-[120px] max-h-[300px]">
                     {expectedCode}
                   </pre>
 
@@ -120,14 +120,14 @@ export function AnswerRevealModal({ isOpen, onClose, onConfirm, expectedCode, re
                     <Button 
                       variant="ghost" 
                       onClick={handleCopy} 
-                      className="flex-1 h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold rounded-xl"
+                      className="flex-1 h-11 rounded-lg border border-slate-700 font-medium text-slate-200 hover:bg-white/10 hover:text-white"
                     >
-                      {copied ? <Check className="w-4 h-4 mr-2 text-emerald-600" /> : <Copy className="w-4 h-4 mr-2" />}
+                      {copied ? <Check className="w-4 h-4 mr-2 text-emerald-300" /> : <Copy className="w-4 h-4 mr-2" />}
                       {copied ? t("revealCopiedBtn") : t("revealCopyBtn")}
                     </Button>
                     <Button 
                       onClick={onClose} 
-                      className="flex-1 h-11 bg-sky-600 hover:bg-sky-700 font-bold rounded-xl"
+                      className="flex-1 h-11 rounded-lg bg-slate-100 font-semibold text-slate-950 hover:bg-white"
                     >
                       {t("revealGotItBtn")}
                     </Button>
@@ -135,9 +135,9 @@ export function AnswerRevealModal({ isOpen, onClose, onConfirm, expectedCode, re
                 </>
               )}
 
-              <div className="mt-6 pt-4 border-t border-slate-100 flex justify-center">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                  {t("revealRemainingLabel")} <span className="text-sky-600">{remainingUses}</span>
+              <div className="mt-6 pt-4 border-t border-slate-800">
+                <span className="text-xs text-slate-400">
+                  {t("revealRemainingLabel")} <span className="font-semibold tabular-nums text-slate-200">{remainingUses}</span>
                 </span>
               </div>
             </div>

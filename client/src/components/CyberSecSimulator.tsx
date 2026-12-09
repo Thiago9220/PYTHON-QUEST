@@ -1783,7 +1783,7 @@ export function CyberSecSimulator({ onBack }: Props) {
   const terminalCard = (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4 shadow-2xl">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.18em] text-slate-300">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-300">
           <TerminalSquare className="h-4 w-4 text-emerald-300" />
           {viewMode === "attack" ? "AttackBox Terminal" : "SOC Terminal"}
         </div>
@@ -1844,7 +1844,7 @@ export function CyberSecSimulator({ onBack }: Props) {
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 {isEn ? "Back" : "Voltar"}
               </Button>
-              <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-black uppercase tracking-[0.18em] text-emerald-300">
+              <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
                 {isEn ? "Simulated Attack & Defense" : "Ataque e Defesa Simulados"}
               </div>
             </div>
@@ -1867,10 +1867,10 @@ export function CyberSecSimulator({ onBack }: Props) {
                 <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300">
                   <IntroIcon className="h-7 w-7" />
                 </div>
-                <div className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-sky-300">
+                <div className="mb-3 text-xs font-semibold text-sky-300">
                   {introSlide.eyebrow}
                 </div>
-                <h1 className="mb-4 text-4xl font-black leading-tight text-white md:text-5xl">
+                <h1 className="mb-4 text-4xl font-semibold leading-tight text-white md:text-5xl">
                   {introSlide.title}
                 </h1>
                 <p className="max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
@@ -1911,7 +1911,7 @@ export function CyberSecSimulator({ onBack }: Props) {
               <div className="space-y-4">
                 <div className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <div className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                    <div className="text-xs font-semibold text-slate-400">
                       {isEn ? "What to observe" : "O que observar"}
                     </div>
                     <div className="text-xs font-bold text-slate-500">
@@ -1921,7 +1921,7 @@ export function CyberSecSimulator({ onBack }: Props) {
                   <div className="space-y-3">
                     {introSlide.items.map((item) => (
                       <div key={item.label} className="rounded-md border border-white/10 bg-black/20 p-3">
-                        <div className="mb-1 flex items-center gap-2 text-sm font-black text-white">
+                        <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-white">
                           <CheckCircle2 className="h-4 w-4 shrink-0 text-sky-300" />
                           {item.label}
                         </div>
@@ -1948,7 +1948,7 @@ export function CyberSecSimulator({ onBack }: Props) {
                     return (
                       <div key={item.label} className="rounded-md border border-white/10 bg-white/[0.04] p-3">
                         <Icon className="mb-2 h-4 w-4 text-emerald-300" />
-                        <div className="text-xs font-black uppercase tracking-[0.14em] text-white">{item.label}</div>
+                        <div className="text-xs font-semibold text-white">{item.label}</div>
                         <p className="mt-1 text-[11px] leading-5 text-slate-500">{item.text}</p>
                       </div>
                     );
@@ -1977,11 +1977,11 @@ export function CyberSecSimulator({ onBack }: Props) {
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <div>
-              <div className="mb-1 flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-rose-300">
+              <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-rose-300">
                 <Shield className="h-4 w-4" />
                 Cyber Security Lab
               </div>
-              <h1 className="text-xl font-black text-white md:text-2xl">{level.title}</h1>
+              <h1 className="text-xl font-semibold text-white md:text-2xl">{level.title}</h1>
               <p className="text-sm text-slate-400">{level.focus}</p>
             </div>
           </div>
@@ -1999,7 +1999,7 @@ export function CyberSecSimulator({ onBack }: Props) {
               variant="outline" 
               size="sm" 
               onClick={() => setIsManualOpen(true)}
-              className="border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 hover:text-white font-black uppercase tracking-widest text-[10px]"
+              className="border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 hover:text-white font-semibold text-xs"
             >
               <BookOpen className="h-3.5 w-3.5 mr-2" /> Manual
             </Button>
@@ -2018,7 +2018,7 @@ export function CyberSecSimulator({ onBack }: Props) {
                     : "border-white/10 bg-white/[0.04] text-slate-400 hover:bg-white/[0.07] hover:text-white"
                 }`}
               >
-                <div className="text-[10px] font-black uppercase tracking-[0.18em]">{isEn ? `Level ${item.id}` : `Nível ${item.id}`}</div>
+                <div className="text-xs font-semibold">{isEn ? `Level ${item.id}` : `Nível ${item.id}`}</div>
                 <div className="mt-1 text-sm font-bold">{item.title}</div>
               </button>
             ))}
@@ -2035,7 +2035,7 @@ export function CyberSecSimulator({ onBack }: Props) {
                 <button
                   key={item.id}
                   onClick={() => setViewMode(item.id)}
-                  className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-[10px] font-black uppercase tracking-[0.08em] transition sm:gap-2 sm:text-xs xl:flex-none xl:px-3 ${
+                  className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.08em] transition sm:gap-2 sm:text-xs xl:flex-none xl:px-3 ${
                     viewMode === item.id ? "bg-white/15 text-white" : "text-slate-500 hover:text-slate-200"
                   }`}
                 >
@@ -2117,8 +2117,8 @@ function Metric({ label, value, tone }: { label: string; value: string; tone: "g
 
   return (
     <div className={`rounded-lg border px-3 py-2 ${toneClass}`}>
-      <div className="text-[9px] font-black uppercase tracking-[0.12em] opacity-75 sm:text-[10px]">{label}</div>
-      <div className="text-lg font-black">{value}</div>
+      <div className="text-xs font-semibold opacity-75 sm:text-xs">{label}</div>
+      <div className="text-lg font-semibold">{value}</div>
     </div>
   );
 }
@@ -2131,7 +2131,7 @@ function MissionConceptPanel({ mission, levelDone }: { mission?: Mission; levelD
 
   return (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
-      <div className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+      <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-400">
         <BookOpen className="h-4 w-4 text-emerald-300" />
         {isEn ? "Stage Concept" : "Conceito da Etapa"}
       </div>
@@ -2139,16 +2139,16 @@ function MissionConceptPanel({ mission, levelDone }: { mission?: Mission; levelD
       {concept ? (
         <div>
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="inline-flex rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-200">
+            <span className="inline-flex rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-200">
               {concept.label}
             </span>
             {concept.nistCsf && (
-              <span className="inline-flex rounded border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-sky-200">
+              <span className="inline-flex rounded border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-xs font-semibold text-sky-200">
                 NIST CSF · {concept.nistCsf}
               </span>
             )}
           </div>
-          <h2 className="mb-2 text-lg font-black text-white">{concept.title}</h2>
+          <h2 className="mb-2 text-lg font-semibold text-white">{concept.title}</h2>
           <p className="mb-3 text-sm leading-6 text-slate-300">{concept.body}</p>
           {concept.reference && (
             <p className="mb-3 text-[11px] font-mono leading-5 text-slate-500">
@@ -2224,7 +2224,7 @@ function GuidedDetails({
       <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
-            <div className="mb-1 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+            <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-slate-400">
               <ChevronDown className="h-4 w-4 text-sky-300" />
               {isEn ? "Technical Panels" : "Painéis Técnicos"}
             </div>
@@ -2251,9 +2251,9 @@ function GuidedDetails({
               >
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <Icon className="h-4 w-4 text-sky-300" />
-                  <span className="rounded bg-black/20 px-2 py-0.5 text-[10px] font-black">{panel.count}</span>
+                  <span className="rounded bg-black/20 px-2 py-0.5 text-[10px] font-semibold">{panel.count}</span>
                 </div>
-                <div className="text-xs font-black">{panel.title}</div>
+                <div className="text-xs font-semibold">{panel.title}</div>
                 <div className="text-[11px] text-slate-500">{panel.subtitle}</div>
               </button>
             );
@@ -2283,7 +2283,7 @@ function MissionPanel({
   const isEn = lang === "en";
   return (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
-      <div className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+      <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-400">
         <Crosshair className="h-4 w-4 text-rose-300" />
         {isEn ? "Current Mission" : "Missão Atual"}
       </div>
@@ -2291,7 +2291,7 @@ function MissionPanel({
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-emerald-300">
             <Unlock className="h-5 w-5" />
-            <span className="font-black">{isEn ? "Level completed" : "Nível concluido"}</span>
+            <span className="font-semibold">{isEn ? "Level completed" : "Nível concluido"}</span>
           </div>
           <p className="text-sm leading-6 text-slate-400">
             {isEn
@@ -2301,10 +2301,10 @@ function MissionPanel({
         </div>
       ) : (
         <div>
-          <div className="mb-2 text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
+          <div className="mb-2 text-xs font-semibold text-slate-500">
             {missionIdx + 1}/{level.missions.length}
           </div>
-          <h2 className="mb-3 text-base font-black text-white">{mission?.title}</h2>
+          <h2 className="mb-3 text-base font-semibold text-white">{mission?.title}</h2>
           <p className="mb-3 rounded-md border border-sky-500/20 bg-sky-500/10 p-3 text-xs leading-5 text-sky-100">
             {isEn ? "Command:" : "Comando:"} <span className="font-mono font-bold">{mission?.hint}</span>
           </p>
@@ -2329,7 +2329,7 @@ function OperationMap({ assets, scanned }: { assets: Asset[]; scanned: Set<strin
 
   return (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
-      <div className="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+      <div className="mb-4 flex items-center gap-2 text-xs font-semibold text-slate-400">
         <Radar className="h-4 w-4 text-sky-300" />
         {isEn ? "Environment" : "Ambiente"}
       </div>
@@ -2344,7 +2344,7 @@ function OperationMap({ assets, scanned }: { assets: Asset[]; scanned: Set<strin
                 <Icon className={`h-4 w-4 ${asset.status === "isolated" ? "text-amber-300" : "text-sky-300"}`} />
                 <span className={`h-2 w-2 rounded-full ${unresolved ? "bg-red-400" : "bg-emerald-400"}`} />
               </div>
-              <div className="truncate text-xs font-black text-white">{asset.id}</div>
+              <div className="truncate text-xs font-semibold text-white">{asset.id}</div>
               <div className="truncate text-[11px] text-slate-500">{isScanned ? asset.ip : asset.zone}</div>
             </div>
           );
@@ -2359,7 +2359,7 @@ function AlertPanel({ alerts, assets }: { alerts: AlertItem[]; assets: Record<st
   const isEn = lang === "en";
   return (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
-      <div className="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+      <div className="mb-4 flex items-center gap-2 text-xs font-semibold text-slate-400">
         <Activity className="h-4 w-4 text-amber-300" />
         {isEn ? "Alerts" : "Alertas"}
       </div>
@@ -2367,10 +2367,10 @@ function AlertPanel({ alerts, assets }: { alerts: AlertItem[]; assets: Record<st
         {alerts.map((alert) => (
           <div key={alert.id} className="rounded-md border border-white/10 bg-white/[0.04] p-3">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className={`rounded border px-2 py-0.5 text-[10px] font-black uppercase ${severityClass[alert.severity]}`}>
+              <span className={`rounded border px-2 py-0.5 text-xs font-semibold ${severityClass[alert.severity]}`}>
                 {alert.severity}
               </span>
-              <span className="text-[10px] font-bold uppercase text-slate-500">{getAlertStatusLabel(alert.status, lang)}</span>
+              <span className="text-xs font-bold text-slate-500">{getAlertStatusLabel(alert.status, lang)}</span>
             </div>
             <p className="text-xs leading-5 text-slate-300">{getLocalizedAlertTitle(alert, lang)}</p>
             <p className="mt-1 text-[11px] text-slate-500">{assets[alert.assetId]?.name}</p>
@@ -2397,11 +2397,11 @@ function AttackLabPanel({ state, onRun }: { state: LabState; onRun: (command: st
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-rose-300">
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-rose-300">
             <Flame className="h-4 w-4" />
             {isEn ? "Attack Environment · Cyber Kill Chain" : "Ambiente de Ataque · Cyber Kill Chain"}
           </div>
-          <h2 className="text-lg font-black text-white">{isEn ? "Educational AttackBox" : "AttackBox didática"}</h2>
+          <h2 className="text-lg font-semibold text-white">{isEn ? "Educational AttackBox" : "AttackBox didática"}</h2>
           <p className="mt-1 text-xs leading-5 text-slate-400">
             {isEn
               ? "Offensive track aligned with MITRE ATT&CK, OWASP Top 10, and NIST CSF. Each step ends with a comprehension quiz."
@@ -2409,8 +2409,8 @@ function AttackLabPanel({ state, onRun }: { state: LabState; onRun: (command: st
           </p>
         </div>
         <div className="rounded-md border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-right">
-          <div className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-200">{isEn ? "Mastery" : "Domínio"}</div>
-          <div className="text-xl font-black text-white">
+          <div className="text-xs font-semibold text-rose-200">{isEn ? "Mastery" : "Domínio"}</div>
+          <div className="text-xl font-semibold text-white">
             {masteredCount}/{attackSteps.length}
           </div>
           <div className="text-[10px] text-rose-200/80">{isEn ? "command + quiz" : "comando + quiz"}</div>
@@ -2431,7 +2431,7 @@ function AttackLabPanel({ state, onRun }: { state: LabState; onRun: (command: st
             ]
         ).map(([label, value]) => (
           <div key={label} className="rounded-md border border-white/10 bg-white/[0.04] p-3">
-            <div className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">{label}</div>
+            <div className="text-xs font-semibold text-slate-500">{label}</div>
             <div className="mt-1 text-xs font-bold text-slate-200">{value}</div>
           </div>
         ))}
@@ -2476,10 +2476,10 @@ function AttackLabPanel({ state, onRun }: { state: LabState; onRun: (command: st
               >
                 <div className="min-w-0">
                   <div className="mb-1 flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-black/25 px-2 py-0.5 text-[10px] font-black text-slate-300">
+                    <span className="rounded bg-black/25 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
                       {index + 1}
                     </span>
-                    <span className="text-[10px] font-black uppercase tracking-[0.14em] text-rose-200">
+                    <span className="text-xs font-semibold text-rose-200">
                       {step.phase}
                     </span>
                     <span className="rounded border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5 font-mono text-[10px] text-rose-200">
@@ -2499,9 +2499,9 @@ function AttackLabPanel({ state, onRun }: { state: LabState; onRun: (command: st
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-sm font-black text-white">{step.title}</h3>
+                  <h3 className="text-sm font-semibold text-white">{step.title}</h3>
                 </div>
-                <span className={`shrink-0 rounded px-2 py-1 text-[10px] font-black uppercase ${statusClasses}`}>
+                <span className={`shrink-0 rounded px-2 py-1 text-xs font-semibold ${statusClasses}`}>
                   {status}
                 </span>
               </button>
@@ -2510,12 +2510,12 @@ function AttackLabPanel({ state, onRun }: { state: LabState; onRun: (command: st
                 <div className="mt-3 space-y-2">
                   <p className="text-xs leading-5 text-slate-300">{step.objective}</p>
                   <div className="rounded border border-white/10 bg-black/20 p-2">
-                    <div className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">MITRE ATT&CK</div>
+                    <div className="text-xs font-semibold text-slate-500">MITRE ATT&CK</div>
                     <div className="mt-1 font-mono text-[11px] text-rose-100">{step.mitre.tactic}</div>
                     <div className="font-mono text-[11px] text-rose-100">{step.mitre.technique}</div>
                   </div>
                   <div className="rounded border border-white/10 bg-black/20 p-2">
-                    <div className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">
+                    <div className="text-xs font-semibold text-slate-500">
                       {isEn ? "Real tools (reference)" : "Ferramentas reais (referência)"}
                     </div>
                     <div className="mt-1 flex flex-wrap gap-1">
@@ -2554,7 +2554,7 @@ function AttackLabPanel({ state, onRun }: { state: LabState; onRun: (command: st
 
               {showQuiz && (
                 <div className="mt-3 rounded border border-amber-500/25 bg-amber-500/5 p-3">
-                  <div className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.14em] text-amber-200">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-amber-200">
                     <BookOpen className="h-3.5 w-3.5" />
                     {isEn ? "Comprehension check" : "Check de compreensão"}
                   </div>
@@ -2652,7 +2652,7 @@ function KnowledgePanel({ tab, onChange }: { tab: KnowledgeTab; onChange: (tab: 
   return (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
       <div className="mb-4 flex flex-col gap-3">
-        <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
           <Icon className="h-4 w-4 text-emerald-300" />
           {isEn ? "Knowledge Base" : "Base de Conhecimento"}
         </div>
@@ -2661,7 +2661,7 @@ function KnowledgePanel({ tab, onChange }: { tab: KnowledgeTab; onChange: (tab: 
             <button
               key={item}
               onClick={() => onChange(item)}
-              className={`min-w-0 rounded px-1 py-1 text-center text-[8px] font-black uppercase transition focus:outline-none focus-visible:outline-none sm:text-[10px] ${
+              className={`min-w-0 rounded px-1 py-1 text-center text-[8px] font-semibold uppercase transition focus:outline-none focus-visible:outline-none sm:text-[10px] ${
                 tab === item ? "text-white" : "text-slate-500 hover:text-slate-200"
               }`}
             >
@@ -2677,7 +2677,7 @@ function KnowledgePanel({ tab, onChange }: { tab: KnowledgeTab; onChange: (tab: 
         {data.map((item) => (
           <div key={item.title} className="rounded-md border border-white/10 bg-white/[0.04] p-3">
             <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
-              <h3 className="text-sm font-black text-white">{item.title}</h3>
+              <h3 className="text-sm font-semibold text-white">{item.title}</h3>
               {item.framework && (
                 <span className="rounded border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] text-sky-200">
                   {item.framework}
@@ -2709,7 +2709,7 @@ function AssetPanel({ assets, discovered }: { assets: Asset[]; discovered: Set<s
   const isEn = lang === "en";
   return (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
-      <div className="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+      <div className="mb-4 flex items-center gap-2 text-xs font-semibold text-slate-400">
         <Eye className="h-4 w-4 text-sky-300" />
         {isEn ? "Assets & Controls" : "Ativos e Controles"}
       </div>
@@ -2722,7 +2722,7 @@ function AssetPanel({ assets, discovered }: { assets: Asset[]; discovered: Set<s
             <div key={asset.id} className="rounded-md border border-white/10 bg-white/[0.04] p-3">
               <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="truncate text-sm font-black text-white">
+                  <h3 className="truncate text-sm font-semibold text-white">
                     {visible ? asset.name : isEn ? "Uninventoried asset" : "Ativo não inventariado"}
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -2734,11 +2734,11 @@ function AssetPanel({ assets, discovered }: { assets: Asset[]; discovered: Set<s
                   </p>
                 </div>
                 {asset.status === "isolated" ? (
-                  <span className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[10px] font-black uppercase text-amber-200">
+                  <span className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs font-semibold text-amber-200">
                     {isEn ? "Isolated" : "Isolado"}
                   </span>
                 ) : (
-                  <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[10px] font-black uppercase text-emerald-200">
+                  <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-200">
                     Online
                   </span>
                 )}
