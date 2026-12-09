@@ -29,6 +29,7 @@ describe("clearLocalProgress", () => {
       docker_sim_intro_seen: "true",
       network_sim_intro_seen: "true",
       cyber_sim_intro: "true",
+      python_quest_cyber_first_lesson: "true",
       network_course_progress_v1: "{}",
     });
 

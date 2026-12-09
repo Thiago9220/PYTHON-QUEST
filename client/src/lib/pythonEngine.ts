@@ -28,7 +28,7 @@ export type BossExecutionResult = {
   results: BossObjectiveResult[];
 };
 
-const EXECUTION_TIMEOUT_MS = 6000;
+const EXECUTION_TIMEOUT_MS = 1500; // TEMP-TESTE
 
 const WORKER_SCRIPT = `
 let pyodide = null;

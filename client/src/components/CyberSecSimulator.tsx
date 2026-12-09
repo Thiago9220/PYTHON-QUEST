@@ -25,9 +25,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FirstLesson } from "./cyber-lab/FirstLesson";
 import { NetworkCodex } from "./NetworkCodex";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage, type AppLanguage } from "@/contexts/LanguageContext";
+import { CYBER_FIRST_LESSON_KEY } from "@/lib/localProgress";
 import {
   getAttackSteps,
   getAttackTerminalOutput,
@@ -744,14 +746,14 @@ export function CyberSecSimulator({ onBack }: Props) {
   const { state: gameState, dispatch, hasHydrated } = useGame();
   const { lang } = useLanguage();
   const isEn = lang === "en";
-  const [phase, setPhase] = useState<"intro" | "playing">(() =>
-    localStorage.getItem("cyber_sim_intro") ? "playing" : "intro"
+  const [phase, setPhase] = useState<"lesson" | "intro" | "playing">(() =>
+    localStorage.getItem(CYBER_FIRST_LESSON_KEY) === "true" ? "playing" : "lesson"
   );
   const [introStep, setIntroStep] = useState(0);
   const [levelIdx, setLevelIdx] = useState(0);
   const [missionIdx, setMissionIdx] = useState(0);
   const [state, setState] = useState<LabState>(() => LEVELS[0].starter());
-  const [lines, setLines] = useState<Line[]>(() => [
+  const [lines, setLines] = useState<Line[]>(() => phase === "lesson" ? [] : [
     { type: "info", text: "Cyber Security Lab v3.0" },
     {
       type: "warn",
@@ -817,7 +819,6 @@ export function CyberSecSimulator({ onBack }: Props) {
 
     if (gameState.hasSeenCyberSecIntro) {
       localStorage.setItem("cyber_sim_intro", "true");
-      setPhase("playing");
       return;
     }
 
@@ -828,7 +829,7 @@ export function CyberSecSimulator({ onBack }: Props) {
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [lines]);
+  }, [lines, phase]);
 
   useEffect(() => {
     if (phase === "playing") inputRef.current?.focus();
@@ -907,7 +908,7 @@ export function CyberSecSimulator({ onBack }: Props) {
     const typed = raw.trim();
     if (!typed) return;
 
-    const prompt = viewMode === "attack" ? "student@attackbox:~$" : "analyst@soc:~$";
+    const prompt = phase !== "lesson" && viewMode === "attack" ? "student@attackbox:~$" : "analyst@soc:~$";
     setLines((current) => [...current, { type: "in", text: `${prompt} ${typed}` }]);
     if (typed !== history[history.length - 1]) setHistory((current) => [...current, typed]);
     setHistoryIdx(-1);
@@ -1780,6 +1781,34 @@ export function CyberSecSimulator({ onBack }: Props) {
     }
   };
 
+  const terminalOutput = lines.map((line, index) => (
+    <div key={`${line.text}-${index}`} className={`whitespace-pre-wrap break-words ${typeClass[line.type]}`}>
+      {line.text}
+    </div>
+  ));
+
+  if (phase === "lesson") {
+    const alert = state.alerts.find((item) => item.id === "mail-phish");
+    const principlesRead = state.completedActions.has("principles_read");
+
+    return (
+      <FirstLesson
+        lang={lang}
+        alertTitle={alert ? getLocalizedAlertTitle(alert, lang) : (isEn ? "Suspicious email" : "E-mail suspeito")}
+        principlesRead={principlesRead}
+        output={terminalOutput}
+        onRunCommand={run}
+        onBack={onBack}
+        onFinish={(skipped) => {
+          localStorage.setItem(CYBER_FIRST_LESSON_KEY, "true");
+          if (!principlesRead) resetLevel();
+          if (!skipped) setViewMode("guided");
+          startLab();
+        }}
+      />
+    );
+  }
+
   const terminalCard = (
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4 shadow-2xl">
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -1796,11 +1825,7 @@ export function CyberSecSimulator({ onBack }: Props) {
         ref={scrollRef}
         className={`${viewMode === "guided" ? "h-[460px]" : "h-[520px]"} overflow-y-auto rounded-md bg-black/40 p-4 font-mono text-sm leading-6`}
       >
-        {lines.map((line, index) => (
-          <div key={`${line.text}-${index}`} className={`whitespace-pre-wrap break-words ${typeClass[line.type]}`}>
-            {line.text}
-          </div>
-        ))}
+        {terminalOutput}
       </div>
 
       <form
@@ -1840,7 +1865,7 @@ export function CyberSecSimulator({ onBack }: Props) {
         <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl items-center">
           <div className="w-full rounded-lg border border-white/10 bg-slate-950/80 p-6 shadow-2xl backdrop-blur-md">
             <div className="mb-6 flex items-center justify-between gap-4">
-              <Button variant="ghost" onClick={onBack} className="text-slate-300 hover:text-white">
+              <Button variant="ghost" onClick={startLab} className="text-slate-300 hover:text-white">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 {isEn ? "Back" : "Voltar"}
               </Button>
@@ -1988,7 +2013,7 @@ export function CyberSecSimulator({ onBack }: Props) {
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <Metric label={isEn ? "Risk" : "Risco"} value={`${riskScore}/100`} tone={riskScore < 35 ? "good" : riskScore < 60 ? "warn" : "bad"} />
-            <Metric label={isEn ? "Alerts" : "Alertas"} value={`${containedAlerts}/${state.alerts.length}`} tone="warn" />
+            <Metric label={isEn ? "Alerts contained" : "Alertas contidos"} value={`${containedAlerts}/${state.alerts.length}`} tone="warn" />
             <Metric label={isEn ? "Strong controls" : "Controles fortes"} value={`${strongControls}/${totalControls}`} tone="good" />
             <Metric
               label={viewMode === "attack" ? (isEn ? "Attack" : "Ataque") : (isEn ? "Level" : "Nível")}
@@ -2002,6 +2027,17 @@ export function CyberSecSimulator({ onBack }: Props) {
               className="border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 hover:text-white font-semibold text-xs"
             >
               <BookOpen className="h-3.5 w-3.5 mr-2" /> Manual
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setIntroStep(0);
+                setPhase("intro");
+              }}
+              className="text-xs text-slate-300 hover:text-white"
+            >
+              {isEn ? "Lab overview" : "Visão geral"}
             </Button>
           </div>
         </header>
@@ -2035,6 +2071,7 @@ export function CyberSecSimulator({ onBack }: Props) {
                 <button
                   key={item.id}
                   onClick={() => setViewMode(item.id)}
+                  aria-pressed={viewMode === item.id}
                   className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs font-semibold transition sm:gap-2 sm:text-xs xl:flex-none xl:px-3 ${
                     viewMode === item.id ? "bg-white/15 text-white" : "text-slate-500 hover:text-slate-200"
                   }`}
