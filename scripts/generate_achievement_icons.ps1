@@ -115,55 +115,62 @@ function Draw-Circuit($g, [string]$accent) {
   }
 }
 
-function Draw-WorldGlyph($g, [string]$kind, [string]$accent) {
-  $pen = New-Pen $accent 9 235
-  $penDim = New-Pen $accent 4 120
+function Draw-WorldBadge($g, [string]$kind, [string]$accent) {
+  $g.Clear((C "#111A26"))
+  $frame = New-RoundRectPath 28 28 456 456 52
+  $framePen = New-Pen $accent 8 120
+  $pen = New-Pen $accent 21
+  $pen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+  $node = New-Brush $accent
   try {
+    $g.DrawPath($framePen, $frame)
     switch ($kind) {
       "village" {
-        $g.DrawLine($pen, 166, 314, 166, 216)
-        $g.DrawLine($pen, 166, 216, 238, 166)
-        $g.DrawLine($pen, 238, 166, 238, 314)
-        $g.DrawLine($pen, 274, 314, 274, 184)
-        $g.DrawLine($pen, 274, 184, 356, 150)
-        $g.DrawLine($pen, 356, 150, 356, 314)
-        foreach ($x in @(190, 214, 302, 330)) { $g.DrawRectangle($penDim, $x, 236, 14, 18) }
+        $screen = New-RoundRectPath 119 154 274 204 18
+        try { $g.DrawPath($pen, $screen) } finally { $screen.Dispose() }
+        $g.DrawLine($pen, 174, 219, 211, 253)
+        $g.DrawLine($pen, 211, 253, 174, 287)
+        $g.DrawLine($pen, 248, 287, 321, 287)
       }
       "valley" {
-        $g.DrawLine($pen, 116, 328, 228, 186)
-        $g.DrawLine($pen, 228, 186, 284, 268)
-        $g.DrawLine($pen, 284, 268, 394, 154)
-        $g.DrawLine($penDim, 124, 362, 398, 362)
-        $g.DrawEllipse($penDim, 214, 172, 28, 28)
-        $g.DrawEllipse($penDim, 380, 140, 28, 28)
+        $g.DrawLine($pen, 139, 256, 234, 256)
+        $g.DrawLine($pen, 234, 256, 322, 169)
+        $g.DrawLine($pen, 234, 256, 322, 343)
+        $g.DrawLine($pen, 322, 169, 369, 169)
+        $g.DrawLine($pen, 322, 343, 369, 343)
+        $g.FillEllipse($node, 117, 234, 44, 44)
+        $g.FillEllipse($node, 347, 147, 44, 44)
+        $g.FillEllipse($node, 347, 321, 44, 44)
       }
       "nest" {
-        foreach ($r in @(152, 118, 84)) { $g.DrawEllipse($penDim, 256 - $r / 2, 256 - $r / 2, $r, $r) }
-        $g.DrawLine($pen, 176, 256, 336, 256)
-        $g.DrawLine($pen, 256, 176, 256, 336)
-        $g.DrawLine($penDim, 202, 202, 310, 310)
-        $g.DrawLine($penDim, 310, 202, 202, 310)
+        foreach ($row in @(@{ Y = 180; End = 365 }, @{ Y = 256; End = 313 }, @{ Y = 332; End = 345 })) {
+          $g.FillRectangle($node, 134, ($row.Y - 14), 28, 28)
+          $g.DrawLine($pen, 200, $row.Y, $row.End, $row.Y)
+        }
       }
       "mountain" {
-        $g.DrawArc($penDim, 118, 304, 276, 78, 194, 152)
-        $g.DrawArc($penDim, 140, 252, 232, 70, 198, 144)
-        $g.DrawLine($pen, 148, 342, 244, 160)
-        $g.DrawLine($pen, 244, 160, 314, 272)
-        $g.DrawLine($pen, 314, 272, 392, 170)
+        $g.DrawArc($pen, 140, 140, 232, 232, 190, 165)
+        $g.DrawLine($pen, 336, 218, 372, 246)
+        $g.DrawLine($pen, 372, 246, 398, 209)
+        $g.DrawArc($pen, 140, 140, 232, 232, 10, 165)
+        $g.DrawLine($pen, 176, 294, 140, 266)
+        $g.DrawLine($pen, 140, 266, 114, 303)
       }
       "forest" {
-        $g.DrawLine($pen, 256, 354, 256, 166)
-        $g.DrawLine($penDim, 256, 244, 184, 190)
-        $g.DrawLine($penDim, 256, 254, 338, 188)
-        $g.DrawLine($penDim, 256, 302, 190, 278)
-        $g.DrawLine($penDim, 256, 314, 340, 280)
-        $g.DrawEllipse($penDim, 150, 146, 86, 86)
-        $g.DrawEllipse($penDim, 300, 142, 90, 90)
+        $g.DrawPolygon($pen, [System.Drawing.Point[]]@(
+          [System.Drawing.Point]::new(122, 163), [System.Drawing.Point]::new(222, 163),
+          [System.Drawing.Point]::new(252, 202), [System.Drawing.Point]::new(390, 202),
+          [System.Drawing.Point]::new(390, 349), [System.Drawing.Point]::new(122, 349)
+        ))
+        $g.DrawLine($pen, 198, 274, 302, 274)
+        $g.DrawLine($pen, 233, 306, 233, 259)
       }
     }
   } finally {
-    $penDim.Dispose()
+    $node.Dispose()
     $pen.Dispose()
+    $framePen.Dispose()
+    $frame.Dispose()
   }
 }
 
@@ -264,6 +271,13 @@ function New-AchievementIcon($item) {
   $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::ClearTypeGridFit
 
   try {
+    $outPath = Join-Path $OutDir $item.File
+    if ($item.World) {
+      Draw-WorldBadge $g $item.World $item.Accent
+      $bmp.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)
+      return
+    }
+
     $bg = [System.Drawing.Drawing2D.LinearGradientBrush]::new(
       [System.Drawing.Rectangle]::new(0, 0, $size, $size),
       (C "#020718"),
@@ -303,11 +317,7 @@ function New-AchievementIcon($item) {
 
     Draw-Circuit $g $item.Accent
 
-    if ($item.World) {
-      Draw-WorldGlyph $g $item.World $item.Accent
-    } else {
-      Draw-GenericGlyph $g $item.Kind $item.Accent
-    }
+    Draw-GenericGlyph $g $item.Kind $item.Accent
 
     if ($item.Main) {
       Draw-CenteredText $g $item.Main 194 92 "Segoe UI Black" $item.MainSize "#f5fbff" "Bold"
@@ -316,7 +326,6 @@ function New-AchievementIcon($item) {
       Draw-CenteredText $g $item.Sub 316 46 "Segoe UI" 20 $item.Accent "Bold"
     }
 
-    $outPath = Join-Path $OutDir $item.File
     $bmp.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)
   } finally {
     $g.Dispose()
@@ -330,11 +339,11 @@ $items = @(
   @{ File = "xp_500.png"; Kind = "xp"; Accent = "#19d4ff"; Hot = "#a855ff"; Main = "500"; MainSize = 52; Sub = "XP" },
   @{ File = "xp_1000.png"; Kind = "xp"; Accent = "#1fffc2"; Hot = "#13a8ff"; Main = "1K"; MainSize = 62; Sub = "XP" },
   @{ File = "xp_scroll.png"; Kind = "xp"; Accent = "#b36bff"; Hot = "#00f0ff"; Main = "1.5K"; MainSize = 44; Sub = "XP" },
-  @{ File = "village.png"; World = "village"; Bg = "terminal_alpha.png"; Accent = "#18d8ff"; Hot = "#00f0a8"; Main = ""; Sub = "" },
-  @{ File = "valley.png"; World = "valley"; Bg = "routing_node.png"; Accent = "#25f071"; Hot = "#18d8ff"; Main = ""; Sub = "" },
-  @{ File = "nest.png"; World = "nest"; Bg = "list_nest.png"; Accent = "#a855ff"; Hot = "#20e7ff"; Main = ""; Sub = "" },
-  @{ File = "mountain.png"; World = "mountain"; Bg = "iteration_sector.png"; Accent = "#ff8a1a"; Hot = "#ffd166"; Main = ""; Sub = "" },
-  @{ File = "forest.png"; World = "forest"; Bg = "function_repo.png"; Accent = "#26f0b3"; Hot = "#8a5cff"; Main = ""; Sub = "" },
+  @{ File = "village.png"; World = "village"; Accent = "#78DCE7" },
+  @{ File = "valley.png"; World = "valley"; Accent = "#91D7AC" },
+  @{ File = "nest.png"; World = "nest"; Accent = "#C4B2EC" },
+  @{ File = "mountain.png"; World = "mountain"; Accent = "#F1C288" },
+  @{ File = "forest.png"; World = "forest"; Accent = "#A9C7F5" },
   @{ File = "no_hints.png"; Kind = "nohint"; Accent = "#00ffc2"; Hot = "#19d4ff"; Main = ""; Sub = "" },
   @{ File = "hints.png"; Kind = "hint"; Accent = "#ffd166"; Hot = "#19d4ff"; Main = ""; Sub = "" },
   @{ File = "precision.png"; Kind = "target"; Accent = "#ff477e"; Hot = "#19d4ff"; Main = ""; Sub = "" },

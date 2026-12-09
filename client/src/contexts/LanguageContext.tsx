@@ -206,6 +206,9 @@ const TRANSLATIONS = {
     authCloudFooter: "Seu progresso é salvo na nuvem e acompanha você em qualquer dispositivo.",
     // AchievementsModal
     achTitle: "Conquistas",
+    achCampaign: "Campanha",
+    achPractice: "Prática",
+    achXP: "Marcos de XP",
     achActiveRecords: "desbloqueadas",
     achPrivilege: "Título",
     achValidated: "Desbloqueada",
@@ -522,6 +525,9 @@ const TRANSLATIONS = {
     authCloudFooter: "Your progress is saved to the cloud and follows you across devices.",
     // AchievementsModal
     achTitle: "Achievements",
+    achCampaign: "Campaign",
+    achPractice: "Practice",
+    achXP: "XP milestones",
     achActiveRecords: "unlocked",
     achPrivilege: "Title",
     achValidated: "Unlocked",
