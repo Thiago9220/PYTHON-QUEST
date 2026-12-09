@@ -45,7 +45,10 @@ const TRANSLATIONS = {
     dsTitle: "Ciência de Dados",
     dsTitleHighlight: "& Machine Learning",
     dsSubtitle: "Domine análise de dados, ML e Deep Learning.",
-    dsUnlockedByXp: "Acesso liberado por XP.",
+    dsAdvancedLevel: "Nível avançado.",
+    dsAdvancedNotice:
+      "Estes setores partem do princípio de que você já domina o Python dos setores acima: loops, funções, dicionários e classes. O primeiro já está aberto, mas os desafios são bem mais exigentes.",
+    advancedBadge: "Avançado",
     sectorLockedTitle: "Setor Bloqueado",
     sectorLockedNeedPrefix: "Você precisa de pelo menos",
     sectorLockedNeedSuffix: "para invadir este setor.",
@@ -366,7 +369,10 @@ const TRANSLATIONS = {
     dsTitle: "Data Science",
     dsTitleHighlight: "& Machine Learning",
     dsSubtitle: "Master data analysis, ML, and Deep Learning.",
-    dsUnlockedByXp: "Unlocked with XP.",
+    dsAdvancedLevel: "Advanced level.",
+    dsAdvancedNotice:
+      "These sectors assume you already know the Python from the sectors above: loops, functions, dictionaries and classes. The first one is open now, but the challenges are much harder.",
+    advancedBadge: "Advanced",
     sectorLockedTitle: "Sector Locked",
     sectorLockedNeedPrefix: "You need at least",
     sectorLockedNeedSuffix: "to breach this sector.",

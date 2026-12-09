@@ -1,6 +1,6 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
 import { motion } from "framer-motion";
-import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, Star, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
+import { AlertTriangle, BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, Star, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { useGame } from "@/contexts/GameContext";
 import { WORLDS } from "@/lib/challenges";
@@ -102,7 +102,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-ds",
           title: "Data Science",
-          content: "The data science and machine learning sectors open as you earn XP and raise your access level.",
+          content: "The data science and machine learning sectors are advanced. The first one is open from the start, but it's best to get there with the Python basics down.",
         },
         {
           targetId: "tutorial-simulators",
@@ -134,7 +134,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-ds",
           title: "Ciência de Dados",
-          content: "Os setores de ciência de dados e machine learning abrem conforme você ganha XP e sobe seu nível de acesso.",
+          content: "Os setores de ciência de dados e machine learning são de nível avançado. O primeiro já está aberto, mas o ideal é chegar lá com o Python básico em dia.",
         },
         {
           targetId: "tutorial-simulators",
@@ -506,8 +506,12 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 {t("dsTitle")} <span className="bg-gradient-to-r from-fuchsia-400 to-amber-400 bg-clip-text text-transparent">{t("dsTitleHighlight")}</span>
               </h2>
               <p className="text-slate-400 text-xs md:text-sm font-mono uppercase tracking-[0.2em] opacity-80">
-                {t("dsSubtitle")} <span className="text-white font-bold">{t("dsUnlockedByXp")}</span>
+                {t("dsSubtitle")} <span className="text-amber-300 font-bold">{t("dsAdvancedLevel")}</span>
               </p>
+              <div className="flex max-w-3xl items-start gap-3 rounded-xl border border-amber-400/25 bg-amber-400/5 px-4 py-3 backdrop-blur-sm">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <p className="text-xs md:text-sm leading-relaxed text-slate-300">{t("dsAdvancedNotice")}</p>
+              </div>
             </div>
           </div>
 
@@ -567,6 +571,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                       <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">
                         {getLocalizedWorldTag(world.id, WORLD_TAGS[world.id] || "Python", lang)}
                       </span>
+                    </div>
+
+                    <div className="absolute top-5 right-5 rounded-full border border-amber-400/30 bg-slate-950/70 px-2.5 py-1 text-[8px] font-black uppercase tracking-widest text-amber-300 backdrop-blur-md">
+                      {t("advancedBadge")}
                     </div>
 
                     {!unlocked && (

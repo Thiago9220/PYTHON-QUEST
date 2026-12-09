@@ -45,7 +45,7 @@ const applyProgressiveUnlockRequirements = (worlds: World[]): World[] => {
   });
 };
 
-const WORLD_SEQUENCE: World[] = [
+const PYTHON_TRACK: World[] = [
   VILA_VARIAVEIS_WORLD,
   VALE_CONDICOES_WORLD,
   NINHO_LISTAS_WORLD,
@@ -54,6 +54,11 @@ const WORLD_SEQUENCE: World[] = [
   CRIPTA_DICIONARIOS_WORLD,
   FORTALEZA_OOP_WORLD,
   BUNKER_EXCECOES_WORLD,
+];
+
+// Trilha avançada: começa aberta como a de Python, e o XP de cada setor conta
+// só a partir do primeiro setor desta trilha.
+const DATA_SCIENCE_TRACK: World[] = [
   REFINARIA_DADOS_WORLD,
   SALA_COMANDO_VISUAL_WORLD,
   LABORATORIO_NEURAL_WORLD,
@@ -64,7 +69,10 @@ const WORLD_SEQUENCE: World[] = [
   ORACULO_GENERATIVO_WORLD,
 ];
 
-export const WORLDS: World[] = applyProgressiveUnlockRequirements(WORLD_SEQUENCE);
+export const WORLDS: World[] = [
+  ...applyProgressiveUnlockRequirements(PYTHON_TRACK),
+  ...applyProgressiveUnlockRequirements(DATA_SCIENCE_TRACK),
+];
 
 export function getAllChallenges(): Challenge[] {
   return WORLDS.flatMap((w) => w.challenges);
