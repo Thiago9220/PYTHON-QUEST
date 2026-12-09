@@ -8,6 +8,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
+import { AchievementIcon } from "@/components/AchievementIcon";
 import { soundManager } from "@/lib/sounds";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
@@ -515,21 +516,24 @@ export function GameProvider({
           const lang = getSavedLanguage();
           const ach = getLocalizedAchievement(rawAch, lang);
           soundManager.playAchievement();
-          
-          toast(`${lang === "en" ? "Achievement Unlocked:" : "Conquista Desbloqueada:"} ${ach.title}`, {
-            description: ach.description,
-            icon: ach.icon.startsWith("/") ? (
-              <img 
-                src={ach.icon} 
-                className={`w-8 h-8 rounded-lg border border-amber-500/20 shadow-[0_0_10px_rgba(245,158,11,0.2)] ${ach.id !== "first_query" ? "invert hue-rotate-180 brightness-125 contrast-125 bg-black" : ""}`} 
-                alt="" 
-              />
-            ) : (
-              ach.icon
+
+          toast.custom(
+            () => (
+              <div className="flex w-fit max-w-full items-center gap-3 rounded-md border border-slate-700 bg-slate-900 px-3 py-2.5 shadow-lg shadow-black/25">
+                <AchievementIcon className="text-amber-200" />
+                <div className="min-w-0">
+                  <p className="break-words text-sm font-semibold text-slate-100">{ach.title}</p>
+                  <p className="mt-0.5 text-xs text-slate-400">{lang === "en" ? "New achievement" : "Nova conquista"}</p>
+                </div>
+              </div>
             ),
-            className: "bg-slate-900 border border-amber-500/30 text-white shadow-2xl shadow-amber-500/10",
-            duration: 5000,
-          });
+            {
+              duration: 5000,
+              position: "bottom-left",
+              className: "max-sm:mb-12",
+              style: { background: "transparent", boxShadow: "none", backdropFilter: "none" },
+            },
+          );
         }
         if (achievementQueueRef.current.length > 0) {
           queueTimerRef.current = setTimeout(showNext, 3000);

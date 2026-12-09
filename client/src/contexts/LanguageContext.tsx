@@ -215,7 +215,6 @@ const TRANSLATIONS = {
     achLocked: "Bloqueada",
     achActive: "Título em uso",
     achEquip: "Usar título",
-    achUnlockedToast: "Conquista Desbloqueada:",
     steamResetToast: "Progresso local da Steam zerado!",
     // AnswerRevealModal
     revealCopiedToast: "Código copiado.",
@@ -534,7 +533,6 @@ const TRANSLATIONS = {
     achLocked: "Locked",
     achActive: "Title in use",
     achEquip: "Use title",
-    achUnlockedToast: "Achievement Unlocked:",
     steamResetToast: "Local Steam progress reset!",
     // AnswerRevealModal
     revealCopiedToast: "Code copied.",
