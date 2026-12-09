@@ -36,6 +36,8 @@ import {
   getIntroSlides,
   getMissionConcepts,
   getPrinciples,
+  localizeCommand,
+  toLabCommand,
 } from "./cyber-lab/content";
 import {
   ALERTS_EN,
@@ -482,7 +484,7 @@ const LEVELS: LevelDef[] = [
         id: "scan",
         title: "Mapear portas do Portal Web",
         hint: "nmap 10.10.10.20",
-        principle: "Superfície de ataque e tudo que pode receber interacao externa.",
+        principle: "Superfície de ataque é tudo o que pode receber interação externa.",
         defense: "Feche ou restrinja portas que não precisam estar expostas.",
         check: (state) => state.scanned.has("portal-web"),
       },
@@ -632,7 +634,7 @@ const LEVELS: LevelDef[] = [
         id: "score",
         title: "Reduzir risco operacional para nível aceitável",
         hint: "score",
-        principle: "Segurança e melhoria continua orientada por risco.",
+        principle: "Segurança é melhoria contínua orientada por risco.",
         defense: "Risco abaixo de 35 indica que as principais exposições foram tratadas no laboratório.",
         check: (state) => calculateRisk(state) < 35,
       },
@@ -719,7 +721,8 @@ function getLocalizedLevel(level: LevelDef, lang: AppLanguage): LevelDef {
     briefing: tr.briefing,
     missions: level.missions.map((mission) => {
       const mTr = tr.missions[mission.id];
-      return mTr ? { ...mission, ...mTr } : mission;
+      const hint = localizeCommand(mission.hint, lang);
+      return mTr ? { ...mission, ...mTr, hint } : { ...mission, hint };
     }),
   };
 }
@@ -901,13 +904,14 @@ export function CyberSecSimulator({ onBack }: Props) {
     );
 
   const run = (raw: string) => {
-    const cmd = raw.trim();
-    if (!cmd) return;
+    const typed = raw.trim();
+    if (!typed) return;
 
     const prompt = viewMode === "attack" ? "student@attackbox:~$" : "analyst@soc:~$";
-    setLines((current) => [...current, { type: "in", text: `${prompt} ${cmd}` }]);
-    if (cmd !== history[history.length - 1]) setHistory((current) => [...current, cmd]);
+    setLines((current) => [...current, { type: "in", text: `${prompt} ${typed}` }]);
+    if (typed !== history[history.length - 1]) setHistory((current) => [...current, typed]);
     setHistoryIdx(-1);
+    const cmd = toLabCommand(typed);
 
     if (cmd === "clear") {
       setLines([]);
@@ -940,36 +944,36 @@ export function CyberSecSimulator({ onBack }: Props) {
         isEn
           ? [
               "Main commands:",
-              "  principios                         Study CIA, least privilege, defense in depth, and zero trust",
-              "  ataques                            List common attacks and defensive signals",
-              "  defesas                            List protection controls and best practices",
-              "  inventario                         Show assets, owners, zones, and criticality",
+              "  principles                         Study CIA, least privilege, defense in depth, and zero trust",
+              "  attacks                            List common attacks and defensive signals",
+              "  defenses                           List protection controls and best practices",
+              "  inventory                          Show assets, owners, zones, and criticality",
               "  nmap <ip|asset>                    Map ports on the simulated asset",
-              "  risco <ip|asset>                   Summarize risks and weak controls",
+              "  risk <ip|asset>                    Summarize risks and weak controls",
               "  logs <asset>                       Review evidence for the asset",
               "  sqli-test portal-web               Detect SQLi without running a real payload",
               "  patch sqli                         Fix injection root cause on Portal Web",
               "  mfa admin                          Enable MFA and privileged login controls",
-              "  phishing analisar email-42         Analyze phishing indicators",
+              "  phishing analyze email-42          Analyze phishing indicators",
               "  edr scan ws-17                     Investigate suspicious endpoint",
-              "  isolar ws-17                       Contain affected workstation",
-              "  bloquear dominio evil-login.example Block malicious indicator",
+              "  isolate ws-17                      Contain affected workstation",
+              "  block domain evil-login.example    Block malicious indicator",
               "  firewall ssh private               Restrict administrative SSH",
               "  hardening db                       Apply least privilege on the database",
-              "  backup validar                     Test restore and harden backup",
+              "  backup validate                    Test restore and harden backup",
               "  incident report                    Close incident response report",
               "  score                              Show current risk posture",
               "",
               "Simulated attack environment commands:",
-              "  ataque                             Show the safe offensive chain",
-              "  ambiente ataque                    Define scope, rules, and fictional targets",
+              "  attack                             Show the safe offensive chain",
+              "  attack env                         Define scope, rules, and fictional targets",
               "  recon portal-web                   Controlled recon of the web target",
               "  fingerprint portal-web             Educational application enumeration",
-              "  simular-sqli portal-web            Conceptual exploitation without a real payload",
+              "  simulate-sqli portal-web           Conceptual exploitation without a real payload",
               "  cred-test idp                      Simulate credential risk without brute force",
               "  pivot-sim db-core                  Safe narrative lateral movement",
-              "  impacto-sim db-core                Classify impact without exfiltrating data",
-              "  relatorio ataque                   Close offensive findings and defenses",
+              "  impact-sim db-core                 Classify impact without exfiltrating data",
+              "  attack report                      Close offensive findings and defenses",
             ]
           : [
               "Comandos principais:",
@@ -1096,14 +1100,14 @@ export function CyberSecSimulator({ onBack }: Props) {
         isEn
           ? [
               "Simulated attack environment:",
-              "  1. Preparation: ambiente ataque",
+              "  1. Preparation: attack env",
               "  2. Reconnaissance: recon portal-web",
               "  3. Enumeration: fingerprint portal-web",
-              "  4. Conceptual exploitation: simular-sqli portal-web",
+              "  4. Conceptual exploitation: simulate-sqli portal-web",
               "  5. Identity: cred-test idp",
               "  6. Lateral movement: pivot-sim db-core",
-              "  7. Impact: impacto-sim db-core",
-              "  8. Closure: relatorio ataque",
+              "  7. Impact: impact-sim db-core",
+              "  8. Closure: attack report",
               "Lab rule: learn offensive reasoning without real payloads, malware, brute force, or real targets.",
             ]
           : [
@@ -1273,7 +1277,7 @@ export function CyberSecSimulator({ onBack }: Props) {
       if (!asset) {
         pushLine(
           "err",
-          isEn ? "Asset not found. Use 'inventario' to list scope." : "Ativo não encontrado. Use 'inventario' para listar escopo."
+          isEn ? "Asset not found. Use 'inventory' to list scope." : "Ativo não encontrado. Use 'inventario' para listar escopo."
         );
         return;
       }
@@ -2725,7 +2729,7 @@ function AssetPanel({ assets, discovered }: { assets: Asset[]; discovered: Set<s
                     {visible
                       ? `${asset.id} | ${asset.ip} | ${asset.zone}`
                       : isEn
-                        ? "Run 'inventario' to reveal"
+                        ? "Run 'inventory' to reveal"
                         : "Use inventário para revelar"}
                   </p>
                 </div>

@@ -813,3 +813,37 @@ export function getMissionConcepts(lang: AppLanguage): Record<string, MissionCon
 export function getAttackTerminalOutput(lang: AppLanguage): Record<string, string[]> {
   return lang === "en" ? ATTACK_TERMINAL_OUTPUT_EN : ATTACK_TERMINAL_OUTPUT;
 }
+
+// Comandos com nome em português e equivalente em inglês. O terminal aceita os dois
+// nos dois idiomas. Nome terminado em espaço recebe argumentos ("risco portal-web").
+const COMMAND_NAMES: Array<[pt: string, en: string]> = [
+  ["principios", "principles"],
+  ["ataques", "attacks"],
+  ["defesas", "defenses"],
+  ["inventario", "inventory"],
+  ["risco ", "risk "],
+  ["phishing analisar ", "phishing analyze "],
+  ["isolar ", "isolate "],
+  ["bloquear dominio ", "block domain "],
+  ["backup validar", "backup validate"],
+  ["ambiente ataque", "attack env"],
+  ["relatorio ataque", "attack report"],
+  ["simular-sqli ", "simulate-sqli "],
+  ["impacto-sim ", "impact-sim "],
+  ["ataque", "attack"],
+];
+
+function swapCommandName(cmd: string, from: 0 | 1): string {
+  for (const pair of COMMAND_NAMES) {
+    const name = pair[from];
+    const matches = name.endsWith(" ") ? cmd.startsWith(name) : cmd === name;
+    if (matches) return pair[from === 0 ? 1 : 0] + cmd.slice(name.length);
+  }
+  return cmd;
+}
+
+/** Converte o nome em inglês para o nome que o terminal trata internamente. */
+export const toLabCommand = (cmd: string) => swapCommandName(cmd, 1);
+
+/** Nome do comando para exibir ao jogador no idioma ativo. */
+export const localizeCommand = (cmd: string, lang: AppLanguage) => (lang === "en" ? swapCommandName(cmd, 0) : cmd);
