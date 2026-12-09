@@ -1,9 +1,8 @@
-import { SimulatorTour } from "./SimulatorTour";
-import { TutorialDiagram } from "./TutorialDiagram";
+import { NetworkTour } from "./NetworkTour";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
-  ArrowLeft, Wifi, Lock, Trophy, Globe, Server, Shield, Lightbulb, BookOpen, Radio,
-  Router, Laptop, ShieldAlert, FileSearch, Flag, X, Zap, Network as NetworkIcon, Monitor,
+  ArrowLeft, Wifi, Lock, Trophy, Globe, Server, Shield, BookOpen, Radio,
+  Router, Laptop, ShieldAlert, Flag, X, Zap, Network as NetworkIcon, Monitor,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -2427,228 +2426,9 @@ export function NetworkSimulator({ onBack }: Props) {
 
   // ---------- Intro ----------
   if (phase === "intro") {
-    const levelStyles = [
-      { border: "border-cyan-500/20", bg: "bg-cyan-500/10", text: "text-cyan-400", borderInner: "border-cyan-500/30" },
-      { border: "border-emerald-500/20", bg: "bg-emerald-500/10", text: "text-emerald-400", borderInner: "border-emerald-500/30" },
-      { border: "border-amber-500/20", bg: "bg-amber-500/10", text: "text-amber-400", borderInner: "border-amber-500/30" },
-      { border: "border-fuchsia-500/20", bg: "bg-fuchsia-500/10", text: "text-fuchsia-400", borderInner: "border-fuchsia-500/30" },
-      { border: "border-red-500/20", bg: "bg-red-500/10", text: "text-red-400", borderInner: "border-red-500/30" },
-      { border: "border-violet-500/20", bg: "bg-violet-500/10", text: "text-violet-400", borderInner: "border-violet-500/30" },
-      { border: "border-rose-500/20", bg: "bg-rose-500/10", text: "text-rose-400", borderInner: "border-rose-500/30" },
-      { border: "border-teal-500/20", bg: "bg-teal-500/10", text: "text-teal-400", borderInner: "border-teal-500/30" },
-    ];
-    const steps: { title: string; content: React.ReactNode }[] = [
-      {
-        title: isEn ? "Welcome" : "Boas-vindas",
-        content: (
-          <div className="text-center pt-6">
-            <div className="inline-flex p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 mb-5">
-              <Wifi className="w-10 h-10" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">Network Simulator</h1>
-            <p className="text-cyan-400 font-mono text-xs uppercase tracking-[0.3em] mb-6">
-              {isEn ? "Networking and pentest lab" : "Laboratório de redes e pentest"}
-            </p>
-            <p className="text-slate-400 text-base max-w-2xl mx-auto leading-relaxed">
-              {isEn ? (
-                <>A virtual networking and offensive cybersecurity lab. You take on the role of an operator investigating the internal infrastructure of a fictional company. Use real commands (<code className="text-cyan-300 font-mono text-xs">nmap, dig, nc, tcpdump</code>...) and watch the topology reveal itself as you progress.</>
-              ) : (
-                <>Um laboratório virtual de redes e cibersegurança ofensiva. Você assume o papel de um operador investigando a infraestrutura interna de uma empresa fictícia. Use comandos reais (<code className="text-cyan-300 font-mono text-xs">nmap, dig, nc, tcpdump</code>...) e veja a topologia se revelar conforme você avança.</>
-              )}
-            </p>
-          </div>
-        ),
-      },
-      {
-        title: isEn ? "Why learn networking?" : "Por que aprender redes?",
-        content: (
-          <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
-              <Lightbulb className="w-4 h-4" /> {isEn ? "Why learn networking?" : "Por que aprender redes?"}
-            </h2>
-            <div className="grid md:grid-cols-3 gap-3">
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <Globe className="w-6 h-6 text-cyan-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "The internet is networks" : "A internet é redes"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {isEn
-                    ? "Every service (web, email, app, game) is network traffic. Whoever understands networking understands how everything works."
-                    : "Todo serviço (web, email, app, jogo) é tráfego de rede. Quem entende rede entende como tudo funciona."}
-                </p>
-              </div>
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <ShieldAlert className="w-6 h-6 text-red-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "Security" : "Segurança"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {isEn
-                    ? "To defend, you must think like an attacker. The very same tools serve both sides."
-                    : "Pra defender, você precisa pensar como atacante. As mesmas ferramentas servem pra ambos os lados."}
-                </p>
-              </div>
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <FileSearch className="w-6 h-6 text-amber-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "Debugging & SRE" : "Debug & SRE"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {isEn
-                    ? 'When a service stops responding, check name resolution and connectivity before investigating the application.'
-                    : 'Quando um serviço para de responder, verifique a resolução de nomes e a conectividade antes de investigar a aplicação.'}
-                </p>
-              </div>
-            </div>
-          </section>
-        ),
-      },
-      {
-        title: isEn ? "Core concepts" : "Conceitos fundamentais",
-        content: (
-          <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
-              <BookOpen className="w-4 h-4" /> {isEn ? "Core concepts" : "Conceitos fundamentais"}
-            </h2>
-            <dl className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5 mb-6">
-              {(isEn ? [
-                { t: "IP", d: "Unique numeric address of each machine on the network. E.g.: 192.168.1.42 (private), 8.8.8.8 (public).", c: "text-cyan-300" },
-                { t: "Subnet", d: "IP range on the same physical segment. 192.168.1.0/24 = 256 addresses (192.168.1.0 to 192.168.1.255).", c: "text-emerald-300" },
-                { t: "Gateway", d: "Router connecting your subnet to the rest of the world. Usually the first IP in the range.", c: "text-amber-300" },
-                { t: "DNS", d: "System that translates names (google.com) into IPs (142.250.78.78). Without DNS you would only memorize numbers.", c: "text-fuchsia-300" },
-                { t: "Port", d: "Service identifier within an IP. 80=HTTP, 443=HTTPS, 22=SSH, 25=SMTP, 5432=PostgreSQL.", c: "text-violet-300" },
-                { t: "Packet", d: "Unit of information traveling across the network. ICMP, TCP, and UDP are the most common types.", c: "text-rose-300" },
-                { t: "Banner", d: "Initial message many services send upon connection — often leaks the software version.", c: "text-pink-300" },
-                { t: "CIDR", d: "Compact way to express ranges: /24 = 256 IPs, /16 = 65536 IPs, /32 = 1 single IP.", c: "text-cyan-300" },
-              ] : [
-                { t: "IP", d: "Endereço numérico único de cada máquina na rede. Ex: 192.168.1.42 (privado), 8.8.8.8 (público).", c: "text-cyan-300" },
-                { t: "Subrede", d: "Faixa de IPs do mesmo segmento físico. 192.168.1.0/24 = 256 endereços (192.168.1.0 a 192.168.1.255).", c: "text-emerald-300" },
-                { t: "Gateway", d: "Roteador que conecta sua subrede ao resto do mundo. Geralmente o primeiro IP da faixa.", c: "text-amber-300" },
-                { t: "DNS", d: "Sistema que traduz nomes (google.com) em IPs (142.250.78.78). Sem DNS você só decoraria números.", c: "text-fuchsia-300" },
-                { t: "Porta", d: "Identificador de serviço dentro de um IP. 80=HTTP, 443=HTTPS, 22=SSH, 25=SMTP, 5432=PostgreSQL.", c: "text-violet-300" },
-                { t: "Pacote", d: "Unidade de informação que viaja na rede. ICMP, TCP e UDP são os tipos mais comuns.", c: "text-rose-300" },
-                { t: "Banner", d: "Mensagem inicial que muitos serviços enviam ao conectar — costuma vazar a versão do software.", c: "text-pink-300" },
-                { t: "CIDR", d: "Forma compacta de expressar faixas: /24 = 256 IPs, /16 = 65536 IPs, /32 = 1 IP só.", c: "text-cyan-300" },
-              ]).map((it, i) => (
-                <div key={i} className="grid gap-1 px-4 py-3.5 sm:grid-cols-[minmax(7rem,9rem)_1fr] sm:gap-3">
-                  <dt className={`text-sm font-bold font-mono ${it.c}`}>{it.t}</dt>
-                  <dd className="min-w-0 break-words text-sm leading-relaxed text-slate-300">{it.d}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <TutorialDiagram
-              title={isEn ? "How NAT routes a reply back to the client" : "Como o NAT devolve a resposta ao cliente"}
-              steps={[
-                {
-                  icon: Laptop,
-                  title: isEn ? "Client" : "Cliente",
-                  description: isEn
-                    ? "Send a request to the server from a private address."
-                    : "Envia a requisição ao servidor a partir de um endereço privado.",
-                  detail: "192.168.1.5",
-                },
-                {
-                  icon: Router,
-                  title: isEn ? "Router (NAT)" : "Roteador (NAT)",
-                  description: isEn
-                    ? "On the way out, replace the source address with the router’s external address."
-                    : "Na saída, troca o endereço de origem pelo endereço externo do roteador.",
-                  detail: "203.0.113.10",
-                },
-                {
-                  icon: Server,
-                  title: isEn ? "Server" : "Servidor",
-                  description: isEn
-                    ? "Receive the request and reply to the router’s external address."
-                    : "Recebe a requisição e responde ao endereço externo do roteador.",
-                  detail: "198.51.100.20",
-                },
-              ]}
-              caption={
-                isEn
-                  ? "On the way back, the router uses the recorded mapping to replace the reply’s destination with 192.168.1.5, the client’s private address."
-                  : "Na volta, o roteador usa o mapeamento registrado para trocar o destino da resposta por 192.168.1.5, o endereço privado do cliente."
-              }
-            />
-          </section>
-        ),
-      },
-      {
-        title: isEn ? "CTF Scenario" : "Cenário CTF",
-        content: (
-          <section className="bg-gradient-to-br from-red-900/10 via-slate-900/40 to-cyan-900/10 border border-red-500/20 rounded-2xl p-6">
-            <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-red-400">
-              <Flag className="w-4 h-4" /> {isEn ? "CTF Scenario" : "Cenário CTF"}
-            </h2>
-            <p className="text-base text-slate-300 leading-relaxed mb-4">
-              {isEn ? (
-                <>You are a pentester hired by <strong>CorpHQ</strong> to assess the security of its internal network. A vulnerable host is known to be hidden among the machines. Your mission:</>
-              ) : (
-                <>Você é um pentester contratado pela <strong>CorpHQ</strong> pra avaliar a segurança da rede interna. Sabe-se que existe um host vulnerável escondido entre as máquinas. Sua missão:</>
-              )}
-            </p>
-            <ol className="text-sm text-slate-400 leading-relaxed space-y-2 list-decimal list-inside ml-2">
-              <li>{isEn ? "Map the topology (discover all active hosts)" : "Mapear a topologia (descobrir todos os hosts ativos)"}</li>
-              <li>{isEn ? "Identify exposed services and their versions" : "Identificar serviços expostos e suas versões"}</li>
-              <li>{isEn ? 'Find the "flag" (CTF flag) hidden on the vulnerable server' : 'Encontrar a "bandeira" (CTF flag) escondida no servidor vulnerável'}</li>
-              <li>{isEn ? "Generate a final report with the discovered vulnerabilities" : "Gerar um relatório final com as vulnerabilidades descobertas"}</li>
-            </ol>
-          </section>
-        ),
-      },
-      {
-        title: isEn ? "The levels" : "Os níveis",
-        content: (
-          <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
-              <Trophy className="w-4 h-4" /> {isEn ? `The ${LEVELS.length} levels` : `Os ${LEVELS.length} níveis`}
-            </h2>
-            <div className="space-y-2">
-              {LEVELS.map((lv, i) => {
-                const s = levelStyles[i] ?? levelStyles[0];
-                return (
-                  <div key={lv.id} className={`bg-slate-900/40 border ${s.border} rounded-xl p-4 flex items-start gap-4`}>
-                    <div className={`w-9 h-9 rounded-lg ${s.bg} border ${s.borderInner} ${s.text} flex items-center justify-center font-black text-sm shrink-0`}>{lv.id}</div>
-                    <div className="flex-1">
-                      <p className="text-sm font-bold text-white mb-1">{lv.title} <span className="text-[10px] text-slate-500 font-mono ml-2">{lv.missions.length} {isEn ? "missions" : "missões"}</span></p>
-                      <p className="text-xs text-slate-400 leading-relaxed">{lv.briefing}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ),
-      },
-      {
-        title: isEn ? "Ready to start" : "Pronto para começar",
-        content: (
-          <section>
-            <div className="bg-gradient-to-br from-cyan-900/10 via-slate-900/40 to-emerald-900/10 border border-cyan-500/20 rounded-2xl p-6 mb-6">
-              <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-cyan-400">
-                <Lightbulb className="w-4 h-4" /> {isEn ? "Tips" : "Dicas"}
-              </h2>
-              <ul className="text-sm text-slate-400 space-y-2">
-                <li>• {isEn ? <>Type <code className="text-cyan-300 font-mono">help</code> at any time to list all commands</> : <>Digite <code className="text-cyan-300 font-mono">help</code> a qualquer momento para listar todos os comandos</>}</li>
-                <li>• <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↑</kbd>/<kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↓</kbd> {isEn ? "navigate history," : "navegam o histórico,"} <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">Tab</kbd> {isEn ? "autocompletes" : "autocompleta"}</li>
-                <li>• <strong>{isEn ? "Click hosts on the topology map" : "Clique nos hosts do mapa de topologia"}</strong> {isEn ? "to inspect ports and details" : "para ver portas e detalhes"}</li>
-                <li>• {isEn ? "ICMP/TCP/DNS packets are animated on the map when you run commands" : "Pacotes ICMP/TCP/DNS são animados no mapa quando você dispara comandos"}</li>
-                <li>• <code className="text-cyan-300 font-mono">reset</code> {isEn ? "restarts the level," : "reinicia o nível,"} <code className="text-cyan-300 font-mono">clear</code> {isEn ? "clears the terminal" : "limpa o terminal"}</li>
-              </ul>
-            </div>
-            <div className="text-center">
-              <p className="text-base text-slate-300 mb-1">{isEn ? "Ready, operator." : "Pronto, operador."}</p>
-              <p className="text-xs text-slate-500 font-mono uppercase tracking-widest">
-                {isEn ? `${LEVELS.reduce((acc, lv) => acc + lv.missions.length, 0)} missions · ${LEVELS.length} levels · ~45 minutes` : "17 missões · 5 níveis · ~30 minutos"}
-              </p>
-            </div>
-          </section>
-        ),
-      },
-    ];
-
     return (
-      <SimulatorTour
-        label={isEn ? "Networking tour" : "Tour de Redes"}
-        background="/assets/images/network_bg.webp"
-        accent="#67e8f9"
-        steps={steps}
+      <NetworkTour
+        levels={LEVELS}
         stepIndex={introStep}
         onStepChange={setIntroStep}
         onExit={() => localStorage.getItem("network_sim_intro_seen") ? setPhase("playing") : onBack()}
@@ -2656,11 +2436,9 @@ export function NetworkSimulator({ onBack }: Props) {
           localStorage.setItem("network_sim_intro_seen", "true");
           setPhase("playing");
         }}
-        finishLabel={isEn ? "Start Operation" : "Iniciar operação"}
       />
     );
   }
-
   // ---------- Simulator ----------
   const sel = selectedHost ? state.hosts[selectedHost] : null;
   const completedMissionCount = levelDone ? level.missions.length : missionIdx;

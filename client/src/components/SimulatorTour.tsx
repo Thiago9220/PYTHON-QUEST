@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { isSteamMode } from "@/lib/platform";
@@ -35,7 +35,6 @@ export function SimulatorTour({
   function goToStep(index: number) {
     if (stepIndex === index) return;
     onStepChange(index);
-    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function finish() {
@@ -46,47 +45,50 @@ export function SimulatorTour({
   return (
     <main
       aria-label={label}
-      className="relative isolate min-h-dvh bg-slate-950 text-slate-100"
+      className="relative isolate h-dvh overflow-hidden bg-slate-950 text-slate-100"
       style={{ "--tour-accent": accent } as CSSProperties}
     >
       <img src={background} alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-[0.12]" />
 
       <div className={cn(
-        "mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 py-6 sm:px-8 sm:py-10 2xl:max-w-6xl",
-        isSteamMode() && "max-2xl:pb-20",
+        "mx-auto flex h-full w-full max-w-5xl flex-col justify-center px-3 py-3 sm:px-8 sm:py-8 2xl:max-w-6xl",
+        isSteamMode() && "pb-16 sm:pb-16",
       )}>
-        <div className="my-auto rounded-2xl border border-slate-700/70 bg-slate-950/90 shadow-xl shadow-black/30">
-          <header className="flex items-center justify-between gap-3 border-b border-slate-800 px-3 py-2 sm:px-7">
+        <div className="flex max-h-full min-h-0 flex-col overflow-hidden rounded-xl border border-slate-700/70 bg-slate-950/90">
+          <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 border-b border-slate-800 px-2 py-1.5 sm:px-6">
             <Button
               type="button"
               variant="ghost"
-              size="icon"
-              aria-label={isEn ? "Return to map" : "Voltar ao mapa"}
+              size="sm"
               onClick={onExit}
               className="text-slate-400 hover:bg-slate-800 hover:text-white"
             >
-              <ArrowLeft className="size-5" />
+              {isEn ? "Leave tour" : "Sair do tour"}
             </Button>
             <Button
               type="button"
               variant="ghost"
+              size="sm"
               onClick={finish}
               className="text-slate-300 hover:bg-slate-800 hover:text-white"
             >
-              {isEn ? "Skip tour" : "Pular tour"}
+              {isEn ? "Open simulator" : "Abrir simulador"}
             </Button>
           </header>
 
           <div
             key={stepIndex}
-            className="min-w-0 px-4 py-6 sm:px-7 sm:py-8 lg:px-9 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
+            role="region"
+            aria-label={steps[stepIndex].title}
+            tabIndex={0}
+            className="min-h-0 min-w-0 overflow-y-auto overscroll-contain px-4 py-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--tour-accent)] sm:px-7 sm:py-8 lg:px-9"
           >
             {steps[stepIndex].content}
           </div>
 
           <nav
             aria-label={isEn ? "Tour navigation" : "Navegação do tour"}
-            className="grid grid-cols-2 items-center gap-x-2 gap-y-1 rounded-b-2xl border-t border-slate-800 bg-slate-900/50 px-3 py-3 sm:grid-cols-[1fr_auto_1fr] sm:px-7"
+            className="grid shrink-0 grid-cols-2 items-center gap-x-2 rounded-b-xl border-t border-slate-800 bg-slate-900/50 px-2 py-1.5 sm:grid-cols-[1fr_auto_1fr] sm:px-6 sm:py-2"
           >
             <Button
               type="button"
