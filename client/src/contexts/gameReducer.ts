@@ -7,6 +7,7 @@ const allowDevAction = () => import.meta.env.DEV;
 
 export const INITIAL_STATE: GameState = {
   playerName: "",
+  hasStartedCampaign: false,
   totalXP: 0,
   challengeProgress: {},
   bossProgress: {},
@@ -93,7 +94,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return INITIAL_STATE;
 
     case "SET_PLAYER_NAME":
-      return { ...state, playerName: action.name };
+      return { ...state, playerName: action.name, hasStartedCampaign: true };
 
     case "SET_CURRENT_CHALLENGE":
       return {

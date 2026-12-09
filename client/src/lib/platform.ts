@@ -44,6 +44,7 @@ export function isSteamMode(): boolean {
 }
 
 export const STEAM_DEFAULT_USER_ID = "steam-local-player";
+export const STEAM_DEFAULT_PLAYER_NAME = "Operador Steam";
 
 /**
  * Idioma inicial de quem ainda não escolheu um no jogo. Na Steam vale o idioma

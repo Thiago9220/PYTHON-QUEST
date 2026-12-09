@@ -1,5 +1,5 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
-import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play,
@@ -13,7 +13,6 @@ import {
   Shield,
   Terminal,
   Zap,
-  AlertTriangle,
   ChevronRight,
   Cpu,
 } from "lucide-react";
@@ -21,7 +20,12 @@ import { Button } from "@/components/ui/button";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getLocalizedLevelTitle } from "@/lib/i18n/localize";
-import { isSteamMode, quitDesktopGame, toggleDesktopFullscreen } from "@/lib/platform";
+import {
+  isSteamMode,
+  quitDesktopGame,
+  STEAM_DEFAULT_PLAYER_NAME,
+  toggleDesktopFullscreen,
+} from "@/lib/platform";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import { soundManager } from "@/lib/sounds";
@@ -56,6 +60,8 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
   const [showAchievements, setShowAchievements] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [confirmNewGame, setConfirmNewGame] = useState(false);
+  const [isRestarting, setIsRestarting] = useState(false);
+  const restartDialogRef = useRef<HTMLDialogElement>(null);
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(() => soundManager.enabled);
   const [focusedIndex, setFocusedIndex] = useState(0);
@@ -70,12 +76,15 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
   const totalBosses = WORLDS.filter((w) => Boolean(w.boss)).length || 7;
 
   const hasExistingSave =
+    state.hasStartedCampaign ||
     state.hasSeenTutorial ||
     state.totalXP > 0 ||
-    completedCount > 0 ||
+    Object.keys(state.challengeProgress).length > 0 ||
+    defeatedBosses > 0 ||
     (Boolean(state.playerName) &&
       state.playerName !== "Operador" &&
-      state.playerName !== "Scriptweaver");
+      state.playerName !== "Scriptweaver" &&
+      state.playerName !== STEAM_DEFAULT_PLAYER_NAME);
 
   const hasAnyModalOpen =
     showAchievements || showSettings || confirmNewGame || confirmQuit;
@@ -100,18 +109,11 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
       id: "new",
       label: hasExistingSave
         ? isEn
-          ? "New Game"
-          : "Novo Jogo"
+          ? "Restart campaign"
+          : "Recomeçar campanha"
         : isEn
         ? "Start Campaign"
         : "Iniciar Campanha",
-      sublabel: hasExistingSave
-        ? isEn
-          ? "Reset progress and restart story"
-          : "Zerar progresso e recomeçar história"
-        : isEn
-        ? "Begin your infiltration mission"
-        : "Começar sua missão de infiltração",
       icon: hasExistingSave ? RotateCcw : Play,
       primary: !hasExistingSave,
       onSelect: () => {
@@ -169,6 +171,13 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
     }
   }, [focusedIndex, menuActions.length]);
 
+  useEffect(() => {
+    const dialog = restartDialogRef.current;
+    if (!confirmNewGame || !dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [confirmNewGame]);
+
   // Keyboard navigation (Up/Down/Enter/Escape)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -176,7 +185,6 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
         if (e.key === "Escape") {
           setShowAchievements(false);
           setShowSettings(false);
-          setConfirmNewGame(false);
           setConfirmQuit(false);
         }
         return;
@@ -202,10 +210,16 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
   }, [focusedIndex, menuActions, hasAnyModalOpen]);
 
   const handleConfirmResetAndStart = async () => {
+    if (isRestarting) return;
+    setIsRestarting(true);
     soundManager.playClick();
-    await resetAllProgress();
-    setConfirmNewGame(false);
-    onStartNewGame();
+    try {
+      await resetAllProgress();
+      setConfirmNewGame(false);
+      onStartNewGame();
+    } finally {
+      setIsRestarting(false);
+    }
   };
 
   const handleToggleAudio = () => {
@@ -507,42 +521,53 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
       <AchievementsModal isOpen={showAchievements} onClose={() => setShowAchievements(false)} />
       <SettingsModal isOpen={showSettings} onClose={() => setShowSettings(false)} />
 
-      {/* Confirm New Game Reset Modal */}
-      <AnimatePresence>
-        {confirmNewGame && (
-          <div className="fixed inset-0 z-[9996] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              className="w-full max-w-md rounded-2xl border border-amber-500/35 bg-slate-900 p-6 shadow-2xl"
-            >
-              <div className="mb-4 flex items-center gap-3 text-amber-400">
-                <AlertTriangle className="h-6 w-6 shrink-0" />
-                <h2 className="text-lg font-black text-white">
-                  {isEn ? "Start New Game?" : "Iniciar Novo Jogo?"}
-                </h2>
-              </div>
-              <p className="mb-6 text-sm text-slate-300">
-                {isEn
-                  ? `This will permanently erase your current local save (${completedCount} challenges, ${state.totalXP.toLocaleString()} XP) and start from the beginning.`
-                  : `Isso apagará permanentemente seu save local atual (${completedCount} desafios, ${state.totalXP.toLocaleString()} XP) e recomeçará do zero.`}
-              </p>
-              <div className="flex justify-end gap-3">
-                <Button variant="outline" onClick={() => setConfirmNewGame(false)}>
-                  {isEn ? "Cancel" : "Cancelar"}
-                </Button>
-                <Button
-                  className="bg-amber-600 hover:bg-amber-500 text-white font-bold"
-                  onClick={handleConfirmResetAndStart}
-                >
-                  {isEn ? "Erase & Start" : "Zerar e Começar"}
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      <dialog
+        ref={restartDialogRef}
+        role="alertdialog"
+        aria-labelledby="restart-campaign-title"
+        aria-describedby="restart-campaign-description"
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!isRestarting) setConfirmNewGame(false);
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "F11") event.stopPropagation();
+        }}
+        className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl backdrop:bg-slate-950/75"
+      >
+        <div className="space-y-2 px-5 py-5 sm:px-6">
+          <h2 id="restart-campaign-title" className="text-lg font-semibold">
+            {isEn ? "Restart the campaign?" : "Recomeçar a campanha?"}
+          </h2>
+          <p id="restart-campaign-description" className="text-sm leading-relaxed text-slate-300">
+            {isEn
+              ? "Your current campaign progress will be erased. You’ll start from the beginning."
+              : "Seu progresso na campanha será apagado e você voltará ao início."}
+          </p>
+        </div>
+        <div className="flex flex-wrap justify-end gap-2 border-t border-slate-700 px-5 py-3 sm:px-6">
+          <Button
+            type="button"
+            variant="ghost"
+            disabled={isRestarting}
+            onClick={() => setConfirmNewGame(false)}
+            className="text-slate-200 hover:bg-white/5 hover:text-white"
+          >
+            {isEn ? "Keep my progress" : "Manter partida"}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isRestarting}
+            onClick={handleConfirmResetAndStart}
+            className="border-rose-400/45 bg-transparent text-rose-200 hover:bg-rose-500/15 hover:text-rose-100"
+          >
+            {isRestarting
+              ? isEn ? "Erasing…" : "Apagando…"
+              : isEn ? "Erase progress" : "Apagar progresso"}
+          </Button>
+        </div>
+      </dialog>
 
       {/* Confirm Quit Modal */}
       <AnimatePresence>

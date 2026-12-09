@@ -23,6 +23,7 @@ import {
 import { WORLDS } from "@/lib/challenges";
 import {
   isSteamMode,
+  STEAM_DEFAULT_PLAYER_NAME,
   loadSteamSaveSnapshot,
   persistSteamSaveSnapshot,
   notifySteamAchievement,
@@ -147,7 +148,7 @@ export function GameProvider({
           type: "LOAD_STATE",
           state: {
             ...INITIAL_STATE,
-            playerName: "Operador Steam",
+            playerName: STEAM_DEFAULT_PLAYER_NAME,
             isDevMode: localStorage.getItem("python_quest_dev_mode") === "true",
           },
         });

@@ -26,6 +26,7 @@ export type BossProgress = {
 
 export type GameState = {
   playerName: string;
+  hasStartedCampaign?: boolean;
   totalXP: number;
   challengeProgress: Record<string, ChallengeProgress>;
   bossProgress: Record<string, BossProgress>;
