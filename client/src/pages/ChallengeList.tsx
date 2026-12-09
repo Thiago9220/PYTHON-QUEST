@@ -2,7 +2,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   Circle,
-  Flame,
   Lock,
   Trophy,
   ChevronRight,
@@ -90,15 +89,6 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
           </div>
 
           <div className="flex items-center gap-3">
-            {state.streak > 0 && (
-              <div
-                className="hidden sm:flex items-center gap-1.5 text-sm text-orange-300"
-                title={lang === "en" ? "Consecutive days" : "Dias consecutivos"}
-              >
-                <Flame className="size-4" aria-hidden="true" />
-                <span className="tabular-nums">{state.streak} {lang === "en" ? (state.streak === 1 ? "day" : "days") : (state.streak === 1 ? "dia" : "dias")}</span>
-              </div>
-            )}
             <VolumeControl isMuted={state.isMuted} onToggleMute={() => dispatch({ type: "TOGGLE_MUTE" })} />
 
             <button

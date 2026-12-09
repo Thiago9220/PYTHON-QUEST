@@ -91,14 +91,16 @@ Não há questionário de múltipla escolha. Você digita Python num terminal, o
 - `achievements/color_256/*.png` — 33 ícones coloridos `256×256` para conquistas desbloqueadas
 - `achievements/locked_bw_256/*.png` — 33 ícones em escala de cinza `256×256` para conquistas bloqueadas
 
-- `screenshots/*.jpg` — seis capturas de gameplay a 1920×1080, em inglês. A captura 04 mostra o fundo atual da Refinaria. A 05 mostra as branches e a área de staging no simulador de Git.
-- `trailer/python-quest-gameplay-en.mp4` — trailer de gameplay em inglês a 1920×1080, 30 fps, H.264 e AAC estéreo
+- `screenshots/*.jpg` — seis capturas da versão Steam em inglês a 1920×1080. Mostram o primeiro desafio, o mapa, a transmissão da AURORA, um filtro em pandas, o grafo do Git e o mini-chefe da Refinaria.
+- `trailer/python-quest-gameplay-en.mp4` — 27 segundos de gameplay em inglês a 1920×1080, 30 fps, H.264 e AAC estéreo
 - `community/app_icon_184x184.jpg` — ícone para a comunidade Steam
 - `store/page_background_1438x810.jpg` — fundo da página da loja
 
 As cápsulas usam a mesma ilustração de base com recortes específicos para cada formato. A marca e o título foram desenhados separadamente, e o logo da biblioteca tem fundo transparente. O hero de 3840×1240 deriva de uma única ilustração panorâmica em que o Core fica perto do centro.
 
-As capturas vêm do jogo offline com um save de teste. O trailer começa pelo editor de Python e mostra o mapa, uma transmissão de AURORA, um filtro em pandas e a resolução de um mini-chefe. A trilha eletrônica foi sintetizada para o vídeo.
+O trailer e as capturas vêm da compilação Steam offline, com saves de teste. O trailer mostra a execução de Python, o mapa, a transmissão da AURORA, o resultado de um filtro em pandas, a criação de uma branch com um commit e a resolução do mini-chefe da Refinaria. A edição usa a trilha do Ato 1, criada com Eleven Music para o jogo.
+
+O retrato do Estrategista de Dados recebeu uma edição pontual com ImageGen para remover a lente laranja sobreposta aos óculos.
 
 <details>
 <summary>Prompts das ilustrações produzidas com ImageGen</summary>

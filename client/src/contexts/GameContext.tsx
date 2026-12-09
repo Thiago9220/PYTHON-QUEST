@@ -29,6 +29,7 @@ import {
   notifySteamAchievement,
   resyncSteamAchievements,
 } from "@/lib/platform";
+import { clearLocalProgress } from "@/lib/localProgress";
 import { getSavedLanguage } from "./LanguageContext";
 import { getLocalizedAchievement } from "@/lib/i18n/localize";
 
@@ -576,6 +577,7 @@ export function GameProvider({
   const resetAllProgress = async () => {
     if (!userId) return;
     if (isSteamMode()) {
+      clearLocalProgress(localStorage);
       dispatch({ type: "RESET_STATE" });
       await persistSteamSaveSnapshot({ state: INITIAL_STATE, purchasedWorlds: [] });
       toast.success(getSavedLanguage() === "en" ? "Local Steam progress reset!" : "Progresso local da Steam zerado!");
@@ -621,11 +623,8 @@ export function GameProvider({
       // Coluna opcional (supabase/add_boss_progress.sql): sem ela, o update só falha e é ignorado.
       await supabase.from("profiles").update({ boss_progress: {} }).eq("id", userId);
 
-      // Clear local storage notifications
-      const storageKeyUnlock = `python_quest_notified_worlds_${userId}`;
-      const storageKeyNotif = `python_quest_completed_worlds_notif_${userId}`;
-      localStorage.removeItem(storageKeyUnlock);
-      localStorage.removeItem(storageKeyNotif);
+      // Avisos de setor, introduções e tours já vistos ficam no localStorage, fora do save.
+      clearLocalProgress(localStorage);
 
       persistSnapshot(userId, {
         state: INITIAL_STATE,
