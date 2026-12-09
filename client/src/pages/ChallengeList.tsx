@@ -112,7 +112,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                     {state.totalXP.toLocaleString()} <span className="text-[7px] text-sky-400">XP</span>
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] font-black text-sky-400 uppercase">LVL {level}</span>
+                    <span className="text-xs text-slate-300">{t("profLevel")} {level}</span>
                     <div className="w-12 h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
                       <motion.div className="h-full bg-sky-500 shadow-[0_0_8px_rgba(56,189,248,0.5)]" animate={{ width: `${progress}%` }} />
                     </div>

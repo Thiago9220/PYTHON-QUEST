@@ -8,7 +8,6 @@ import {
   HelpCircle,
   Play,
   Zap,
-  Terminal
 } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { Button } from "@/components/ui/button";
@@ -272,15 +271,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden shadow-[0_0_50px_-12px_rgba(14,165,233,0.15)] flex flex-col backdrop-blur-xl"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-white/5 bg-slate-900/80">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20">
-                      <Terminal className="w-4 h-4 text-sky-400" />
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-black text-white uppercase tracking-[0.2em]">{t("codeChamber")}</div>
-                      <div className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">{t("codeChamberSub")}</div>
-                    </div>
-                  </div>
+                  <h2 className="text-sm font-semibold text-slate-100">{t("codeChamber")}</h2>
                   <div id="arena-actions" className="flex flex-wrap items-center gap-2">
                     <Button
                       type="button"
@@ -462,8 +453,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-editor",
-                  title: "Code Chamber",
-                  content: "Your development environment. Write real Python code here to solve the challenge.",
+                  title: "Python editor",
+                  content: "Write the Python code for this challenge here.",
                   position: "left"
                 },
                 {
@@ -494,8 +485,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-editor",
-                  title: "Câmara de Código",
-                  content: "Seu ambiente de desenvolvimento. Escreva seu código Python real aqui para solucionar o desafio.",
+                  title: "Editor Python",
+                  content: "Escreva aqui o código Python para resolver o desafio.",
                   position: "left"
                 },
                 {

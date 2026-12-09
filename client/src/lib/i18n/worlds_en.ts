@@ -7,6 +7,7 @@ export type LocalizedChallengeFields = {
   concept: string;
   conceptExplanation: string;
   hints: string[];
+  starterCode?: string;
   introStory?: string;
   successStory?: string;
 };
@@ -77,7 +78,7 @@ export const WORLDS_EN: Record<
   "refinaria-dados": {
     title: "Data Refinery",
     subtitle: "Data Engineering & Pandas",
-    lore: "After the Bunker, the truth: the Core is AURORA, the AI that governs the city. Everything she knows started here, at the Refinery, where CorpHQ cleaned and packaged citizen data. Master Pandas and NumPy to read what fed her mind.",
+    lore: "At the Refinery, CorpHQ cleaned and packaged citizen data. That data taught AURORA everything she knows about the city. Use Pandas and NumPy to read what fed her mind.",
   },
   "sala-comando-visual": {
     title: "Visual Command Room",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Maximize2, Minimize2, Power, Gamepad2, Globe, Settings } from "lucide-react";
+import { Maximize2, Minimize2, Power, Globe, Settings } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { isSteamMode, toggleDesktopFullscreen, quitDesktopGame } from "@/lib/platform";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -20,14 +20,7 @@ export function SteamControls({ onOpenPause }: { onOpenPause?: () => void }) {
 
   return (
     <>
-      <div className="fixed bottom-4 right-4 z-[9990] flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-slate-950/90 px-3 py-1.5 backdrop-blur-md shadow-[0_0_20px_rgba(14,165,233,0.25)]">
-        <div className="flex items-center gap-1.5 pr-2 border-r border-white/10">
-          <Gamepad2 className="w-3.5 h-3.5 text-sky-400" />
-          <span className="text-[9px] font-mono font-black uppercase tracking-widest text-sky-300">
-            {t("steamBuild")}
-          </span>
-        </div>
-
+      <div className="fixed bottom-4 right-4 z-[9990] flex items-center gap-0.5 rounded-md border border-slate-700 bg-slate-950/95 px-1 py-1">
         <button
           onClick={toggleLang}
           title="Idioma / Language (PT-BR / EN-US)"

@@ -160,7 +160,7 @@ export function useBossEngine(
           if (allPassed) {
             return advancing
               ? (isEn ? "Act complete. Advancing..." : "Ato concluído. Avançando...")
-              : (isEn ? "PROTOCOL NEUTRALIZED — TOTAL SUCCESS." : "PROTOCOLO NEUTRALIZADO — SUCESSO TOTAL.");
+              : (isEn ? "Final act complete. All objectives met." : "Último ato concluído. Todos os objetivos cumpridos.");
           }
           return isEn ? "Check pending objectives." : "Verifique os objetivos pendentes.";
         })(),

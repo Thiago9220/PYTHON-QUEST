@@ -229,11 +229,12 @@ export default function PythonEditor({
       <div className="flex items-center justify-between px-4 py-2 bg-slate-900/50 border-b border-white/5">
         <div className="flex items-center gap-2">
           <div
-            className={`h-1.5 w-1.5 rounded-full ${
-              pythonReady ? "bg-emerald-400 animate-pulse" : "bg-amber-400 animate-ping"
+            aria-hidden="true"
+            className={`size-1.5 rounded-full ${
+              pythonReady ? "bg-emerald-400" : "bg-amber-400"
             }`}
           />
-          <span className="text-[10px] font-mono text-sky-200/60 uppercase tracking-[0.2em]">
+          <span className="text-xs text-slate-300" role="status">
             {pythonReady ? t("editorReady") : t("editorLoading")}
           </span>
         </div>
@@ -241,11 +242,6 @@ export default function PythonEditor({
           <span className="hidden sm:inline text-[10px] font-mono text-slate-500">
             {t("editorShortcut")}
           </span>
-          <div className="flex gap-1.5 opacity-60">
-            <div className="w-2.5 h-2.5 rounded-full bg-rose-500/40" />
-            <div className="w-2.5 h-2.5 rounded-full bg-amber-500/40" />
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/40" />
-          </div>
         </div>
       </div>
 

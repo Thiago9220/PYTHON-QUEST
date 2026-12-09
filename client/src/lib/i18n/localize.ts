@@ -42,6 +42,7 @@ export function getLocalizedChallenge(challenge: Challenge, lang: AppLanguage): 
     narrative: tr.narrative,
     concept: tr.concept,
     conceptExplanation: tr.conceptExplanation,
+    starterCode: tr.starterCode ?? challenge.starterCode,
     hints: challenge.hints.map((hint, idx) => ({
       ...hint,
       text: tr.hints[idx] ?? hint.text,

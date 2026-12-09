@@ -1,9 +1,9 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
-import { motion } from "framer-motion";
-import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, Star, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
+import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { useGame } from "@/contexts/GameContext";
 import { WORLDS } from "@/lib/challenges";
+import type { World } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -252,13 +252,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
           >
             <img
               src="/assets/images/python-protocol-mark.png"
-              alt="Python Quest"
-              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-[0_0_20px_rgba(14,165,233,0.45)] ring-1 ring-cyan-300/25 transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(14,165,233,0.8)]"
+              alt=""
+              className="size-8 shrink-0 object-contain"
             />
-            <div className="flex flex-col items-start leading-none">
-              <span className="text-[8px] font-black uppercase tracking-[0.35em] text-sky-400/80">// initd</span>
-              <span className="text-xl font-black tracking-tight bg-gradient-to-r from-white via-sky-100 to-cyan-300 bg-clip-text text-transparent group-hover:from-sky-300 group-hover:to-emerald-300 transition-all mt-0.5">Python Quest</span>
-            </div>
+            <span className="text-base font-semibold text-slate-100">Python Quest</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-2 md:gap-3">

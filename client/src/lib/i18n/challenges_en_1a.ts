@@ -4,7 +4,8 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-01": {
     "title": "Reconnaissance Ping",
     "description": "Use print() to send the string 'Ola, Python!' to the terminal.",
-    "narrative": "To establish a handshake with the Core, you must broadcast a recognition signal. The print() command projects your digital signature onto the system log.",
+    "narrative": "Lia is waiting for news from the Docks. Before looking for the gate log, check that Terminal Alpha can display a message.",
+    "starterCode": "# Write your first message\n",
     "concept": "Output Command (print)",
     "conceptExplanation": "Think of print() as a megaphone or a projection screen. Whatever you place inside the parentheses of print() will be displayed on the screen (the Console) for you or other operators to read.\n\nFor example:\nprint('Acesso Liberado!')\n\nWill cause that phrase to appear on the terminal screen.",
     "hints": [
