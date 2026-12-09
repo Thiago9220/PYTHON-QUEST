@@ -17,6 +17,7 @@ import { CHALLENGES_EN_DS1A } from "./challenges_en_ds1a";
 import { CHALLENGES_EN_DS1B } from "./challenges_en_ds1b";
 import { CHALLENGES_EN_DS2A } from "./challenges_en_ds2a";
 import { CHALLENGES_EN_DS2B } from "./challenges_en_ds2b";
+import { STARTER_COMMENTS_EN } from "./starter_comments_en";
 
 export const CHALLENGES_EN: Record<string, LocalizedChallengeFields> = {
   ...CHALLENGES_EN_1A,
@@ -28,6 +29,35 @@ export const CHALLENGES_EN: Record<string, LocalizedChallengeFields> = {
   ...CHALLENGES_EN_DS2A,
   ...CHALLENGES_EN_DS2B,
 };
+
+/** Index of the "#" that starts a comment, ignoring any "#" inside a quoted string. */
+function findCommentStart(line: string): number {
+  let quote: string | null = null;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === "'" || ch === '"') {
+      quote = ch;
+    } else if (ch === "#") {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/** Translates the comments of a starter code to English; code and strings stay as they are. */
+export function localizeStarterComments(code: string): string {
+  return code
+    .split("\n")
+    .map((line) => {
+      const hash = findCommentStart(line);
+      if (hash < 0) return line;
+      const en = STARTER_COMMENTS_EN[line.slice(hash + 1).trim()];
+      return en ? `${line.slice(0, hash + 1)} ${en}` : line;
+    })
+    .join("\n");
+}
 
 /** Returns a challenge localized to the active language while keeping Python validation fields untouched. */
 export function getLocalizedChallenge(challenge: Challenge, lang: AppLanguage): Challenge {
@@ -42,7 +72,7 @@ export function getLocalizedChallenge(challenge: Challenge, lang: AppLanguage): 
     narrative: tr.narrative,
     concept: tr.concept,
     conceptExplanation: tr.conceptExplanation,
-    starterCode: tr.starterCode ?? challenge.starterCode,
+    starterCode: tr.starterCode ?? localizeStarterComments(challenge.starterCode),
     hints: challenge.hints.map((hint, idx) => ({
       ...hint,
       text: tr.hints[idx] ?? hint.text,
@@ -75,6 +105,9 @@ export function getLocalizedBoss(boss: BossChallenge, lang: AppLanguage): BossCh
         ...act,
         title: trAct.title,
         narrative: trAct.narrative,
+        ...(act.starterHint !== undefined
+          ? { starterHint: localizeStarterComments(act.starterHint) }
+          : {}),
         objectives: act.objectives.map((obj, objIdx) => ({
           ...obj,
           label: trAct.objectives[objIdx] ?? obj.label,

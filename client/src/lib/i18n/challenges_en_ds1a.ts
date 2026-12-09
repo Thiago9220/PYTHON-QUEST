@@ -7,7 +7,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Import pandas as pd. Create a DataFrame from the dictionary 'dados' and print it.",
     "narrative": "The Refinery stored three operators’ access levels in lists. Arrange the records in a table so they can be compared.",
     "concept": "DataFrames",
-    "conceptExplanation": "The DataFrame is the central data structure in pandas. Think of an Excel spreadsheet or SQL table: rows (records) and columns (attributes), with an automatic numeric index. When built from a dictionary, each key becomes a column name and each list becomes the column data. DataFrames are where 90% of data analysis work happens in Python: the standard input for visualization (matplotlib, seaborn) and ML (sklearn).",
+    "conceptExplanation": "The DataFrame is the main data structure in pandas. Think of a spreadsheet or a SQL table: rows (records) and columns (attributes), with a numeric index added automatically. When you build it from a dictionary, each key becomes a column name and each list becomes that column's data. Most data analysis in Python goes through DataFrames, and plotting (matplotlib, seaborn) and ML (scikit-learn) libraries take them as input.",
     "hints": [
       "Import the library using the standard alias: 'import pandas as pd'. This 'pd' alias is a universal convention across all pandas documentation.",
       "Pass the dictionary directly to pd.DataFrame(...). Each dictionary key becomes a column name; the values (lists) become the column data.",
@@ -20,7 +20,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "The DataFrame 'df' has the columns 'IP' and 'Risco'. Print only the 'IP' column.",
     "narrative": "Security needs only the IPs: discard the rest of the payload.",
     "concept": "Column Selection (Series)",
-    "conceptExplanation": "Selecting a column from a DataFrame returns a Series: a 1D pandas structure with an index, similar to a NumPy array but with labels. The df['col'] notation always works; df.col is syntactic sugar that only works if the name is a valid Python identifier. A Series has all column-level methods: .mean(), .max(), .unique(), .value_counts(). It forms the backbone of all column operations.",
+    "conceptExplanation": "Selecting one column of a DataFrame returns a Series: a one-dimensional pandas structure with an index, similar to a NumPy array but with labels. df['col'] always works; df.col is a shortcut that only works when the name is a valid Python identifier. A Series has the column methods you will use all the time: .mean(), .max(), .unique(), .value_counts().",
     "hints": [
       "To access a column, use square brackets with its name in quotes: df['col_name']. The return value is a Series (an isolated column).",
       "Alternatively, you can use attribute notation: df.IP, but this only works if the column name has no spaces or special characters.",
@@ -31,9 +31,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-03": {
     "title": "Multiple Columns",
     "description": "Select and print the columns 'IP' and 'Risco' simultaneously.",
-    "narrative": "Analysts requested a subset with IPs and risk scores. Other columns are mere noise in this report.",
+    "narrative": "The analysts asked for a subset with IPs and risk. The other columns are noise in this report.",
     "concept": "Multiple Column Selection",
-    "conceptExplanation": "When you want more than one column, pass a list of column names. Hence the double brackets: df[['a', 'b']]. The outer pair is the indexing operator; the inner pair is the Python list. The return value is a new DataFrame (not a Series), preserving the 2D tabular shape. This is the standard way to create views of a DataFrame with only the relevant columns before analysis or plotting.",
+    "conceptExplanation": "To select more than one column, pass a list of names. That is why there are double brackets: df[['a', 'b']]. The outer pair is the indexing operator and the inner pair is the Python list. The result is a new DataFrame (not a Series), so it keeps the table shape. It is the usual way to keep only the columns you need before analysing or plotting.",
     "hints": [
       "For multiple columns, pass a list of names inside the brackets. Note the double brackets: df[[...]].",
       "Unlike a single column (which returns a Series), selecting multiple columns returns a DataFrame.",
@@ -46,7 +46,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Print only the rows where 'Risco' is greater than 8.",
     "narrative": "The firewall intercepted suspicious packets. Isolate only the high-risk threats.",
     "concept": "Boolean Indexing",
-    "conceptExplanation": "Any comparison applied to a column (>, <, ==, !=) yields a boolean Series: a sequence of True/False flags, one per row. When passed inside square brackets, the DataFrame returns only rows where the flag is True. This pattern is the heart of pandas data manipulation: used to filter outliers, split groups, and isolate errors. Combine conditions using & and | (each enclosed in parentheses). Standard Python 'and'/'or' will not work here.",
+    "conceptExplanation": "A comparison on a column (>, <, ==, !=) returns a boolean Series: one True or False per row. Put it inside square brackets and the DataFrame keeps only the rows marked True. You will use this pattern all the time: to filter outliers, split groups and isolate errors. To combine conditions, use & and |, with each condition in parentheses. Python's 'and' and 'or' do not work here.",
     "hints": [
       "Filtering uses square brackets with a CONDITION: df[df['col'] > value]. The condition evaluates to True/False per row; pandas keeps only the True rows.",
       "To combine conditions, use & (and) and | (or) with parentheses: df[(df['a'] > 5) & (df['b'] < 10)]. Do NOT use Python's 'and'/'or' here.",
@@ -59,7 +59,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Create the column 'Saldo' = Ataques - Defesas and print the DataFrame.",
     "narrative": "Lia and Vicente logged incidents at two posts. Calculate the difference between Ataques and Defesas for each record.",
     "concept": "Feature Engineering",
-    "conceptExplanation": "Feature engineering means creating new variables from existing ones: often the single step that yields the biggest ML performance boost. In pandas, every arithmetic operation between columns is vectorized: calculations happen in C element by element, without manual loops. Assigning to a new key creates the column; an existing key is overwritten. You can chain operations (df['A'] * df['B'] + 10), apply functions (df['A'].apply(lambda x: x**2)), or use conditionals (np.where).",
+    "conceptExplanation": "Feature engineering means creating new columns from the ones you already have, and it is often one of the steps that helps a model most. In pandas, arithmetic between columns is vectorized: it runs in C, element by element, with no loop on your side. Assigning to a new name creates the column; assigning to an existing name replaces it. You can chain operations (df['A'] * df['B'] + 10), apply functions (df['A'].apply(lambda x: x**2)) or use conditions (np.where).",
     "hints": [
       "Assign to a new key: df['new_column'] = ... Pandas creates the column automatically.",
       "Operations between columns are vectorized: df['A'] - df['B'] returns a Series computed row by row, with no explicit loop.",
@@ -70,9 +70,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-06": {
     "title": "GroupBy",
     "description": "Group by Setor, calculate sum and mean of Acessos with agg, and print the sum for sector Core.",
-    "narrative": "Find out which CorpHQ sector receives the heaviest volume of suspicious traffic.",
+    "narrative": "Find out which CorpHQ sector gets the most suspicious traffic.",
     "concept": "GroupBy (Split-Apply-Combine)",
-    "conceptExplanation": "groupby() implements split-apply-combine: split the DataFrame into groups by a key, apply a function to each group, and combine the results into a single table. Equivalent to SQL GROUP BY and central to exploratory analysis: any question asking 'total/mean per category?' relies on groupby. Common aggregations: sum(), mean(), count(), min(), max(), std(). To run multiple aggregations at once, use .agg(['sum', 'mean']). For multiple grouping columns, pass a list: groupby(['Country', 'City']).",
+    "conceptExplanation": "groupby() follows split-apply-combine: it splits the DataFrame into groups by a key, applies a function to each group and joins the results into one table. It is the same idea as SQL GROUP BY. Any question like 'what is the total or mean per category?' is a groupby. Common aggregations: sum(), mean(), count(), min(), max(), std(). For several at once, use .agg(['sum', 'mean']). To group by more than one column, pass a list: groupby(['Country', 'City']).",
     "hints": [
       "Use df.groupby('Setor')['Acessos'].agg(['sum', 'mean']).",
       "Then access row Core and column sum with .loc.",
@@ -83,9 +83,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-07": {
     "title": "Inspection with .head()",
     "description": "DataFrame 'df' has 100 rows. Print only the first 5 rows using .head().",
-    "narrative": "Before processing a massive dataset, always inspect its first few rows to understand its structure.",
+    "narrative": "Before working on a large dataset, look at the first rows to understand its structure.",
     "concept": "Initial Inspection",
-    "conceptExplanation": "Data analysis always begins with inspection: head() (first rows) and tail() (last rows) reveal structure without flooding the console. On massive datasets (millions of rows), never print the entire DataFrame: head() is your first reflex. Pair it with df.shape (dimensions), df.columns (names), df.dtypes (types), and df.info() (full summary) to understand the data layout.",
+    "conceptExplanation": "Analysis starts with a look at the data: head() shows the first rows and tail() the last ones, without flooding the console. With millions of rows, never print the whole DataFrame; call head() first. Together with df.shape (size), df.columns (names), df.dtypes (types) and df.info() (summary), it tells you how the data is laid out.",
     "hints": [
       "df.head() returns the first N rows. Without arguments, it defaults to 5. The equivalent for the end is df.tail().",
       "For a specific count: df.head(10) returns 10 rows.",
@@ -98,7 +98,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use .describe() to print summary statistics for the DataFrame.",
     "narrative": "Before any analysis, check the mean, standard deviation and quartiles of the numeric columns.",
     "concept": "Descriptive Statistics (describe)",
-    "conceptExplanation": "describe() is the fastest way to get a numerical overview of a DataFrame: it returns count (non-nulls), mean, std (standard deviation), min, max, and quartiles (25%, 50% median, 75%) for each numerical column. On unfamiliar datasets, it is one of the very first commands to run: exposing scale, spread, and potential outliers. For categorical columns, use describe(include=['object']) to view count, unique, top, and freq.",
+    "conceptExplanation": "describe() is the fastest numeric summary of a DataFrame. For each numeric column it returns count (non-null values), mean, std (standard deviation), min, max and the quartiles (25%, 50% = median, 75%). On a dataset you don't know yet, it is one of the first commands to run: it shows scale, spread and possible outliers. For text columns, use describe(include=['object']) to see count, unique, top and freq.",
     "hints": [
       "df.describe() is a method that takes no required arguments. It returns mean, std, min, max, and quartiles for numeric columns.",
       "To include text columns as well, use df.describe(include='all').",
@@ -109,9 +109,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-09": {
     "title": "DataFrame Shape",
     "description": "Print the shape (rows, columns) of DataFrame 'df'.",
-    "narrative": "Knowing dataset dimensions is the critical first step before committing memory buffers.",
+    "narrative": "Check the size of the dataset before loading everything into memory.",
     "concept": "DataFrame Attributes",
-    "conceptExplanation": "DataFrame attributes (without parentheses) expose metadata with zero compute overhead: .shape (tuple of rows, columns), .columns (Index of names), .index (Index of row labels), .dtypes (type per column), .size (total cell count). Unlike methods (with parentheses, executing computations), attributes are pre-computed instant properties. df.shape[0] gives solely the row count.",
+    "conceptExplanation": "DataFrame attributes (no parentheses) describe the table without computing anything: .shape (tuple of rows and columns), .columns (column names), .index (row labels), .dtypes (type of each column), .size (total number of cells). Methods have parentheses and run a computation; attributes are only read. df.shape[0] gives just the number of rows.",
     "hints": [
       "df.shape is an ATTRIBUTE (no parentheses) returning a tuple (rows, columns).",
       "Other handy attributes: df.columns (names), df.dtypes (types), df.size (total cell count).",
@@ -122,9 +122,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-10": {
     "title": "Rename Columns",
     "description": "Rename column 'IP' to 'Endereco' and print the resulting DataFrame.",
-    "narrative": "The legacy log system used inconsistent naming. Standardize the column schema.",
+    "narrative": "The old log system used different names. Make the column names consistent.",
     "concept": "Column Renaming",
-    "conceptExplanation": "rename() enables renaming columns (parameter columns) or rows (index) by supplying a mapping dictionary. By default it returns a new DataFrame: you must reassign (df = df.rename(...)) or pass inplace=True. To rename all columns at once, assign a list directly to df.columns: df.columns = ['a', 'b', 'c']. Schema standardization is a mandatory phase when harmonizing diverse data streams.",
+    "conceptExplanation": "rename() changes column names (columns parameter) or row labels (index parameter) using a mapping dictionary. By default it returns a new DataFrame, so reassign it (df = df.rename(...)) or pass inplace=True. To rename every column at once, assign a list to df.columns: df.columns = ['a', 'b', 'c']. Consistent names matter when you combine data from different sources.",
     "hints": [
       "df.rename(columns={...}) accepts a dictionary mapping old_name->new_name. By default, it returns a NEW DataFrame without modifying the original.",
       "df = df.rename(columns={'IP': 'Endereco'}). Reassign to persist changes, or pass inplace=True.",
@@ -135,9 +135,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-11": {
     "title": "Sorting",
     "description": "Sort by Risco in descending order, save to ranking, and print the most hazardous IP.",
-    "narrative": "The mission dashboard must surface high-threat IPs at the top.",
+    "narrative": "The dashboard needs to show the most dangerous IPs first.",
     "concept": "Sorting (sort_values)",
-    "conceptExplanation": "sort_values() sorts the DataFrame by the values of one or more columns. It defaults to ascending order; pass ascending=False for descending. For multiple columns (with varying directions per column), pass lists: sort_values(['a', 'b'], ascending=[True, False]). To sort by index instead of values, use sort_index(). Combining sort with .head() is the universal pattern for top-N queries: df.sort_values('sales', ascending=False).head(10).",
+    "conceptExplanation": "sort_values() sorts the DataFrame by one or more columns. The default is ascending; pass ascending=False for descending. For several columns, each with its own direction, pass lists: sort_values(['a', 'b'], ascending=[True, False]). To sort by the index instead, use sort_index(). sort_values followed by .head() is the usual way to get a top N: df.sort_values('sales', ascending=False).head(10).",
     "hints": [
       "sort_values('Risco', ascending=False) puts the highest risk entries first.",
       "Use .iloc[0] to grab the top row after sorting.",
@@ -148,9 +148,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-12": {
     "title": "Detect Missing Values",
     "description": "Use df.isna().sum() to count nulls in each column and print the result.",
-    "narrative": "Dirty data riddled with missing fields is an analyst's nightmare. Locate every gap.",
+    "narrative": "Missing fields cause trouble in any analysis. Find where they are.",
     "concept": "Missing Value Detection",
-    "conceptExplanation": "Missing values (NaN, None, NaT) are ubiquitous in raw real-world data. df.isna() returns a boolean DataFrame flagging null locations. Paired with .sum(), it tallies nulls per column; .sum().sum() produces the overall total. For percentage rates: df.isna().mean() * 100. Feeding unhandled nulls into ML models almost always causes errors. Detect them first, then choose: impute (fillna), drop (dropna), or treat as a distinct category.",
+    "conceptExplanation": "Missing values (NaN, None, NaT) are common in real data. df.isna() returns a boolean DataFrame marking where they are. Add .sum() to count them per column, and .sum().sum() for the overall total. For percentages: df.isna().mean() * 100. Most ML models fail when they receive nulls. Find them first, then decide: fill them (fillna), drop them (dropna) or treat them as a category of their own.",
     "hints": [
       "df.isna() returns a boolean DataFrame (True where values are NaN/None). Note that 'isnull' is an identical alias.",
       "Sum the booleans per column using .sum(): True counts as 1, False as 0. Result: count of nulls per column.",
@@ -161,9 +161,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-13": {
     "title": "Fill Missing Values",
     "description": "Use fillna(0) to replace all NaN with zero and print the DataFrame.",
-    "narrative": "Before feeding the ML pipeline, neutral values must patch the voids.",
+    "narrative": "Before the data goes into the ML model, fill the gaps with neutral values.",
     "concept": "Imputation (fillna)",
-    "conceptExplanation": "fillna(value) replaces NaN with a specified value. Common strategies include: filling with 0 (when NaN signifies absence); filling with the column mean/median (df['col'].fillna(df['col'].mean())), ideal for unbiased numerical features; filling with mode (most frequent) for categoricals; or using 'unknown' as an explicit category. You can also use method='ffill' (forward-fill last valid value) or 'bfill' (backward-fill next valid value), especially valuable in time series.",
+    "conceptExplanation": "fillna(value) replaces NaN with the value you give it. Common choices: 0 (when NaN means 'nothing'); the column mean or median (df['col'].fillna(df['col'].mean())) for numeric columns; the mode (most frequent value) for categories; or 'unknown' as an explicit category. To carry values forward or backward, use ffill() (last valid value) or bfill() (next valid value), which is common in time series.",
     "hints": [
       "df.fillna(val) replaces every NaN with 'val'. Returns a new DataFrame; reassign or pass inplace=True.",
       "You can provide distinct strategies per column: df.fillna({'A': 0, 'B': df['B'].mean()}).",
@@ -174,9 +174,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-14": {
     "title": "Drop Missing Values",
     "description": "Use dropna() to eliminate rows containing any NaN and print the result.",
-    "narrative": "In mission-critical telemetry, purging corrupted rows is safer than guessing missing values.",
+    "narrative": "In critical cases, it is better to drop incomplete rows than to guess the values.",
     "concept": "Row/Column Removal (dropna)",
-    "conceptExplanation": "dropna() removes rows or columns containing nulls. By default, it drops any row with at least one NaN (how='any'). Use how='all' to drop only rows where all values are null. For columns, set axis=1. To require a minimum non-null threshold, set thresh=N. To restrict inspection to specific columns, pass subset=['a', 'b']. Caution: dropna can decimate a sparse dataset. Always inspect df.shape before and after.",
+    "conceptExplanation": "dropna() removes rows or columns that contain nulls. By default it drops every row with at least one NaN (how='any'). how='all' drops only rows where every value is null. axis=1 works on columns. thresh=N keeps rows with at least N non-null values. subset=['a', 'b'] checks only those columns. Careful: on a dataset with many gaps, dropna can remove most of it. Check df.shape before and after.",
     "hints": [
       "df.dropna() removes ALL rows having at least one NaN. Returns a new DataFrame (reassign or use inplace=True).",
       "To drop only when an ENTIRE row is NaN, use how='all'. To drop columns instead of rows, pass axis=1.",
@@ -187,9 +187,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-15": {
     "title": "Drop Duplicates",
     "description": "Use drop_duplicates() to eliminate duplicate rows and print the result.",
-    "narrative": "Redundant audit logs distort operational metrics. Cleanse before aggregating.",
+    "narrative": "Duplicate logs inflate the metrics. Clean them up before any aggregation.",
     "concept": "Deduplication",
-    "conceptExplanation": "drop_duplicates() removes duplicate rows, keeping the first occurrence by default. Useful parameters: subset=['col1', 'col2'] evaluates duplicates considering only specified columns; keep='last' preserves the final occurrence; keep=False drops all duplicate occurrences (including the first). To identify duplicates without dropping, run df.duplicated() (returns a boolean Series). Deduplication is essential across ETL pipelines where rogue joins or replays inject duplicates.",
+    "conceptExplanation": "drop_duplicates() removes repeated rows and keeps the first one by default. Useful parameters: subset=['col1', 'col2'] compares only those columns; keep='last' keeps the last occurrence; keep=False removes every copy, including the first. To find duplicates without removing them, use df.duplicated(), which returns a boolean Series. Duplicates often come from joins or from data loaded twice, so check for them before aggregating.",
     "hints": [
       "df.drop_duplicates() keeps the first occurrence of each duplicate row. Returns a new DataFrame.",
       "To check duplicates on specific columns only: drop_duplicates(subset=['col']). To keep the last occurrence: keep='last'.",
@@ -200,9 +200,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-16": {
     "title": "Convert Types",
     "description": "The 'Valor' column is stored as string. Convert it to int using astype and print the resulting dtype.",
-    "narrative": "Mismatched data types stall numeric computations. Force the type cast.",
+    "narrative": "Wrong types break numeric operations. Convert the column.",
     "concept": "Type Casting (astype)",
-    "conceptExplanation": "astype() converts a Series data type. Common targets: 'int', 'float', 'str', 'bool', 'category', 'datetime64[ns]'. Pandas infers types when ingesting data (CSV, JSON) but frequently defaults to object/string if unexpected characters appear. For robust string-to-number parsing with error handling, use pd.to_numeric(col, errors='coerce'): invalid tokens become NaN instead of crashing. For dates: pd.to_datetime(col).",
+    "conceptExplanation": "astype() changes the type of a Series. Common targets: 'int', 'float', 'str', 'bool', 'category', 'datetime64[ns]'. pandas guesses the types when it reads data (CSV, JSON), but one unexpected character can make it read a column as text (object). To convert text to numbers safely, use pd.to_numeric(col, errors='coerce'): invalid values become NaN instead of raising an error. For dates, use pd.to_datetime(col).",
     "hints": [
       "Series.astype(type) converts the data type: int, float, str, 'category'. Reassign: df['Valor'] = df['Valor'].astype(int).",
       "To print the resulting type, use print(df['Valor'].dtype). Note: dtype (singular attribute), not dtypes.",
@@ -213,9 +213,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-17": {
     "title": "Apply on Column",
     "description": "Use apply with lambda to create the column Dobro = Valor*2 and print the sum of column Dobro.",
-    "narrative": "Telemetry records require custom transformation logic: apply is the Swiss Army knife.",
+    "narrative": "Each item needs its own transformation: apply is the Swiss Army knife for that.",
     "concept": "Apply",
-    "conceptExplanation": "apply() applies an arbitrary function to every element of a Series (or row/column of a DataFrame). It is the premier transformation tool when built-in vectorized operations cannot express complex conditional branches, string mutations, or regex logic. Syntax: series.apply(func). You can pass named functions or anonymous lambdas. On DataFrames, df.apply(func, axis=0) runs column-wise; axis=1 runs row-wise (passing each row as a Series). While flexible, it is slower than NumPy ufuncs: prefer native vectorization whenever available.",
+    "conceptExplanation": "apply() runs a function on every element of a Series (or on every row or column of a DataFrame). Use it when the built-in vectorized operations can't express what you need: conditions, string handling, regex. Syntax: series.apply(func), with a named function or a lambda. On a DataFrame, df.apply(func, axis=0) runs once per column and axis=1 once per row (each row arrives as a Series). It is flexible but slower than vectorized operations, so prefer those when they exist.",
     "hints": [
       "Create a new column rather than just printing the transformed Series.",
       "Then compute df['Dobro'].sum().",
@@ -226,9 +226,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-18": {
     "title": "Value Counts",
     "description": "Use value_counts(normalize=True) on the Status column, save to proporcoes, and print round(proporcoes['OK'], 2).",
-    "narrative": "How many packets were dropped versus allowed? value_counts provides the fastest diagnosis.",
+    "narrative": "How many packets were blocked and how many were allowed? value_counts is the quickest way to find out.",
     "concept": "value_counts",
-    "conceptExplanation": "value_counts() is the most used method in exploratory data analysis. In one call, it gives the frequency distribution of a categorical column: unique values sorted from most to least frequent. It equals groupby + count, but executed directly. Useful parameters: normalize=True (computes relative proportions instead of raw counts); dropna=False (includes NaNs in distribution); ascending=True (reverses ordering). For multi-column frequency grids, use pd.crosstab() or groupby.size().",
+    "conceptExplanation": "value_counts() is one of the most used methods in exploratory analysis. In one call it gives the frequency of each value in a column, sorted from most to least frequent. It does the same as groupby + count. Useful parameters: normalize=True (proportions instead of counts), dropna=False (counts NaN too), ascending=True (reverses the order). For frequencies across two columns, use pd.crosstab() or groupby(...).size().",
     "hints": [
       "value_counts(normalize=True) returns relative proportions.",
       "The proportion for OK is located at proporcoes['OK'].",
@@ -239,7 +239,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-19": {
     "title": "Access with .loc",
     "description": "Use df.loc[0] to print the first row (label 0).",
-    "narrative": "To retrieve a row by its index LABEL, .loc is the canonical selector.",
+    "narrative": "To get a row by its index LABEL, .loc is the right tool.",
     "concept": "Label-based Indexing (.loc)",
     "conceptExplanation": ".loc is pandas' label-based selector: you use index labels and column names, not integer positions. Syntax: df.loc[rows, columns]. It accepts a single label (df.loc[0]), a list of labels (df.loc[[0, 2]]), a slice (df.loc[0:5], which includes both ends, unlike normal Python slicing), or a boolean mask (df.loc[df['a'] > 5]). To pick rows and columns together: df.loc[0:5, ['a', 'b']]. It's the usual choice when you want the selection to be explicit.",
     "hints": [
@@ -252,7 +252,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-20": {
     "title": "Access with .iloc",
     "description": "Use df.iloc[1] to print the SECOND row (position 1).",
-    "narrative": "When the index is non-numeric or you need absolute positional indexing, deploy iloc.",
+    "narrative": "When the index isn't numeric, or you want a row by its position, use iloc.",
     "concept": "Positional Indexing (.iloc)",
     "conceptExplanation": ".iloc is pandas' integer-position selector: you use integer positions starting at 0, and the labels are ignored. Useful when the index is made of dates, IDs or strings, or when you just want the first or last row. The syntax is the same as .loc, but with integers: df.iloc[0] (first row), df.iloc[-1] (last row), df.iloc[0:5] (first 5 rows; 5 itself is left out, as in normal Python slicing), df.iloc[:, 0] (first column). Use .iloc when position matters; use .loc when labels matter.",
     "hints": [
@@ -265,9 +265,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-21": {
     "title": "Concatenate DataFrames",
     "description": "Concatenate df1 and df2 with ignore_index=True, save to logs, and print logs.shape[0].",
-    "narrative": "Audit streams arrived from dual edge servers. Stack both feeds into a single unified dataset.",
+    "narrative": "The logs came from two servers. Stack both files into a single dataset.",
     "concept": "Concatenation",
-    "conceptExplanation": "pd.concat([df1, df2, ...]) stacks DataFrames together. It defaults to axis=0 (vertical stacking, appending rows): requiring matching column names (unmatched columns produce NaNs if sort=False). axis=1 concatenates horizontally (side by side), aligning rows by index. ignore_index=True regenerates a clean 0..N index (vital when original indices collide). For mismatched schemas, join='inner' preserves only overlapping columns. Do not confuse with merge(): concat stacks tables; merge executes relational JOINs.",
+    "conceptExplanation": "pd.concat([df1, df2, ...]) stacks DataFrames. The default is axis=0: one below the other, adding rows. Columns are matched by name, and a column missing from one table is filled with NaN. axis=1 puts the tables side by side, aligning rows by index. ignore_index=True builds a new 0..N index, which you need when the original indexes repeat. join='inner' keeps only the columns both tables share. Don't confuse it with merge(): concat stacks tables; merge joins them by a key, like SQL.",
     "hints": [
       "ignore_index=True resets the index to 0..N after stacking.",
       "shape[0] returns the total row count.",
@@ -280,7 +280,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Merge usuarios and compras on id, save to relatorio, and print the sum of column valor.",
     "narrative": "The Docks counter stored orders separately from the customer register. Match the two tables using each person’s ID.",
     "concept": "Merge (Relational JOIN)",
-    "conceptExplanation": "pd.merge() implements SQL-style JOINs: combines rows from two DataFrames based on a shared key. Parameter how governs join strategy: 'inner' (default, matches found in both), 'left' (all keys from left), 'right' (all keys from right), 'outer' (full outer union, NaN for unmatched records). Parameter 'on' specifies the join key; left_on/right_on handle differing column names. Concat glues matrices; merge performs relational relational alignment. It is the cornerstone for consolidating transaction databases, user registries, and event logs.",
+    "conceptExplanation": "pd.merge() does SQL-style joins: it combines the rows of two DataFrames that share a key. The how parameter sets the type of join: 'inner' (default, only keys found in both), 'left' (every key from the left table), 'right' (every key from the right table), 'outer' (all keys, with NaN where there is no match). on names the key column; left_on and right_on handle keys with different names. concat stacks tables; merge matches rows. You will use it whenever data is split across tables: orders and customers, users and events.",
     "hints": [
       "pd.merge(usuarios, compras, on='id') cross-references user accounts and purchases.",
       "Then sum relatorio['valor'].",
@@ -291,9 +291,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-23": {
     "title": "Pivot Table",
     "description": "Create a pivot_table by Cidade/Categoria, save to matriz, and print matriz.loc['RJ', 'B'].",
-    "narrative": "Reshape longitudinal transactional feeds into an analytical matrix for command dashboards.",
+    "narrative": "Turn the long-format data into a summary table for the dashboard.",
     "concept": "Pivot Tables",
-    "conceptExplanation": "pivot_table() mirrors Excel dynamic pivot tables: transforms long-form data (one row per observation) into wide-form analytical matrices with aggregations. Key parameters: index (row dimension), columns (column dimension), values (numeric field to aggregate), aggfunc ('sum', 'mean', 'count', 'max', or custom callable). fill_value fills empty intersections. Indispensable for multi-dimensional business intelligence and heatmaps. A simplified variant without aggregation is df.pivot(); the inverse unpivot (wide -> long) is df.melt().",
+    "conceptExplanation": "pivot_table() works like a pivot table in a spreadsheet: it turns long data (one row per observation) into a wide table of aggregated values. Main parameters: index (rows), columns (columns), values (the numeric field to aggregate), aggfunc ('sum', 'mean', 'count', 'max' or a function). fill_value fills empty cells. It is useful for reports and heatmaps. df.pivot() does the same reshaping without aggregation, and df.melt() does the reverse (wide to long).",
     "hints": [
       "Use index='Cidade', columns='Categoria', values='Vendas', aggfunc='sum'.",
       "Then retrieve the cell with matriz.loc['RJ', 'B'].",
@@ -304,9 +304,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-numpy-01": {
     "title": "NumPy Array",
     "description": "Import numpy as np. Create an array from [1,2,3,4,5], multiply by 10, and print.",
-    "narrative": "For high-performance matrix math, standard Python lists are too slow. Fire up the NumPy vector core.",
+    "narrative": "Python lists are too slow for heavy math. Switch to NumPy arrays.",
     "concept": "NumPy Arrays",
-    "conceptExplanation": "NumPy is the bedrock of Python's scientific ecosystem: pandas, scikit-learn, and TensorFlow all run on top of it. Its core structure is the ndarray: contiguous memory blocks of homogeneous numbers, unlocking vectorized C-level operations 10-100x faster than pure Python loops. arr * 10 broadcasts multiplication to every element without an explicit loop. Vectorization extends to addition, comparisons, np.sqrt, np.log, and beyond. Standard Python lists cannot do this: list * 10 simply replicates elements.",
+    "conceptExplanation": "NumPy is the base of Python's scientific stack: pandas, scikit-learn and TensorFlow are built on it. Its core structure is the ndarray, a block of numbers of the same type stored together in memory. That allows vectorized operations that run in C, often 10 to 100 times faster than a Python loop. arr * 10 multiplies every element without a loop. The same goes for addition, comparisons, np.sqrt, np.log and more. A Python list can't do this: list * 10 repeats the list.",
     "hints": [
       "Import using the standard alias: 'import numpy as np'. This is the universal scientific computing standard.",
       "np.array(lst) converts the list. Unlike Python lists (where list * 10 duplicates items), NumPy arrays perform element-wise arithmetic.",
@@ -317,9 +317,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-numpy-02": {
     "title": "NumPy Statistics",
     "description": "Given the array 'temp' = np.array([22,28,35,19,41]), print its mean and standard deviation (one per line).",
-    "narrative": "Thermal telemetry nodes sent readings. Compute mean and deviation to detect overheating anomalies.",
+    "narrative": "The temperature sensors sent their readings. Calculate the mean and standard deviation to spot anomalies.",
     "concept": "Statistics with NumPy",
-    "conceptExplanation": "NumPy provides optimized, loopless statistics across entire arrays: np.mean (average), np.median (middle value when sorted), np.std (standard deviation, dispersion around the mean), np.var (variance), np.min/np.max, and np.percentile (quantiles). Low std implies tight clustering around the mean; high std indicates high dispersion. For 2D matrices, parameter axis specifies direction: axis=0 computes column-wise; axis=1 row-wise. These form the primary statistical baseline for any dataset.",
+    "conceptExplanation": "NumPy computes statistics on whole arrays without loops: np.mean (average), np.median (middle value), np.std (standard deviation: how spread out the values are around the mean), np.var (variance), np.min/np.max and np.percentile. A low std means the values are close to the mean; a high std means they are spread out. On 2D arrays, axis sets the direction: axis=0 per column, axis=1 per row. These are the first numbers to check in any dataset.",
     "hints": [
       "np.mean(arr) calculates the mean; np.std(arr) calculates the standard deviation. Both return a scalar.",
       "Print on separate lines using two distinct print() calls.",
@@ -330,9 +330,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-numpy-03": {
     "title": "Special Arrays",
     "description": "Create an array of zeros with shape (3,) using np.zeros and print it.",
-    "narrative": "To initialize memory buffers or model weights, start with a zero-filled tensor.",
+    "narrative": "To set up buffers or model weights, start with zeros.",
     "concept": "Array Initialization",
-    "conceptExplanation": "NumPy provides rapid tensor creators: np.zeros(shape) fills with 0; np.ones(shape) with 1; np.full(shape, val) with an arbitrary constant; np.empty(shape) allocates uninitialized memory (fastest, but contains garbage values); np.eye(N) yields an n×n identity matrix. Shape can be an integer (1D) or a tuple (multi-D): np.zeros((3, 4)) produces a 3×4 matrix. Control numeric precision via dtype: np.zeros(5, dtype=int). Essential for pre-allocating memory buffers before iterative loops or initializing neural parameters.",
+    "conceptExplanation": "NumPy has functions to create arrays quickly: np.zeros(shape) fills with 0; np.ones(shape) with 1; np.full(shape, val) with any value; np.empty(shape) allocates memory without filling it (fastest, but it holds leftover values); np.eye(N) creates an N×N identity matrix. The shape can be an integer (1D) or a tuple: np.zeros((3, 4)) creates a 3×4 matrix. Set the type with dtype: np.zeros(5, dtype=int). Useful for creating an array before a loop fills it, or for initial weights.",
     "hints": [
       "np.zeros(shape) creates an array pre-filled with zeros. shape can be an int (1D) or a tuple (multi-D).",
       "For a 1D 3-element array, pass 3 or (3,). Elements default to float. Related: np.ones, np.full.",
@@ -343,9 +343,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-numpy-04": {
     "title": "Sequences with arange",
     "description": "Create an array with numbers 0,1,2,...,9 using np.arange(10) and print it.",
-    "narrative": "To generate indexed sequences (timestamps, sequential IDs), arange provides rapid generation.",
+    "narrative": "To generate sequences (timestamps, IDs), arange is the quick option.",
     "concept": "Sequences (arange/linspace)",
-    "conceptExplanation": "np.arange(start, stop, step) generates arithmetic sequences (exclusive of stop, just like Python's range): returning a true NumPy ndarray. It also supports floating-point steps: np.arange(0, 1, 0.1). When you need an exact count of evenly spaced points between bounds, use np.linspace(start, stop, num), inclusive of stop, ideal for smooth mathematical plots: np.linspace(0, 2*np.pi, 100). These are the standard generators for coordinates, timeline ticks, and batch indices.",
+    "conceptExplanation": "np.arange(start, stop, step) generates evenly spaced numbers and, like Python's range, leaves stop out. It returns a NumPy array and accepts decimal steps: np.arange(0, 1, 0.1). When you need an exact number of points between two limits, use np.linspace(start, stop, num), which includes stop. It is good for smooth curves: np.linspace(0, 2*np.pi, 100). Both are common for coordinates, time axes and batch indices.",
     "hints": [
       "np.arange(N) behaves like range(N) but returns a NumPy array: [0, 1, ..., N-1].",
       "Full syntax: np.arange(start, stop, step), exclusive of stop. For float intervals, prefer np.linspace.",
@@ -356,9 +356,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-numpy-05": {
     "title": "Reshape",
     "description": "Given arr = np.arange(6), reshape it to (2, 3) and print the resulting matrix.",
-    "narrative": "To feed a neural network layer, the tensor dimensions must match specifications. Reformat the tensor.",
+    "narrative": "A neural network expects an exact shape. Reshape the array.",
     "concept": "Reshape and Tensor Shapes",
-    "conceptExplanation": "reshape() rearranges an array into a new shape without copying or altering underlying data buffers. Total element count must match between original and target shapes (a 6-element array can reshape to 2×3, 3×2, or 6×1). Use -1 for an auto-calculated dimension: arr.reshape(-1, 4) automatically determines row count to accommodate 4 columns. A ubiquitous transformation before feeding tensors into ML architectures expecting shapes like (batch, features) or (batch, height, width, channels). The inverse flatten() collapses multi-D arrays to 1D.",
+    "conceptExplanation": "reshape() gives an array a new shape without changing its data. The total number of elements must stay the same (6 elements can become 2×3, 3×2 or 6×1). Use -1 to let NumPy work out one dimension: arr.reshape(-1, 4) calculates how many rows are needed for 4 columns. You will do this often before passing data to ML models, which expect shapes like (batch, features) or (batch, height, width, channels). flatten() goes the other way and turns any array into 1D.",
     "hints": [
       "arr.reshape(rows, cols) alters geometry without changing values. Total elements must match (2*3=6, matching len).",
       "For automatic dimension inference, pass -1: arr.reshape(2, -1) lets NumPy resolve the missing dimension.",
@@ -369,9 +369,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-numpy-06": {
     "title": "Boolean Mask",
     "description": "Given arr = np.array([1,5,3,8,2]), print only elements greater than 3.",
-    "narrative": "Vectorized filtering in NumPy follows the same predicate logic as pandas.",
+    "narrative": "Vectorized filters in NumPy follow the same logic as in pandas.",
     "concept": "Boolean Mask",
-    "conceptExplanation": "Boolean masks represent the vectorized standard for filtering NumPy arrays: evaluations (arr > 3, arr == 0, np.isnan(arr)) generate boolean arrays, and indexing the original array with that mask returns only the True elements. To combine multiple boolean criteria, use & and | with parentheses, mirroring pandas syntax. Related functions: np.where(cond, val_true, val_false) selects values conditionally; np.any(arr) checks if any element is True; np.all() checks if all are True. Core pattern for high-performance sub-setting.",
+    "conceptExplanation": "Boolean masks are the standard way to filter NumPy arrays. A comparison (arr > 3, arr == 0, np.isnan(arr)) creates an array of True/False, and indexing the original array with it returns only the True elements. To combine conditions, use & and | with parentheses, as in pandas. Related functions: np.where(cond, val_true, val_false) picks values by condition; np.any(arr) checks whether any element is True; np.all() checks whether all of them are.",
     "hints": [
       "Direct comparison yields a boolean array: arr > 3 evaluates to [False, True, False, True, False].",
       "Index the array with that boolean mask: arr[arr > 3] extracts only entries satisfying the condition.",
@@ -382,9 +382,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-numpy-07": {
     "title": "Random Numbers",
     "description": "After np.random.seed(0), generate 3 uniform random numbers in [0,1) with np.random.rand(3) and print them.",
-    "narrative": "To run Monte Carlo simulations, generate synthetic benchmarks, or initialize weights, inject controlled stochastic noise.",
+    "narrative": "For simulations, synthetic data or weight initialization, generate controlled random noise.",
     "concept": "Random Number Generation",
-    "conceptExplanation": "np.random provides diverse distributions: rand(shape) uniform [0, 1); randn(shape) standard normal (mean 0, std 1); randint(low, high, size) discrete integers; choice(arr, size) random sampling with/without replacement. Critical for reproducibility: invoke np.random.seed(N) beforehand, fixing the pseudo-random generator state to ensure identical results across runs (mandatory in ML for reproducible experiments). For modern object-oriented generation: rng = np.random.default_rng(seed).",
+    "conceptExplanation": "np.random has several distributions: rand(shape) is uniform in [0, 1); randn(shape) is standard normal (mean 0, std 1); randint(low, high, size) gives integers; choice(arr, size) samples from an array, with or without replacement. For reproducible results, call np.random.seed(N) first: it fixes the generator so every run gives the same numbers, which matters in ML experiments. The newer API uses a generator object: rng = np.random.default_rng(seed).",
     "hints": [
       "np.random.rand(N) generates N uniform random floats in [0, 1). For Gaussian/normal distributions: np.random.randn(N).",
       "After np.random.seed(0), the pseudo-random sequence is fully deterministic: yielding identical values on every run.",
@@ -396,9 +396,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     introStory: "This is the room AURORA watches the city from. Dashboards, charts, heatmaps. If we learn to read what she reads, we'll see the city through her eyes.",
     "title": "First Plot",
     "description": "Import matplotlib.pyplot as plt. Plot [1,2,3] and display it with plt.show().",
-    "narrative": "Activate the graphical telemetry renderer for the defense grid.",
+    "narrative": "Start the defense system's chart renderer.",
     "concept": "Matplotlib and Pyplot",
-    "conceptExplanation": "Matplotlib is Python's standard plotting framework: higher-level libraries (seaborn, pandas .plot) are built directly on it. The pyplot module (imported as plt) implements a MATLAB-like interface: sequential function calls (plot, title, xlabel) modify a background 'active figure', rendered when plt.show() is called. plot() draws line charts connecting points; other charts include bar, scatter, hist, pie, and boxplot. In Jupyter notebooks with %matplotlib inline, show() is often implicit, but calling it explicitly remains best practice.",
+    "conceptExplanation": "Matplotlib is Python's standard plotting library; seaborn and pandas' .plot are built on it. The pyplot module (imported as plt) works step by step: each call (plot, title, xlabel) changes the current figure, and plt.show() displays it. plot() draws a line connecting the points; other charts include bar, scatter, hist, pie and boxplot. In Jupyter with %matplotlib inline the chart often appears without show(), but calling it explicitly is good practice.",
     "hints": [
       "The alias 'plt' is the universal standard for matplotlib.pyplot.",
       "plt.plot(data) constructs the line chart; plt.show() renders the output canvas.",
@@ -409,9 +409,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-02": {
     "title": "Title and Labels",
     "description": "Set title 'Ataques por Hora', xlabel 'Hora', ylabel 'Quantidade' and display.",
-    "narrative": "Unlabeled telemetry is pure noise. Annotate the axes to provide situational awareness.",
+    "narrative": "A chart without context says nothing.",
     "concept": "Plot Annotation",
-    "conceptExplanation": "A chart lacking axis labels is meaningless noise. Always furnish title (what is being observed), xlabel (horizontal axis with measurement units), and ylabel (vertical axis). Companion functions: plt.legend() (identifies data series), plt.grid() (background reference lines), plt.figure(figsize=(w, h)) (sets canvas dimensions), plt.savefig('file.png') (exports to image). Clear labelling drastically reduces cognitive overhead for operators.",
+    "conceptExplanation": "A chart without labels is hard to read. Always add a title (what is shown), xlabel (horizontal axis, with units) and ylabel (vertical axis). Related functions: plt.legend() (names the series), plt.grid() (reference lines), plt.figure(figsize=(w, h)) (figure size), plt.savefig('file.png') (saves an image). Clear labels save the reader from guessing.",
     "hints": [
       "Each function takes a string: plt.title (title), plt.xlabel (X axis), plt.ylabel (Y axis).",
       "Call order between title/xlabel/ylabel does not matter; just ensure plt.show() is the FINAL call.",
@@ -422,9 +422,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-03": {
     "title": "Bar Chart",
     "description": "Plot bars with categorias=['Core','Edge','DMZ'] and valores=[12,7,4]. Display the chart.",
-    "narrative": "Compare intrusion attack vectors across defense sectors.",
+    "narrative": "Compare the number of intrusions across sectors.",
     "concept": "Bar Chart",
-    "conceptExplanation": "Bar charts are the premier visual tool for comparing quantities across discrete categories (sectors, server racks, classifications). plt.bar(x, height) draws vertical bars; plt.barh(y, width) draws horizontal bars (better suited for long category names). For grouped bars, call bar() multiple times with an offset on x. For stacked bars, pass the 'bottom' parameter. Customize via color='red', edgecolor='black', or plt.xticks(rotation=45) to prevent overlapping labels.",
+    "conceptExplanation": "Bar charts are the usual way to compare quantities across categories (sectors, servers, classes). plt.bar(x, height) draws vertical bars; plt.barh(y, width) draws horizontal ones, which work better with long category names. For grouped bars, call bar() several times with an offset on x. For stacked bars, use the bottom parameter. Customize with color='red', edgecolor='black', or plt.xticks(rotation=45) so the labels don't overlap.",
     "hints": [
       "plt.bar(x_axis, heights). x can contain strings or numbers: matplotlib handles both.",
       "Both lists must share identical lengths.",
@@ -435,9 +435,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-04": {
     "title": "Scatter Plot",
     "description": "Plot points with x=[1,2,3,4], y=[10,15,13,20] using scatter. Display the chart.",
-    "narrative": "Each coordinate represents an intercepted operator. Scatter reveals clustering and anomalies.",
+    "narrative": "Each point is a detected operator. A scatter plot shows clusters and outliers.",
     "concept": "Scatter Plot",
-    "conceptExplanation": "Scatter plots map relationships between two numerical variables: positive correlation (y increases with x), negative correlation (y decreases), or absence of correlation. In data science, they are the go-to plot for spotting outliers and clusters. Expressive parameters: c=colors (encodes a 3rd dimension via color map), s=sizes (encodes a 4th dimension via point radius), alpha=0.5 (transparency, vital when handling overlapping scatter points).",
+    "conceptExplanation": "A scatter plot shows the relationship between two numeric variables: positive correlation (y goes up with x), negative (y goes down) or none. It is the usual chart for spotting outliers and clusters. Useful parameters: c= (color shows a third variable), s= (point size shows a fourth), alpha=0.5 (transparency, helpful when points overlap).",
     "hints": [
       "plt.scatter(x, y) plots one point per (x[i], y[i]) coordinate pair. Unlike plot(), it does NOT connect points with lines.",
       "It is the standard diagnostic tool for examining correlation between dual numeric features.",
@@ -448,9 +448,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-05": {
     "title": "Histogram",
     "description": "Plot the histogram of dados=[1,2,2,3,3,3,4,4,5] and display it.",
-    "narrative": "Observe how frequency distributions bucket across numerical bins.",
+    "narrative": "See how the values spread across ranges.",
     "concept": "Histogram",
-    "conceptExplanation": "A histogram displays the distribution of a continuous variable: partitioning the range into discrete intervals (bins) and tallying how many observations fall into each. It uncovers data shape: Gaussian (bell curve), skewed, bimodal, or uniform. Key parameters: bins=N (number of bins, too many causes noise, too few conceals patterns), density=True (normalizes to probability density), alpha=0.5 (transparency for overlapping comparative distributions).",
+    "conceptExplanation": "A histogram shows the distribution of a continuous variable: it splits the range into intervals (bins) and counts how many values fall in each. It reveals the shape of the data: normal (bell curve), skewed, bimodal or uniform. Key parameters: bins=N (too many bins add noise, too few hide patterns), density=True (density instead of counts), alpha=0.5 (transparency to compare overlapping distributions).",
     "hints": [
       "plt.hist(data) groups values into 'bins' and plots frequency counts per bucket.",
       "Parameter bins configures bucket granularity: plt.hist(dados, bins=20). Default is 10.",
@@ -461,9 +461,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-06": {
     "title": "Pie Chart",
     "description": "Plot a pie chart with valores=[30,20,50] and display it.",
-    "narrative": "Render proportional shares across incoming packet traffic origins.",
+    "narrative": "Show the share of each traffic source.",
     "concept": "Pie Chart",
-    "conceptExplanation": "Pie charts illustrate proportional parts of a whole (each wedge represents a fraction). plt.pie(values): values do not need to sum to 100, as matplotlib automatically normalizes. Useful parameters: labels=[...] (wedge titles), autopct='%.1f%%' (formats percentage values onto wedges), colors, explode=[0, 0.1, 0] (offsets a specific slice). Note: Pie charts are often discouraged in data science because human perception struggles with angular area comparison. Bar charts are typically clearer. Reserve pie charts for 3-5 categories where proportional share is the sole message.",
+    "conceptExplanation": "A pie chart shows parts of a whole: each slice is a fraction. plt.pie(values): the values don't need to add up to 100, matplotlib normalizes them. Useful parameters: labels=[...] (slice names), autopct='%.1f%%' (writes the percentages on the slices), colors, explode=[0, 0.1, 0] (pulls one slice out). Pie charts are often discouraged because people compare angles poorly; bar charts are usually clearer. Keep pies for 3 to 5 categories when the share is the only message.",
     "hints": [
       "plt.pie(values) draws proportional wedges that together comprise the complete circle.",
       "Useful arguments: labels=[...] (wedge labels), autopct='%.1f%%' (displays percentage numbers).",
@@ -474,9 +474,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-07": {
     "title": "Boxplot",
     "description": "Plot the boxplot of dados=[1,2,3,4,5,100] and display it. (Visually detects outliers.)",
-    "narrative": "Inspect quartiles and flag extreme anomalies in a single condensed figure.",
+    "narrative": "Show the quartiles and find the outliers in a single figure.",
     "concept": "Boxplot",
-    "conceptExplanation": "A boxplot (Tukey box-and-whisker plot) provides the most compact summary of a continuous distribution: the box spans the 1st and 3rd quartiles (middle 50% of data, IQR); the center line marks the median; the whiskers extend up to 1.5× the interquartile range; data points beyond the whiskers are plotted as individual outliers. It is the premier visualization for comparing multi-group distributions side by side: plt.boxplot([group1, group2, group3]). Superior to histograms for spot-checking outliers and group variance.",
+    "conceptExplanation": "A boxplot (Tukey's box-and-whisker plot) is a compact summary of a distribution: the box goes from the 1st to the 3rd quartile (the middle 50% of the data, the IQR); the line inside marks the median; the whiskers reach up to 1.5 × IQR; points beyond them are drawn as outliers. It works well for comparing groups side by side: plt.boxplot([group1, group2, group3]). To spot outliers and compare spread between groups, it is easier to read than a histogram.",
     "hints": [
       "plt.boxplot(data) renders the central 'box' representing the 25%-75% quartiles with the median line inside.",
       "Points extending past the whiskers (typically 1.5*IQR) are rendered as isolated outlier dots.",
@@ -487,9 +487,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-08": {
     "title": "Multiple Lines",
     "description": "Plot two series on the same chart: serie1=[1,3,2,4] and serie2=[2,1,3,5]. Display the chart.",
-    "narrative": "Overlay two telemetry trajectories on a single canvas for comparative analysis.",
+    "narrative": "Compare two trends overlaid on the same figure.",
     "concept": "Multiple Data Series",
-    "conceptExplanation": "To overlay multiple curves onto a single graph, simply call plt.plot() consecutively before invoking plt.show(): each call appends a curve to the active axes. Colors cycle automatically through the default palette (blue, orange, green...). Differentiate curves by adding a legend with plt.legend(['Series 1', 'Series 2']) or specifying label='name' inside each plot() followed by plt.legend(). Standard workflow for comparative diagnostics: predicted vs actual, pre- vs post-intervention, test vs control.",
+    "conceptExplanation": "To draw several lines on one chart, call plt.plot() more than once before plt.show(): each call adds a line to the same axes. Colors change automatically (blue, orange, green...). To tell the lines apart, add a legend with plt.legend(['Series 1', 'Series 2']), or pass label='name' to each plot() and then call plt.legend(). Typical uses: predicted vs actual, before vs after, test vs control.",
     "hints": [
       "Every plt.plot() call adds a new series to the active canvas: do not call show() until all lines are drawn.",
       "Execute plt.plot(serie1), then plt.plot(serie2), and conclude with plt.show().",
@@ -500,9 +500,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-09": {
     "title": "Line Color",
     "description": "Plot [1,2,3] in red using parameter color='red'. Display it.",
-    "narrative": "Apply visual styling to highlight breach alert vectors.",
+    "narrative": "Use color to highlight the critical points.",
     "concept": "Plot Styling with Color",
-    "conceptExplanation": "Color parameters in matplotlib accept named colors ('red', 'blue', 'navy'), single-letter codes ('r', 'b', 'g'), hex strings ('#FF5733'), RGB tuples ((0.2, 0.5, 0.8)), or colormap palettes (cmap in scatter/heatmap). Established conventions: red = anomaly/critical alert, green = nominal/success, blue = baseline/neutral. Maintain color consistency across reporting dashboards so operators instantly register status semantics.",
+    "conceptExplanation": "matplotlib accepts colors as names ('red', 'blue', 'navy'), one-letter codes ('r', 'b', 'g'), hex strings ('#FF5733'), RGB tuples ((0.2, 0.5, 0.8)) or colormaps (cmap in scatter plots and heatmaps). Common conventions: red for anomaly or alert, green for normal or success, blue for neutral or reference. Use the same colors across all your charts so readers learn what each one means.",
     "hints": [
       "Pass color='color_name' into plt.plot(). Accepted names include 'red', 'blue', 'green', 'black', etc.",
       "Hex codes are also supported: color='#FF5733', as well as normalized RGB tuples.",
@@ -513,9 +513,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-10": {
     "title": "Dashed Line",
     "description": "Plot [1,2,3] with linestyle='--' (dashed). Display it.",
-    "narrative": "Dashed lines demarcate baseline forecasts and security thresholds distinct from observed data.",
+    "narrative": "Dashed lines show forecasts or targets, as opposed to real data.",
     "concept": "Line Styles",
-    "conceptExplanation": "linestyle sets the line pattern: '-' (solid), '--' (dashed), ':' (dotted), '-.' (dash-dot). Combine with color and markers to distinguish concurrent series: plt.plot(x, y, '--r') renders a red dashed line. Standard DS conventions: dashed = projection/baseline/target, dotted = threshold boundary, solid = empirical telemetry. When designing accessible visualizations for colorblind users, alternating line styles alongside color guarantees readability.",
+    "conceptExplanation": "linestyle sets the line pattern: '-' (solid), '--' (dashed), ':' (dotted), '-.' (dash-dot). Combine it with color and markers to tell series apart: plt.plot(x, y, '--r') draws a red dashed line. Common conventions: dashed for forecasts or targets, dotted for limits, solid for observed data. Changing the line style as well as the color also helps colorblind readers.",
     "hints": [
       "Pass linestyle='--' for dashed line rendering. Alternatives: '-' (solid, default), ':' (dotted), '-.' (dash-dot).",
       "Shorthand syntax: pass formatting as a positional string: plt.plot(dados, '--').",
@@ -526,9 +526,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-11": {
     "title": "Markers",
     "description": "Plot [1,2,3] with marker='o' (circular markers on points). Display it.",
-    "narrative": "Highlight empirical sample points, particularly when telemetry points are sparse.",
+    "narrative": "Mark each observed point, especially when there are few samples.",
     "concept": "Data Markers",
-    "conceptExplanation": "Markers pinpoint discrete coordinate vertices along a plotted line. Common options: 'o' (circle), 's' (square), '^' (upward triangle), 'v' (downward triangle), '*' (star), 'D' (diamond), 'x' (cross), '+' (plus). Combine with color and linestyle: plt.plot(x, y, 'o-r') yields solid red lines with circular vertices. Indispensable for sparse sample runs where line interpolation could otherwise mask exact observation timestamps.",
+    "conceptExplanation": "Markers show the actual data points along a line. Common options: 'o' (circle), 's' (square), '^' (triangle up), 'v' (triangle down), '*' (star), 'D' (diamond), 'x' (cross), '+' (plus). Combine them with color and line style: plt.plot(x, y, 'o-r') draws a solid red line with circles. With only a few samples, markers show where the real measurements are and where the line is just connecting them.",
     "hints": [
       "marker='o' embeds circle markers at each point coordinate. Alternatives: 's' (square), '^' (triangle), '*' (star), 'x' (x).",
       "Scale size with markersize=10. Without markers (default), only the connecting line is drawn.",
@@ -539,9 +539,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-12": {
     "title": "Legend",
     "description": "Plot two series with label='A' and label='B', add plt.legend(), and display.",
-    "narrative": "Without a legend key, operators cannot decipher conflicting telemetry traces.",
+    "narrative": "Without a legend, nobody knows which line is which.",
     "concept": "Legend",
-    "conceptExplanation": "Legends clarify series identities across multi-line or multi-category charts. Workflow: pass label='name' inside each plot/bar/scatter call, then invoke plt.legend(), it compiles declared labels and renders the key box. Customization options: loc='upper right' (placement), fontsize, title='Series Key', frameon=False (frameless), ncol=2 (column count). On dense figures, tweak loc to prevent obscuring data points. Calling legend() without defined labels outputs a warning and an empty box.",
+    "conceptExplanation": "A legend says which series is which when a chart has several lines or categories. Pass label='name' to each plot, bar or scatter call, then call plt.legend() to collect the labels and draw the box. Options: loc='upper right' (position), fontsize, title='Series', frameon=False (no frame), ncol=2 (number of columns). On busy charts, change loc so the legend doesn't cover the data. Calling legend() when no series has a label only produces a warning.",
     "hints": [
       "Pass label='name' into each plot call. Afterwards, invoke plt.legend(): it reads the labels and renders the legend box.",
       "plt.legend(loc='upper left') anchors placement; 'best' (default) automatically finds an unobtrusive corner.",
@@ -554,7 +554,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "description": "Plot [1,2,3], add plt.grid(True), and display.",
     "narrative": "A background grid makes the values easier to read for the field technicians.",
     "concept": "Grid",
-    "conceptExplanation": "plt.grid(True) draws horizontal and vertical reference lines aligned with coordinate axis ticks: aiding precise value estimation from visual plots. Parameters: axis='x' or 'y' (single direction), linestyle/color to tailor aesthetic, alpha=0.3 to keep gridlines unobtrusive. Enable grids on charts where exact numeric interpolation matters (time series, sensor readings); omit on high-density displays (heatmaps, massive scatter plots) where lines clutter visual comprehension.",
+    "conceptExplanation": "plt.grid(True) draws horizontal and vertical reference lines at the axis ticks, which makes values easier to read. Parameters: axis='x' or 'y' (one direction only), linestyle and color for the look, alpha=0.3 to keep the lines faint. Use a grid when exact values matter (time series, sensor readings); leave it off on dense charts (heatmaps, large scatter plots), where it only adds clutter.",
     "hints": [
       "plt.grid(True) enables reference gridlines. False (default) leaves background clean.",
       "Customize style: plt.grid(True, linestyle='--', alpha=0.5), for a subtle semi-transparent dashed grid.",
@@ -565,9 +565,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-14": {
     "title": "Axis Limits",
     "description": "Plot [1,2,3] and force the Y-axis bounds between 0 and 10 with plt.ylim(0, 10). Display it.",
-    "narrative": "Anchor axis boundaries to avoid misleading visual distortion.",
+    "narrative": "Control the scale to avoid misleading charts.",
     "concept": "Axis Limits (xlim/ylim)",
-    "conceptExplanation": "plt.xlim(min, max) and plt.ylim(min, max) enforce fixed coordinate boundaries. By default, matplotlib auto-scales tightly to the data envelope, but fixed limits matter: (1) when comparing adjacent charts with different scales to maintain a uniform frame of reference; (2) to prevent misleading visualizations where microscopic fluctuations appear monumental due to auto-zoom; (3) ensuring baseline zero is visible (essential for bar charts, where non-zero baselines distort relative magnitude perception).",
+    "conceptExplanation": "plt.xlim(min, max) and plt.ylim(min, max) fix the axis limits. By default matplotlib fits the axes to the data, but fixed limits matter in three cases: (1) when comparing charts side by side, so they share the same scale; (2) to stop tiny changes from looking huge because of the automatic zoom; (3) to keep zero visible, which is essential in bar charts, where a baseline other than zero distorts the comparison.",
     "hints": [
       "plt.ylim(min, max) locks Y-axis boundaries; plt.xlim(min, max) locks X-axis boundaries.",
       "By default, matplotlib auto-scales to data bounds. Enforcing limits is vital for standardizing comparison across charts.",
@@ -578,9 +578,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-15": {
     "title": "Tick Rotation",
     "description": "Plot categorias=['Janeiro','Fevereiro','Marco'] as bars and rotate the X-axis ticks by 45 degrees.",
-    "narrative": "Long category labels on the horizontal axis overlap into illegibility. Rotate them for operational clarity.",
+    "narrative": "Long labels on the X axis overlap. Rotate them so they can be read.",
     "concept": "Tick Customization",
-    "conceptExplanation": "Ticks represent the coordinate markings and labels along the axes. plt.xticks() and plt.yticks() offer fine-grained styling: rotation=45 (angles text to prevent crowding), fontsize, or complete label replacement: plt.xticks([0, 1, 2], ['low', 'medium', 'high']). To suppress labels entirely: plt.xticks([]). For date time series, plt.gcf().autofmt_xdate() automatically slants dates for optimal layout. Proper tick curation prevents significant reader friction.",
+    "conceptExplanation": "Ticks are the marks and labels along each axis. plt.xticks() and plt.yticks() control them: rotation=45 (tilts the text so it doesn't overlap), fontsize, or new labels altogether: plt.xticks([0, 1, 2], ['low', 'medium', 'high']). To hide them: plt.xticks([]). For dates, plt.gcf().autofmt_xdate() tilts them automatically. Readable ticks spare the reader a lot of effort.",
     "hints": [
       "After plt.bar(), call plt.xticks(rotation=45). You can use -45 to angle in the opposite direction.",
       "To assign custom labels simultaneously: plt.xticks(positions, labels, rotation=45).",
@@ -591,9 +591,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-16": {
     "title": "Subplots",
     "description": "Create 1 figure with 2 subplots side by side using plt.subplots(1, 2) and print 'Subplots criados.'.",
-    "narrative": "Command console requires multiple diagnostic views tiled across a single pane.",
+    "narrative": "The dashboard needs several charts in the same figure.",
     "concept": "Subplots",
-    "conceptExplanation": "To compose multiple charts within a unified figure canvas, use plt.subplots(nrows, ncols): it returns the parent Figure object and an array of Axes objects. Each Axes exposes dedicated plotting methods (axes[0].plot(...), axes[1].bar(...)). For 2D subplot grids, axes is a 2D array: axes[0, 1]. Use sharex=True/sharey=True to coordinate coordinate scales across subplots. Call plt.tight_layout() to prevent label collision between adjacent panels. The object-oriented Axes API is vastly more robust than stateful pyplot calls for multi-panel dashboards.",
+    "conceptExplanation": "To put several charts in one figure, use plt.subplots(nrows, ncols): it returns the Figure and an array of Axes. Each Axes has its own plotting methods (axes[0].plot(...), axes[1].bar(...)). In a 2D grid, axes is a 2D array: axes[0, 1]. sharex=True or sharey=True makes the subplots share a scale. plt.tight_layout() stops labels from overlapping between panels. For figures with several panels, the Axes methods are easier to control than plain plt calls.",
     "hints": [
       "fig, axes = plt.subplots(nrows, ncols) generates ONE figure with a grid of subplots, returning both figure and axes handles.",
       "axes is an array (for multiple panels) or a single Axes instance. Call axes[0].plot(...) to render onto individual subplots.",
@@ -604,9 +604,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-17": {
     "title": "Figure Size",
     "description": "Create a figure with figsize=(10, 4) using plt.figure and print 'Figura customizada.'.",
-    "narrative": "Standardize figure dimensions to fit target mission briefing displays.",
+    "narrative": "For reports, use the same chart size every time.",
     "concept": "Figure Dimensions",
-    "conceptExplanation": "plt.figure(figsize=(w, h)) defines canvas dimensions in inches: directly controlling the output pixel resolution (figsize × dpi). Default is approximately (6.4, 4.8). Common aspect ratios: wide (10, 4) for continuous time series; tall (4, 6) for horizontal bar rankings with numerous categories; square (8, 8) for correlation matrices and confusion heatmaps. In plt.subplots(), figsize is passed as a keyword argument. For PDF/print briefings, target 4:3 or 16:9; for interactive notebooks, choose dimensions that fit screens without scrolling.",
+    "conceptExplanation": "plt.figure(figsize=(w, h)) sets the figure size in inches; the size in pixels is figsize × dpi. The default is about (6.4, 4.8). Common proportions: wide (10, 4) for time series; tall (4, 6) for horizontal bar rankings with many categories; square (8, 8) for correlation and confusion matrices. In plt.subplots(), pass figsize as a keyword argument. For printed or PDF reports, 4:3 or 16:9 are common; in notebooks, pick a size that fits the screen without scrolling.",
     "hints": [
       "plt.figure(figsize=(width, height)): specified in inches. Default is typically (6.4, 4.8).",
       "Invoke BEFORE executing plotting routines: subsequent plot commands bind to this initialized canvas.",
@@ -617,9 +617,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-18": {
     "title": "Save Figure",
     "description": "After plotting, call plt.savefig('grafico.png') to save the file.",
-    "narrative": "Export graphic artifacts for insertion into intelligence dossiers and executive briefings.",
+    "narrative": "Export the charts to use in reports and presentations.",
     "concept": "Figure Export",
-    "conceptExplanation": "plt.savefig('file.ext') exports the active figure canvas to disk. Output format is determined by file extension: .png (raster bitmap, standard for web/screens), .pdf (vector format, ideal for high-res publication), .svg (scalable vector graphics, editable in illustration tools), .jpg. Essential parameters: dpi=300 (high-resolution print quality); bbox_inches='tight' (trims surrounding whitespace margins); transparent=True (transparent background, ideal for slide decks). Always invoke savefig before plt.show(): in several backends, show() flushes and clears the figure canvas.",
+    "conceptExplanation": "plt.savefig('file.ext') saves the current figure. The format comes from the extension: .png (image, good for web and screens), .pdf (vector, good for print), .svg (vector, editable in design tools), .jpg. Useful parameters: dpi=300 (print quality); bbox_inches='tight' (trims extra margins); transparent=True (transparent background, handy for slides). Call savefig before plt.show(): in some backends, show() clears the figure.",
     "hints": [
       "plt.savefig('filename.ext') serializes output matching the chosen file extension: .png, .pdf, .svg, .jpg.",
       "For high fidelity: dpi=300. For transparent backgrounds: transparent=True.",
@@ -630,9 +630,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-19": {
     "title": "Annotation",
     "description": "Add an annotation 'Pico' at coordinate (2, 10) with plt.annotate.",
-    "narrative": "Pinpoint critical telemetry spikes directly on the mission graph.",
+    "narrative": "Mark the important events right on the chart.",
     "concept": "Annotations",
-    "conceptExplanation": "plt.annotate('text', xy=(x, y)) renders text callouts anchored to specific data coordinates. To draw an arrow pointing directly to the target vertex: supply xytext=(x2, y2) (text label position) alongside arrowprops=dict(arrowstyle='->', color='red'). Use annotations to spotlight anomaly peaks, system outages, structural breaks, or tactical milestones. plt.text(x, y, 'text') offers an arrowless text-only alternative. In time series analysis, annotations inject vital contextual intelligence: 'incident onset', 'patch deployed', 'firewall reboot'.",
+    "conceptExplanation": "plt.annotate('text', xy=(x, y)) places a note tied to a data point. To draw an arrow to that point, add xytext=(x2, y2) (where the text goes) and arrowprops=dict(arrowstyle='->', color='red'). Use annotations for peaks, outages, sudden changes or milestones. plt.text(x, y, 'text') writes text without an arrow. In time series, notes like 'incident started' or 'patch applied' help the reader understand what happened.",
     "hints": [
       "plt.annotate('text', xy=(x, y)) anchors text at coordinates. xy represents data coordinates.",
       "To add a pointer arrow: arrowprops=dict(arrowstyle='->'). To offset text from the target vertex: xytext=(x2, y2).",
@@ -643,9 +643,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-20": {
     "title": "Log Scale",
     "description": "Use plt.yscale('log') to set the Y-axis to a logarithmic scale.",
-    "narrative": "Telemetry spanning multiple orders of magnitude requires a logarithmic scale for clear interpretation.",
+    "narrative": "Data that spans several orders of magnitude needs a log scale.",
     "concept": "Logarithmic Scale",
-    "conceptExplanation": "plt.yscale('log') (or xscale) converts the axis to logarithmic scaling: each grid increment signifies multiplication by a factor of 10. Useful when observations span several orders of magnitude (1, 10, 100, 1000): on linear axes, low-magnitude variations compress into flat lines; in log scale, full dynamic range is revealed. Common in heavy-tailed distributions (network traffic bursts, population densities, financial balances, algorithm complexity runtimes). Caution: log(0) is -infinity, and log of negatives is undefined, filter invalid values first. For symmetric log with negative support, use 'symlog'.",
+    "conceptExplanation": "plt.yscale('log') (or xscale) makes the axis logarithmic: each major step multiplies the value by 10. It helps when values range over several orders of magnitude (1, 10, 100, 1000): on a linear axis the small values get squashed into a flat line, while a log scale shows the whole range. Common for network traffic, population, money and algorithm run times. Careful: log(0) is minus infinity and negative numbers have no log, so filter them out first. For data with negative values, use 'symlog'.",
     "hints": [
       "plt.yscale('log') switches the Y-axis to logarithmic scaling. Equivalent for horizontal: plt.xscale('log').",
       "Vital when data spans several orders of magnitude (1 to 1,000,000): on linear axes, smaller values flatten out completely.",
@@ -656,9 +656,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-21": {
     "title": "Heatmap (Seaborn)",
     "description": "Use sns.heatmap(matriz, annot=True, cmap='coolwarm'), display it, and print cell [0][1].",
-    "narrative": "Check correlations across 50 telemetry variables in a single matrix.",
+    "narrative": "See the correlations between 50 variables in one chart.",
     "concept": "Seaborn Heatmap",
-    "conceptExplanation": "Seaborn is a statistical visualization library built on matplotlib: producing publication-grade figures with concise syntax and refined default aesthetics. Heatmap is the definitive tool for 2D matrix inspection: feature correlation (df.corr()), confusion matrices, and gridded tabular intensity. Core arguments: annot=True (overlays numeric values in cells), cmap='coolwarm' (diverging palette: warm red for positive correlation, cool blue for negative), fmt='.2f' (number precision formatting), vmin/vmax (normalizes color boundary range). Standard idiom: sns.heatmap(df.corr(), annot=True, cmap='coolwarm').",
+    "conceptExplanation": "Seaborn is a statistical plotting library built on matplotlib, with short syntax and good-looking defaults. A heatmap is the standard way to look at a matrix: feature correlations (df.corr()), confusion matrices, any grid of values. Main arguments: annot=True (writes the values in the cells), cmap='coolwarm' (diverging palette: red for positive correlation, blue for negative), fmt='.2f' (number format), vmin/vmax (color range). Common idiom: sns.heatmap(df.corr(), annot=True, cmap='coolwarm').",
     "hints": [
       "annot=True prints values inside cells; cmap='coolwarm' highlights high and low values.",
       "After displaying the chart, index the matrix as a 2D list: matriz[row][column].",
@@ -669,9 +669,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-22": {
     "title": "Seaborn Countplot",
     "description": "Use sns.countplot(x=valores), display it, and print the sorted unique categories.",
-    "narrative": "Tally categorical event occurrences automatically without manual aggregation.",
+    "narrative": "Count the occurrences of each category automatically.",
     "concept": "Seaborn Countplot",
-    "conceptExplanation": "countplot is the quickest way to visualize categorical frequency distributions: sns.countplot(x=col) counts frequencies automatically, no need to run value_counts beforehand. For DataFrames: data=df, x='column_name'. Add hue='subgroup_column' to split categories into side-by-side color-coded bars. Equivalent to a bar plot of value_counts(), executed in a single declarative command. Switch to horizontal bars by specifying y= instead of x= when category names are lengthy.",
+    "conceptExplanation": "countplot is the quickest way to chart how often each category appears: sns.countplot(x=col) counts the values for you, no value_counts() needed. With a DataFrame: data=df, x='column_name'. Add hue='other_column' to split each category into side-by-side colored bars. It is the same as a bar chart of value_counts(), in one call. Use y= instead of x= for horizontal bars when the category names are long.",
     "hints": [
       "Use sns.countplot(x=valores) to construct the chart.",
       "set(valores) removes duplicates; sorted(...) arranges the unique categories in order.",
@@ -682,9 +682,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-23": {
     "title": "Seaborn Barplot",
     "description": "With sns.barplot, plot x and y. Then identify and print the category with the highest value.",
-    "narrative": "Compare aggregated categorical metrics augmented with statistical error bars.",
+    "narrative": "Compare aggregated metrics per category with statistical bars.",
     "concept": "Seaborn Barplot",
-    "conceptExplanation": "sns.barplot diverges from plt.bar: when multiple y measurements exist for the same x category (e.g. repeated trial runs), barplot aggregates automatically: computing the central tendency (mean) and drawing 95% confidence interval error bars. Parameter estimator='mean' (default), 'sum', 'median', or a custom callable. ci=None suppresses error bars. Deploy barplot for rapid statistical inference; use plt.bar when working with pre-aggregated counts.",
+    "conceptExplanation": "sns.barplot is different from plt.bar: when a category has several y values (repeated measurements, for example), barplot aggregates them for you, showing the mean and an error bar with the 95% confidence interval. The estimator parameter sets the statistic: mean (default), sum, median or any function. errorbar=None removes the error bars (older versions used ci=None). Use barplot when you want the summary computed for you; use plt.bar when the values are already aggregated.",
     "hints": [
       "max(y) locates the highest numeric value.",
       "y.index(max(y)) returns the index position of that peak; use that index on x.",
@@ -695,9 +695,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-24": {
     "title": "Seaborn Histplot",
     "description": "Plot data with sns.histplot using bins=3. Then print the range max(dados)-min(dados).",
-    "narrative": "Modern histogram charting with enhanced statistical smoothing compared to basic matplotlib.",
+    "narrative": "A modern histogram with more statistical control than matplotlib's.",
     "concept": "Seaborn Histplot",
-    "conceptExplanation": "sns.histplot is Seaborn's modern distribution plot: cleaner and more versatile than plt.hist. Key capabilities: kde=True overlays a smooth continuous Kernel Density Estimation curve, hue='category' stratifies distributions across subgroups with distinct color fills, multiple='stack'/'dodge'/'fill' sets how overlapping bars are drawn. For pure density curves without bins, use sns.kdeplot. Indispensable for comparing cohort distributions visually.",
+    "conceptExplanation": "sns.histplot is seaborn's distribution chart, simpler and more flexible than plt.hist. kde=True adds a smooth density curve (kernel density estimate); hue='category' splits the distribution by group, each in its own color; multiple='stack', 'dodge' or 'fill' sets how overlapping bars are drawn. For a density curve without bars, use sns.kdeplot. It is handy for comparing distributions between groups.",
     "hints": [
       "Pass bins=3 inside sns.histplot(...).",
       "Range is the difference between maximum and minimum values.",
@@ -708,9 +708,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-25": {
     "title": "Seaborn Boxplot",
     "description": "Plot the boxplot of dados=[1,2,3,4,5,100] with sns.boxplot. Display it.",
-    "narrative": "Seaborn's boxplot serves as the gold standard for contemporary statistical reporting.",
+    "narrative": "Seaborn's boxplot is common in statistical reports.",
     "concept": "Seaborn Boxplot",
-    "conceptExplanation": "sns.boxplot represents Seaborn's boxplot implementation: visually polished compared to plt.boxplot and natively integrated with DataFrames. The box encapsulates the 25th-75th percentiles (middle 50% of the dataset); the central line indicates the median; whiskers span up to 1.5× the IQR; exterior points represent outliers. Assign x= for categories and y= for measurements: sns.boxplot(data=df, x='sector', y='sales') compares sales distributions across sectors. Supply hue= to segment into subcategories. To simultaneously visualize density profiles, consider sns.violinplot.",
+    "conceptExplanation": "sns.boxplot is seaborn's version of the boxplot: nicer defaults than plt.boxplot, and it works directly with DataFrames. The box covers the 25th to 75th percentiles (the middle 50% of the data); the line inside is the median; the whiskers reach up to 1.5 × IQR; points beyond them are outliers. Use x= for categories and y= for values: sns.boxplot(data=df, x='sector', y='sales') compares sales across sectors. hue= splits each box into subgroups. To also see the shape of the distribution, try sns.violinplot.",
     "hints": [
       "sns.boxplot(y=lst) generates a vertical boxplot. Use x= for horizontal orientation.",
       "With a DataFrame: sns.boxplot(data=df, x='category', y='value') generates side-by-side comparative boxplots.",
@@ -721,9 +721,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-26": {
     "title": "Seaborn Violinplot",
     "description": "Plot the violin of dados=[1,2,3,4,5] with sns.violinplot. Display it.",
-    "narrative": "Violin plots blend boxplot quartiles with full probability density in a single silhouette.",
+    "narrative": "The violin plot combines a box and a density curve in one shape.",
     "concept": "Seaborn Violinplot",
-    "conceptExplanation": "A violin plot merges the boxplot with a mirrored KDE density curve: the violin contour depicts where data points concentrate (width = probability density), while the inner marker outlines quartiles and median. Far more informative than a standard boxplot when dealing with multimodal distributions (multiple peaks) or skewed tails that boxplots obscure. For tiny sample sizes, prefer boxplot or stripplot. Use split=True alongside hue= to compare dual subgroups within the same violin.",
+    "conceptExplanation": "A violin plot combines a boxplot with a mirrored density curve (KDE): the width of the violin shows where the values concentrate, and the marks inside show the quartiles and the median. It tells you more than a boxplot when the distribution has several peaks or a long tail, which a boxplot hides. With very small samples, prefer a boxplot or a stripplot. split=True with hue= compares two subgroups inside the same violin.",
     "hints": [
       "sns.violinplot(y=lst) plots the 'violin': shape mirrors density distribution; width corresponds to frequency.",
       "Combines boxplot statistics (quartiles at the core) with KDE (density contours along borders).",
@@ -734,9 +734,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-27": {
     "title": "Seaborn Lineplot",
     "description": "Use sns.lineplot(x=[1,2,3], y=[1,4,9]) and display it.",
-    "narrative": "Modern line plotting equipped with automated confidence intervals and grouping aesthetics.",
+    "narrative": "A modern line plot with automatic confidence intervals.",
     "concept": "Seaborn Lineplot",
-    "conceptExplanation": "sns.lineplot is the modern statistical evolution of plt.plot, offering built-in statistical capabilities: automatic aggregation (computes mean and shaded confidence intervals when multiple y values share the same x), native DataFrame support (data=df, x='col', y='col', hue='group' for multi-line segmentation). Perfect for longitudinal telemetry with experimental replicates: automatically plotting the trajectory mean alongside shaded confidence bands. For a single deterministic series, it provides plt.plot functionality wrapped in refined styling.",
+    "conceptExplanation": "sns.lineplot is the statistical counterpart of plt.plot. When several y values share the same x, it plots their mean and a shaded confidence interval for you. It takes DataFrames directly (data=df, x='col', y='col', hue='group' for one line per group). It suits repeated measurements over time, showing the average path and the band around it. For a single simple series, it works like plt.plot with seaborn's styling.",
     "hints": [
       "sns.lineplot(x=..., y=...): signature mirrors plt.plot while adding automated statistical features.",
       "When multiple y values exist for a single x coordinate, it calculates the mean and renders a shaded confidence interval.",
@@ -747,9 +747,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-28": {
     "title": "Seaborn Scatterplot",
     "description": "Use sns.scatterplot(x=[1,2,3], y=[4,5,6]) and display it.",
-    "narrative": "Seaborn scatter mapping supports multi-dimensional visual feature encoding.",
+    "narrative": "Seaborn's scatter plot can show more variables at once.",
     "concept": "Seaborn Scatterplot",
-    "conceptExplanation": "sns.scatterplot extends plt.scatter with direct mappings from columns to visual properties: hue='col' (colors points according to a 3rd feature), size='col' (scales point radius to a 4th feature), style='col' (modifies marker glyphs). Ideal for visualizing up to four data dimensions on a flat 2D projection. Natively accepts DataFrames and builds the legends for every mapped property automatically. For exploratory bivariate analysis with categorical stratification, it is the primary chart to deploy.",
+    "conceptExplanation": "sns.scatterplot extends plt.scatter by mapping columns to visual properties: hue='col' (color by a third variable), size='col' (point size by a fourth), style='col' (marker shape). That lets one 2D chart show up to four variables. It accepts DataFrames and builds the legend for each mapped property. To explore two variables split by category, it is usually the first chart to try.",
     "hints": [
       "sns.scatterplot(x=..., y=...): Seaborn's scatter implementation. Accepts hue, size, and style to map features to aesthetics.",
       "Using DataFrames: sns.scatterplot(data=df, x='col1', y='col2', hue='category').",
@@ -760,9 +760,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-29": {
     "title": "Pairplot",
     "description": "Use sns.pairplot(df, hue='classe') and print how many columns exist in df.",
-    "narrative": "In a single command, render all pairwise feature interactions. The ultimate exploratory diagnostic.",
+    "narrative": "Every relationship between the variables in a single call. One of the most useful tools for exploring data.",
     "concept": "Pairplot",
-    "conceptExplanation": "sns.pairplot(df) is one of the most useful exploratory tools in data science: it constructs an n×n matrix of subplots evaluating every column pair. Off-diagonal cells display bivariate scatter plots, while the diagonal showcases univariate histograms or KDE density curves. In a single execution, you inspect all correlations, distributions, and cluster separations. Supplying hue='category' colors points by target class: revealing class separability for machine learning classifiers. For wide datasets, select a focused subset first (df[['a', 'b', 'c']]).",
+    "conceptExplanation": "sns.pairplot(df) is one of the most useful tools for exploring data: it builds an n×n grid of charts, one for each pair of columns. Off the diagonal are scatter plots of each pair; on the diagonal, a histogram or density curve of each column. In one call you see correlations, distributions and clusters. hue='category' colors the points by class, which shows how well the classes separate before you train a classifier. With many columns, pick a subset first (df[['a', 'b', 'c']]).",
     "hints": [
       "hue='classe' stratifies points by class color.",
       "Since df here is a dictionary, len(df) counts the keys/columns.",
@@ -773,9 +773,9 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-viz-30": {
     "title": "Regression (regplot)",
     "description": "Use sns.regplot with x and y. Calculate the simple slope between the first and last point and print it.",
-    "narrative": "Overlay scatter observations AND fitted linear regression trajectories on a single canvas.",
+    "narrative": "Show the correlation AND the linear trend in one chart.",
     "concept": "Regplot (Visual Regression)",
-    "conceptExplanation": "sns.regplot pairs scatter plot points with a fitted linear regression line: rendering both individual data points and the overarching trend alongside shaded confidence intervals. Invaluable for rapid visual inspection of linear dependency between continuous variables. Advanced parameters: order=N for polynomial curves, lowess=True for non-parametric smoothing (locally weighted scatterplot smoothing), ci=None to hide confidence intervals, robust=True to dampen outlier influence. For multi-group faceted regressions, use sns.lmplot.",
+    "conceptExplanation": "sns.regplot draws a scatter plot and fits a regression line over it, with a shaded confidence interval. It is a quick way to see whether two continuous variables have a linear relationship. Other parameters: order=N fits a polynomial, lowess=True draws a smooth non-parametric curve (locally weighted regression), ci=None hides the confidence band, robust=True reduces the effect of outliers. For one regression per group in separate panels, use sns.lmplot.",
     "hints": [
       "The slope between two points is delta_y / delta_x.",
       "Use list indices: y[-1] - y[0] and x[-1] - x[0].",

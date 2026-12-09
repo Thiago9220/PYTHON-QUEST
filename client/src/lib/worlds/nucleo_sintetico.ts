@@ -643,7 +643,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       worldId: "nucleo-sintetico",
       title: "Autograd",
       description: "Crie t = torch.tensor(2.0, requires_grad=True) e imprima 'Gradiente ativado.'.",
-      narrative: "Requirements_grad ativa o motor de diferenciação automática.",
+      narrative: "requires_grad ativa a diferenciação automática.",
       difficulty: "avancado",
       simulatedLibrary: true,
       setupCode: "class torch_mock:\n    @staticmethod\n    def tensor(d, requires_grad=False): return None\ntorch = torch_mock()",

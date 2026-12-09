@@ -152,16 +152,15 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
         {/* Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden">
           {world.bgImage && (
-            <img src={world.bgImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[64%_45%] opacity-50" />
+            <img src={world.bgImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[64%_45%] opacity-70" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/25 via-slate-950/45 to-slate-950/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/35 to-slate-950/85" />
           <div
             className="absolute inset-0 opacity-15"
             style={{
               backgroundImage: `radial-gradient(circle at 20% 30%, ${themeColor}66, transparent 40%), radial-gradient(circle at 80% 70%, #dc2626aa, transparent 40%)`,
             }}
           />
-          <div className="absolute inset-0 opacity-[0.04] [background:repeating-linear-gradient(0deg,#fff_0px,#fff_1px,transparent_1px,transparent_3px)]" />
         </div>
 
         {/* Header */}

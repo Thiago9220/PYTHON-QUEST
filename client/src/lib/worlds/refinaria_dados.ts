@@ -310,7 +310,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       ],
       xpReward: 600,
       concept: "Preenchimento de Nulos (fillna)",
-      conceptExplanation: "fillna(valor) substitui NaN por valor especificado. Estratégias comuns: preencher com 0 (quando NaN representa ausência); com a média/mediana da coluna (df['col'].fillna(df['col'].mean())), adequado para numéricos sem viés; com a moda (mais comum) para categóricos; ou com 'unknown' como categoria explícita. Você também pode usar method='ffill' (propaga último valor válido para frente) ou 'bfill' (próximo válido para trás): útil em séries temporais.",
+      conceptExplanation: "fillna(valor) substitui NaN por valor especificado. Estratégias comuns: preencher com 0 (quando NaN representa ausência); com a média/mediana da coluna (df['col'].fillna(df['col'].mean())), adequado para numéricos sem viés; com a moda (mais comum) para categóricos; ou com 'unknown' como categoria explícita. Para propagar valores, use ffill() (último valor válido para frente) ou bfill() (próximo valor válido para trás): útil em séries temporais.",
       successNpc: "Engenheiro de Dados",
       successStory: "Lacunas preenchidas. Dataset pronto para modelo.",
       solution: "print(df.fillna(0))",
