@@ -576,6 +576,8 @@ export function GameProvider({
   // Actions
   const resetAllProgress = async () => {
     if (!userId) return;
+    // Sem isso, uma conquista já ganha nesta sessão não seria desbloqueada de novo no save zerado.
+    processedAchievementsRef.current.clear();
     if (isSteamMode()) {
       clearLocalProgress(localStorage);
       dispatch({ type: "RESET_STATE" });
