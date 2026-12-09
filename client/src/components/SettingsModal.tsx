@@ -10,6 +10,7 @@ import {
 } from "@/contexts/LanguageContext";
 import { soundManager } from "@/lib/sounds";
 import { toggleDesktopFullscreen } from "@/lib/platform";
+import { applyCodeFontSize, CODE_FONT_SIZE_KEY, CODE_FONT_SIZES, getCodeFontSize } from "@/lib/codeFontSize";
 
 interface Props {
   isOpen: boolean;
@@ -23,6 +24,7 @@ export function SettingsModal({ isOpen, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [volume, setVolume] = useState(() => Math.round(soundManager.volume * 100));
   const [shakeEnabled, setShakeEnabled] = useState(() => isScreenShakeEnabled());
+  const [codeFontSize, setCodeFontSize] = useState(getCodeFontSize);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -30,6 +32,7 @@ export function SettingsModal({ isOpen, onClose }: Props) {
 
     setVolume(Math.round(soundManager.volume * 100));
     setShakeEnabled(isScreenShakeEnabled());
+    setCodeFontSize(getCodeFontSize());
     dialog.showModal();
     return () => dialog.close();
   }, [isOpen]);
@@ -146,6 +149,23 @@ export function SettingsModal({ isOpen, onClose }: Props) {
               onChange={(event) => handleVolumeChange(Number(event.target.value))}
               className="block w-full cursor-pointer accent-sky-400 disabled:cursor-default disabled:opacity-40"
             />
+          </div>
+
+          <div className="flex items-center justify-between gap-4 py-4">
+            <label htmlFor={id + "-code-font"} className="font-medium">{t("codeFontSizeLabel")}</label>
+            <select
+              id={id + "-code-font"}
+              value={codeFontSize}
+              onChange={(event) => {
+                const size = Number(event.currentTarget.value);
+                setCodeFontSize(size);
+                localStorage.setItem(CODE_FONT_SIZE_KEY, String(size));
+                applyCodeFontSize(size);
+              }}
+              className="shrink-0 rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus-visible:outline-2 focus-visible:outline-sky-400"
+            >
+              {CODE_FONT_SIZES.map((size) => <option key={size} value={size}>{size} px</option>)}
+            </select>
           </div>
 
           <div className="flex items-center justify-between gap-4 py-4">

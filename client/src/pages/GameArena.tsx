@@ -370,6 +370,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             output={engine.output}
             isCorrect={engine.isCorrect}
             feedback={engine.feedback}
+            expectedOutput={engine.expectedOutput}
+            executionFailed={engine.executionFailed}
             successNote={challenge.successDisplay === "note" ? challenge.successStory : undefined}
             attempts={engine.attempts}
             hintsUsed={engine.hintsUsed}

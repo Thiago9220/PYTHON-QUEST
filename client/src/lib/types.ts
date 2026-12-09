@@ -16,6 +16,8 @@ export type Challenge = {
   expectedOutput: string;
   simulatedLibrary?: boolean;
   testCode: string;
+  /** Explicações por mensagem de assert. Use compare-output quando o enunciado já informa a saída. */
+  checkFeedback?: Record<string, "compare-output" | { pt: string; en: string }>;
   starterCode: string;
   hints: Hint[];
   xpReward: number;

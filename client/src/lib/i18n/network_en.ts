@@ -15,7 +15,6 @@ export const NETWORK_CODEX_I18N: Record<
     subtitleDefault: string;
     subtitleRose: string;
     interceptActive: string;
-    copiedToast: string;
     injectBtn: string;
     closeBtn: string;
     tabs: Record<CodexTabId, string>;
@@ -36,7 +35,6 @@ export const NETWORK_CODEX_I18N: Record<
     subtitleDefault: "Manual de Rede & Pentest",
     subtitleRose: "SOC e Pentest",
     interceptActive: "Rede simulada",
-    copiedToast: "Copiado para o clipboard.",
     injectBtn: "Usar",
     closeBtn: "Fechar Manual",
     tabs: {
@@ -109,7 +107,6 @@ export const NETWORK_CODEX_I18N: Record<
     subtitleDefault: "Networking & Pentest Manual",
     subtitleRose: "SOC & Pentest",
     interceptActive: "Simulated network",
-    copiedToast: "Copied to clipboard.",
     injectBtn: "Use",
     closeBtn: "Close Manual",
     tabs: {

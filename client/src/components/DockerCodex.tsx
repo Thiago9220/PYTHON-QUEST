@@ -6,7 +6,6 @@ import {
   RefreshCw, Settings, Copy, Play, Boxes, Network, Server
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { DOCKER_CODEX_EN } from "@/lib/i18n/docker_en";
 
@@ -98,7 +97,6 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast.success(isEn ? DOCKER_CODEX_EN.ui.copiedToast : "Comando copiado.");
   };
 
   const renderContent = () => {

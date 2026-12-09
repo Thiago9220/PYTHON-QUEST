@@ -1,4 +1,5 @@
 import { getSavedLanguage, type AppLanguage } from "@/contexts/LanguageContext";
+import type { Challenge } from "@/lib/types";
 
 /**
  * PYTHON-QUEST — Motor Python (Web Worker + Fallback)
@@ -13,6 +14,16 @@ export type PythonResult = {
   error?: string;
   executionTime?: number;
 };
+
+type ChallengeValidation = {
+  correct: boolean;
+  feedback: string;
+  output: string;
+  expectedOutput?: string;
+  executionFailed?: boolean;
+};
+
+type WorkerChallengeValidation = ChallengeValidation & { failedCheck?: string };
 
 export type BossObjectiveResult = {
   index: number;
@@ -302,6 +313,7 @@ self.onmessage = async (event) => {
               ? \`Syntax or runtime error (\${formattedErr})\`
               : \`Erro de sintaxe ou execução (\${formattedErr})\`,
             output: "",
+            executionFailed: true,
           },
         });
         return;
@@ -338,6 +350,7 @@ self.onmessage = async (event) => {
                   ? "Check the output and make sure your code meets the mission requirements."
                   : "Confira a saída e verifique se o código atende aos requisitos da missão."),
             output: userOutput,
+            failedCheck: customDetail || undefined,
           },
         });
       }
@@ -532,15 +545,36 @@ export async function runPythonCode(
   }
 }
 
+function describeOutputDifference(output: string, expected: string, lang: AppLanguage): string {
+  const actual = output.trim();
+  if (!actual) {
+    return lang === "en"
+      ? "The program ran without printing anything. Check what you pass to print()."
+      : "O programa rodou sem imprimir nada. Confira o que você passa para print().";
+  }
+
+  const comma = expected.indexOf(",");
+  if (comma > 0 && actual === expected.slice(0, comma) + expected.slice(comma + 1)) {
+    const wordBefore = expected.slice(0, comma).match(/\S+$/)?.[0];
+    if (wordBefore) return lang === "en"
+      ? `Add a comma after “${wordBefore}”.`
+      : `Falta uma vírgula depois de “${wordBefore}”.`;
+  }
+
+  return lang === "en"
+    ? "Compare the two outputs, including spaces and punctuation."
+    : "Compare as duas saídas, incluindo espaços e pontuação.";
+}
+
 export async function validatePythonChallenge(
   userCode: string,
-  challenge: { setupCode: string; testCode: string; expectedOutput: string },
+  challenge: Pick<Challenge, "setupCode" | "testCode" | "expectedOutput" | "checkFeedback">,
   lang: AppLanguage = getSavedLanguage()
-): Promise<{ correct: boolean; feedback: string; output: string }> {
+): Promise<ChallengeValidation> {
   try {
     const setupCode = challenge.setupCode || "";
     await preloadPackages(userCode, setupCode, setupCode.trim() !== "");
-    return await callWorker<{ correct: boolean; feedback: string; output: string }>(
+    const { failedCheck, ...result } = await callWorker<WorkerChallengeValidation>(
       "VALIDATE_CHALLENGE",
       {
         userCode,
@@ -548,15 +582,22 @@ export async function validatePythonChallenge(
         challenge: {
           setupCode: challenge.setupCode,
           testCode: challenge.testCode,
-          expectedOutput: challenge.expectedOutput,
         },
       }
     );
+
+    const explanation = failedCheck && challenge.checkFeedback?.[failedCheck];
+    if (explanation === "compare-output") {
+      const expectedOutput = challenge.expectedOutput;
+      return { ...result, expectedOutput, feedback: describeOutputDifference(result.output, expectedOutput, lang) };
+    }
+    return explanation ? { ...result, feedback: explanation[lang] } : result;
   } catch (err: any) {
     return {
       correct: false,
       feedback: lang === "en" ? `Execution error: ${err.message}` : `Erro de execução: ${err.message}`,
       output: "",
+      executionFailed: true,
     };
   }
 }

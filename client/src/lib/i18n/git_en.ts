@@ -202,7 +202,6 @@ export const GIT_CODEX_EN = {
       },
     ],
   },
-  copyToast: "Command copied to clipboard.",
   conceptsTitle: "How Git works",
   conceptsIntroPrefix: "Git stores your project's history as a sequence of ",
   conceptsIntroHighlight: "snapshots",

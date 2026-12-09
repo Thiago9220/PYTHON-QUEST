@@ -6,7 +6,6 @@ import {
   RefreshCw, RotateCcw, Cloud, Settings, Copy, Play
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { GIT_CODEX_EN } from "@/lib/i18n/git_en";
 
@@ -100,7 +99,6 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast.success(isEn ? GIT_CODEX_EN.copyToast : "Comando copiado para a área de transferência.");
   };
 
   const renderContent = () => {

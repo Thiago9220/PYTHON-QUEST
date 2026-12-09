@@ -33,7 +33,7 @@ function escapeHtml(str: string): string {
     .replace(/>/g, "&gt;");
 }
 
-const CODE_TEXT_CLASS = "font-mono text-base leading-6";
+const CODE_TEXT_CLASS = "code-text font-mono";
 
 function highlightPythonLine(line: string): string {
   if (!line) return "\n";
@@ -252,12 +252,12 @@ export default function PythonEditor({
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="min-w-[3rem] shrink-0 select-none overflow-hidden border-r border-white/5 bg-slate-950/60 px-3 py-5 text-right font-mono text-sm"
+          className={`min-w-[3rem] shrink-0 select-none overflow-hidden border-r border-white/5 bg-slate-950/60 px-3 py-5 text-right ${CODE_TEXT_CLASS}`}
         >
           {lines.map((_, idx) => (
             <div
               key={idx}
-              className={`leading-6 transition-colors ${
+              className={`transition-colors ${
                 idx === activeLine ? "text-sky-400 font-bold" : "text-slate-400"
               }`}
             >

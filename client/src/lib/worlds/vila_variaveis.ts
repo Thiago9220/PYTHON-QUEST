@@ -21,7 +21,8 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "",
       expectedOutput: "Ola, Python!",
-      testCode: "assert output.strip() == 'Ola, Python!'",
+      testCode: "assert output.strip() == 'Ola, Python!', 'output'",
+      checkFeedback: { output: "compare-output" },
       starterCode: "# Escreva sua primeira mensagem\n",
       hints: [
         { text: "A instrução print() exibe dados na saída padrão do terminal.", cost: 10 },
@@ -46,7 +47,16 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "",
       expectedOutput: "Python",
-      testCode: "assert 'nome' in locals() and nome == 'Python' and output.strip() == 'Python'",
+      testCode: [
+        "assert 'nome' in locals(), 'variable'",
+        "assert nome == 'Python', 'value'",
+        "assert output.strip() == 'Python', 'output'",
+      ].join("\n"),
+      checkFeedback: {
+        variable: { pt: "O teste não encontrou a variável nome. Confira o nome usado na atribuição.", en: "The check could not find the variable nome. Check the name in your assignment." },
+        value: { pt: "A variável nome precisa conter o texto Python. Confira o valor que você guardou.", en: "The variable nome needs to hold the text Python. Check the value you assigned to it." },
+        output: "compare-output",
+      },
       starterCode: "# Aloque os dados e exiba o resultado\n",
       hints: [
         { text: "Variáveis são espaços na memória: nome = valor.", cost: 10 },
@@ -69,7 +79,16 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "",
       expectedOutput: "15",
-      testCode: "assert a == 5 and b == 10 and output.strip() == '15'",
+      testCode: [
+        "assert 'a' in locals() and a == 5, 'first-value'",
+        "assert 'b' in locals() and b == 10, 'second-value'",
+        "assert output.strip() == '15', 'sum'",
+      ].join("\n"),
+      checkFeedback: {
+        "first-value": { pt: "Confira se a variável a existe e guarda o número 5.", en: "Check that the variable a exists and holds the number 5." },
+        "second-value": { pt: "Confira se a variável b existe e guarda o número 10.", en: "Check that the variable b exists and holds the number 10." },
+        sum: { pt: "Os valores de a e b estão certos. Use a saída para conferir a soma dos dois.", en: "The values of a and b are correct. Check that the output shows their sum." },
+      },
       starterCode: "# Processe a soma de a e b\na = 5\nb = 10\n",
       hints: [
         { text: "Use o operador + para somar valores inteiros.", cost: 10 },
@@ -92,7 +111,14 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "base = 'Python'\nversao = '3'",
       expectedOutput: "Python3",
-      testCode: "assert base == 'Python' and versao == '3' and output.strip() == 'Python3'",
+      testCode: [
+        "assert 'base' in locals() and 'versao' in locals() and base == 'Python' and versao == '3', 'values'",
+        "assert output.strip() == 'Python3', 'output'",
+      ].join("\n"),
+      checkFeedback: {
+        values: { pt: "Mantenha os valores iniciais de base e versao. Junte os dois textos ao montar a saída.", en: "Keep the original values of base and versao. Join the two strings when building your output." },
+        output: "compare-output",
+      },
       starterCode: "base = 'Python'\nversao = '3'\n# Una base e versao no comando print\n",
       hints: [
         { text: "Você pode unir duas strings usando o operador +.", cost: 10 },
@@ -114,7 +140,10 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "carga = 1010",
       expectedOutput: "<class 'int'>",
-      testCode: "assert \"int\" in output",
+      testCode: "assert 'int' in output, 'type-output'",
+      checkFeedback: {
+        "type-output": { pt: "A saída precisa mostrar o tipo de carga. Confira o que você passou para type() e o que foi impresso.", en: "The output needs to show the type of carga. Check what you passed to type() and what you printed." },
+      },
       starterCode: "carga = 1010\n# Identifique o tipo de 'carga'\n",
       hints: [
         { text: "A função type(variavel) retorna o tipo do dado.", cost: 10 },
@@ -137,7 +166,14 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "import sys\nimport io\nsys.stdin = io.StringIO('Lia\\n')",
       expectedOutput: "Ola, Lia",
-      testCode: "assert 'input' in code and 'Ola, Lia' in output",
+      testCode: [
+        "assert 'input' in code, 'read-name'",
+        "assert 'Ola, Lia' in output, 'greeting'",
+      ].join("\n"),
+      checkFeedback: {
+        "read-name": { pt: "Leia o nome com input() para o programa funcionar com o nome fornecido pelo teste.", en: "Read the name with input() so the program can use the name supplied by the check." },
+        greeting: { pt: "Confira se a saída começa com Ola, seguido de um espaço e do nome que foi lido.", en: "Check that your greeting starts with Ola, followed by a space and the name you read." },
+      },
       starterCode: "# Pergunte o nome e cumprimente o operador\n",
       hints: [
         { text: "A função input('pergunta') pausa o programa e espera você digitar algo.", cost: 10 },
@@ -161,7 +197,15 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "nome = 'Vicente'\nnivel = 7",
       expectedOutput: "Operador: Vicente, Nivel: 7",
-      testCode: "import ast as _ast\nassert any(isinstance(node, _ast.FormattedValue) for node in _ast.walk(_ast.parse(code)))\nassert output.strip() == 'Operador: Vicente, Nivel: 7'",
+      testCode: [
+        "import ast as _ast",
+        "assert any(isinstance(node, _ast.FormattedValue) for node in _ast.walk(_ast.parse(code))), 'f-string'",
+        "assert output.strip() == 'Operador: Vicente, Nivel: 7', 'format'",
+      ].join("\n"),
+      checkFeedback: {
+        "f-string": { pt: "O teste procura uma f-string que insira um valor com chaves. Confira o f antes das aspas e o conteúdo entre chaves.", en: "The check looks for an f-string that inserts a value using braces. Check for the f before the quotes and what is inside the braces." },
+        format: { pt: "A f-string está presente. Compare os rótulos, espaços e pontuação da saída com o formato do enunciado.", en: "The f-string is present. Compare the labels, spaces, and punctuation in your output with the prompt." },
+      },
       starterCode: "nome = 'Vicente'\nnivel = 7\n# Use f-string para formatar a saída\n",
       hints: [
         { text: "Comece a string com f antes das aspas: f'Texto'.", cost: 10 },
@@ -185,7 +229,14 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "texto = '50'",
       expectedOutput: "60",
-      testCode: "assert 'int(' in code and output.strip() == '60'",
+      testCode: [
+        "assert 'int(' in code, 'conversion'",
+        "assert output.strip() == '60', 'sum'",
+      ].join("\n"),
+      checkFeedback: {
+        conversion: { pt: "Converta o texto em número com int() antes de somar.", en: "Convert the string to a number with int() before adding." },
+        sum: { pt: "Confira se você adicionou 10 ao valor convertido e imprimiu o total.", en: "Check that you added 10 to the converted value and printed the total." },
+      },
       starterCode: "texto = '50'\n# Converta para int e some 10\n",
       hints: [
         { text: "Use int(variavel) para converter um texto em número inteiro.", cost: 10 },
@@ -208,7 +259,14 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "",
       expectedOutput: "2",
-      testCode: "assert '%' in code and output.strip() == '2'",
+      testCode: [
+        "assert '%' in code, 'operator'",
+        "assert output.strip() == '2', 'remainder'",
+      ].join("\n"),
+      checkFeedback: {
+        operator: { pt: "Use % para obter o resto da divisão.", en: "Use % to find the remainder of the division." },
+        remainder: { pt: "O operador % está presente. Confira a ordem dos números na operação e imprima o resto.", en: "The % operator is present. Check the order of the numbers and print the remainder." },
+      },
       starterCode: "# Descubra o resto de 17 dividido por 3\n",
       hints: [
         { text: "O operador % retorna o resto de uma divisão.", cost: 10 },
@@ -231,7 +289,14 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "",
       expectedOutput: "6",
-      testCode: "assert '//' in code and output.strip() == '6'",
+      testCode: [
+        "assert '//' in code, 'operator'",
+        "assert output.strip() == '6', 'quotient'",
+      ].join("\n"),
+      checkFeedback: {
+        operator: { pt: "Use // para calcular quantos grupos completos cabem na divisão.", en: "Use // to calculate how many full groups fit in the division." },
+        quotient: { pt: "O operador // está presente. Confira a ordem dos números na divisão e imprima o quociente.", en: "The // operator is present. Check the order of the numbers and print the quotient." },
+      },
       starterCode: "# Faça a divisão inteira de 25 por 4\n",
       hints: [
         { text: "// arredonda o quociente para baixo.", cost: 10 },
@@ -255,7 +320,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "",
       expectedOutput: "1024",
-      testCode: "assert '**' in code and output.strip() == '1024'",
+      testCode: [
+        "assert '**' in code, 'operator'",
+        "assert output.strip() == '1024', 'power'",
+      ].join("\n"),
+      checkFeedback: {
+        operator: {
+          pt: "Use dois asteriscos para calcular a potência.",
+          en: "Use two asterisks for exponentiation.",
+        },
+        power: {
+          pt: "Confira a ordem entre base e expoente e imprima o resultado da potência.",
+          en: "Check the order of the base and exponent, then print the result.",
+        },
+      },
       starterCode: "# Calcule 2 elevado a 10\n",
       hints: [
         { text: "O operador para potência em Python é **.", cost: 10 },
@@ -278,7 +356,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "senha = 'admin123'",
       expectedOutput: "True",
-      testCode: "assert '==' in code and output.strip() == 'True'",
+      testCode: [
+        "assert '==' in code, 'comparison'",
+        "assert output.strip() == 'True', 'boolean'",
+      ].join("\n"),
+      checkFeedback: {
+        comparison: {
+          pt: "Use == para comparar os dois valores. O = sozinho faz uma atribuição.",
+          en: "Use == to compare the two values. A single = assigns a value.",
+        },
+        boolean: {
+          pt: "Confira os dois valores comparados e imprima apenas o booleano que a comparação retorna.",
+          en: "Check the two values being compared and print only the Boolean result.",
+        },
+      },
       starterCode: "senha = 'admin123'\n# Verifique se senha é igual a 'admin123'\n",
       hints: [
         { text: "Use o operador de igualdade == para comparar dois valores.", cost: 10 },
@@ -301,7 +392,25 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "p1 = 80\np2 = 443",
       expectedOutput: "p1: 443, p2: 80",
-      testCode: "assert p1 == 443 and p2 == 80 and 'p1: 443, p2: 80' in output",
+      testCode: [
+        "assert 'p1' in locals() and p1 == 443, 'first-value'",
+        "assert 'p2' in locals() and p2 == 80, 'second-value'",
+        "assert 'p1: 443, p2: 80' in output, 'swap-output'",
+      ].join("\n"),
+      checkFeedback: {
+        "first-value": {
+          pt: "Depois da troca, p1 deve guardar o valor que estava em p2.",
+          en: "After the swap, p1 should hold the original value of p2.",
+        },
+        "second-value": {
+          pt: "Depois da troca, p2 deve guardar o valor inicial de p1. Evite perder esse valor ao fazer a primeira atribuição.",
+          en: "After the swap, p2 should hold the original value of p1. Make sure the first assignment does not overwrite it.",
+        },
+        "swap-output": {
+          pt: "A troca está certa. Imprima p1 e p2 na ordem do enunciado e confira os rótulos, espaços e a vírgula.",
+          en: "The swap is correct. Print p1 and p2 in the order shown in the prompt and check the labels, spaces, and comma.",
+        },
+      },
       starterCode: "p1 = 80\np2 = 443\n# Troque os valores em uma linha e imprima\n",
       hints: [
         { text: "No Python, você pode fazer: a, b = b, a.", cost: 20 },
@@ -323,7 +432,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "fluxo = 3.14159",
       expectedOutput: "3.14",
-      testCode: "assert 'round' in code and output.strip() == '3.14'",
+      testCode: [
+        "assert 'round' in code, 'method'",
+        "assert output.strip() == '3.14', 'rounding'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Use round() para arredondar fluxo.",
+          en: "Use round() to round fluxo.",
+        },
+        rounding: {
+          pt: "Confira o segundo argumento de round(). Ele indica quantas casas decimais manter. Imprima o retorno da função.",
+          en: "Check the second argument to round(). It sets the number of decimal places. Print the value returned by the function.",
+        },
+      },
       starterCode: "fluxo = 3.14159\n# Arredonde para 2 casas e imprima\n",
       hints: [
         { text: "A função round(numero, casas) faz o trabalho.", cost: 10 },
@@ -344,7 +466,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "hash_key = 'a8f5f167f44f4964e6c998dee827110c'",
       expectedOutput: "32",
-      testCode: "assert 'len' in code and output.strip() == '32'",
+      testCode: [
+        "assert 'len' in code, 'method'",
+        "assert output.strip() == '32', 'length'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Use len() para contar os caracteres da variável hash_key.",
+          en: "Use len() to count the characters in hash_key.",
+        },
+        length: {
+          pt: "Passe a variável hash_key para len() e imprima o número retornado.",
+          en: "Pass hash_key to len() and print the number it returns.",
+        },
+      },
       starterCode: "hash_key = 'a8f5f167f44f4964e6c998dee827110c'\n# Imprima o tamanho da chave\n",
       hints: [
         { text: "len(texto) retorna o número de caracteres de uma string.", cost: 10 },
@@ -365,7 +500,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "comando = 'sudo su'",
       expectedOutput: "SUDO SU",
-      testCode: "assert 'upper' in code and output.strip() == 'SUDO SU'",
+      testCode: [
+        "assert 'upper' in code, 'method'",
+        "assert output.strip() == 'SUDO SU', 'uppercase'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Chame .upper() na variável que guarda o texto.",
+          en: "Call .upper() on the variable that holds the string.",
+        },
+        uppercase: {
+          pt: "O método devolve um novo texto em maiúsculas. Confira se você imprimiu esse retorno.",
+          en: "The method returns a new uppercase string. Check that you printed that return value.",
+        },
+      },
       starterCode: "comando = 'sudo su'\n# Imprima em maiúsculas\n",
       hints: [
         { text: "Métodos de string são chamados com um ponto depois da variável: texto.upper().", cost: 10 },
@@ -386,7 +534,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "iniciante",
       setupCode: "login = 'AdMiN'",
       expectedOutput: "admin",
-      testCode: "assert 'lower' in code and output.strip() == 'admin'",
+      testCode: [
+        "assert 'lower' in code, 'method'",
+        "assert output.strip() == 'admin', 'lowercase'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Chame .lower() na variável login.",
+          en: "Call .lower() on the login variable.",
+        },
+        lowercase: {
+          pt: "Confira se a saída mostra o texto devolvido por .lower(). O valor original da variável continua com a mesma capitalização.",
+          en: "Check that the output shows the string returned by .lower(). The original variable still holds its original capitalization.",
+        },
+      },
       starterCode: "login = 'AdMiN'\n# Imprima em minúsculas\n",
       hints: [
         { text: "Use login.lower().", cost: 10 },
@@ -407,7 +568,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "ip = '10.0.0.1'",
       expectedOutput: "10[dot]0[dot]0[dot]1",
-      testCode: "assert 'replace' in code and output.strip() == '10[dot]0[dot]0[dot]1'",
+      testCode: [
+        "assert 'replace' in code, 'method'",
+        "assert output.strip() == '10[dot]0[dot]0[dot]1', 'replacement'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Use .replace() para trocar os separadores no texto.",
+          en: "Use .replace() to change the separators in the string.",
+        },
+        replacement: {
+          pt: "O primeiro argumento de .replace() é o trecho a procurar, e o segundo é o texto que entra no lugar. Imprima o valor retornado.",
+          en: "The first argument to .replace() is the text to find, and the second is its replacement. Print the value returned by the method.",
+        },
+      },
       starterCode: "ip = '10.0.0.1'\n# Substitua '.' por '[dot]' e imprima\n",
       hints: [
         { text: "A sintaxe é: texto.replace('antigo', 'novo').", cost: 10 },
@@ -428,7 +602,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "dado = '   senha_secreta   '",
       expectedOutput: "senha_secreta",
-      testCode: "assert 'strip' in code and output.strip() == 'senha_secreta'",
+      testCode: [
+        "assert 'strip' in code, 'method'",
+        "assert output.strip() == 'senha_secreta', 'trimmed'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Use .strip() para retirar os espaços das pontas do texto.",
+          en: "Use .strip() to remove spaces from both ends of the string.",
+        },
+        trimmed: {
+          pt: "Imprima só o texto que .strip() devolve, sem rótulos nem aspas extras.",
+          en: "Print only the string returned by .strip(), without an extra label or quotes.",
+        },
+      },
       starterCode: "dado = '   senha_secreta   '\n# Limpe as pontas e imprima\n",
       hints: [
         { text: "O método .strip() corta espaços em branco no início e no final da string.", cost: 10 },
@@ -449,7 +636,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "arquivo = 'MZ_executavel.exe'",
       expectedOutput: "MZ",
-      testCode: "assert '[' in code and output.strip() == 'MZ'",
+      testCode: [
+        "assert '[' in code, 'slice'",
+        "assert output.strip() == 'MZ', 'prefix'",
+      ].join("\n"),
+      checkFeedback: {
+        slice: {
+          pt: "Use colchetes e dois-pontos para recortar um trecho da variável arquivo.",
+          en: "Use brackets and a colon to slice part of arquivo.",
+        },
+        prefix: {
+          pt: "O recorte deve começar no início e conter dois caracteres. Lembre que o índice final fica de fora.",
+          en: "Start the slice at the beginning and keep two characters. The end index is excluded.",
+        },
+      },
       starterCode: "arquivo = 'MZ_executavel.exe'\n# Extraia e imprima apenas os 2 primeiros caracteres\n",
       hints: [
         { text: "Use arquivo[0:2] ou simplesmente arquivo[:2].", cost: 10 },
@@ -470,7 +670,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "payload = 'imagem_fofa.jpg.exe'",
       expectedOutput: ".exe",
-      testCode: "assert '[' in code and '-' in code and output.strip() == '.exe'",
+      testCode: [
+        "assert '[' in code and '-' in code, 'slice'",
+        "assert output.strip() == '.exe', 'suffix'",
+      ].join("\n"),
+      checkFeedback: {
+        slice: {
+          pt: "Use um recorte com índice negativo para contar a partir do fim do texto.",
+          en: "Use a slice with a negative index to count from the end of the string.",
+        },
+        suffix: {
+          pt: "Imprima os quatro últimos caracteres. O ponto da extensão faz parte do recorte.",
+          en: "Print the last four characters. Include the dot as part of the extension.",
+        },
+      },
       starterCode: "payload = 'imagem_fofa.jpg.exe'\n# Imprima os últimos 4 caracteres\n",
       hints: [
         { text: "Índices negativos contam de trás pra frente. Use payload[-4:].", cost: 20 },
@@ -491,7 +704,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "intermediario",
       setupCode: "log = 'INFO OK ERROR INFO ERROR OK ERROR'",
       expectedOutput: "3",
-      testCode: "assert 'count' in code and output.strip() == '3'",
+      testCode: [
+        "assert 'count' in code, 'method'",
+        "assert output.strip() == '3', 'count'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Chame .count() no texto da variável log.",
+          en: "Call .count() on the string stored in log.",
+        },
+        count: {
+          pt: "Confira se você contou ERROR com as mesmas maiúsculas do enunciado e imprimiu só o número.",
+          en: "Check that you counted ERROR with the capitalization shown in the prompt and printed only the number.",
+        },
+      },
       starterCode: "log = 'INFO OK ERROR INFO ERROR OK ERROR'\n# Conte as ocorrências de 'ERROR'\n",
       hints: [
         { text: "O método log.count('palavra') conta quantas vezes a palavra se repete.", cost: 10 },
@@ -512,7 +738,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "memoria = '0x00 0x11 guest user root admin'",
       expectedOutput: "21",
-      testCode: "assert 'find' in code and output.strip() == '21'",
+      testCode: [
+        "assert 'find' in code, 'method'",
+        "assert output.strip() == '21', 'position'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Use .find() para procurar root no texto de memoria.",
+          en: "Use .find() to search for root in memoria.",
+        },
+        position: {
+          pt: "Imprima o índice devolvido por .find(). A contagem começa em zero.",
+          en: "Print the index returned by .find(). Indexes start at zero.",
+        },
+      },
       starterCode: "memoria = '0x00 0x11 guest user root admin'\n# Encontre e imprima a posição de 'root'\n",
       hints: [
         { text: "memoria.find('root') retorna o índice inicial da palavra.", cost: 10 },
@@ -533,7 +772,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "conexao = '192.168.0.1:8080'",
       expectedOutput: "192.168.0.1",
-      testCode: "assert 'split' in code and output.strip() == '192.168.0.1'",
+      testCode: [
+        "assert 'split' in code, 'method'",
+        "assert output.strip() == '192.168.0.1', 'first-part'",
+      ].join("\n"),
+      checkFeedback: {
+        method: {
+          pt: "Use .split() com o separador indicado no enunciado.",
+          en: "Use .split() with the delimiter shown in the prompt.",
+        },
+        "first-part": {
+          pt: "O trecho pedido vem antes dos dois-pontos. Imprima só essa parte, sem a porta.",
+          en: "The requested part comes before the colon. Print only that part, without the port.",
+        },
+      },
       starterCode: "conexao = '192.168.0.1:8080'\n# Divida a string pelo ':'\n",
       hints: [
         { text: "Você pode fazer: ip, porta = conexao.split(':')", cost: 20 },
@@ -554,7 +806,25 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "import sys\nimport io\nsys.stdin = io.StringIO('  1024  \\n')",
       expectedOutput: "Carga Máxima: 2048",
-      testCode: "assert 'strip' in code and 'int' in code and 'Carga Máxima: 2048' in output",
+      testCode: [
+        "assert 'strip' in code, 'trim'",
+        "assert 'int' in code, 'conversion'",
+        "assert 'Carga Máxima: 2048' in output, 'total'",
+      ].join("\n"),
+      checkFeedback: {
+        trim: {
+          pt: "Retire os espaços das pontas da entrada com .strip().",
+          en: "Use .strip() to remove spaces from both ends of the input.",
+        },
+        conversion: {
+          pt: "Converta o texto limpo em um inteiro antes de multiplicar.",
+          en: "Convert the cleaned string to an integer before multiplying.",
+        },
+        total: {
+          pt: "Multiplique o inteiro por dois. Confira o total e copie o rótulo Carga Máxima com o acento e o espaço pedidos.",
+          en: "Multiply the integer by two. Check the total and keep the accent and spacing in the label Carga Máxima as shown in the prompt.",
+        },
+      },
       starterCode: "# 1. Receba o input()\n# 2. Limpe os espaços\n# 3. Converta para int e multiplique por 2\n# 4. Imprima usando f-string\n",
       hints: [
         { text: "Você pode encadear os métodos: valor = int(input().strip())", cost: 10 },
@@ -576,7 +846,25 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "pacote = 'PKT-99-DATA'",
       expectedOutput: "Proximo Pacote: PKT-100",
-      testCode: "assert 'int' in code and '[' in code and output.strip() == 'Proximo Pacote: PKT-100'",
+      testCode: [
+        "assert '[' in code, 'slice'",
+        "assert 'int' in code, 'conversion'",
+        "assert output.strip() == 'Proximo Pacote: PKT-100', 'total'",
+      ].join("\n"),
+      checkFeedback: {
+        slice: {
+          pt: "Use um recorte para pegar só os dígitos entre o primeiro e o segundo hífen.",
+          en: "Use a slice to keep only the digits between the first and second hyphens.",
+        },
+        conversion: {
+          pt: "Converta o trecho recortado em inteiro antes de somar um.",
+          en: "Convert the slice to an integer before adding one.",
+        },
+        total: {
+          pt: "Imprima o novo número depois de PKT- e mantenha o rótulo do enunciado.",
+          en: "Print the new number after PKT- and keep the label shown in the prompt.",
+        },
+      },
       starterCode: "pacote = 'PKT-99-DATA'\n# 1. Extraia o '99' usando slicing\n# 2. Converta para int e some 1\n# 3. Imprima usando f-string\n",
       hints: [
         { text: "O número 99 está entre os índices 4 e 6: pacote[4:6].", cost: 15 },
@@ -598,7 +886,30 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "log_bruto = '  error:failure:critical  '",
       expectedOutput: "ERROR > FAILURE > CRITICAL",
-      testCode: "assert 'strip' in code and 'replace' in code and 'upper' in code and output.strip() == 'ERROR > FAILURE > CRITICAL'",
+      testCode: [
+        "assert 'strip' in code, 'trim'",
+        "assert 'replace' in code, 'separator'",
+        "assert 'upper' in code, 'uppercase'",
+        "assert output.strip() == 'ERROR > FAILURE > CRITICAL', 'log-output'",
+      ].join("\n"),
+      checkFeedback: {
+        trim: {
+          pt: "Remova os espaços das pontas com .strip().",
+          en: "Use .strip() to remove spaces from both ends.",
+        },
+        separator: {
+          pt: "Use .replace() para colocar o novo separador entre as palavras.",
+          en: "Use .replace() to put the new separator between the words.",
+        },
+        uppercase: {
+          pt: "Use .upper() para deixar todas as palavras em maiúsculas.",
+          en: "Use .upper() to convert all words to uppercase.",
+        },
+        "log-output": {
+          pt: "Imprima o texto depois das três transformações. Confira se há um espaço de cada lado do sinal >.",
+          en: "Print the string after all three transformations. Check that there is a space on each side of >.",
+        },
+      },
       starterCode: "log_bruto = '  error:failure:critical  '\n# Limpe, substitua e converta\n",
       hints: [
         { text: "Você pode encadear os métodos: log.strip().replace(':', ' > ').upper()", cost: 20 },
@@ -619,7 +930,25 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "meta = 'FILE_NAME:system.exe'",
       expectedOutput: "Arquivo: system.exe, Tamanho: 10",
-      testCode: "assert 'find' in code and 'len' in code and 'system.exe' in output",
+      testCode: [
+        "assert 'find' in code, 'position'",
+        "assert 'len' in code, 'length'",
+        "assert 'system.exe' in output, 'filename'",
+      ].join("\n"),
+      checkFeedback: {
+        position: {
+          pt: "Use .find() para localizar o separador antes do nome do arquivo.",
+          en: "Use .find() to locate the delimiter before the filename.",
+        },
+        length: {
+          pt: "Use len() para calcular o tamanho do nome recortado.",
+          en: "Use len() to measure the sliced filename.",
+        },
+        filename: {
+          pt: "A saída precisa incluir o nome do arquivo. Comece o recorte depois dos dois-pontos.",
+          en: "The output needs to include the filename. Start the slice after the colon.",
+        },
+      },
       starterCode: "meta = 'FILE_NAME:system.exe'\n# 1. Encontre a posição do ':'\n# 2. Use slicing para pegar tudo APÓS o ':'\n# 3. Use len() para o tamanho e imprima\n",
       hints: [
         { text: "pos = meta.find(':') e depois nome = meta[pos+1:]", cost: 20 },
@@ -640,7 +969,20 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "import sys\nimport io\nsys.stdin = io.StringIO('10.0.0.1,8000\\n')",
       expectedOutput: "Acessando 10.0.0.1 na porta 8001",
-      testCode: "assert 'split' in code and '8001' in output",
+      testCode: [
+        "assert 'split' in code, 'separator'",
+        "assert '8001' in output, 'increment'",
+      ].join("\n"),
+      checkFeedback: {
+        separator: {
+          pt: "Use .split() com a vírgula para separar os dois campos da entrada.",
+          en: "Use .split() with the comma to separate the two input fields.",
+        },
+        increment: {
+          pt: "A saída precisa incluir o novo número da porta. Confira se você somou um ao segundo campo depois de converter para inteiro.",
+          en: "The output needs to include the new port number. Check that you converted the second field to an integer before adding one.",
+        },
+      },
       starterCode: "info = input() # Recebe '10.0.0.1,8000'\n# 1. Split por vírgula\n# 2. Converta a porta e incremente\n# 3. Imprima a mensagem\n",
       hints: [
         { text: "ip, porta = info.split(',')", cost: 20 },
@@ -661,7 +1003,35 @@ export const VILA_VARIAVEIS_WORLD: World = {
       difficulty: "avancado",
       setupCode: "import sys\nimport io\nsys.stdin = io.StringIO(' user:ADMIN_V1 \\n')",
       expectedOutput: "Usuario: admin_v1, ID: 8",
-      testCode: "assert 'strip' in code and 'split' in code and 'lower' in code and 'admin_v1' in output and '8' in output",
+      testCode: [
+        "assert 'strip' in code, 'trim'",
+        "assert 'split' in code, 'separator'",
+        "assert 'lower' in code, 'lowercase'",
+        "assert 'admin_v1' in output, 'username'",
+        "assert '8' in output, 'length'",
+      ].join("\n"),
+      checkFeedback: {
+        trim: {
+          pt: "Remova os espaços nas pontas da entrada com .strip().",
+          en: "Use .strip() to remove spaces from the ends of the input.",
+        },
+        separator: {
+          pt: "Use .split() com dois-pontos para separar o rótulo do valor.",
+          en: "Use .split() with a colon to separate the label from the value.",
+        },
+        lowercase: {
+          pt: "Use .lower() no valor extraído para convertê-lo em minúsculas.",
+          en: "Use .lower() on the extracted value to convert it to lowercase.",
+        },
+        username: {
+          pt: "A saída precisa incluir o valor em minúsculas que vem depois dos dois-pontos.",
+          en: "The output needs to include the lowercase value that comes after the colon.",
+        },
+        length: {
+          pt: "O valor em minúsculas aparece na saída. Conte os caracteres desse valor para preencher o campo ID.",
+          en: "The lowercase value appears in the output. Count the characters in that value for the ID field.",
+        },
+      },
       starterCode: "entrada = input()\n# Execute os 4 passos da missão\n",
       hints: [
         { text: "Combine strip(), split(':') e lower().", cost: 25 },

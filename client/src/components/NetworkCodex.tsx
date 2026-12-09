@@ -7,7 +7,6 @@ import {
   Wifi, Crosshair, Radar
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { NETWORK_CODEX_I18N, type CodexTabId } from "@/lib/i18n/network_en";
 
@@ -118,7 +117,6 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast.success(copy.copiedToast);
   };
 
   const renderContent = () => {

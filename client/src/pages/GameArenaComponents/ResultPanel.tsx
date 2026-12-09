@@ -9,6 +9,8 @@ interface Props {
   setIsExpanded: (expanded: boolean) => void;
   isCorrect: boolean | null;
   feedback: string;
+  expectedOutput?: string;
+  executionFailed?: boolean;
   successNote?: string;
   output: string;
   attempts: number;
@@ -26,6 +28,8 @@ export function ResultPanel({
   setIsExpanded,
   isCorrect,
   feedback,
+  expectedOutput,
+  executionFailed,
   successNote,
   output,
   attempts,
@@ -57,11 +61,21 @@ export function ResultPanel({
         </button>
       </div>
 
-      <div className="min-h-[200px] flex-1 overflow-y-auto bg-slate-950/80 p-5 font-mono text-base leading-6 text-slate-100 scrollbar-thin scrollbar-thumb-white/10">
-        {output ? (
-          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere]">{output}</pre>
-        ) : (
-          <div className="text-slate-400">{t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput")}</div>
+      <div className="min-h-[200px] flex-1 overflow-y-auto bg-slate-950/80 p-5 text-slate-100 scrollbar-thin scrollbar-thumb-white/10">
+        {expectedOutput !== undefined && <p className="mb-1 text-sm font-medium text-slate-300">{t("actualOutputLabel")}</p>}
+        <div className="code-text font-mono">
+          {output ? (
+            <pre className="whitespace-pre-wrap [overflow-wrap:anywhere]">{output}</pre>
+          ) : (
+            <div className="text-slate-400">{t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput")}</div>
+          )}
+        </div>
+        {expectedOutput !== undefined && (
+          <div className="mt-4 border-t border-slate-700 pt-3">
+            <p className="mb-1 text-sm font-medium text-slate-300">{t("expectedOutputLabel")}</p>
+            <pre className="code-text whitespace-pre-wrap font-mono [overflow-wrap:anywhere]">{expectedOutput}</pre>
+            <p role="status" className="mt-3 text-sm leading-relaxed text-slate-300">{feedback}</p>
+          </div>
         )}
       </div>
 
@@ -71,9 +85,9 @@ export function ResultPanel({
             <div className={"mb-4 border-l-2 py-1 pl-3 " + (isCorrect ? "border-emerald-400 text-emerald-300" : "border-red-400 text-red-300")}>
               <div className="flex items-center gap-2 text-sm font-semibold">
                 {isCorrect ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
-                <span>{t(isCorrect ? "missionTestsPassed" : "missionCheckFailed")}</span>
+                <span>{t(isCorrect ? "missionTestsPassed" : executionFailed ? "missionExecutionFailed" : "missionCheckFailed")}</span>
               </div>
-              {detail && <p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p>}
+              {detail && expectedOutput === undefined && <p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p>}
             </div>
           )}
         </div>

@@ -50,7 +50,6 @@ export const DOCKER_CODEX_EN = {
     compose: "Start several services (app, database, cache) from a single YAML file.",
   },
   ui: {
-    copiedToast: "Command copied.",
     conceptsTitle: "What Docker solves",
     conceptsBodyPrefix: "Docker solves the classic ",
     conceptsBodyQuote: "\"it works on my machine\"",

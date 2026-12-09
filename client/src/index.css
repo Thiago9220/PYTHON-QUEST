@@ -3,6 +3,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.code-text {
+  font-size: var(--code-font-size, 1rem);
+  line-height: calc(var(--code-font-size, 1rem) * 1.5);
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

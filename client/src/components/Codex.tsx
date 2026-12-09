@@ -4,7 +4,6 @@ import {
   Code2, Copy, Play, X, History, LayoutList, Split, Info, Terminal, Package, ListChecks
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 type Props = {
@@ -165,7 +164,6 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast.success(t("codexCopiedToast"));
   };
 
   const renderContent = () => {
