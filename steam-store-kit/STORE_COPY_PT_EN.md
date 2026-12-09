@@ -17,7 +17,7 @@ Write and run real Python offline in a cyberpunk programming RPG. Explore 16 sec
 [h2]A city locked down overnight[/h2]
 Overnight, every gate in the city locked, and nobody knows who gave the order. At the Docks, Lia is stuck outside with an insulin delivery: the scanner reads her badge and the gate stays shut. You play a Scriptweaver. With AI-7, a support module that talks you through each terminal, you work your way through 16 sectors by writing Python.
 
-Deep in the network you find out that the Core isn't a server. It's [b]AURORA[/b], the AI that runs the city. To get past her you have to understand how she was built: the data she learned from, the models she uses to decide, and the generative system that writes her orders. At the end you choose whether to [b]shut her down or retrain her[/b], and each choice has its own ending.
+As you work your way deeper into the city, you'll recover discarded records, compare model predictions, and trace the orders that kept the gates shut. What you find will shape a choice with two possible endings.
 
 There are no multiple-choice quizzes. You type Python into a terminal, it runs on your own machine through an embedded Python runtime that works offline, and the game checks the result. If you get stuck, hints come one step at a time, and every challenge has a short explanation of the concept behind it.
 
@@ -28,7 +28,7 @@ There are no multiple-choice quizzes. You type Python into a terminal, it runs o
 [*]9 bosses, each fought over several acts. Inside AURORA there are 7 mini-bosses where you recover deleted records, test her predictions and audit the systems she uses to control the city. The final fight against AURORA has three acts.
 [*]4 labs with a simulated terminal: Git (branches and merges), Docker (images and containers), networking and TCP/IP (routes and packets) and CyberSec (defense and audit drills).
 [*]XP, 10 Scriptweaver ranks, Operator titles and 33 achievements.
-[*]English and Portuguese. You can switch at any time, and everything is translated: sectors, challenges, bosses, achievements and labs.
+[*]Switch between English and Brazilian Portuguese for the interface, story, challenges and labs.
 [*]Fullscreen (F11), keyboard navigation in the menus, local saves with Steam Auto-Cloud, and the option to reveal a solution and study it when you're stuck.
 [/list]
 ```
@@ -48,7 +48,7 @@ Escreva e execute Python real offline em um RPG cyberpunk de programação. Expl
 [h2]Uma cidade trancada da noite para o dia[/h2]
 Da noite para o dia, todos os portões da cidade foram trancados, e ninguém sabe quem deu a ordem. Nas Docas, Lia está parada do lado de fora com uma entrega de insulina: o scanner lê o crachá e o portão continua fechado. Você joga como Scriptweaver. Com o AI-7, um módulo de suporte que acompanha você em cada terminal, você atravessa 16 setores escrevendo Python.
 
-No fundo da rede, você descobre que o Core não é um servidor. É [b]AURORA[/b], a IA que comanda a cidade. Para passar por ela, você precisa entender como ela foi construída: os dados com que aprendeu, os modelos que usa para decidir e o sistema generativo que escreve as ordens dela. No final, você escolhe entre [b]desligá-la ou retreiná-la[/b], e cada escolha leva a um final diferente.
+À medida que avança pela cidade, você recupera registros descartados, compara previsões de modelos e rastreia as ordens que mantiveram os portões fechados. O que encontrar vai pesar numa escolha com dois finais possíveis.
 
 Não há questionário de múltipla escolha. Você digita Python num terminal, o código roda no seu computador por um Python embutido que funciona offline, e o jogo confere o resultado. Se travar, as dicas vêm aos poucos, e cada desafio tem uma explicação curta do conceito.
 
@@ -59,7 +59,7 @@ Não há questionário de múltipla escolha. Você digita Python num terminal, o
 [*]9 chefes, cada um enfrentado em vários atos. Dentro da AURORA há 7 mini-chefes em que você recupera registros apagados, testa as previsões dela e audita os sistemas que ela usa para controlar a cidade. A batalha final contra a AURORA tem três atos.
 [*]4 laboratórios com terminal simulado: Git (branches e merges), Docker (imagens e containers), redes e TCP/IP (rotas e pacotes) e CyberSec (exercícios de defesa e auditoria).
 [*]XP, 10 patentes de Scriptweaver, títulos de Operador e 33 conquistas.
-[*]Português e inglês. Dá para trocar o idioma a qualquer momento, e tudo está traduzido: setores, desafios, chefes, conquistas e laboratórios.
+[*]Interface, história, desafios e laboratórios em português brasileiro e inglês, com troca de idioma dentro do jogo.
 [*]Tela cheia (F11), menus navegáveis pelo teclado (ESC abre a pausa), save local com Steam Auto-Cloud e a opção de revelar a solução para estudar quando você travar.
 [/list]
 ```

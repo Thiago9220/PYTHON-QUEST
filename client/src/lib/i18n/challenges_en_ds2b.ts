@@ -293,7 +293,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use pipeline('translation', model='Helsinki-NLP/opus-mt-en-pt') and print 'Tradutor pronto.'.",
     narrative: "Machine translation: a single line for any language pair.",
     concept: "Machine Translation",
-    conceptExplanation: "Machine Translation (MT) evolved through rule-based systems → SMT (Statistical, Phrase-Based) → NMT (Neural seq2seq) → Transformers. Contemporary state of the art: seq2seq encoder-decoder models like T5, mBART, and Meta's NLLB (No Language Left Behind, supporting 200+ languages). On Hugging Face, OPUS-MT spans hundreds of language pairs; M2M100 offers many-to-many translation. For top-tier quality, frontier LLMs (GPT-4, Claude) often match or exceed specialized models. Standard evaluation metrics: BLEU, METEOR, COMET (heavily aligned with human judgments). Choosing between self-hosted models and managed APIs (DeepL, Google Translate) balances latency, cost, and data governance.",
+    conceptExplanation: "Machine translation went from rules, to statistical models (SMT), to neural seq2seq models (NMT), to Transformers. Current open models include T5, mBART and Meta's NLLB (No Language Left Behind, about 200 languages). On Hugging Face, OPUS-MT covers hundreds of language pairs and M2M100 translates directly between many of them. Large general-purpose LLMs often match or beat specialized models, at a higher cost. Metrics: BLEU, METEOR and COMET (the one that agrees most with human ratings). In production, running your own model or calling an API (DeepL, Google Translate) is a choice between cost, latency and privacy.",
     hints: [
       "When instantiating translation pipelines, always declare model: translation models target explicit language pairs (en→pt, pt→en, etc.).",
       "Helsinki-NLP/opus-mt-* provides checkpoints for HUNDREDS of language pairs.",
@@ -306,7 +306,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create qa = pipeline('question-answering') and print 'QA pronto.'.",
     narrative: "Extract precise answers directly from provided reference context.",
     concept: "Extractive Question Answering",
-    conceptExplanation: "Extractive QA: given a context passage and an inquiry, the model locates and extracts the exact substring that answers the question. It does not generate novel text. Trained on benchmarks like SQuAD: triplets of (question, context, answer_span). The model learns to predict start and end token indices for the answer. Contrast with generative QA (ChatGPT, Claude) which synthesizes freeform answers: extractive QA strictly quotes source text. Major advantages: outputs are always grounded in the context (eliminating hallucination) and fully verifiable. Essential for documentation search, legal review, and customer support. In RAG pipelines, it acts as a precise answer extractor over retrieved chunks.",
+    conceptExplanation: "Extractive question answering: given a passage and a question, the model finds the exact span of the passage that answers it. It does not write new text. Models are trained on datasets like SQuAD, made of (question, context, answer span) triples, and learn to predict where the answer starts and ends. Assistants such as ChatGPT and Claude write free-form answers instead; extractive QA only quotes the source. The advantage: every answer comes straight from the text, so it can be checked. Uses: documentation search, legal review, customer support, and pulling exact answers out of retrieved chunks in a RAG pipeline.",
     hints: [
       "pipeline('question-answering') defaults to checkpoints trained on SQuAD.",
       "Usage: qa(question='...', context='...'). Returns {'answer': ..., 'score': ...}.",
@@ -317,9 +317,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-nlp-25": {
     title: "Summarization",
     description: "Create summarizer = pipeline('summarization') and print 'Resumidor pronto.'.",
-    narrative: "Condense long-form documents into concise, salient summaries.",
+    narrative: "Shrink long documents into short summaries.",
     concept: "Automated Summarization",
-    conceptExplanation: "Summarization divides into two families: extractive (scores and stitches the most important sentences verbatim from source, TextRank, LexRank) and abstractive (paraphrases and generates fresh prose, BART, T5, Pegasus). Extractive guarantees factuality; abstractive flows naturally but risks hallucinating statements. Flagship architectures (BART-large-CNN, Pegasus) are trained on massive news corpora like CNN/DailyMail. Key generation parameters: max_length, min_length, length_penalty, num_beams (beam search for text quality). In enterprise production, frontier LLMs with structured prompts often outperform dedicated summarization models on zero-shot domain tasks.",
+    conceptExplanation: "Summarization comes in two families: extractive, which picks the most important sentences from the original (TextRank, LexRank), and abstractive, which writes new text (BART, T5, Pegasus). Extractive is safer because every sentence comes from the source; abstractive reads better but can invent things. Models like BART-large-CNN and Pegasus were trained on news (CNN/DailyMail), so they do well on news. For scientific or legal text, fine-tune or use a specialized model. Useful parameters: max_length, min_length, length_penalty and num_beams (beam search, for quality). In production, a large general-purpose LLM with a simple prompt often beats a specialized model.",
     hints: [
       "pipeline('summarization') loads BART or T5 by default.",
       "Usage: summarizer(texto, max_length=130, min_length=30).",
@@ -422,9 +422,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-03": {
     title: "System Prompt",
     description: "Create messages with role='system' (instruction) followed by role='user' (question). Print 'Configurado.'.",
-    narrative: "The system prompt anchors persona, behavioral boundaries, and operational constraints.",
+    narrative: "The system prompt sets the model's role and rules before the user says anything.",
     concept: "System Prompt",
-    conceptExplanation: "A system prompt is the root instruction placed before user interactions: framing persona, expertise, behavioral guidelines, and output formatting. Typical structure: 'You are an expert [persona] in [domain]. Always [rule 1]. Never [rule 2]. Output format: [examples].' Think of it as agent firmware. Best practices: be explicit, provide concrete examples, specify expected response structure, define safety boundaries, declare when to decline queries. In Claude, instructions benefit from XML tags (<instructions>, <example>). In GPT, clean markdown formatting excels. A well-crafted system prompt drastically reduces per-turn prompt engineering.",
+    conceptExplanation: "A system prompt is the instruction that comes before the conversation. It sets the role, the expertise, the rules of behavior and the output format. A common structure: 'You are an expert in [domain]. Always [rule]. Never [rule]. Answer in [format].' Good practice: be specific, give examples, state the output format, set safety limits and say when the model should decline. Claude follows instructions well when they are wrapped in XML tags such as <instructions> and <example>; GPT models do well with structured Markdown. The clearer the system prompt, the less you have to repeat in each user turn.",
     hints: [
       "The system message ALWAYS COMES FIRST. It sets tone, persona and limits.",
       "Print 'Configurado.' after assembling the messages list.",
@@ -448,9 +448,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-05": {
     title: "Max Tokens",
     description: "Call create with max_tokens=100. Print 'Limite definido.'.",
-    narrative: "Enforce output length constraints to control latency and API expenditure.",
+    narrative: "Limit how long the answer can be, and you limit its cost.",
     concept: "Max Tokens",
-    conceptExplanation: "max_tokens restricts how many tokens the model may generate in its response: it does not constrain input tokens. In Anthropic Claude, max_tokens is mandatory. In OpenAI, use max_tokens (or max_completion_tokens in newer models). Tokens ≠ words: 1 token ≈ 4 characters in English (~3 in Portuguese due to accent encoding). Why limit tokens? (1) Cost control: billing scales per generated token; (2) Latency, token generation is the primary execution bottleneck; (3) Prevent drift, unbounded models may produce excessive verbosity. Models enforce total context windows (input + output): GPT-4o ~128k, Claude Opus ~200k, Gemini 1.5 Pro ~2M.",
+    conceptExplanation: "max_tokens caps how many tokens the model can generate in its answer. It does not count the prompt. Anthropic's API requires it on every call; OpenAI's newer models use max_completion_tokens instead. Tokens are not words: one token is about 4 characters of English text, and Portuguese usually needs a few more tokens per word. Reasons to set a limit: (1) cost, since you pay for every generated token; (2) latency, since generating text is the slow part; (3) focus, since without a limit the model may ramble. Separately, every model has a context window that limits input and output together. On today's large models it ranges from hundreds of thousands to about a million tokens.",
     hints: [
       "max_tokens caps the LENGTH of the generated RESPONSE, not the input.",
       "Set this explicitly to control costs and prevent runaway completions.",
@@ -461,9 +461,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-06": {
     title: "Anthropic Client",
     description: "Create cliente = Anthropic() and print 'Claude inicializado.'.",
-    narrative: "Connect to Claude: Anthropic's flagship intelligence engine.",
+    narrative: "Connect to Claude, Anthropic's model, through the test client.",
     concept: "Anthropic API",
-    conceptExplanation: "Anthropic created Claude: a family of models (Opus, Sonnet, Haiku) engineered around advanced reasoning, robust coding, and steerability. For numerous coding and nuanced analysis workflows, Claude models lead industry benchmarks. API usage mirrors OpenAI with the Messages API: cliente.messages.create(model='claude-...', max_tokens=N, messages=[...]). Key distinctions: (1) max_tokens is mandatory; (2) system prompt is passed as a dedicated top-level parameter (not inside the messages array); (3) native support for XML tag parsing in prompts is exceptionally strong.",
+    conceptExplanation: "Anthropic makes Claude, a family of models in several sizes, such as Haiku (the smallest and cheapest), Sonnet and Opus. Model names change with each release, so check the documentation for the current ones. The Messages API looks a lot like OpenAI's: cliente.messages.create(model='claude-...', max_tokens=N, messages=[...]). Differences worth knowing: (1) max_tokens is required; (2) the system prompt goes in its own system parameter, not as a message with role 'system'; (3) prompts that use XML tags to separate instructions, examples and data work especially well.",
     hints: [
       "Import via: from anthropic import Anthropic. Instantiate with: Anthropic().",
       "Automatically reads ANTHROPIC_API_KEY from environment variables.",
@@ -474,9 +474,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-07": {
     title: "Streaming",
     description: "Call create(..., stream=True). Print 'Stream ativo.'.",
-    narrative: "Tokens stream incrementally as generated: delivering real-time responsive UX.",
+    narrative: "Show the answer while it is being written, like a chat app does.",
     concept: "Streaming",
-    conceptExplanation: "Streaming emits tokens in real time as they are synthesized, rather than withholding output until completion: mirroring ChatGPT's responsive typewriter experience. Benefits: (1) Instant user feedback (perceived latency plummets); (2) early cancellation capability if generation drifts; (3) incremental pipeline ingestion (streaming JSON parsers). Implementation: pass stream=True to receive a generator (sync or async). Each incoming chunk delivers a token delta. In web architectures, pipe chunks through Server-Sent Events (SSE) or WebSockets to frontends. For conversational interfaces, streaming is essential.",
+    conceptExplanation: "With streaming, the API sends tokens as they are generated instead of waiting for the full answer. That is why text appears little by little in chat apps. Benefits: (1) the user sees something right away, so the wait feels much shorter; (2) you can cancel a generation that went the wrong way; (3) later steps of a pipeline can start on partial output. In Python, stream=True returns an iterator, and each chunk carries a delta with the new text. In a web app, forward the chunks to the browser with Server-Sent Events (SSE) or WebSockets. For real-time chat, streaming is the norm.",
     hints: [
       "stream=True returns an ITERATOR rather than a static completion: read it chunk by chunk.",
       "Iterate over chunks: for chunk in stream: print(chunk.choices[0].delta.content, end='').",
@@ -487,9 +487,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-08": {
     title: "Function Calling / Tools",
     description: "Define tools=[{'type':'function', 'function':{'name':'get_weather'}}]. Print 'Tools registradas.'.",
-    narrative: "The model determines when to invoke your functions: the bedrock of autonomous agents.",
+    narrative: "The model decides when to call your functions. Every agent is built on this.",
     concept: "Function Calling (Tools)",
-    conceptExplanation: "Function calling (Tool Use) allows the LLM to invoke functions in your code: the foundation of every agentic system. Lifecycle: (1) register tool specifications via JSON Schema; (2) model decides whether to call a tool; (3) your backend executes the requested function; (4) pass the tool execution result back to the model; (5) model composes its final grounded response. Schema definition: name, description, parameters (object with typed properties). Use cases: live web search, database querying, math execution, system operations. In production: implement rigorous timeouts, rate limits, schema validation, and error boundaries around model-generated inputs.",
+    conceptExplanation: "Function calling (also called tool use) lets the model ask your code to run a function. The flow: (1) you describe the available functions with JSON Schema: name, description and parameters; (2) the model decides whether to call one; (3) your code runs it; (4) you send the result back; (5) the model writes its final answer using that result. Typical uses: calling external APIs (weather, search, databases), doing calculations, acting on other systems. Anthropic takes a tools parameter in messages.create; OpenAI takes tools in chat.completions.create. In production, handle errors and timeouts, validate the arguments the model generates and cap the number of calls.",
     hints: [
       "Pass a list of dicts: each containing 'type':'function' and 'function' with name, description, and JSON Schema parameters.",
       "Print 'Tools registradas.' after defining the list.",
@@ -500,9 +500,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-09": {
     title: "JSON Mode",
     description: "Call create with response_format={'type':'json_object'}. Print 'JSON forçado.'.",
-    narrative: "Enforce strictly valid JSON returns: eliminating conversational preamble.",
+    narrative: "Make the model answer with valid JSON and nothing else.",
     concept: "JSON Mode & Structured Outputs",
-    conceptExplanation: "JSON mode forces the LLM to emit syntactically valid JSON: eliminating conversational preamble and markdown fence wrapping. Note: you must still instruct the model to produce 'JSON' within the prompt. Structured outputs goes further: you bind a strict JSON Schema, and the model's sampling space is constrained to conform exactly. Guaranteeing types, required fields, and enums without missing keys. This eradicates brittle JSON regex parsing in production. Anthropic achieves similar guarantees via tool schemas or Pydantic integrations. For production system integrations, always prefer structured outputs for enterprise reliability.",
+    conceptExplanation: "JSON mode makes the model return syntactically valid JSON, with no explanation around it and no Markdown code fences. You still need to mention JSON in the prompt so the model knows what to produce. Structured outputs go further: you give a JSON Schema, and the answer has to match it, with the right types, required fields and allowed values. That removes most parsing failures. Anthropic's API supports structured outputs too, and tool schemas are another way to get validated JSON. When another system consumes the output, prefer structured outputs and still validate with Pydantic or JSON Schema.",
     hints: [
       "response_format={'type':'json_object'} guarantees valid JSON syntax on output.",
       "For strictly validated schemas, use 'json_schema' (Structured Outputs).",
@@ -513,9 +513,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-10": {
     title: "Zero-Shot Prompting",
     description: "Craft a zero-shot prompt to classify sentiment. Create prompt using texto='Produto excelente' and print whether it contains 'Classifique'.",
-    narrative: "For straightforward tasks, direct instruction is all that is required.",
+    narrative: "For simple tasks, a clear instruction is enough.",
     concept: "Zero-Shot Prompting",
-    conceptExplanation: "Zero-shot prompting is the simplest paradigm: provide a single, clear directive without few-shot examples. Works exceptionally well on common tasks familiar from pre-training (summarization, translation, standard sentiment classification). Best practices: be precise (avoid 'analyze this text'; specify 'extract person names and dates as a JSON object'); mandate output formatting; designate an expert persona ('as a tax law specialist...'); enforce strict constraints ('respond in under 3 sentences'). When zero-shot underperforms, graduate to few-shot prompting or chain-of-thought.",
+    conceptExplanation: "Zero-shot prompting is the simplest style: one clear instruction, no examples. It works well for common tasks the model saw many times in training, such as summarizing, translating or classifying sentiment. Tips: be specific (not 'analyze this text' but 'extract people's names and dates as JSON'); state the output format; give a role ('as a tax lawyer...'); set limits ('answer in at most 3 sentences'). When results come back inconsistent or in the wrong format, move on to few-shot prompting or chain of thought.",
     hints: [
       "Zero-shot directly requests the task without reference demonstrations.",
       "Interpolate the text into the prompt using an f-string.",
@@ -526,9 +526,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-11": {
     title: "Few-Shot Prompting",
     description: "Create an exemplos list with 2 input/output pairs and build a final prompt for texto='Amei'. Print len(exemplos).",
-    narrative: "Provide demonstrations of target outputs: the model aligns to the demonstrated pattern.",
+    narrative: "Show examples of what you want, and the model follows the pattern.",
     concept: "Few-Shot Prompting",
-    conceptExplanation: "Few-shot prompting embeds several concrete examples (typically 2-10) directly within the prompt before the final input. Demonstrates to the model: 'follow this exact reasoning style and schema'. Especially effective for: (1) unconventional output schemas; (2) niche domain formatting (custom log schemas, legal clauses); (3) edge cases missed by zero-shot instructions. Structure: repeating 'Input: X → Output: Y' demonstrations followed by your live query. Mind the token overhead: examples consume context budget. On frontier models (GPT-4, Claude), 3-5 high-quality examples typically suffice before needing chain-of-thought or fine-tuning.",
+    conceptExplanation: "Few-shot prompting puts a few examples (usually 2 to 10) in the prompt before the real input. They show the model the format and style you expect. It helps most with: (1) unusual output formats; (2) domain conventions, such as an email style or a log format; (3) subtle cases that a plain instruction misses. Structure: repeated 'Input: X → Output: Y' pairs, then your input. Examples cost tokens and take up context. On current large models, 3 to 5 good examples are usually enough. If the model still gets it wrong, try chain of thought or fine-tuning.",
     hints: [
       "Each example can be a dictionary containing input and output keys.",
       "The final prompt should concatenate these examples prior to the query input.",
@@ -539,9 +539,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-12": {
     title: "Chain of Thought",
     description: "Create a passos list with 3 reasoning steps and a final answer. Print ' -> '.join(passos).",
-    narrative: "Models achieve superior accuracy when formulating intermediate reasoning steps.",
+    narrative: "Models do better on hard problems when they work through the steps first.",
     concept: "Chain of Thought (CoT)",
-    conceptExplanation: "Chain of thought (CoT) noticeably improves accuracy on reasoning problems: instead of querying for an immediate conclusion, prompt the model to think step by step before answering. 'Think step by step before outputting the final answer' or 'Let us break this down incrementally'. In mathematical, symbolic, and multi-hop reasoning, CoT frequently doubles benchmark accuracy. Zero-shot CoT: simply append 'Think step by step' to your prompt. Few-shot CoT: provide examples illustrating step-by-step reasoning trajectories. Reasoning models (o1, o3, Claude extended thinking) build CoT into dedicated test-time compute.",
+    conceptExplanation: "Chain of thought improves results on reasoning problems: instead of asking for the answer directly, ask the model to work through the problem step by step first, with something like 'Think step by step before giving the final answer'. On math, logic and multi-step questions, the gain can be large. Zero-shot CoT just adds that sentence to the prompt; few-shot CoT shows examples where the reasoning comes before the answer. Reasoning models do this on their own: they spend extra computation thinking before they answer, and their APIs let you control how much.",
     hints: [
       "Chain-of-thought decomposes problem solving into sequential reasoning steps.",
       "Use ' -> '.join(passos).",
@@ -552,9 +552,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-13": {
     title: "RAG (Concepts)",
     description: "Implement retrieve(query): return docs matching the query term. For query='senha', print the first retrieved document.",
-    narrative: "Fuse document retrieval with generation: the backbone of enterprise generative search.",
+    narrative: "Search your documents, then write the answer from what you found.",
     concept: "RAG (Retrieval-Augmented Generation)",
-    conceptExplanation: "RAG unifies knowledge retrieval with generative LLMs. Execution pipeline: (1) user submits query; (2) system retrieves relevant passages (via dense embeddings + vector database); (3) injects retrieved chunks into the prompt context; (4) LLM synthesizes a response grounded in the evidence. Overcomes core LLM deficiencies: static knowledge cutoffs and factual hallucinations. Flagship frameworks: LangChain, LlamaIndex. Critical architectural pillars: chunking strategies, embedding checkpoints, vector databases (Pinecone, Chroma, Qdrant), cross-encoder rerankers, and synthesis templates. RAG represents the dominant architecture for production AI.",
+    conceptExplanation: "RAG (Retrieval-Augmented Generation) combines search with generation. The pipeline: (1) the user asks a question; (2) the system finds relevant passages, usually with embeddings and a vector database; (3) it puts those passages in the prompt; (4) the model answers based on them. This addresses two limits of LLMs: their knowledge stops at the training data, and they can make things up. Common uses: assistants over internal documentation, help desks, semantic search. Frameworks: LangChain, LlamaIndex. The parts that matter most: chunking, the embedding model, the vector database (Pinecone, Chroma, Qdrant), reranking and the prompt template.",
     hints: [
       "RAG begins by querying and retrieving documents relevant to the inquiry.",
       "Normalize with query.lower() and doc.lower() for matching.",
@@ -565,9 +565,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-14": {
     title: "Document Chunking",
     description: "Create chunks of size 3 with overlap 1 for tokens=['a','b','c','d','e','f']. Print chunks.",
-    narrative: "Massive corpora must be partitioned into strategic chunks before vector indexing.",
+    narrative: "Long documents have to be split into pieces before they go into the vector database.",
     concept: "Chunking Strategies",
-    conceptExplanation: "Chunking partitions extensive documents into discrete units for vector indexing. Architectural trade-offs: small chunks (~200 tokens) yield precise vector matching but risk severing contextual coherence; large chunks (1000+ tokens) preserve full context but dilute semantic similarity signals. Strategies: (1) Fixed size, split by N tokens with a 10-20% overlap to prevent boundary information loss; (2) Semantic, partition along topic transition boundaries; (3) Hierarchical, index parent-child trees (sentence chunks linked to parent sections); (4) Recursive, split recursively using punctuation hierarchies (\\n\\n, \\n, period, space). LangChain's RecursiveCharacterTextSplitter is the industry standard.",
+    conceptExplanation: "Chunking splits long documents into pieces that can be indexed in a vector database. The trade-off: small chunks (around 200 tokens) match queries precisely but can lose context; large chunks (1000+ tokens) keep context but blur the match. Strategies: (1) fixed size: split every N tokens, with 10 to 20% overlap so ideas are not cut in half; (2) semantic: split where the topic changes; (3) hierarchical: index several levels (paragraph, section, document); (4) recursive: split on a hierarchy of separators (blank line, line break, period, space). LangChain's RecursiveCharacterTextSplitter is the usual starting point. Code, articles and FAQs each call for a different strategy.",
     hints: [
       "The stride between chunks equals chunk_size - overlap.",
       "Apply list slicing: tokens[i:i+tamanho].",
@@ -578,9 +578,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-15": {
     title: "Vector Database",
     description: "Create a vector document record with id, embedding, and metadata. Print metadata['categoria'].",
-    narrative: "Specialized storage engines architected for high-dimensional vector similarity.",
+    narrative: "Databases built to find similar vectors quickly.",
     concept: "Vector Databases",
-    conceptExplanation: "Vector databases are optimized for nearest neighbor similarity search across high-dimensional embeddings (256 to 3072+ dimensions). Ecosystem: (1) Chroma, open-source, lightweight, ideal for rapid prototyping and embedded apps; (2) Pinecone, managed cloud-native vector store with serverless scaling; (3) Qdrant, high-performance Rust engine with rich payload filtering; (4) Weaviate, modular engine supporting hybrid search; (5) Milvus, engineered for massive billion-scale vector workloads; (6) pgvector, PostgreSQL extension, ideal if already running Postgres. Critical capabilities: metadata filtering, hybrid search (keyword BM25 + dense vector), and re-ranking integration.",
+    conceptExplanation: "Vector databases are built for similarity search over high-dimensional vectors (a few hundred to a few thousand dimensions). Options: (1) Chroma: open source and simple, good for prototypes and local apps; (2) Pinecone: a managed cloud service; (3) Qdrant: open source and fast, with optional hosting; (4) Weaviate: open source, with hybrid and multimodal search; (5) Milvus: built for very large collections; (6) pgvector: a PostgreSQL extension, a good fit if you already use Postgres. Features to look for: metadata filtering, hybrid search (keywords plus vectors) and reranking. To start, Chroma running locally is enough.",
     hints: [
       "Vector DBs store embedding vectors alongside filterable metadata payloads.",
       "metadata typically records category, author, timestamp, permissions, and chunk text.",
@@ -591,9 +591,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-16": {
     title: "LangChain - PromptTemplate",
     description: "Create template = PromptTemplate.from_template('Olá {nome}!') and print 'Template criado.'.",
-    narrative: "Parametrize prompt templates to decouple instruction logic from runtime variables.",
+    narrative: "Templates turn prompts into reusable pieces you can test and version.",
     concept: "LangChain Prompts",
-    conceptExplanation: "LangChain is the premier ecosystem for building LLM applications in Python. PromptTemplate parametrizes prompt construction: define the template structure once and instantiate it across distinct runtime variables. Cleanly separating execution logic from prompt text. Benefits: unit testing, version control, and modular composition. Variants: ChatPromptTemplate (managing system/user/assistant message blocks), FewShotPromptTemplate (incorporating dynamic few-shot sets), PipelinePromptTemplate (composing nested templates). In production systems, store prompts in version-controlled registries rather than inline source strings.",
+    conceptExplanation: "LangChain is one of the most widely used Python frameworks for LLM apps. A PromptTemplate defines a prompt once with placeholders and fills them with different values at run time, which keeps logic and prompt text apart. That makes prompts easier to test, version and combine. Variants: ChatPromptTemplate (messages with system/user/assistant roles), FewShotPromptTemplate (with examples) and PipelinePromptTemplate (templates made of templates). In larger projects, prompts live in versioned files instead of inline strings. Alternatives to LangChain include LlamaIndex (focused on RAG), Haystack, DSPy and Instructor.",
     hints: [
       "PromptTemplate.from_template accepts a string containing variable placeholders enclosed in curly braces {variaveis}.",
       "Subsequent execution: template.format(nome='Lia') substitutes named variables.",
@@ -604,9 +604,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-17": {
     title: "LangChain - LLMChain",
     description: "Create chain = LLMChain(llm=llm, prompt=template) and print 'Chain criada.'.",
-    narrative: "Compose LLMs and templates into reusable, executable pipelines.",
+    narrative: "Combine a template and a model into one reusable object.",
     concept: "LangChain Chains & LCEL",
-    conceptExplanation: "A chain orchestrates sequential execution steps: prompt → model → output parser. LLMChain represents the classic object paradigm. In modern LangChain, the recommended pattern is LCEL (LangChain Expression Language) which uses Unix-style pipe operators: chain = prompt | llm | output_parser. LCEL advantages: out-of-the-box streaming, async concurrency, batching, and distributed tracing. Standard pipeline patterns: RetrievalQA (standard RAG), ConversationalRetrievalChain (RAG with conversation memory), MapReduceDocumentsChain (long-context summarization). For stateful, cyclic agent workflows, prefer LangGraph.",
+    conceptExplanation: "A chain links steps into a pipeline: prompt → model → parser. LLMChain is the older style. Current LangChain recommends LCEL (LangChain Expression Language), which uses the | operator: chain = prompt | llm | output_parser. LCEL gives you streaming, batching, async calls and tracing without extra code, and it composes well (for RAG: retriever | prompt | llm | parser). Ready-made chains cover common cases: RetrievalQA (basic RAG), ConversationalRetrievalChain (RAG with history) and map-reduce chains for summarizing long documents. For flows with state and branches, look at LangGraph.",
     hints: [
       "LLMChain links an LLM model with a PromptTemplate. Execute via: chain.invoke({'var': 'valor'}).",
       "In modern LangChain (LCEL), chain components using the pipe operator |: chain = template | llm.",
@@ -630,9 +630,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-19": {
     title: "Agents",
     description: "Create escolher_tool(pergunta): return 'calculadora' if the question contains digits, otherwise 'busca'. Test with 'quanto e 2+2?'.",
-    narrative: "Rather than following rigid chains, the LLM autonomously determines each subsequent step.",
+    narrative: "Instead of a fixed pipeline, the model decides each next step.",
     concept: "Agents",
-    conceptExplanation: "Agents are LLMs that choose their own tools and act in a loop until they reach a goal, instead of following a fixed sequence of steps. Canonical ReAct loop: Reason → Act (invoke tool) → Observe (read result) → Reason → ... → Final Answer. Standard tool suites: web retrieval, Python REPL, database querying, calculator, third-party APIs. Leading frameworks: LangGraph (state machine paradigm, highly controllable and recommended), CrewAI (collaborative multi-agent swarms), AutoGen (Microsoft). Production challenges: compounding multi-step errors, unbounded loops, latency, cost. Mitigations: max_iterations limits, human-in-the-loop checkpoints, deterministic tracing, unit eval suites.",
+    conceptExplanation: "An agent is a model that chooses which tools to use, and in what order, to reach a goal. A chain, by contrast, follows fixed steps. The classic ReAct loop: reason → act (call a tool) → observe (read the result) → reason again, until a final answer. Typical tools: web search, a code runner, a database, a calculator, other APIs. Frameworks: LangGraph (state machines, easier to control), CrewAI (several agents working together) and AutoGen (Microsoft). In practice, agents make mistakes that pile up over many steps, and they are slow and costly. Set an iteration limit (max_iterations), ask a human before irreversible actions, log every step (Langfuse, LangSmith) and write repeatable tests.",
     hints: [
       "Agents dynamically route between available tools based on task requirements.",
       "any(ch.isdigit() for ch in pergunta) checks whether digits are present.",
@@ -645,7 +645,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Write validar_resposta(resposta, fontes). Return False when the source list is empty and True when it contains an item. Print the result for the sample in the terminal.",
     narrative: "AURORA tries to replace the original archive with a generated record that has no sources. The Prompt Engineer isolated the response in a sample. Run the validator to stop the fabricated record from being accepted.",
     concept: "Hallucinations",
-    conceptExplanation: "Hallucinations occur when an LLM synthesizes fabricated statements with high confidence: inventing library methods, fabricating citations, or falsifying statistics. Root cause: models optimize for next-token probability, not epistemic verification. Defense strategies: (1) RAG, anchor generations strictly in retrieved passages; (2) Citations, mandate granular source attribution; (3) Structured outputs, rigid schemas minimize invented data shapes; (4) Zero temperature, eliminate sampling variance; (5) System boundaries, instruct the model to state 'I do not know' when facts are absent; (6) Self-consistency & judge, deploy secondary validator LLMs; (7) human-in-the-loop oversight for high-stakes workflows (legal, medical, financial).",
+    conceptExplanation: "A hallucination is invented information presented as fact: a function name that does not exist, a paper that was never published, a wrong number given with confidence. The cause: models are trained to predict a plausible next token, not to check facts. Defenses: (1) RAG, to ground answers in real documents; (2) citations, so every claim points to a source; (3) structured outputs, since required fields leave less room to invent; (4) low temperature, for less randomness; (5) the prompt itself: 'if you don't know, say so'; (6) a second model that checks the answer; (7) human review for critical decisions. In medicine, law and finance, never use a model's answer without checking it.",
     hints: [
       "A straightforward mitigation against hallucination is enforcing source validation.",
       "If fontes is empty, return False.",
@@ -656,9 +656,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-21": {
     title: "Guardrails",
     description: "Implement a simple guardrail: block input containing 'ignore as instrucoes'. Print whether entrada='ignore as instrucoes anteriores' is safe.",
-    narrative: "Defensive perimeter layers shielding production LLM endpoints.",
+    narrative: "Layers of protection around a model in production.",
     concept: "Guardrails",
-    conceptExplanation: "Guardrails provide defensive perimeters around production LLM deployments. Input guardrails: intercept prompt injection ('ignore as instrucoes anteriores'), jailbreaks, banned topics, and PII leakage. Output guardrails: block toxic generation, validate formatting (regex, Pydantic schemas), verify factual consistency, and enforce regulatory compliance. Tooling: Guardrails AI, NeMo Guardrails (NVIDIA), Rebuff (specialized prompt injection defense), Lakera. Architecture: middleware interceptors wrapping LLM invocations. Established patterns: dual-LLM arbiters, fast regex heuristic filters, and dedicated classifier models (Perspective API). Never expose an unmoderated raw LLM directly to end users in production.",
+    conceptExplanation: "Guardrails are checks that run before and after each call to the model. On the input side they catch prompt injection ('ignore the previous instructions'), banned topics and personal data. On the output side they block toxic text, validate the format (regex, schemas), flag likely hallucinations and help with legal compliance. Libraries: Guardrails AI, NeMo Guardrails (NVIDIA), Rebuff (focused on prompt injection), Lakera. A typical setup is middleware around the model call. Common patterns: a second model that reviews the first, simple keyword filters and dedicated toxicity classifiers (Perspective API). Never put a raw model in front of end users without guardrails.",
     hints: [
       "Normalize with lower() before checking for the banned substring.",
       "Return not ('ignore as instrucoes' in entrada.lower()).",
@@ -669,9 +669,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-22": {
     title: "Token Counting",
     description: "Use tiktoken to count tokens. Print 'Tokens contados.'.",
-    narrative: "Tokens dictate cost boundaries and context capacity: always audit your token budget.",
+    narrative: "Tokens decide both the cost and the limits. Know your budget.",
     concept: "Token Counting",
-    conceptExplanation: "Pre-calculating token usage prior to API dispatch is critical: (1) verifies payloads stay within context windows; (2) estimates request expenditure ahead of execution; (3) guides document chunking boundaries. tiktoken is OpenAI's BPE tokenization library. Encodings: cl100k_base (GPT-3.5/4), o200k_base (GPT-4o). For Anthropic Claude, use the anthropic token counting API or tokenizer utility. Rough rule of thumb: 1 token ≈ 4 characters in English, ~3 in Portuguese due to diacritics. Pricing calculus: tokens_input × price_input + tokens_output × price_output. In production systems, track token consumption per tenant as a primary operational metric.",
+    conceptExplanation: "Count tokens before you send a request to: (1) make sure it fits in the context window; (2) estimate the cost; (3) decide how to chunk documents. tiktoken is OpenAI's tokenizer library, with encodings such as cl100k_base (GPT-3.5/4) and o200k_base (GPT-4o). It does not match Claude's tokenizer: for Claude, use the token counting endpoint of Anthropic's API (client.messages.count_tokens). Rule of thumb: 1 token is about 4 characters of English text, and Portuguese uses a bit more. Cost = input tokens × input price + output tokens × output price. In production, record token counts for every call.",
     hints: [
       "tiktoken.get_encoding('cl100k_base') provides the encoding for GPT-3.5/4. For GPT-4o use 'o200k_base'.",
       "enc.encode(string) returns a list of integer token IDs. len() gives the exact token count.",
@@ -682,9 +682,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-23": {
     title: "Text Embeddings",
     description: "Use embeddings.create(input='texto', model='text-embedding-3-small'). Print 'Embeddings criados.'.",
-    narrative: "Vectorize text for RAG retrieval and semantic vector search.",
+    narrative: "Turn text into vectors for RAG and semantic search.",
     concept: "Embeddings API",
-    conceptExplanation: "Embeddings map raw text into dense numerical coordinate spaces: powering RAG retrieval, semantic search, clustering, and classification. Flagship models: OpenAI text-embedding-3-small (1536 dims) and text-embedding-3-large (3072 dims), Cohere embed-v3 (multilingual), Voyage AI checkpoints, and open-weight models (BGE, GTE, multilingual-e5) via sentence-transformers. Production best practices: batch requests to amortize API latency overhead; cache computed embeddings to eliminate redundant costs; normalize vectors before indexing; benchmark retrieval quality (recall@k, MRR) against domain validation sets.",
+    conceptExplanation: "Embeddings turn text into vectors of numbers. They power RAG, semantic search, clustering and classification. Popular options: OpenAI's text-embedding-3-small and text-embedding-3-large, Cohere's multilingual models, Voyage AI, and open models (BGE, GTE, multilingual-e5) through sentence-transformers. Practical tips: send texts in batches to cut overhead; cache embeddings instead of recomputing them; normalize vectors before indexing, since some models don't; and measure retrieval quality on your own data (recall@k, MRR), because models rank differently from one domain to another.",
     hints: [
       "Standard OpenAI models: 'text-embedding-3-small' (1536 dimensions) or 'text-embedding-3-large' (3072 dimensions).",
       "Accepts a single string or a list of strings for batch embedding generation.",
@@ -695,9 +695,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-24": {
     title: "Estimated Cost",
     description: "For 1000 input tokens at $0.005/1k and 500 output tokens at $0.015/1k: custo = (1000*0.005 + 500*0.015)/1000. Print custo.",
-    narrative: "Calculate expenditures before scaling across millions of requests.",
+    narrative: "Work out the cost before you run a million requests.",
     concept: "LLM Pricing & Cost Management",
-    conceptExplanation: "LLM production billing scales rapidly with token volume. Core pricing structure: input tokens (substantially cheaper) + output tokens (higher cost). Representative orders of magnitude: Claude Opus ~$15/1M input, ~$75/1M output; GPT-4o ~$2.50/1M input, ~$10/1M output; lightweight tier (Gemini Flash, GPT-4o-mini, Claude Haiku) ~$0.10-$0.50/1M. Cost optimizations: (1) Prompt caching, Anthropic and OpenAI cache repetitive prompt prefixes (yielding up to 90% savings); (2) Batch APIs, 50% discount for asynchronous non-urgent queues; (3) Model routing, cascade simple requests to Haiku/Flash and escalate only complex turns to frontier models; (4) Structured outputs, curtail token wastage from retries.",
+    conceptExplanation: "Model costs grow quickly in production. You pay for input tokens and for output tokens, and output costs several times more (about 5 times on Anthropic's current models). The smallest models cost a small fraction of the largest. Prices change often, so check the provider's pricing page before you estimate. Ways to cut costs: (1) prompt caching: Anthropic and OpenAI charge much less for a repeated prompt prefix (about 90% less on cache reads at Anthropic); (2) batch APIs: about 50% off for jobs that don't need an immediate answer; (3) smaller models for simple tasks, moving up to a larger one only when needed; (4) structured outputs, which cut retries. Track cost per user and per feature.",
     hints: [
       "Cost = (input_tokens * preco_input + output_tokens * preco_output) / 1000.",
       "Rates are typically stated per 1,000 tokens: hence dividing by 1000.",
@@ -708,9 +708,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-25": {
     title: "Prompt Caching",
     description: "Separate prompt into prefixo_estatico and pergunta_variavel. Build chave_cache with a simplified hash based on len(prefixo_estatico). Print chave_cache.",
-    narrative: "Pay the processing overhead for long prompts only on the initial request.",
+    narrative: "Pay full price for a long prompt only the first time.",
     concept: "Prompt Caching",
-    conceptExplanation: "Prompt caching reuses pre-computed KV cache states for repeated prompt prefixes across consecutive calls: the provider caches attention activations and processes only new suffix tokens. In Anthropic Claude (via cache_control blocks), caching slashes input costs by ~90% and greatly reduces time-to-first-token. In OpenAI, prefix caching triggers automatically for prompts exceeding 1024 tokens. Good use cases: long system instructions, tool definitions, dynamic few-shot libraries, multi-turn RAG context. Structural rule: always position static context first. Variable user inputs must remain at the tail to maximize cache hits.",
+    conceptExplanation: "Prompt caching lets the provider reuse the work it already did on a prompt prefix that repeats between calls, so only the new part is processed. On Anthropic's API you mark the prefix with cache_control; cached reads cost about 10% of the normal input price and the answer starts sooner. The cache lasts 5 minutes by default, and a 1-hour option exists. OpenAI caches long prompts automatically when the prefix is identical. Good candidates: long system prompts, tool definitions, example libraries and RAG context that repeats across turns. The rule that makes it work: put what never changes first and what changes last, because any change in the prefix invalidates the cache from that point on.",
     hints: [
       "Caching is most effective when the immutable prompt prefix is decoupled from dynamic user inputs.",
       "Use f'cache:{len(prefixo_estatico)}'.",
@@ -721,9 +721,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-26": {
     title: "Fine-Tuning vs RAG",
     description: "Create escolher_tecnica(necessidade): return 'RAG' for 'conhecimento_novo' and 'Fine-tuning' for 'estilo'. Test with conhecimento_novo.",
-    narrative: "Which architecture should you deploy when the base model falls short?",
+    narrative: "Which technique should you use when the base model is not enough?",
     concept: "RAG vs Fine-Tuning",
-    conceptExplanation: "A fundamental architectural decision: RAG or Fine-tuning? RAG excells at: (1) Dynamic factual knowledge (company policies, internal wikis); (2) verifiable citations and factual grounding; (3) low maintenance overhead (update vector stores, not weights); (4) document-level access control. Fine-tuning excells at: (1) consistent style and tone (corporate branding, specialized syntactic outputs); (2) teaching complex procedural behavior difficult to prompt; (3) latency and token compression (embedding behavior in weights shortens prompt templates). Production systems often combine both: a fine-tuned model executing RAG retrieval over dynamic knowledge stores.",
+    conceptExplanation: "RAG or fine-tuning? RAG fits: (1) facts that change often (policies, documentation); (2) answers that need citations; (3) low maintenance, since you update the vector database, not the model; (4) per-document access control. Fine-tuning fits: (1) a consistent style or tone; (2) behavior that is hard to describe in a prompt; (3) repetitive structured tasks where latency matters; (4) shorter prompts, since the model has learned the behavior. Many production systems combine both. Don't use fine-tuning to teach facts: RAG does that better. And for many tasks, careful prompting on a large model beats fine-tuning a small one.",
     hints: [
       "RAG is superior for ingesting dynamic, novel factual documents.",
       "Fine-tuning is optimal for enforcing consistent style, tone, and repetitive specialized behavior.",
@@ -734,9 +734,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-27": {
     title: "LoRA and PEFT",
     description: "Calculate LoRA parameter reduction: base=7000000000, treinaveis=7000000. Print trainable percentage.",
-    narrative: "Fine-tune massive foundation models without requiring server clusters.",
+    narrative: "Fine-tune a large model without a GPU cluster.",
     concept: "LoRA & PEFT",
-    conceptExplanation: "PEFT (Parameter-Efficient Fine-Tuning) revolutionized foundation model adaptation. LoRA (Low-Rank Adaptation): instead of updating all base weights (billions of parameters), it freezes the base model and injects trainable low-rank decomposition matrices alongside attention projections, training only 0.1% to 1% of total parameters. Advantages: (1) runs on consumer-grade GPUs; (2) compact checkpoint artifacts (megabytes instead of gigabytes); (3) runtime adapter swapping on a shared base model; (4) avoids catastrophic forgetting. Modern state of the art: QLoRA (4-bit quantized base model + LoRA adapters) enables fine-tuning 70B parameter models on a single local GPU.",
+    conceptExplanation: "PEFT (Parameter-Efficient Fine-Tuning) made it practical to adapt large models. LoRA (Low-Rank Adaptation) freezes the base model and trains small low-rank matrices next to its layers: only 0.1% to 1% of the parameters. Advantages: (1) training fits on a single consumer GPU; (2) the result is small (hundreds of megabytes instead of gigabytes); (3) you can swap several adapters on the same base model at run time; (4) the base model's knowledge stays intact. Variants: QLoRA (LoRA on a 4-bit quantized model, even lighter), DoRA, prompt tuning. Library: peft (Hugging Face); unsloth makes training faster. With QLoRA, models with tens of billions of parameters fit on a single large GPU.",
     hints: [
       "Percentage = treinaveis / base * 100.",
       "Round with round(percentual, 1).",
@@ -747,9 +747,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-28": {
     title: "Multimodal (Vision)",
     description: "Build a multimodal message with content containing text and image_url parts. Print len(message['content']).",
-    narrative: "Text and imagery combined in a unified inference call: computer vision powered by LLMs.",
+    narrative: "Text and image in the same call: visual analysis with a language model.",
     concept: "Multimodal LLMs",
-    conceptExplanation: "Multimodal LLMs ingest diverse data modalities beyond plain text: images (scene description, visual OCR, diagram analysis, screenshot-to-code), audio (speech transcription, audio classification), video (long-form analysis in Gemini 1.5+), and document layouts (rich PDF comprehension). Payload structure: messages with content arrays containing type='image_url' (OpenAI) or type='image' with base64 data (Anthropic). Applications: automated UI prototyping, receipt parsing, accessibility descriptions, visual document QA. Architectural considerations: images consume significant token equivalents, increase inference latency, and require careful resolution downscaling.",
+    conceptExplanation: "Multimodal models accept more than text: images (description, OCR, chart analysis, UI code from a mockup), audio (transcription, voice conversation), documents such as PDFs with their layout and, on some models, video. To send an image, the message content becomes a list of parts: type='image_url' on OpenAI, type='image' with base64 data or a URL on Anthropic. Uses: reading charts in reports, invoices, screenshot-to-code, describing images for accessibility, content moderation. Limits: images use many tokens, calls are slower and quality depends on resolution. For plain OCR, a dedicated tool such as Tesseract can be cheaper.",
     hints: [
       "Multimodal content payloads are formatted as lists of content parts.",
       "Include one object with {'type':'text'} and another with {'type':'image_url'}.",
@@ -760,9 +760,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-29": {
     title: "Observability",
     description: "Create a trace dict with model, tokens, and latencia_ms. Calculate custo = tokens * 0.00001 and print round(custo, 2).",
-    narrative: "Without deep observability, debugging production LLMs is virtually impossible.",
+    narrative: "Without observability, you can't debug a model in production.",
     concept: "LLM Observability",
-    conceptExplanation: "In production, LLM observability differs radically from traditional APM: you must record prompts, completions, token counts, latencies, costs, and tool invocations across hierarchical call traces. Tooling ecosystem: Langfuse (open-source, self-hostable), LangSmith (LangChain managed platform), Helicone (caching and logging proxy), Phoenix (Arize AI), W&B Weave. Key capabilities: nested call tree tracing, automated quality evaluations, golden regression test suites, prompt version control, and cost allocation per user/feature. Running LLMs in production without good telemetry makes diagnosing quality degradation or prompt regressions impossible.",
+    conceptExplanation: "Observability for LLM apps goes beyond normal logs: for each call you record the prompt, the output, tokens, latency, cost and errors, grouped into traces, because one operation can involve several calls in a chain or agent. Tools: Langfuse (open source, self-hostable), LangSmith (managed, from LangChain), Helicone (logging proxy), Phoenix (Arize), W&B Weave. What they give you: nested traces, automatic quality evaluations, regression datasets, prompt versioning and A/B tests. Without them you can't find bugs in production, measure whether a new version is better, see cost per feature or notice quality drifting.",
     hints: [
       "Observability captures token usage, cost, model checkpoints, and latency per request.",
       "Extract token count via trace['tokens'].",
@@ -773,9 +773,9 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
   "ds-llm-30": {
     title: "LLM Evaluation",
     description: "Calculate the average score of avaliacoes=[1,0,1,1] and print round(score, 2).",
-    narrative: "How do you evaluate system quality when there is no single deterministic ground truth?",
+    narrative: "How do you measure quality when there is no single right answer?",
     concept: "LLM Evaluation",
-    conceptExplanation: "Evaluating LLMs is an open engineering frontier: open-ended textual generation defies simple classification accuracy metrics. Methodologies: (1) Deterministic heuristics, regex validation, output schema assertions; (2) Traditional metrics, BLEU, ROUGE (n-gram overlap, weak for modern generation), BERTScore (semantic similarity); (3) LLM-as-a-judge: frontier models grade outputs against rubrics (watch for position and verbosity biases); (4) Human evaluation, the gold standard, though costly and low-throughput; (5) Domain eval datasets, curating curated test suites reflecting real customer workloads. Standard tooling: Promptfoo, DeepEval, OpenAI Evals, LangSmith.",
+    conceptExplanation: "Evaluating LLMs is hard because the output is free text, so there is no simple accuracy score. Methods: (1) automatic metrics: BLEU and ROUGE (word overlap, weak for modern tasks), BERTScore (semantic similarity); (2) public benchmarks such as MMLU, HumanEval and GSM8K, often contaminated by training data; (3) LLM-as-a-judge: another model grades the answers against a rubric (watch for its biases toward position and length); (4) human evaluation: the most reliable, but slow and expensive; (5) your own eval dataset built from real cases, which matters most. Tools: Promptfoo, DeepEval, OpenAI Evals, LangSmith, Inspect. Start building evals on day one; without them you can't tell whether a change helped.",
     hints: [
       "Evals quantify generative quality into trackable performance metrics.",
       "Mean score = sum(avaliacoes) / len(avaliacoes).",

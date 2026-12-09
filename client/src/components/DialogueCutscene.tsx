@@ -66,14 +66,14 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: 20 }}
         transition={{ type: "spring", damping: 25, stiffness: 150 }}
-        className="relative w-full max-w-3xl overflow-hidden rounded-[1.5rem] border border-white/20 bg-slate-950/95 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.8)]"
+        className="relative w-full max-w-3xl overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="grid md:grid-cols-[208px_1fr]">
+        <div className="grid md:grid-cols-[200px_1fr]">
           {/* Avatar Section */}
-          <div className="flex flex-col items-center justify-center border-b border-white/10 bg-white/5 p-5 md:border-b-0 md:border-r">
+          <div className="flex flex-col items-center justify-center border-b border-slate-700 bg-slate-950/40 p-5 md:border-b-0 md:border-r">
             <div 
-              className="relative size-24 overflow-hidden rounded-xl border-2 shadow-[0_0_20px_rgba(56,189,248,0.2)] md:size-32"
+              className="relative size-24 overflow-hidden rounded-lg border md:size-36"
               style={{ borderColor: `${themeColor}4d` }} // 30% opacity hex
             >
               {isImageAvatar ? (
@@ -91,25 +91,15 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
                   {avatar === "PY" ? "PY" : avatar.charAt(0)}
                 </div>
               )}
-              
-              {/* Scanning Line Animation */}
-              <motion.div 
-                animate={{ top: ["-10%", "110%"] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-x-0 h-[20%] bg-gradient-to-b from-transparent via-white/20 to-transparent" 
-              />
             </div>
 
-            <div className="mt-4 text-center text-base font-black leading-tight text-white">{npc}</div>
+            <div className="mt-3 text-center text-base font-semibold leading-tight text-white">{npc}</div>
           </div>
 
           {/* Main Text Content */}
           <div className="relative flex flex-col justify-between p-5 md:p-6">
             <div className="relative">
-              {/* Quote Icon Background */}
-              <div className="absolute -left-1 -top-5 text-5xl font-serif text-white/5 pointer-events-none">"</div>
-              
-              <p className="relative min-h-[60px] text-sm md:text-base font-medium leading-[1.6] text-slate-100">
+              <p className="relative min-h-[60px] text-sm leading-relaxed text-slate-100 md:text-base">
                 {displayedText}
                 {isTyping && <motion.span 
                   animate={{ opacity: [1, 0] }}
@@ -122,17 +112,16 @@ export function DialogueCutscene({ npc, text, onComplete, avatar = "PY", themeCo
             <div className="mt-5 flex items-center justify-end border-t border-white/5 pt-3">
               <Button 
                 onClick={handleNext}
-                className="group h-7 rounded-lg bg-white/10 px-3 text-[9px] font-black uppercase tracking-widest text-slate-300 border border-white/10 transition-all hover:bg-white hover:text-slate-900"
+                variant="outline"
+                size="sm"
+                className="border-slate-700 text-slate-200 hover:bg-white/5 hover:text-white"
               >
                 {isTyping ? t("cutsceneSkip") : t("cutsceneContinue")}
-                <ChevronRight size={12} className="ml-1 transition-transform group-hover:translate-x-1" />
+                <ChevronRight size={14} aria-hidden="true" />
               </Button>
             </div>
           </div>
         </div>
-        
-        {/* Progress Indicator */}
-        <div className="absolute bottom-0 left-0 h-1 bg-sky-500/40 transition-all" style={{ width: `${(displayedText.length / text.length) * 100}%` }} />
       </motion.div>
     </motion.div>
   );
