@@ -843,10 +843,13 @@ export function CyberSecSimulator({ onBack }: Props) {
     if (levelDone || !mission) return;
     if (!mission.check(state)) return;
 
+    const guidanceLabel = mission.id === "principles"
+      ? (isEn ? "How to apply it" : "Como aplicar")
+      : (isEn ? "Defense applied" : "Defesa aplicada");
     setLines((current) => [
       ...current,
       { type: "ok", text: isEn ? `[+] Mission completed: ${mission.title}` : `[+] Missão concluída: ${mission.title}` },
-      { type: "info", text: isEn ? `Defense applied: ${mission.defense}` : `Defesa aplicada: ${mission.defense}` },
+      { type: "info", text: `${guidanceLabel}: ${mission.defense}` },
     ]);
 
     const next = missionIdx + 1;

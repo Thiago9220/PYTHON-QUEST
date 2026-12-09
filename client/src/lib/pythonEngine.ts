@@ -28,7 +28,7 @@ export type BossExecutionResult = {
   results: BossObjectiveResult[];
 };
 
-const EXECUTION_TIMEOUT_MS = 1500; // TEMP-TESTE
+const EXECUTION_TIMEOUT_MS = 6000;
 
 const WORKER_SCRIPT = `
 let pyodide = null;
@@ -215,6 +215,27 @@ self.onmessage = async (event) => {
     const py = await ensurePyodide(payload?.localBaseUrl);
 
     if (type === "INIT") {
+      self.postMessage({ id, result: { ready: true } });
+      return;
+    }
+
+    // Carrega e importa os pacotes que o código usa (ex.: pandas). Roda fora do
+    // limite de tempo das execuções: na primeira vez o pandas leva alguns segundos.
+    if (type === "LOAD_PACKAGES") {
+      const source = stripMockedImportsForLoader(payload.code, payload.hasSetup);
+      try {
+        await py.loadPackagesFromImports(source);
+        const codeModule = py.pyimport("pyodide.code");
+        const found = codeModule.find_imports(source);
+        const names = found.toJs();
+        found.destroy();
+        codeModule.destroy();
+        for (const name of names) {
+          if (name in py.loadedPackages) py.pyimport(name).destroy();
+        }
+      } catch (_err) {
+        // Erro de sintaxe ou pacote ausente: a execução mostra a mensagem certa.
+      }
       self.postMessage({ id, result: { ready: true } });
       return;
     }
@@ -475,12 +496,28 @@ export async function initPython(): Promise<boolean> {
   return true;
 }
 
+/**
+ * Carrega antes, sem o limite de tempo, os pacotes que o código importa. Num PC
+ * lento o primeiro import do pandas passa do limite de execução e seria tratado
+ * como loop infinito; o reinício do worker descartaria o pandas e a próxima
+ * tentativa falharia do mesmo jeito.
+ */
+async function preloadPackages(code: string, hasSetup: boolean): Promise<void> {
+  if (!/\b(?:import|from)\b/.test(code)) return;
+  try {
+    await callWorker("LOAD_PACKAGES", { code, hasSetup }, null);
+  } catch {
+    // A execução logo em seguida mostra o erro, se houver.
+  }
+}
+
 export async function runPythonCode(
   code: string,
   setupCode: string = "",
   lang: AppLanguage = getSavedLanguage()
 ): Promise<PythonResult> {
   try {
+    await preloadPackages(setupCode ? `${setupCode}\n${code}` : code, Boolean(setupCode.trim()));
     return await callWorker<PythonResult>("RUN_CODE", { code, setupCode, lang });
   } catch (err: any) {
     return {
@@ -497,6 +534,8 @@ export async function validatePythonChallenge(
   lang: AppLanguage = getSavedLanguage()
 ): Promise<{ correct: boolean; feedback: string; output: string }> {
   try {
+    const setupCode = challenge.setupCode || "";
+    await preloadPackages(setupCode ? `${setupCode}\n${userCode}` : userCode, Boolean(setupCode.trim()));
     return await callWorker<{ correct: boolean; feedback: string; output: string }>(
       "VALIDATE_CHALLENGE",
       {
@@ -525,6 +564,7 @@ export async function runBossExecution(
   lang: AppLanguage = getSavedLanguage()
 ): Promise<BossExecutionResult> {
   try {
+    await preloadPackages(`${accumulatedSetup}\n${userCode}`, false);
     return await callWorker<BossExecutionResult>("RUN_BOSS", {
       accumulatedSetup,
       userCode,
