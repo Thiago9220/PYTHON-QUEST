@@ -222,7 +222,7 @@ self.onmessage = async (event) => {
     // Carrega e importa os pacotes que o código usa (ex.: pandas). Roda fora do
     // limite de tempo das execuções: na primeira vez o pandas leva alguns segundos.
     if (type === "LOAD_PACKAGES") {
-      const source = stripMockedImportsForLoader(payload.code, payload.hasSetup);
+      const source = stripMockedImportsForLoader(payload.code, payload.skipMockedImports);
       try {
         await py.loadPackagesFromImports(source);
         const codeModule = py.pyimport("pyodide.code");
@@ -501,11 +501,15 @@ export async function initPython(): Promise<boolean> {
  * lento o primeiro import do pandas passa do limite de execução e seria tratado
  * como loop infinito; o reinício do worker descartaria o pandas e a próxima
  * tentativa falharia do mesmo jeito.
+ *
+ * `skipMockedImports` segue o que a execução faz: os desafios ignoram os imports
+ * que o setup simula; o chefe (RUN_BOSS) procura todos.
  */
-async function preloadPackages(code: string, hasSetup: boolean): Promise<void> {
-  if (!/\b(?:import|from)\b/.test(code)) return;
+async function preloadPackages(code: string, setupCode: string, skipMockedImports: boolean): Promise<void> {
+  const source = setupCode ? `${setupCode}\n${code}` : code;
+  if (!/\b(?:import|from)\b/.test(source)) return;
   try {
-    await callWorker("LOAD_PACKAGES", { code, hasSetup }, null);
+    await callWorker("LOAD_PACKAGES", { code: source, skipMockedImports }, null);
   } catch {
     // A execução logo em seguida mostra o erro, se houver.
   }
@@ -517,7 +521,7 @@ export async function runPythonCode(
   lang: AppLanguage = getSavedLanguage()
 ): Promise<PythonResult> {
   try {
-    await preloadPackages(setupCode ? `${setupCode}\n${code}` : code, Boolean(setupCode.trim()));
+    await preloadPackages(code, setupCode, setupCode.trim() !== "");
     return await callWorker<PythonResult>("RUN_CODE", { code, setupCode, lang });
   } catch (err: any) {
     return {
@@ -535,7 +539,7 @@ export async function validatePythonChallenge(
 ): Promise<{ correct: boolean; feedback: string; output: string }> {
   try {
     const setupCode = challenge.setupCode || "";
-    await preloadPackages(setupCode ? `${setupCode}\n${userCode}` : userCode, Boolean(setupCode.trim()));
+    await preloadPackages(userCode, setupCode, setupCode.trim() !== "");
     return await callWorker<{ correct: boolean; feedback: string; output: string }>(
       "VALIDATE_CHALLENGE",
       {
@@ -564,7 +568,7 @@ export async function runBossExecution(
   lang: AppLanguage = getSavedLanguage()
 ): Promise<BossExecutionResult> {
   try {
-    await preloadPackages(`${accumulatedSetup}\n${userCode}`, false);
+    await preloadPackages(userCode, accumulatedSetup, false);
     return await callWorker<BossExecutionResult>("RUN_BOSS", {
       accumulatedSetup,
       userCode,

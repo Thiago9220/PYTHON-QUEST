@@ -1,12 +1,6 @@
-export type Achievement = {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  unlocked: boolean;
-  unlockedAt?: number;
-  titleReward?: string;
-};
+import type { Achievement } from "./achievements";
+
+export type { Achievement };
 
 export type ChallengeProgress = {
   completed: boolean;

@@ -33,6 +33,8 @@ function escapeHtml(str: string): string {
     .replace(/>/g, "&gt;");
 }
 
+const CODE_TEXT_CLASS = "font-mono text-base leading-6";
+
 function highlightPythonLine(line: string): string {
   if (!line) return "\n";
 
@@ -52,7 +54,7 @@ function highlightPythonLine(line: string): string {
     const [full, comment, strLiteral, numberLiteral, identifier, punct] = match;
 
     if (comment !== undefined) {
-      result += `<span class="text-slate-500 italic">${escapeHtml(comment)}</span>`;
+      result += `<span class="text-slate-400">${escapeHtml(comment)}</span>`;
     } else if (strLiteral !== undefined) {
       result += `<span class="text-emerald-300">${escapeHtml(strLiteral)}</span>`;
     } else if (numberLiteral !== undefined) {
@@ -239,24 +241,24 @@ export default function PythonEditor({
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden sm:inline text-[10px] font-mono text-slate-500">
+          <span className="hidden text-xs text-slate-400 sm:inline">
             {t("editorShortcut")}
           </span>
         </div>
       </div>
 
-      <div className="relative flex-1 flex min-h-[260px] overflow-hidden font-mono text-sm leading-6">
+      <div className="relative flex min-h-[260px] flex-1 overflow-hidden">
         {/* Line Numbers Gutter */}
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="select-none py-5 px-3 bg-slate-950/60 border-r border-white/5 text-right text-xs font-mono overflow-hidden shrink-0 min-w-[3rem]"
+          className="min-w-[3rem] shrink-0 select-none overflow-hidden border-r border-white/5 bg-slate-950/60 px-3 py-5 text-right font-mono text-sm"
         >
           {lines.map((_, idx) => (
             <div
               key={idx}
               className={`leading-6 transition-colors ${
-                idx === activeLine ? "text-sky-400 font-bold" : "text-slate-600"
+                idx === activeLine ? "text-sky-400 font-bold" : "text-slate-400"
               }`}
             >
               {idx + 1}
@@ -269,7 +271,7 @@ export default function PythonEditor({
           <pre
             ref={preRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-0 py-5 px-5 font-mono text-sm leading-6 whitespace-pre overflow-hidden"
+            className={`pointer-events-none absolute inset-0 m-0 overflow-hidden whitespace-pre p-5 ${CODE_TEXT_CLASS}`}
             dangerouslySetInnerHTML={{ __html: highlightedHtml }}
           />
 
@@ -291,7 +293,7 @@ export default function PythonEditor({
             wrap="off"
             placeholder={effectivePlaceholder}
             disabled={!pythonReady || isRunning}
-            className="relative z-10 w-full h-full py-5 px-5 bg-transparent text-transparent caret-sky-400 font-mono text-sm leading-6 resize-none focus:outline-none selection:bg-sky-500/30 placeholder:text-slate-600 overflow-auto"
+            className={`relative z-10 h-full w-full resize-none overflow-auto bg-transparent p-5 text-transparent caret-sky-400 placeholder:text-slate-400 selection:bg-sky-500/30 focus:outline-none ${CODE_TEXT_CLASS}`}
           />
 
           {/* Subtle decorative glow */}

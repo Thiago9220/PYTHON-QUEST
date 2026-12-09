@@ -34,13 +34,14 @@ const DockerSimulator = lazy(() =>
 const NetworkSimulator = lazy(() =>
   import("./components/NetworkSimulator").then((m) => ({ default: m.NetworkSimulator }))
 );
-// No build da Steam (VITE_PLATFORM=steam, também na demo) o import some e o laboratório não entra no pacote.
+// null quando o laboratório fica de fora. No build da Steam (VITE_PLATFORM=steam,
+// também na demo) a condição é fixa e o Vite tira o laboratório do pacote.
 const CyberSecSimulator =
-  import.meta.env.VITE_PLATFORM === "steam"
-    ? null
-    : lazy(() =>
+  import.meta.env.VITE_PLATFORM !== "steam" && hasCyberSecLab()
+    ? lazy(() =>
         import("./components/CyberSecSimulator").then((m) => ({ default: m.CyberSecSimulator }))
-      );
+      )
+    : null;
 
 type View =
   | { name: "mainmenu" }
@@ -220,7 +221,7 @@ function AppContent({
         {view.name === "docker-simulator" && <DockerSimulator onBack={goMap} />}
 
         {view.name === "network-simulator" && <NetworkSimulator onBack={goMap} />}
-        {view.name === "cybersec-simulator" && CyberSecSimulator && hasCyberSecLab() && <CyberSecSimulator onBack={goMap} />}
+        {view.name === "cybersec-simulator" && CyberSecSimulator && <CyberSecSimulator onBack={goMap} />}
 
         {view.name === "list" && (
           <ChallengeList

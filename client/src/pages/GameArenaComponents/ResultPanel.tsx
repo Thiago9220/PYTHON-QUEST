@@ -1,8 +1,10 @@
 import { CheckCircle2, XCircle, Terminal, Maximize2, Minimize2, ArrowRight } from "lucide-react";
+import type { Ref } from "react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Props {
+  resultRef: Ref<HTMLDivElement>;
   isExpanded: boolean;
   setIsExpanded: (expanded: boolean) => void;
   isCorrect: boolean | null;
@@ -19,6 +21,7 @@ interface Props {
 }
 
 export function ResultPanel({
+  resultRef,
   isExpanded,
   setIsExpanded,
   isCorrect,
@@ -38,7 +41,7 @@ export function ResultPanel({
   const detail = feedback || (isCorrect ? successNote : undefined);
 
   return (
-    <div id="arena-terminal" className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500`}>
+    <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500 focus-visible:outline-2 focus-visible:outline-sky-400`}>
       <div className="flex items-center justify-between px-4 py-3 bg-slate-950 text-sky-100 border-b border-white/5">
         <div className="flex items-center gap-2">
           <Terminal size={14} className="text-slate-400" aria-hidden="true" />
@@ -54,9 +57,9 @@ export function ResultPanel({
         </button>
       </div>
 
-      <div className="flex-1 p-5 font-mono text-sm overflow-y-auto bg-slate-950/80 text-slate-100 min-h-[200px] scrollbar-thin scrollbar-thumb-white/10">
+      <div className="min-h-[200px] flex-1 overflow-y-auto bg-slate-950/80 p-5 font-mono text-base leading-6 text-slate-100 scrollbar-thin scrollbar-thumb-white/10">
         {output ? (
-          <pre className="whitespace-pre-wrap leading-relaxed">{output}</pre>
+          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere]">{output}</pre>
         ) : (
           <div className="text-slate-400">{t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput")}</div>
         )}

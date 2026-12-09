@@ -70,6 +70,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
 
   const [activeTab, setActiveTab] = useState<"mission" | "concept">("mission");
   const [isExpanded, setIsExpanded] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [showCodex, setShowCodex] = useState(false);
   const [showAchievements, setShowAchievements] = useState(false);
   const [showAnswerModal, setShowAnswerModal] = useState(false);
@@ -81,6 +83,13 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [challengeId]);
+
+  const showOutput = () => {
+    const result = resultRef.current;
+    if (!result) return;
+    result.focus({ preventScroll: true });
+    window.scrollBy({ top: result.getBoundingClientRect().top - (headerRef.current?.offsetHeight ?? 0) - 12 });
+  };
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -173,7 +182,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
       <motion.div
         animate={isShaking ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
         transition={{ duration: 0.35 }}
-        className="min-h-screen bg-slate-950 text-slate-100 flex flex-col relative overflow-hidden selection:bg-sky-500/30"
+        className="min-h-screen bg-slate-950 text-slate-100 flex flex-col relative overflow-clip selection:bg-sky-500/30"
       >
         {/* Cinematic Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -186,39 +195,37 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
           <div className="absolute inset-0 opacity-[0.03] [background-image:linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] [background-size:64px_64px]" />
         </div>
 
-        <header id="arena-header" className="flex-shrink-0 border-b border-white/10 bg-slate-950/60 backdrop-blur-md sticky top-0 z-20">
-          <div className="max-w-7xl mx-auto px-4 py-4 md:px-6 flex flex-col md:flex-row justify-between md:items-center gap-4">
-            <div className="flex flex-wrap items-center gap-4">
-              <button className="group flex items-center gap-3" onClick={onBackToHome}>
-                <img
-                  src="/assets/images/python-protocol-mark.png"
-                  alt=""
-                  className="size-8 shrink-0 object-contain"
-                />
-                <span className="text-base font-semibold text-slate-100">Python Quest</span>
-              </button>
+        <header ref={headerRef} id="arena-header" className="sticky top-0 z-20 shrink-0 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
+          <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2 sm:px-4 lg:flex lg:gap-4 lg:px-6 lg:py-4">
+            <button type="button" className="flex min-w-0 items-center gap-2 justify-self-start lg:shrink-0 lg:gap-3" onClick={onBackToHome}>
+              <img
+                src="/assets/images/python-protocol-mark.png"
+                alt=""
+                className="size-7 shrink-0 object-contain lg:size-8"
+              />
+              <span className="sr-only whitespace-nowrap text-sm font-semibold text-slate-100 min-[360px]:not-sr-only lg:text-base">Python Quest</span>
+            </button>
 
-              <div className="h-6 w-px bg-white/10 hidden md:block" />
+            <div className="hidden h-6 w-px shrink-0 bg-white/10 lg:block" />
 
-              <div className="flex min-w-0 items-center gap-2">
-                <Button variant="ghost" size="sm" onClick={onBack} className="h-9 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg px-3 font-medium transition-colors">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  {world.title}
-                </Button>
-                <span className="text-slate-600" aria-hidden="true">/</span>
-                <span className="truncate text-sm font-semibold text-slate-100">{challenge.title}</span>
-                <span className="shrink-0 text-xs tabular-nums text-slate-400">
-                  {challengeNumber}/{totalChallenges}
-                </span>
-              </div>
+            <div className="col-span-2 row-start-2 flex min-w-0 items-start gap-2 lg:flex-1 lg:items-center">
+              <Button type="button" variant="ghost" size="sm" onClick={onBack} className="size-8 shrink-0 rounded-lg px-0 text-slate-300 hover:bg-white/5 hover:text-white lg:h-auto lg:w-auto lg:max-w-[38%] lg:items-start lg:px-2 lg:py-2">
+                <ArrowLeft aria-hidden="true" />
+                <span className="sr-only whitespace-normal text-left leading-snug lg:not-sr-only">{world.title}</span>
+              </Button>
+              <span className="hidden text-slate-400 lg:inline" aria-hidden="true">/</span>
+              <h1 className="min-w-0 break-words py-1.5 text-sm font-semibold leading-snug text-slate-100 lg:py-0">{challenge.title}</h1>
+              <span className="ml-auto shrink-0 py-1.5 text-xs tabular-nums text-slate-400 lg:ml-0 lg:py-0">
+                {challengeNumber}/{totalChallenges}
+              </span>
             </div>
 
-            <div className="flex items-center gap-4">
-              <span className={`hidden sm:inline text-xs font-medium ${diffStyle.color}`}>
+            <div className="col-start-2 row-start-1 flex shrink-0 items-center gap-4">
+              <span className={`hidden text-xs font-medium lg:inline ${diffStyle.color}`}>
                 {lang === "en" ? diffStyle.en : diffStyle.pt}
               </span>
 
-              <div className="h-8 w-px bg-white/10 hidden md:block" />
+              <div className="hidden h-8 w-px bg-white/10 lg:block" />
 
               <div className="flex items-center gap-2">
                 <button
@@ -235,10 +242,10 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
 
                 <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 backdrop-blur-md">
                   <VolumeControl isMuted={gameState.isMuted} onToggleMute={() => dispatch({ type: "TOGGLE_MUTE" })} />
-                  <Button variant="ghost" size="icon" onClick={() => setShowCodex(true)} className="h-8 w-8 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg">
+                  <Button variant="ghost" size="icon" aria-label={t("codexTooltip")} onClick={() => setShowCodex(true)} className="h-8 w-8 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg">
                     <BookOpen className="w-4 h-4" />
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => setShowArenaTour(true)} className="h-8 w-8 text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg">
+                  <Button variant="ghost" size="icon" aria-label={t("arenaHelp")} onClick={() => setShowArenaTour(true)} className="h-8 w-8 text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg">
                     <HelpCircle className="w-4 h-4" />
                   </Button>
                 </div>
@@ -337,6 +344,11 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                       <Play aria-hidden="true" />
                       {engine.isRunning ? t("runningCode") : t("runCode")}
                     </Button>
+                    {!engine.isRunning && engine.isCorrect !== null && (
+                      <Button type="button" variant="outline" size="sm" aria-controls="arena-terminal" onClick={showOutput} className="h-9 border-slate-700 text-slate-200 lg:hidden">
+                        {t("viewOutput")}
+                      </Button>
+                    )}
                   </div>
                 </div>
 
@@ -352,6 +364,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
           )}
 
           <ResultPanel
+            resultRef={resultRef}
             isExpanded={isExpanded}
             setIsExpanded={setIsExpanded}
             output={engine.output}

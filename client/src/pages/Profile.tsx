@@ -40,8 +40,11 @@ export default function Profile({ onBack }: Props) {
   const completedCount = getCompletedCount();
   const totalCount = getTotalChallenges();
   const unlockedAchievements = state.achievements.filter((a) => a.unlocked);
-  const completionPercent = totalCount > 0 ? completedCount / totalCount : 0;
-  const isCertificateReady = completionPercent >= 0.8;
+  const requiredForCertificate = Math.ceil(totalCount * 0.8);
+  const certificateProgress = Math.min(completedCount, requiredForCertificate);
+  const isCertificateReady = requiredForCertificate > 0 && completedCount >= requiredForCertificate;
+  const countFormat = new Intl.NumberFormat(lang === "en" ? "en-US" : "pt-BR");
+  const certificateCount = `${countFormat.format(certificateProgress)} ${t("of")} ${countFormat.format(requiredForCertificate)}`;
   const displayTitle = localizedEquippedTitle ? `${title} · ${localizedEquippedTitle}` : title;
 
   const [showAchievements, setShowAchievements] = useState(false);
@@ -210,11 +213,12 @@ export default function Profile({ onBack }: Props) {
           <div className="mt-4 flex max-w-xl items-center gap-3">
             <progress
               aria-labelledby="certificate-heading"
-              max={100}
-              value={completionPercent * 100}
+              aria-valuetext={`${certificateCount} ${t("profCertMissions")}`}
+              max={Math.max(1, requiredForCertificate)}
+              value={certificateProgress}
               className="block h-1.5 w-full rounded-full bg-slate-800 [&::-moz-progress-bar]:bg-[#f5e5c5] [&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-[#f5e5c5]"
             />
-            <span className="text-xs tabular-nums text-slate-400">{Math.round(completionPercent * 100)}%</span>
+            <span className="shrink-0 text-sm tabular-nums text-slate-300">{certificateCount}</span>
           </div>
         </section>
       </main>

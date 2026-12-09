@@ -458,9 +458,9 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                   {t("consoleTerminal")}
                 </span>
               </div>
-              <pre className="p-4 text-[12.5px] font-mono text-emerald-200/90 leading-relaxed whitespace-pre-wrap min-h-[80px] max-h-[200px] overflow-y-auto">
+              <pre className="min-h-[80px] max-h-[200px] overflow-y-auto whitespace-pre-wrap p-4 font-mono text-base leading-6 text-emerald-200/90 [overflow-wrap:anywhere]">
                 {engine.output || (
-                  <span className="text-slate-500">{t("waitingExecutionOutput")}</span>
+                  <span className="text-slate-400">{t("waitingExecutionOutput")}</span>
                 )}
               </pre>
             </div>

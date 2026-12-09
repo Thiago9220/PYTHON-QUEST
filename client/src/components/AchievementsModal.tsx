@@ -4,6 +4,7 @@ import { AchievementIcon } from "@/components/AchievementIcon";
 import { Button } from "@/components/ui/button";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { AchievementGroup } from "@/lib/achievements";
 import { getLocalizedAchievement, getLocalizedTitleReward } from "@/lib/i18n/localize";
 
 type Props = {
@@ -15,14 +16,25 @@ const groups = [
   { id: "campaign", label: "achCampaign" },
   { id: "practice", label: "achPractice" },
   { id: "xp", label: "achXP" },
-] as const;
+] as const satisfies ReadonlyArray<{ id: AchievementGroup; label: string }>;
 
-const campaignProgress = new Set(["first_query", "two_worlds_complete", "four_worlds_complete", "all_worlds_started", "all_complete"]);
+type StatusProps = {
+  unlocked: boolean;
+  titleReward?: string;
+  isEquipped: boolean;
+  onEquip: (title: string) => void;
+};
 
-function getGroup(id: string): (typeof groups)[number]["id"] {
-  if (id.startsWith("xp_")) return "xp";
-  if (id.startsWith("world_") || id.startsWith("boss_") || campaignProgress.has(id)) return "campaign";
-  return "practice";
+function AchievementStatus({ unlocked, titleReward, isEquipped, onEquip }: StatusProps) {
+  const { t } = useLanguage();
+  if (!unlocked) return <><Lock className="size-3.5" aria-hidden="true" />{t("achLocked")}</>;
+  if (!titleReward) return <><Check className="size-4 text-emerald-300" aria-hidden="true" />{t("achValidated")}</>;
+  if (isEquipped) return <span className="text-emerald-300">{t("achActive")}</span>;
+  return (
+    <Button type="button" size="sm" variant="outline" onClick={() => onEquip(titleReward)}>
+      {t("achEquip")}
+    </Button>
+  );
 }
 
 export function AchievementsModal({ isOpen, onClose }: Props) {
@@ -75,18 +87,18 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 [scrollbar-color:#64748b_#0f172a] sm:px-7">
           {groups.map((group) => {
-            const rows = state.achievements.filter((achievement) => getGroup(achievement.id) === group.id);
+            const rows = state.achievements.filter((achievement) => achievement.group === group.id);
             if (rows.length === 0) return null;
             return (
-              <section key={group.label} className="border-b border-slate-700 py-4 last:border-0" aria-labelledby={`${id}-${group.label}`}>
-                <h3 id={`${id}-${group.label}`} className="text-sm font-semibold text-slate-300">{t(group.label)}</h3>
+              <section key={group.id} className="border-b border-slate-700 py-4 last:border-0" aria-labelledby={`${id}-${group.id}`}>
+                <h3 id={`${id}-${group.id}`} className="text-sm font-semibold text-slate-300">{t(group.label)}</h3>
                 <ul className="mt-1 divide-y divide-slate-800">
                   {rows.map((rawAchievement) => {
                     const achievement = getLocalizedAchievement(rawAchievement, lang);
                     const titleReward = rawAchievement.titleReward;
-                    const isEquipped = titleReward && (
+                    const isEquipped = Boolean(titleReward) && (
                       state.equippedTitle === titleReward ||
-                      (equippedTitle && equippedTitle === achievement.titleReward)
+                      (Boolean(equippedTitle) && equippedTitle === achievement.titleReward)
                     );
                     return (
                       <li key={achievement.id} className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-3 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-center">
@@ -110,21 +122,12 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
                           )}
                         </div>
                         <div className="col-start-2 flex items-center gap-2 text-xs text-slate-400 sm:col-start-3 sm:justify-end">
-                          {achievement.unlocked ? (
-                            titleReward ? (
-                              isEquipped ? (
-                                <span className="text-emerald-300">{t("achActive")}</span>
-                              ) : (
-                                <Button type="button" size="sm" variant="outline" onClick={() => dispatch({ type: "SET_TITLE", title: titleReward })}>
-                                  {t("achEquip")}
-                                </Button>
-                              )
-                            ) : (
-                              <><Check className="size-4 text-emerald-300" aria-hidden="true" />{t("achValidated")}</>
-                            )
-                          ) : (
-                            <><Lock className="size-3.5" aria-hidden="true" />{t("achLocked")}</>
-                          )}
+                          <AchievementStatus
+                            unlocked={achievement.unlocked}
+                            titleReward={titleReward}
+                            isEquipped={isEquipped}
+                            onEquip={(title) => dispatch({ type: "SET_TITLE", title })}
+                          />
                         </div>
                       </li>
                     );

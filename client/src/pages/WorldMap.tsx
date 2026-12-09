@@ -16,6 +16,7 @@ import TutorialTour, { TourStep } from "@/components/TutorialTour";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { WORLD_TAGS } from "@/lib/worldTags";
+import { SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
 
 
 const DS_WORLD_IDS = new Set([
@@ -58,6 +59,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const unlockedAchievements = state.achievements.filter((a) => a.unlocked);
   const fullGameLabel = lang === "en" ? "Full game" : "Jogo completo";
   const dataScienceIntro = t(isDemoLocked("refinaria-dados") ? "dsDemoNotice" : "dsStart");
+  const showCyberSec = hasCyberSecLab();
+  const labNames = lang === "en"
+    ? (showCyberSec ? "Git, Docker, network and CyberSec" : "Git, Docker and network")
+    : (showCyberSec ? "Git, Docker, Redes e CyberSec" : "Git, Docker e Redes");
   const lockedLabel = (worldId: string, xpRequired: number) =>
     isDemoLocked(worldId) ? fullGameLabel : `${xpRequired.toLocaleString()} ${t("xpRequired")}`;
   const [isCodexOpen, setIsCodexOpen] = useState(false);
@@ -91,7 +96,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-simulators",
           title: "Labs",
-          content: `${hasCyberSecLab() ? "Git, Docker, network and CyberSec simulators" : "Git, Docker and network simulators"}. You type the commands in a simulated terminal, with nothing to install.`,
+          content: `${labNames} simulators. You type the commands in a simulated terminal, with nothing to install.`,
         },
         {
           targetId: "tutorial-codex",
@@ -123,7 +128,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-simulators",
           title: "Laboratórios",
-          content: `${hasCyberSecLab() ? "Simuladores de Git, Docker, Redes e CyberSec" : "Simuladores de Git, Docker e Redes"}. Você digita os comandos num terminal simulado, sem instalar nada.`,
+          content: `Simuladores de ${labNames}. Você digita os comandos num terminal simulado, sem instalar nada.`,
         },
         {
           targetId: "tutorial-codex",
@@ -194,7 +199,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             {getLocalizedWorldTag(world.id, WORLD_TAGS[world.id] || "Python", lang)}
           </p>
           <h3 id={titleId} className="text-lg font-semibold leading-snug text-slate-100">{world.title}</h3>
-          <p className="mb-4 mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">{world.lore}</p>
+          <p className="mb-4 mt-2 text-sm leading-relaxed text-slate-300">{SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}</p>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-slate-700/70 pt-3 text-xs">
             <span className="tabular-nums text-slate-400">{completed}/{total} {t("mapChallengesCompleted")}</span>
             <button
@@ -293,7 +298,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 <Wifi className="w-4 h-4" />
               </Button>
 
-              {hasCyberSecLab() && (
+              {showCyberSec && (
                 <Button
                   id="tutorial-cybersec"
                   variant="ghost"
