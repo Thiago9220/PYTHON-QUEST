@@ -141,14 +141,6 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
           action: { label: lang === "en" ? "View" : "Ver", onClick: () => setShowAnswerModal(true) },
           duration: 8000,
         });
-      } else {
-        toast(lang === "en" ? "Daily study limit reached" : "Limite de estudos atingido", {
-          description:
-            lang === "en"
-              ? "You've already used your 3 daily reveals. Try again tomorrow or use the hints!"
-              : "Você já usou suas 3 consultas diárias. Tente novamente amanhã ou use as dicas!",
-          duration: 8000,
-        });
       }
       setHasNotifiedStruggle(true);
     }

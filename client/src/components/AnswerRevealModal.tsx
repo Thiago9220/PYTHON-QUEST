@@ -2,7 +2,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Copy, Check, Eye } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
-import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 type Props = {
@@ -36,7 +35,6 @@ export function AnswerRevealModal({ isOpen, onClose, onConfirm, expectedCode, re
   const handleCopy = () => {
     navigator.clipboard.writeText(expectedCode);
     setCopied(true);
-    toast.success(t("revealCopiedToast"));
     setTimeout(() => setCopied(false), 2000);
   };
 

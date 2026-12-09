@@ -82,7 +82,6 @@ export default function Profile({ onBack }: Props) {
       avatarUrl: avatarUrl.trim() || null,
     });
     setShowEditProfile(false);
-    toast.success(t("profUpdated"));
   };
 
   const handleOpenCertificate = () => {

@@ -222,7 +222,6 @@ const TRANSLATIONS = {
     achActive: "Título em uso",
     achEquip: "Usar título",
     // AnswerRevealModal
-    revealCopiedToast: "Código copiado.",
     revealConfirmTitle: "Ver a resposta?",
     revealStudyTitle: "Resposta para estudo",
     revealWarningDesc: "Você está prestes a revelar a solução deste sistema. Isso deve ser usado apenas para fins de estudo quando você estiver realmente travado.",
@@ -286,7 +285,6 @@ const TRANSLATIONS = {
     worldCompleteBtn: "Continuar",
     // Profile & Certificate
     profNameTooShort: "Use pelo menos 2 caracteres no nome.",
-    profUpdated: "Perfil atualizado.",
     profCertRequirementError: "Conclua pelo menos 80% dos desafios para liberar o certificado.",
     profCertFullNameError: "Informe seu nome completo.",
     profPending: "pendentes",
@@ -545,7 +543,6 @@ const TRANSLATIONS = {
     achActive: "Title in use",
     achEquip: "Use title",
     // AnswerRevealModal
-    revealCopiedToast: "Code copied.",
     revealConfirmTitle: "Show the answer?",
     revealStudyTitle: "Answer for study",
     revealWarningDesc: "You are about to reveal the solution for this system. Use this only for study purposes when you are truly stuck.",
@@ -609,7 +606,6 @@ const TRANSLATIONS = {
     worldCompleteBtn: "Continue",
     // Profile & Certificate
     profNameTooShort: "Use at least 2 characters for your name.",
-    profUpdated: "Profile updated.",
     profCertRequirementError: "Complete at least 80% of all challenges to unlock the certificate.",
     profCertFullNameError: "Enter your full name.",
     profPending: "remaining",

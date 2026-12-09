@@ -586,7 +586,6 @@ export function GameProvider({
       clearLocalProgress(localStorage);
       dispatch({ type: "RESET_STATE" });
       await persistSteamSaveSnapshot({ state: INITIAL_STATE, purchasedWorlds: [] });
-      toast.success(getSavedLanguage() === "en" ? "Local Steam progress reset!" : "Progresso local da Steam zerado!");
       return;
     }
     try {
