@@ -43,6 +43,11 @@ export function isSteamMode(): boolean {
   return sessionStorage.getItem("python_quest_steam_mode") === "true";
 }
 
+/** O laboratório de CyberSec fica fora da versão Steam; Git, Docker e Redes continuam. */
+export function hasCyberSecLab(): boolean {
+  return !isSteamMode();
+}
+
 export const STEAM_DEFAULT_USER_ID = "steam-local-player";
 export const STEAM_DEFAULT_PLAYER_NAME = "Operador Steam";
 

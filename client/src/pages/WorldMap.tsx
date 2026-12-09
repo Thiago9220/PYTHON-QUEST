@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
-import { isDemoLocked, isSteamMode } from "@/lib/platform";
+import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
@@ -91,7 +91,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-simulators",
           title: "Labs",
-          content: "Git, Docker, network and CyberSec simulators. You type the commands in a simulated terminal, with nothing to install.",
+          content: `${hasCyberSecLab() ? "Git, Docker, network and CyberSec simulators" : "Git, Docker and network simulators"}. You type the commands in a simulated terminal, with nothing to install.`,
         },
         {
           targetId: "tutorial-codex",
@@ -123,7 +123,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-simulators",
           title: "Laboratórios",
-          content: "Simuladores de Git, Docker, Redes e CyberSec. Você digita os comandos num terminal simulado, sem instalar nada.",
+          content: `${hasCyberSecLab() ? "Simuladores de Git, Docker, Redes e CyberSec" : "Simuladores de Git, Docker e Redes"}. Você digita os comandos num terminal simulado, sem instalar nada.`,
         },
         {
           targetId: "tutorial-codex",
@@ -293,16 +293,18 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 <Wifi className="w-4 h-4" />
               </Button>
 
-              <Button
-                id="tutorial-cybersec"
-                variant="ghost"
-                size="icon"
-                onClick={onOpenCyberSecSimulator}
-                className="h-9 w-9 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all border border-white/5 shadow-sm"
-                title={lang === "en" ? "Learn CyberSecurity" : "Aprender CyberSegurança"}
-              >
-                <ShieldAlert className="w-4 h-4" />
-              </Button>
+              {hasCyberSecLab() && (
+                <Button
+                  id="tutorial-cybersec"
+                  variant="ghost"
+                  size="icon"
+                  onClick={onOpenCyberSecSimulator}
+                  className="h-9 w-9 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all border border-white/5 shadow-sm"
+                  title={lang === "en" ? "Learn CyberSecurity" : "Aprender CyberSegurança"}
+                >
+                  <ShieldAlert className="w-4 h-4" />
+                </Button>
+              )}
             </div>
 
             {!isSteamMode() && (

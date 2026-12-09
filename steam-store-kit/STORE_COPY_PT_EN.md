@@ -9,8 +9,8 @@
 ### Game Title
 `Python Quest`
 
-### Short Description *(Máx. 300 caracteres — verificado: 235 caracteres)*
-Write and run real Python offline in a cyberpunk programming RPG. Explore 16 sectors, solve 440 challenges, face 9 bosses and 7 mini-bosses, and learn with 4 interactive engineering simulators.
+### Short Description *(Máx. 300 caracteres — verificado: 193 caracteres)*
+Write and run real Python offline in a cyberpunk programming RPG. Explore 16 sectors, solve 440 challenges, face 9 bosses and 7 mini-bosses, and learn with 3 interactive engineering simulators.
 
 ### About This Game *(Steam BBCode pronto para colar)*
 ```bbcode
@@ -26,7 +26,7 @@ There are no multiple-choice quizzes. You type Python into a terminal, it runs o
 [*]16 sectors and 440 challenges. The first sectors cover variables, conditionals, loops and functions. Later ones move on to lists, dictionaries, classes and error handling, then data science, machine learning, deep learning, probability, NLP and generative AI.
 [*]Python runs offline (Pyodide, with NumPy and pandas). Once the game is installed, you don't need an internet connection.
 [*]9 bosses, each fought over several acts. Inside AURORA there are 7 mini-bosses where you recover deleted records, test her predictions and audit the systems she uses to control the city. The final fight against AURORA has three acts.
-[*]4 labs with a simulated terminal: Git (branches and merges), Docker (images and containers), networking and TCP/IP (routes and packets) and CyberSec (defense and audit drills).
+[*]3 labs with a simulated terminal: Git (branches and merges), Docker (images and containers) and networking and TCP/IP (routes and packets).
 [*]XP, 10 Scriptweaver ranks, Operator titles and 33 achievements.
 [*]Switch between English and Brazilian Portuguese for the interface, story, challenges and labs.
 [*]Fullscreen (F11), keyboard navigation in the menus, local saves with Steam Auto-Cloud, and the option to reveal a solution and study it when you're stuck.
@@ -40,8 +40,8 @@ There are no multiple-choice quizzes. You type Python into a terminal, it runs o
 ### Título do Jogo
 `Python Quest`
 
-### Descrição Curta *(Máx. 300 caracteres — verificado: 223 caracteres)*
-Escreva e execute Python real offline em um RPG cyberpunk de programação. Explore 16 setores, resolva 440 desafios, enfrente 9 chefes e 7 mini-chefes e aprenda com 4 simuladores interativos.
+### Descrição Curta *(Máx. 300 caracteres — verificado: 190 caracteres)*
+Escreva e execute Python real offline em um RPG cyberpunk de programação. Explore 16 setores, resolva 440 desafios, enfrente 9 chefes e 7 mini-chefes e aprenda com 3 simuladores interativos.
 
 ### Sobre este Jogo *(Steam BBCode pronto para colar)*
 ```bbcode
@@ -57,7 +57,7 @@ Não há questionário de múltipla escolha. Você digita Python num terminal, o
 [*]16 setores e 440 desafios. Os primeiros cobrem variáveis, condições, loops e funções. Depois vêm listas, dicionários, classes e tratamento de erros, e então ciência de dados, machine learning, deep learning, probabilidade, NLP e IA generativa.
 [*]Python roda offline (Pyodide, com NumPy e pandas). Depois de instalar, não precisa de internet nem de conta.
 [*]9 chefes, cada um enfrentado em vários atos. Dentro da AURORA há 7 mini-chefes em que você recupera registros apagados, testa as previsões dela e audita os sistemas que ela usa para controlar a cidade. A batalha final contra a AURORA tem três atos.
-[*]4 laboratórios com terminal simulado: Git (branches e merges), Docker (imagens e containers), redes e TCP/IP (rotas e pacotes) e CyberSec (exercícios de defesa e auditoria).
+[*]3 laboratórios com terminal simulado: Git (branches e merges), Docker (imagens e containers) e redes e TCP/IP (rotas e pacotes).
 [*]XP, 10 patentes de Scriptweaver, títulos de Operador e 33 conquistas.
 [*]Interface, história, desafios e laboratórios em português brasileiro e inglês, com troca de idioma dentro do jogo.
 [*]Tela cheia (F11), menus navegáveis pelo teclado (ESC abre a pausa), save local com Steam Auto-Cloud e a opção de revelar a solução para estudar quando você travar.

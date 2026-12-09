@@ -18,7 +18,7 @@ const TEXT = {
       "Você atravessou os dois primeiros setores da CorpHQ. Mas a cidade continua isolada — e quem a isolou ainda não mostrou o rosto.",
     bodyLocked: "Este setor faz parte do jogo completo.",
     features:
-      "O jogo completo tem 16 setores, 440 desafios, 9 chefes, 4 simuladores (Git, Docker, Redes e CyberSec) e o confronto final com dois finais.",
+      "O jogo completo tem 16 setores, 440 desafios, 9 chefes, 3 simuladores (Git, Docker e Redes) e o confronto final com dois finais.",
     carry: "Seu progresso da demo continua no jogo completo.",
     wishlist: "Adicionar à lista de desejos",
     noStore: "Procure por Python Quest na Steam e adicione à sua lista de desejos.",
@@ -31,7 +31,7 @@ const TEXT = {
       "You made it through CorpHQ's first two sectors. But the city is still locked down — and whoever did it has not shown their face yet.",
     bodyLocked: "This sector is part of the full game.",
     features:
-      "The full game has 16 sectors, 440 challenges, 9 bosses, 4 simulators (Git, Docker, Networking and CyberSec) and a final confrontation with two endings.",
+      "The full game has 16 sectors, 440 challenges, 9 bosses, 3 simulators (Git, Docker and Networking) and a final confrontation with two endings.",
     carry: "Your demo progress carries over to the full game.",
     wishlist: "Add to wishlist",
     noStore: "Search for Python Quest on Steam and add it to your wishlist.",

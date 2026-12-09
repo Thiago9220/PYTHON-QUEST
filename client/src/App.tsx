@@ -15,7 +15,7 @@ import { DevPanel } from "./components/DevPanel";
 import { SteamControls } from "./components/SteamControls";
 import { BootSplash } from "./components/BootSplash";
 import { PauseMenuModal } from "./components/PauseMenuModal";
-import { isDemoBuild, isSteamMode, toggleDesktopFullscreen } from "./lib/platform";
+import { hasCyberSecLab, isDemoBuild, isSteamMode, toggleDesktopFullscreen } from "./lib/platform";
 import { DemoUpsellModal } from "./components/DemoUpsellModal";
 import { soundManager, type MusicContext } from "./lib/sounds";
 import { WORLDS } from "./lib/challenges";
@@ -216,7 +216,7 @@ function AppContent({
         {view.name === "docker-simulator" && <DockerSimulator onBack={goMap} />}
 
         {view.name === "network-simulator" && <NetworkSimulator onBack={goMap} />}
-        {view.name === "cybersec-simulator" && <CyberSecSimulator onBack={goMap} />}
+        {view.name === "cybersec-simulator" && hasCyberSecLab() && <CyberSecSimulator onBack={goMap} />}
 
         {view.name === "list" && (
           <ChallengeList
