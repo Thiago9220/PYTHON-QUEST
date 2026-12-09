@@ -6,9 +6,7 @@ import {
   ArrowLeft,
   BookOpen,
   HelpCircle,
-  Lightbulb,
   Play,
-  RotateCcw,
   Zap,
   Terminal
 } from "lucide-react";
@@ -284,14 +282,27 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                     </div>
                   </div>
                   <div id="arena-actions" className="flex flex-wrap items-center gap-2">
-                    <Button variant="ghost" size="sm" onClick={engine.handleReset} className="text-slate-400 hover:text-white hover:bg-white/5 h-10 px-4 rounded-xl font-bold transition-all border border-transparent hover:border-white/10">
-                      <RotateCcw className="w-4 h-4 mr-2" />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={engine.handleReset}
+                      className="h-9 px-2.5 text-slate-300 hover:bg-white/5 hover:text-white"
+                    >
                       {t("resetCode")}
                     </Button>
-                    {challenge.hints.length > 0 && engine.currentHintIdx < challenge.hints.length && (
-                      <Button variant="ghost" size="sm" onClick={engine.handleHint} className="text-amber-400 bg-amber-400/5 hover:bg-amber-400/10 border border-amber-400/20 h-10 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
-                        <Lightbulb className="w-4 h-4 mr-2" />
-                        {t("askHint")} ({engine.currentHintIdx + 1}/{challenge.hints.length})
+                    {engine.currentHintIdx < challenge.hints.length && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={engine.handleHint}
+                        className="h-9 gap-2 border-slate-700 text-slate-200 shadow-none hover:bg-white/5 hover:text-white"
+                      >
+                        {t("askHint")}{" "}
+                        <span className="text-xs text-slate-400 tabular-nums">
+                          {engine.currentHintIdx + 1} {t("of")} {challenge.hints.length}
+                        </span>
                       </Button>
                     )}
                     {engine.attempts >= 5 && (
@@ -332,12 +343,13 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                       </Button>
                     )}
                     <Button
+                      type="button"
                       size="sm"
                       onClick={engine.handleRun}
                       disabled={engine.isRunning || !engine.pythonReady || !engine.code.trim() || engine.isCorrect === true}
-                      className="bg-sky-600 hover:bg-sky-500 h-10 px-6 font-black uppercase tracking-widest text-[10px] rounded-xl shadow-lg shadow-sky-900/20 transition-all active:scale-95 disabled:bg-white/5 disabled:text-slate-600"
+                      className="h-9 bg-sky-600 font-semibold hover:bg-sky-500 disabled:bg-white/5 disabled:text-slate-400"
                     >
-                      <Play className="w-4 h-4 mr-2" />
+                      <Play aria-hidden="true" />
                       {engine.isRunning ? t("runningCode") : t("runCode")}
                     </Button>
                   </div>
@@ -462,8 +474,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-actions",
-                  title: "Execution Actions",
-                  content: "Request hints if you get stuck, clear your code with Reset, or click RUN CODE to test your script against system defenses.",
+                  title: "Editor controls",
+                  content: "Restore code brings back the starter code. Get a hint reveals the next hint, and Run code tests your solution.",
                   position: "bottom"
                 },
                 {
@@ -494,8 +506,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 },
                 {
                   targetId: "arena-actions",
-                  title: "Ações de Execução",
-                  content: "Solicite dicas se ficar preso, limpe seu código com o botão Resetar, ou clique em EXECUTAR para testar seu script contra as defesas do sistema.",
+                  title: "Controles do editor",
+                  content: "Restaurar código recupera o código inicial do desafio. Pedir dica libera a próxima dica, e Executar testa sua solução.",
                   position: "bottom"
                 },
                 {
