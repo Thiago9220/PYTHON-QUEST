@@ -229,7 +229,7 @@ function ModuleView({ mod, progress, phase, onPhaseChange, onUpdateProgress, onE
               <button key={ph.key}
                 disabled={!ph.available}
                 onClick={() => onPhaseChange(ph.key)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-widest border transition-all whitespace-nowrap ${
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border transition-all whitespace-nowrap ${
                   active ? "bg-cyan-500/20 border-cyan-400 text-cyan-300" :
                   done ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/15" :
                   ph.available ? "bg-slate-900 border-white/10 text-slate-300 hover:border-white/30" :

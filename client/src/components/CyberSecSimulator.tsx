@@ -2026,16 +2026,16 @@ export function CyberSecSimulator({ onBack }: Props) {
 
           <div className="grid w-full grid-cols-3 gap-1 rounded-lg border border-white/10 bg-white/[0.04] p-1 xl:w-auto">
             {[
-              { id: "guided" as ViewMode, label: isEn ? "Guided mode" : "Modo guiado", icon: BookOpen },
-              { id: "soc" as ViewMode, label: isEn ? "SOC mode" : "Modo SOC", icon: ShieldCheck },
-              { id: "attack" as ViewMode, label: isEn ? "Attack mode" : "Modo Ataque", icon: Bug },
+              { id: "guided" as ViewMode, label: isEn ? "Guided" : "Guiado", icon: BookOpen },
+              { id: "soc" as ViewMode, label: "SOC", icon: ShieldCheck },
+              { id: "attack" as ViewMode, label: isEn ? "Attack" : "Ataque", icon: Bug },
             ].map((item) => {
               const Icon = item.icon;
               return (
                 <button
                   key={item.id}
                   onClick={() => setViewMode(item.id)}
-                  className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.08em] transition sm:gap-2 sm:text-xs xl:flex-none xl:px-3 ${
+                  className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs font-semibold transition sm:gap-2 sm:text-xs xl:flex-none xl:px-3 ${
                     viewMode === item.id ? "bg-white/15 text-white" : "text-slate-500 hover:text-slate-200"
                   }`}
                 >
@@ -2133,7 +2133,7 @@ function MissionConceptPanel({ mission, levelDone }: { mission?: Mission; levelD
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
       <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-400">
         <BookOpen className="h-4 w-4 text-emerald-300" />
-        {isEn ? "Stage Concept" : "Conceito da Etapa"}
+        {isEn ? "Stage concept" : "Conceito da etapa"}
       </div>
 
       {concept ? (
@@ -2285,7 +2285,7 @@ function MissionPanel({
     <div className="rounded-lg border border-white/10 bg-slate-950/80 p-4">
       <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-400">
         <Crosshair className="h-4 w-4 text-rose-300" />
-        {isEn ? "Current Mission" : "Missão Atual"}
+        {isEn ? "Current mission" : "Missão atual"}
       </div>
       {levelDone ? (
         <div className="space-y-3">
@@ -2661,7 +2661,7 @@ function KnowledgePanel({ tab, onChange }: { tab: KnowledgeTab; onChange: (tab: 
             <button
               key={item}
               onClick={() => onChange(item)}
-              className={`min-w-0 rounded px-1 py-1 text-center text-[8px] font-semibold uppercase transition focus:outline-none focus-visible:outline-none sm:text-[10px] ${
+              className={`min-w-0 rounded px-1 py-1 text-center text-xs font-semibold transition focus:outline-none focus-visible:outline-none sm:text-xs ${
                 tab === item ? "text-white" : "text-slate-500 hover:text-slate-200"
               }`}
             >

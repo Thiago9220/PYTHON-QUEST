@@ -117,7 +117,7 @@ export function PomodoroTimer() {
                   key={m}
                   type="button"
                   onClick={() => switchMode(m)}
-                  className={`flex-1 rounded-lg px-2 py-1.5 text-[9px] font-semibold uppercase tracking-widest transition-all ${
+                  className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
                     mode === m
                       ? "bg-white/10 text-white shadow-inner"
                       : "text-slate-500 hover:text-slate-300"
@@ -150,7 +150,7 @@ export function PomodoroTimer() {
               <button
                 type="button"
                 onClick={toggleRun}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-[10px] font-semibold uppercase tracking-widest transition-all ${
+                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-xs font-semibold transition-all ${
                   isRunning
                     ? "border border-white/10 bg-white/5 text-white hover:bg-white/10"
                     : "bg-sky-600 text-white hover:bg-sky-500 shadow-lg shadow-sky-900/40"

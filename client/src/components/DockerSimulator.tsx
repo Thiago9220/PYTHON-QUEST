@@ -2161,7 +2161,7 @@ export function DockerSimulator({ onBack }: Props) {
                         </code>
                       </div>
                     </div>
-                    <p className={`text-[10px] font-mono uppercase tracking-widest ${
+                    <p className={`text-xs font-mono ${
                       done ? "text-emerald-300" : current ? "text-sky-300" : "text-slate-600"
                     }`}>
                       {done

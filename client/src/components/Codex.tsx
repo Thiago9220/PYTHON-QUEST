@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  BookOpen, Code2, Copy, Play, X, Zap, History, Flame, LayoutList, Split, Terminal, Cpu
+  BookOpen, Code2, Copy, Play, X, Zap, History, Flame, LayoutList, Split, Cpu
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -172,9 +172,6 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
         return lang === "en" ? (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-sky-500/20 rounded-xl bg-sky-500/5 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-                <Terminal size={120} />
-              </div>
               <h3 className="text-xl font-semibold text-white flex items-center gap-3 mb-4 relative">
                 <BookOpen className="text-sky-400" /> Mainframe Access
               </h3>
@@ -210,9 +207,6 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
         ) : (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-sky-500/20 rounded-xl bg-sky-500/5 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-                <Terminal size={120} />
-              </div>
               <h3 className="text-xl font-semibold text-white flex items-center gap-3 mb-4 relative">
                 <BookOpen className="text-sky-400" /> Acesso ao Mainframe
               </h3>

@@ -2928,7 +2928,7 @@ export function NetworkSimulator({ onBack }: Props) {
                         </code>
                       </div>
                     </div>
-                    <p className={`text-[10px] font-mono uppercase tracking-widest ${done ? "text-emerald-300" : current ? "text-cyan-300" : "text-slate-600"
+                    <p className={`text-xs font-mono ${done ? "text-emerald-300" : current ? "text-cyan-300" : "text-slate-600"
                       }`}>
                       {done ? (isEn ? "completed" : "concluído") : current ? (isEn ? "in progress" : "em andamento") : (isEn ? "upcoming" : "próximo")}
                     </p>
