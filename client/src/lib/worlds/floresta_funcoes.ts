@@ -354,7 +354,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       worldId: "floresta-funcoes",
       title: "Callback: Função como Argumento",
       description: "Crie 'executar(funcao, valor)' que apenas retorna o resultado de chamar 'funcao(valor)'. Defina uma função 'quadrado(x)' que retorna x*x. Imprima o resultado de executar(quadrado, 8).",
-      narrative: "Sistemas modulares aceitam estratégias plugáveis: você passa qual função executar como se fosse um parâmetro normal. Esse é o poder de tratar funções como dados.",
+      narrative: "Sistemas modulares aceitam estratégias plugáveis: você passa qual função executar como se fosse um parâmetro normal.",
       difficulty: "avancado",
       setupCode: "",
       expectedOutput: "64",

@@ -19,19 +19,19 @@ type Props = {
 type TabId = "concepts" | "basics" | "management" | "build" | "infra" | "compose" | "best_practices";
 
 const TABS = [
-  { id: "concepts", title: "Filosofia Docker", icon: Zap },
-  { id: "basics", title: "Ciclo Vital", icon: RefreshCw },
-  { id: "management", title: "Controle de Carga", icon: Settings },
-  { id: "build", title: "Forja de Imagens", icon: Flame },
+  { id: "concepts", title: "Conceitos", icon: Zap },
+  { id: "basics", title: "Básico", icon: RefreshCw },
+  { id: "management", title: "Gerenciar", icon: Settings },
+  { id: "build", title: "Criar imagens", icon: Flame },
   { id: "infra", title: "Redes e Volumes", icon: Network },
-  { id: "compose", title: "Orquestração", icon: Boxes },
-  { id: "best_practices", title: "Protocolo Slim", icon: Cpu },
+  { id: "compose", title: "Compose", icon: Boxes },
+  { id: "best_practices", title: "Boas práticas", icon: Cpu },
 ] as const;
 
 const RITUALS = {
   basics: [
-    { title: "docker pull", desc: "Baixa uma imagem pronta do Docker Hub para o seu servidor local.", code: "docker pull nginx:latest" },
-    { title: "docker run", desc: "Cria e inicia um container baseado em uma imagem. O comando fundamental.", code: "docker run -d --name meu-site -p 80:80 nginx" },
+    { title: "docker pull", desc: "Baixa uma imagem pronta do Docker Hub para a sua máquina.", code: "docker pull nginx:latest" },
+    { title: "docker run", desc: "Cria e inicia um container a partir de uma imagem. É o comando que você mais vai usar.", code: "docker run -d --name meu-site -p 80:80 nginx" },
     { title: "docker images", desc: "Lista todas as imagens que você já baixou ou construiu localmente.", code: "docker images" },
     { title: "docker ps", desc: "Lista os containers em execução no momento.", code: "docker ps\n# ou docker ps -a para ver todos" },
   ],
@@ -45,7 +45,7 @@ const RITUALS = {
   ],
   build: [
     { title: "Dockerfile", desc: "Arquivo de receita para construir sua própria imagem personalizada.", code: "FROM node:alpine\nWORKDIR /app\nCOPY . .\nRUN npm install\nCMD [\"node\", \"index.js\"]" },
-    { title: "docker build", desc: "Compila o Dockerfile e gera uma imagem pronta para uso.", code: "docker build -t meu-app:v1 ." },
+    { title: "docker build", desc: "Lê o Dockerfile e gera uma imagem.", code: "docker build -t meu-app:v1 ." },
     { title: "docker tag", desc: "Cria um apelido (alias) para uma imagem existente, útil para versionamento.", code: "docker tag meu-app:v1 meu-usuario/meu-app:latest" },
     { title: "docker push", desc: "Envia sua imagem local para o Docker Hub ou outro registry privado.", code: "docker push meu-usuario/meu-app:latest" },
   ],
@@ -56,9 +56,9 @@ const RITUALS = {
     { title: "Montagem de Volume", desc: "Vincula um volume ou pasta do host a um diretório no container.", code: "docker run -v dados-db:/var/lib/mysql mysql" },
   ],
   compose: [
-    { title: "docker-compose up", desc: "Lê o arquivo YAML e sobe toda a sua infraestrutura de uma vez.", code: "docker-compose up -d" },
-    { title: "docker-compose down", desc: "Para e remove todos os containers, redes e imagens definidos no compose.", code: "docker-compose down" },
-    { title: "docker-compose ps", desc: "Lista o status de todos os serviços orquestrados pelo projeto atual.", code: "docker-compose ps" },
+    { title: "docker-compose up", desc: "Lê o arquivo YAML e sobe todos os serviços de uma vez.", code: "docker-compose up -d" },
+    { title: "docker-compose down", desc: "Para e remove os containers e as redes criados pelo compose. Volumes e imagens ficam, a menos que você use -v ou --rmi.", code: "docker-compose down" },
+    { title: "docker-compose ps", desc: "Lista o status dos serviços do projeto atual.", code: "docker-compose ps" },
     { title: "docker-compose logs", desc: "Agrega os logs de todos os serviços (web, db, etc) em uma única tela.", code: "docker-compose logs -f" },
   ]
 };
@@ -111,7 +111,7 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                 <Boxes size={120} />
               </div>
               <h3 className="text-2xl font-black text-white flex items-center gap-3 mb-4 relative font-serif">
-                <ContainerIcon className="text-sky-400" /> {isEn ? DOCKER_CODEX_EN.ui.conceptsTitle : "A Revolução dos Containers"}
+                <ContainerIcon className="text-sky-400" /> {isEn ? DOCKER_CODEX_EN.ui.conceptsTitle : "O que o Docker resolve"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
                 {isEn ? DOCKER_CODEX_EN.ui.conceptsBodyPrefix : "O Docker resolve o clássico problema do "}
@@ -133,7 +133,7 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
                   <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-300 mb-3">{isEn ? DOCKER_CODEX_EN.ui.containerCakeTitle : "Container (O Bolo)"}</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">{isEn ? DOCKER_CODEX_EN.ui.containerCakeDesc : "A instância viva e em execução da imagem. É isolada, leve e pode ser destruída e recriada em segundos."}</p>
+                  <p className="text-sm text-slate-400 leading-relaxed">{isEn ? DOCKER_CODEX_EN.ui.containerCakeDesc : "Uma imagem em execução. Fica isolado, é leve e pode ser apagado e recriado em segundos."}</p>
                 </div>
               </div>
             </div>
@@ -145,18 +145,18 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-amber-500/20 rounded-[1.5rem] bg-amber-500/5 relative overflow-hidden">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-400 mb-4 flex items-center gap-2">
-                <Flame size={16} /> {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesTitle : "Imagens Obesas"}
+                <Flame size={16} /> {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesTitle : "Imagens grandes"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
-                {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesQuote : '"Uma imagem de 1GB para um app de 10MB é um pecado contra a infraestrutura."'}
+                {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesQuote : "Uma imagem de 1 GB para um app de 10 MB é desperdício."}
                 <br/><br/>
-                {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesDesc : "Imagens grandes demoram para subir, baixar e iniciar. Em produção, cada megabyte conta para a agilidade do sistema."}
+                {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesDesc : "Imagens grandes demoram mais para enviar, baixar e iniciar, e ocupam espaço em cada máquina que roda o app."}
               </p>
             </div>
             
             <div className="p-6 md:p-8 border border-sky-500/20 rounded-[1.5rem] bg-sky-500/5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-sky-400 mb-6 flex items-center gap-2">
-                <Cpu size={16} /> {isEn ? DOCKER_CODEX_EN.ui.optProtocolsTitle : "Protocolos de Otimização"}
+                <Cpu size={16} /> {isEn ? DOCKER_CODEX_EN.ui.optProtocolsTitle : "Como reduzir o tamanho"}
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
@@ -166,7 +166,7 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                     <p className="text-slate-300 leading-relaxed">
                       {isEn ? DOCKER_CODEX_EN.ui.alpineDescPrefix : "Sempre que possível, use tags "}
                       <code className="text-white">-alpine</code>
-                      {isEn ? DOCKER_CODEX_EN.ui.alpineDescSuffix : ". Elas são versões minimalistas (baseadas em musl e busybox) que reduzem o tamanho da imagem de 800MB para 50MB."}
+                      {isEn ? DOCKER_CODEX_EN.ui.alpineDescSuffix : ". Elas usam uma base mínima (musl e busybox) e costumam ser várias vezes menores que a versão padrão."}
                     </p>
                   </div>
                 </li>
@@ -203,9 +203,9 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
           : {
               basics: "Comandos essenciais para interagir com o Docker Hub e rodar seus primeiros containers.",
               management: "Ferramentas para monitorar, depurar e limpar containers e imagens no seu ambiente local.",
-              build: "Transforme seu código em uma infraestrutura portável criando suas próprias imagens.",
-              infra: "Configure o isolamento e a persistência: conecte containers e salve dados além do reboot.",
-              compose: "Orquestre múltiplos serviços complexos usando um único arquivo de configuração declarativo."
+              build: "Empacote seu código numa imagem que roda igual em qualquer máquina.",
+              infra: "Conecte containers entre si e guarde dados que precisam continuar existindo quando o container é apagado.",
+              compose: "Suba vários serviços (app, banco, cache) a partir de um único arquivo YAML."
             }[activeTab as keyof typeof RITUALS];
 
         return (
@@ -227,7 +227,7 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                           onSendToTerminal(r.code.split('\n')[0]);
                           onClose();
                         }} className="h-8 bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-black uppercase tracking-widest px-3 rounded-lg shadow-lg shadow-sky-900/20">
-                          <Play size={12} className="mr-1.5" /> {isEn ? DOCKER_CODEX_EN.ui.inject : "Injetar"}
+                          <Play size={12} className="mr-1.5" /> {isEn ? DOCKER_CODEX_EN.ui.inject : "Usar"}
                         </Button>
                       )}
                     </div>
@@ -269,7 +269,7 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                 <div className="w-12 h-12 rounded-xl border border-sky-500/30 bg-sky-500/10 flex items-center justify-center text-sky-400">
                   <ContainerIcon className="w-6 h-6" />
                 </div>
-                <h2 className="text-3xl font-black text-white font-mono tracking-tight uppercase">{isEn ? DOCKER_CODEX_EN.ui.manualTitle : "Manual.🐳"}</h2>
+                <h2 className="text-3xl font-black text-white font-mono tracking-tight uppercase">{isEn ? DOCKER_CODEX_EN.ui.manualTitle : "Manual.docker"}</h2>
               </div>
               
               <div className="flex-1 overflow-y-auto px-6 py-2 space-y-2">
@@ -296,7 +296,7 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
               <div className="p-6 mt-auto border-t border-white/5 hidden md:block">
                 <div className="flex items-center gap-3 text-sky-500/50 hover:text-sky-400 transition-colors cursor-default">
                   <Server className="w-4 h-4 shrink-0" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">{isEn ? DOCKER_CODEX_EN.ui.coreEngineActive : "Core Engine Active"}</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest">{isEn ? DOCKER_CODEX_EN.ui.coreEngineActive : "Docker simulado"}</span>
                 </div>
               </div>
             </div>
@@ -316,7 +316,7 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                       {tabs.find(t => t.id === activeTab)?.title}
                     </h2>
                     <p className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-500/50 mt-1">
-                      {isEn ? DOCKER_CODEX_EN.ui.simModule : "Módulo de Simulação"}
+                      {isEn ? DOCKER_CODEX_EN.ui.simModule : "Manual do Docker"}
                     </p>
                   </div>
                 </div>

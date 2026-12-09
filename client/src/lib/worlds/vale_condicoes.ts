@@ -611,7 +611,7 @@ export const VALE_CONDICOES_WORLD: World = {
       ],
       xpReward: 1150,
       concept: "Match com Guard",
-      conceptExplanation: "Em pattern matching, você pode adicionar 'if' após o padrão (chamado 'guard') para refinar quando aquele case dispara. Combina o poder do match com a flexibilidade do if: ideal para classificar valores numéricos em faixas.",
+      conceptExplanation: "Em pattern matching, você pode adicionar 'if' após o padrão (chamado 'guard') para refinar quando aquele case dispara. É útil para classificar valores numéricos em faixas.",
       successNpc: "Proxy-01, Validador de Pacotes",
       successStory: "Resposta 200 classificada como sucesso. O fluxo HTTP segue normalmente.",
       solution: "codigo = 200\nmatch codigo:\n    case n if n < 300:\n        print('OK')\n    case n if n >= 500:\n        print('ERRO_SERVIDOR')\n    case _:\n        print('OUTRO')",

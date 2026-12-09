@@ -2447,7 +2447,7 @@ export function NetworkSimulator({ onBack }: Props) {
             </div>
             <h1 className="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">Network Simulator</h1>
             <p className="text-cyan-400 font-mono text-xs uppercase tracking-[0.3em] mb-6">
-              {isEn ? "Map. Probe. Master the network." : "Mapeie. Sondoe. Domine a rede."}
+              {isEn ? "Networking and pentest lab" : "Laboratório de redes e pentest"}
             </p>
             <p className="text-slate-400 text-base max-w-2xl mx-auto leading-relaxed">
               {isEn ? (

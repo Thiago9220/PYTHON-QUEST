@@ -686,7 +686,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use match/case with a guard (if inside case). Given 'codigo = 200', if 200 with guard 'if codigo < 300', print 'OK'. If 500+, print 'ERRO_SERVIDOR'. Otherwise, print 'OUTRO'.",
     "narrative": "HTTP status codes span semantic ranges. Combine pattern matching with guards to categorize status bands cleanly without nested elif statements.",
     "concept": "Match with Guard",
-    "conceptExplanation": "In pattern matching, you can append an 'if' clause after a pattern (called a 'guard') to refine when the case fires. Combines pattern destructuring with conditional expressions.",
+    "conceptExplanation": "In pattern matching, you can append an 'if' clause after a pattern (called a 'guard') to refine when the case fires. Useful for sorting numeric values into ranges.",
     "hints": [
         "Syntax: case value if extra_condition:",
         "match codigo:\n    case n if n < 300:\n        print('OK')\n    case n if n >= 500:\n        print('ERRO_SERVIDOR')\n    case _:\n        print('OUTRO')"

@@ -539,7 +539,7 @@ CMD ["node", "dist/server.js"]
   {
     id: 10,
     title: "Push & Versionamento",
-    briefing: "Você buildou uma imagem incrível: agora precisa publicar pra o time. Aprenda o ciclo completo: tagear com versão semântica, autenticar no registry, fazer push e validar que ela chegou no Docker Hub.",
+    briefing: "Sua imagem está pronta, e agora o time precisa dela. Aprenda o ciclo completo: tagear com versão semântica, autenticar no registry, fazer push e validar que ela chegou no Docker Hub.",
     starter: () => {
       const s = baseState();
       s.dockerfile = `FROM node:20-alpine

@@ -50,31 +50,31 @@ export const GIT_GUIDE_EN = {
 
 export const GIT_CODEX_EN = {
   tabs: {
-    concepts: "Git Architecture",
-    basics: "Lifecycle",
-    branching: "Branching Flow",
-    remote: "Synchronization",
-    undoing: "Time Travel",
-    config: "Identity Signal",
-    best_practices: "Clean Protocol",
+    concepts: "Concepts",
+    basics: "Basics",
+    branching: "Branches",
+    remote: "Remote",
+    undoing: "Undoing changes",
+    config: "Configuration",
+    best_practices: "Good practices",
   },
   tabDescriptions: {
     basics:
-      "Fundamental commands to start tracking your project and save your local progress.",
+      "The commands to start a repository and save versions on your computer.",
     branching:
-      "Create alternate timelines. Work on isolated features without corrupting the main core (main).",
+      "Work on a feature in a separate branch without touching main.",
     remote:
-      "Connect your machine to the global network. Collaborate with other operators and keep cloud backups.",
+      "Connect the repository to a server like GitHub to keep an online copy and work with a team.",
     undoing:
-      "The power to fix the past. Rescue deleted files or undo wrong decisions with precision.",
+      "Recover files and undo commits.",
     config:
-      "Customize your cryptographic signature and adjust how the Git tool behaves.",
+      "Set the name and email on your commits and check your Git settings.",
   },
   rituals: {
     basics: [
       {
         title: "git init",
-        desc: "Initializes a new local repository. Creates the hidden .git folder where the magic happens.",
+        desc: "Initializes a new local repository. Creates the hidden .git folder, which holds the whole history.",
         code: "git init",
       },
       {
@@ -111,7 +111,7 @@ export const GIT_CODEX_EN = {
       },
       {
         title: "git switch",
-        desc: "A modern and more intuitive alternative to checkout for switching branches.",
+        desc: "Switches branches. It was made for this job and is simpler than checkout.",
         code: "git switch feature-ui",
       },
       {
@@ -121,7 +121,7 @@ export const GIT_CODEX_EN = {
       },
       {
         title: "git checkout -b",
-        desc: "Creates a new branch and switches to it immediately.",
+        desc: "Creates a new branch and switches to it.",
         code: "git checkout -b fix-bug",
       },
     ],
@@ -143,7 +143,7 @@ export const GIT_CODEX_EN = {
       },
       {
         title: "git fetch",
-        desc: "Downloads data from the remote without changing your local code. Safe for inspection.",
+        desc: "Downloads data from the remote without changing your local code. Good for checking what changed before merging.",
         code: "git fetch origin",
       },
       {
@@ -165,7 +165,7 @@ export const GIT_CODEX_EN = {
       },
       {
         title: "git reset --hard",
-        desc: "DANGER: Erases the last commit and all unsaved changes. No going back.",
+        desc: "Careful: removes the last commit from the branch and throws away all uncommitted changes, which cannot be recovered.",
         code: "git reset --hard HEAD~1",
       },
       {
@@ -203,30 +203,30 @@ export const GIT_CODEX_EN = {
     ],
   },
   copyToast: "Command copied to clipboard.",
-  conceptsTitle: "The Time Machine",
-  conceptsIntroPrefix: "Git is not just a backup system. It is a ",
-  conceptsIntroHighlight: "snapshot infrastructure",
+  conceptsTitle: "How Git works",
+  conceptsIntroPrefix: "Git stores your project's history as a sequence of ",
+  conceptsIntroHighlight: "snapshots",
   conceptsIntroSuffix:
-    " that lets you branch the reality of code and merge parallel universes without losing a single bit.",
-  threeAreasHeading: "The 3 Fundamental Areas",
+    " (commits). With branches, you work on separate versions at the same time and combine them later with a merge.",
+  threeAreasHeading: "Git's 3 areas",
   areas: {
     workingDirTitle: "Working Directory",
     workingDirDesc:
-      'Where you edit your files. It is your "dirty" workspace not yet committed to Git.',
+      "Where you edit your files. Changes here are not in the next commit yet.",
     stagingTitle: "Staging Area",
     stagingDesc:
-      "The waiting room. Here you choose which changes will be included in the next snapshot.",
+      "The preparation area: here you choose which changes go into the next commit.",
     repoTitle: "Repository (.git)",
     repoDesc:
       "Where Git permanently stores snapshots (commits) and history.",
   },
-  conflictAlertTitle: "Conflict Alert",
+  conflictAlertTitle: "Careful with shared history",
   conflictAlertQuote:
-    '"A messy history is worse than a bug. It hides the truth of the system."',
-  conflictAlertPre: "Never use ",
+    "A messy history makes it hard to find when and why a bug came in.",
+  conflictAlertPre: "Avoid ",
   conflictAlertPost:
-    " on shared branches. It rewrites reality for other operators and causes chaos across the network.",
-  commitProtocolsTitle: "Commit Protocols",
+    " on branches other people use. It rewrites the history on the server, and anyone who already had the old commits ends up with a diverged history.",
+  commitProtocolsTitle: "Commit practices",
   protocols: {
     atomicTitle: "Atomic Commits",
     atomicPre: "Make small, focused commits. Each commit should solve only ",
@@ -234,15 +234,15 @@ export const GIT_CODEX_EN = {
     atomicPost: ". This makes it easy to revert if something breaks.",
     imperativeTitle: "Imperative Messages",
     imperativeDesc:
-      'Write like a command: "Add login feature" instead of "Added login". Git treats your commit messages as instructions applied to history.',
+      'Write in the imperative: "Add login feature" instead of "Added login". The message says what the commit does when it is applied, and it is the convention Git itself uses.',
     gitignoreTitle: "The .gitignore File",
     gitignorePre:
       "Never commit passwords, heavy binary files, or dependency folders (node_modules). Use a ",
     gitignorePost: " file to filter out the noise.",
   },
-  injectBtn: "Inject",
-  openSourceLabel: "Open Source Protocol",
-  memorySnapshotLabel: "Memory Snapshot",
+  injectBtn: "Use",
+  openSourceLabel: "Git is open source",
+  memorySnapshotLabel: "Git manual",
   closeManualBtn: "Close Manual",
 } as const;
 

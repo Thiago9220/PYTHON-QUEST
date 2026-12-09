@@ -148,7 +148,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Multiple assignment: a, b = b, a",
       "chaves[0], chaves[1] = chaves[1], chaves[0]\nprint(chaves)"
     ],
-    "successStory": "Handshake inverted! The firewall was tricked, granting you access to the batch storage sector. Stellar work, Operator."
+    "successStory": "Handshake inverted. The firewall was tricked, and the batch storage sector is open."
   },
   "li-13": {
     "title": "Strategic Insertion",

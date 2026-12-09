@@ -1,4 +1,5 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
+import { isSteamMode } from "@/lib/platform";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -255,7 +256,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
           </div>
         </header>
 
-        <div className="flex-1 relative z-10 flex flex-col lg:flex-row max-w-7xl mx-auto w-full px-4 py-4 gap-4">
+        <div className={"relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-4 lg:flex-row " + (isSteamMode() ? "pb-20" : "pb-4")}>
           {!isExpanded && (
             <div className="flex-1 flex flex-col gap-4 min-w-0">
               <MissionPanel

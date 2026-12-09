@@ -279,7 +279,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Troca de Valores (Swap)",
       conceptExplanation: "O Python permite trocar valores de variáveis ou itens de lista numa linha só: x, y = y, x. Isso evita a necessidade de criar variáveis extras apenas para a troca.",
       successNpc: "AI-7",
-      successStory: "Handshake invertido! O firewall foi enganado e você agora tem acesso ao setor de armazenamento em lote. Excelente trabalho, Operador.",
+      successStory: "Handshake invertido. O firewall foi enganado, e o setor de armazenamento em lote está aberto.",
       solution: "chaves[0], chaves[1] = chaves[1], chaves[0]\nprint(chaves)",
     },
     {

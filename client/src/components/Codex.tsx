@@ -61,7 +61,7 @@ const RITUALS_DATA = {
       { title: "Tuplas", desc: "Listas blindadas (imutáveis). Seus dados não podem ser alterados após a criação.", code: "coordenadas = (45.5, -22.3)\nprint(coordenadas[1])" },
       { title: "Sets (Conjuntos)", desc: "Coleção de dados únicos não ordenados. Excelente para remover duplicatas.", code: "ips = {'10.0.0.1', '10.0.0.2', '10.0.0.1'}\nprint(ips) # O duplicado some" },
       { title: "Slicing", desc: "Extrai fragmentos específicos de listas ou textos.", code: "hash = 'a3f9c1b7'\nprint(hash[0:4]) # a3f9" },
-      { title: "List Comprehension", desc: "Processamento de dados em massa em uma única linha. Otimiza varreduras.", code: "alvos = [f'10.0.0.{i}' for i in range(5)]\nprint(alvos)" }
+      { title: "List Comprehension", desc: "Cria uma lista nova a partir de outra em uma única linha.", code: "alvos = [f'10.0.0.{i}' for i in range(5)]\nprint(alvos)" }
     ],
     functions: [
       { title: "def (Definir)", desc: "Empacota uma sequência de comandos em uma sub-rotina reutilizável.", code: "def hackear():\n    print('Iniciando invasão...')\n\nhackear()" },
@@ -70,10 +70,10 @@ const RITUALS_DATA = {
     ],
     cyber_tools: [
       { title: "import os (Sistema)", desc: "Acessa o núcleo do sistema operacional alvo para varredura e manipulação de diretórios.", code: "import os\n# Lista arquivos na raiz do sistema\nprint(os.listdir('.'))" },
-      { title: "import hashlib (Criptografia)", desc: "Gera e compara hashes de segurança (ex: SHA-256) para forja ou quebra de senhas.", code: "import hashlib\nalvo = hashlib.sha256(b'admin123').hexdigest()\nprint(f'Hash gerado: {alvo}')" },
+      { title: "import hashlib", desc: "Gera hashes (ex.: SHA-256), usados para conferir senhas e a integridade de arquivos.", code: "import hashlib\nalvo = hashlib.sha256(b'admin123').hexdigest()\nprint(f'Hash gerado: {alvo}')" },
       { title: "import base64 (Ofuscação)", desc: "Codifica e decodifica payloads para ocultar o tráfego na rede e burlar firewalls.", code: "import base64\nmensagem = b'Acesso Root'\ncripto = base64.b64encode(mensagem)\nprint(cripto)" },
       { title: "import socket (Rede)", desc: "Abre sockets TCP/UDP de baixo nível para port scanning e interceptação de pacotes.", code: "import socket\nrede = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('Socket TCP pronto.')" },
-      { title: "import random (Caos)", desc: "Gera entropia e números aleatórios, vital para criptografia e evasão de padrões.", code: "import random\nporta = random.randint(1024, 65535)\nprint(f'Porta: {porta}')" },
+      { title: "import random", desc: "Gera números aleatórios para sorteios, simulações e testes. Não use para senhas: para isso existe o módulo secrets.", code: "import random\nporta = random.randint(1024, 65535)\nprint(f'Porta: {porta}')" },
       { title: "with open (Arquivos)", desc: "Acesso silencioso a arquivos. Garante que os vestígios (locks) sejam removidos.", code: "with open('logs.txt', 'w') as f:\n    f.write('Acesso: Admin')\nprint('Logs salvos.')" },
       { title: "import json (Parser)", desc: "Decodifica dados interceptados em formato JSON de bancos de dados remotos.", code: "import json\ndado_raw = '{\"status\": \"ok\", \"id\": 1}'\ndata = json.loads(dado_raw)\nprint(f'ID: {data[\"id\"]}')" },
       { title: "import sys (Argumentos)", desc: "Captura parâmetros passados via linha de comando ao executar seu script de ataque.", code: "import sys\n# Uso: script.py <ip>\nif len(sys.argv) > 1:\n    print(f'Injetando em: {sys.argv[1]}')" }
@@ -101,7 +101,7 @@ const RITUALS_DATA = {
       { title: "Tuples", desc: "Armored (immutable) sequences. Data cannot be modified after creation.", code: "coords = (45.5, -22.3)\nprint(coords[1])" },
       { title: "Sets", desc: "Unordered collection of unique items. Great for deduplication.", code: "ips = {'10.0.0.1', '10.0.0.2', '10.0.0.1'}\nprint(ips)" },
       { title: "Slicing", desc: "Extracts specific sub-ranges from lists or strings.", code: "hash_val = 'a3f9c1b7'\nprint(hash_val[0:4]) # a3f9" },
-      { title: "List Comprehension", desc: "One-line batch transformations to streamline data pipelines.", code: "targets = [f'10.0.0.{i}' for i in range(5)]\nprint(targets)" }
+      { title: "List Comprehension", desc: "Builds a new list from another one in a single line.", code: "targets = [f'10.0.0.{i}' for i in range(5)]\nprint(targets)" }
     ],
     functions: [
       { title: "def (Define)", desc: "Packages a sequence of commands into a reusable subroutine.", code: "def breach():\n    print('Initiating breach...')\n\nbreach()" },
@@ -113,7 +113,7 @@ const RITUALS_DATA = {
       { title: "import hashlib (Crypto)", desc: "Generates cryptographic hashes like SHA-256 for integrity verification.", code: "import hashlib\ndigest = hashlib.sha256(b'admin123').hexdigest()\nprint(f'Hash: {digest}')" },
       { title: "import base64 (Encoding)", desc: "Encodes and decodes payloads into Base64 transport strings.", code: "import base64\nmsg = b'Root Access'\nencoded = base64.b64encode(msg)\nprint(encoded)" },
       { title: "import socket (Network)", desc: "Low-level TCP/UDP sockets for port scanning and network transport.", code: "import socket\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('TCP Socket ready.')" },
-      { title: "import random (Entropy)", desc: "Generates pseudo-random numbers for simulations and randomized probes.", code: "import random\nport = random.randint(1024, 65535)\nprint(f'Port: {port}')" },
+      { title: "import random", desc: "Generates random numbers for simulations and tests. Don't use it for passwords; the secrets module is made for that.", code: "import random\nport = random.randint(1024, 65535)\nprint(f'Port: {port}')" },
       { title: "with open (Files)", desc: "Safe context-managed file I/O guaranteeing clean resource closure.", code: "with open('logs.txt', 'w') as f:\n    f.write('Access: Admin')\nprint('Logs saved.')" },
       { title: "import json (Parser)", desc: "Parses JSON payloads intercepted from APIs and remote nodes.", code: "import json\nraw = '{\"status\": \"ok\", \"id\": 1}'\ndata = json.loads(raw)\nprint(f'ID: {data[\"id\"]}')" },
       { title: "import sys (Runtime)", desc: "Reads runtime state and CLI arguments passed to your script.", code: "import sys\nif len(sys.argv) > 1:\n    print(f'Target: {sys.argv[1]}')" }
@@ -203,7 +203,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 <Terminal size={120} />
               </div>
               <h3 className="text-2xl font-black text-white flex items-center gap-3 mb-4 relative font-serif">
-                <BookOpen className="text-sky-400" /> Acesso à Mainframe
+                <BookOpen className="text-sky-400" /> Acesso ao Mainframe
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
                 Sua credencial é de <strong className="text-sky-400">Operador de Sistemas</strong>. 
@@ -288,18 +288,18 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-red-500/20 rounded-[1.5rem] bg-red-500/5 relative overflow-hidden">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-red-400 mb-4 flex items-center gap-2">
-                <X size={16} /> Compilation Failure
+                <X size={16} /> Common mistakes
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
-                "Poorly structured code is flagged instantly by System Scanners." 
+                Code that is hard to read is also hard to fix.
                 <br/><br/>
-                Avoid messy scripts! Breaking indentation inside a <code className="text-red-300">for</code> loop or using cryptic variable names like <code className="text-red-300">x</code> leads to fatal errors.
+                Wrong indentation inside a <code className="text-red-300">for</code> loop stops the script with an IndentationError. Names like <code className="text-red-300">x</code> don't cause errors, but they make it hard to tell what the code does.
               </p>
             </div>
             
             <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
-                <Flame size={16} /> Clean Code Protocols
+                <Flame size={16} /> Clean code
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
@@ -312,14 +312,14 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 <li className="flex gap-4 items-start">
                   <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
                   <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Space Hierarchy (PEP 8)</h4>
+                    <h4 className="text-emerald-300 font-bold mb-1">Indentation (PEP 8)</h4>
                     <p className="text-slate-300 leading-relaxed">Python blocks depend strictly on indentation. Use <strong className="text-white">4 spaces</strong> per level.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
                   <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
                   <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Strategic Comments</h4>
+                    <h4 className="text-emerald-300 font-bold mb-1">Comments</h4>
                     <p className="text-slate-300 leading-relaxed">Explain <strong className="text-white">why</strong> ("Temporary bypass"), not what the code already states.</p>
                   </div>
                 </li>
@@ -327,7 +327,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                   <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Input Sanitization</h4>
-                    <p className="text-slate-300 leading-relaxed">Never trust raw external inputs blindly. Validate and cast types (e.g. <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>) cleanly.</p>
+                    <p className="text-slate-300 leading-relaxed">Don't trust external input. Validate it and convert types (e.g. <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>).</p>
                   </div>
                 </li>
               </ul>
@@ -337,38 +337,38 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-red-500/20 rounded-[1.5rem] bg-red-500/5 relative overflow-hidden">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-red-400 mb-4 flex items-center gap-2">
-                <X size={16} /> Falha de Compilação
+                <X size={16} /> Erros comuns
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
-                "Código mal otimizado é rapidamente detectado pelos Scanners do Sistema." 
+                Código difícil de ler também é difícil de consertar.
                 <br/><br/>
-                Evite injetar scripts confusos! Ignorar a indentação em um loop <code className="text-red-300">for</code> ou usar variáveis obscuras como <code className="text-red-300">x</code> causará um SyntaxError letal.
+                Errar a indentação dentro de um <code className="text-red-300">for</code> faz o script parar com IndentationError. Nomes como <code className="text-red-300">x</code> não causam erro, mas deixam difícil entender o que o código faz.
               </p>
             </div>
             
             <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
-                <Flame size={16} /> Protocolos de Código Limpo
+                <Flame size={16} /> Código limpo
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
                   <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
                   <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Semântica de Variáveis</h4>
+                    <h4 className="text-emerald-300 font-bold mb-1">Nomes de variáveis</h4>
                     <p className="text-slate-300 leading-relaxed">Sempre declare <strong className="text-white">nomes significativos</strong> (ex: <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">firewall_ativo</code>) para clareza. Evite <code className="bg-red-500/20 text-red-200 px-1.5 py-0.5 rounded text-sm">f</code>.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
                   <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
                   <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Hierarquia de Espaços (PEP 8)</h4>
-                    <p className="text-slate-300 leading-relaxed">Em Python, os blocos de execução são baseados estritamente em identação. Use <strong className="text-white">4 espaços exatos</strong> para declarar o que está dentro do escopo.</p>
+                    <h4 className="text-emerald-300 font-bold mb-1">Indentação (PEP 8)</h4>
+                    <p className="text-slate-300 leading-relaxed">Em Python, a indentação define os blocos. Use <strong className="text-white">4 espaços</strong> por nível.</p>
                   </div>
                 </li>
                 <li className="flex gap-4 items-start">
                   <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
                   <div>
-                    <h4 className="text-emerald-300 font-bold mb-1">Anotações Estratégicas</h4>
+                    <h4 className="text-emerald-300 font-bold mb-1">Comentários</h4>
                     <p className="text-slate-300 leading-relaxed">Comente o <strong className="text-white">motivo</strong> ("Bypass temporário"), e não o óbvio ("Loop de 3"). A sintaxe já é autodescritiva.</p>
                   </div>
                 </li>
@@ -376,7 +376,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                   <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2.5 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
                   <div>
                     <h4 className="text-emerald-300 font-bold mb-1">Sanitização de Inputs</h4>
-                    <p className="text-slate-300 leading-relaxed">Nunca confie em dados externos. Valide e converta tipos (ex: <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>) para evitar injeções acidentais no Core.</p>
+                    <p className="text-slate-300 leading-relaxed">Nunca confie em dados externos. Valide e converta tipos (ex: <code className="bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded text-sm">int()</code>) para evitar erros com dados inesperados.</p>
                   </div>
                 </li>
               </ul>

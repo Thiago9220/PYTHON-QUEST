@@ -189,7 +189,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
   "py-func-16": {
     title: "Callback: Functions as Arguments",
     description: "Create `executar(funcao, valor)` which simply returns the result of calling `funcao(valor)`. Define a function `quadrado(x)` that returns `x * x`. Print the result of `executar(quadrado, 8)`.",
-    narrative: "Modular architecture relies on pluggable subroutines: pass which strategy to execute as a standard argument. This is the power of treating code routines as first-class data.",
+    narrative: "Modular systems accept pluggable strategies: you pass which function to run as if it were a normal argument.",
     concept: "First-Class Functions",
     conceptExplanation: "In Python, functions are first-class citizens: they can be passed as arguments, returned from other functions, and bound to variables. This underpins callbacks, decorators, and functional programming.",
     hints: [

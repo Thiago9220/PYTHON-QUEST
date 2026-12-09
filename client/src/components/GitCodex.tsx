@@ -19,18 +19,18 @@ type Props = {
 type TabId = "concepts" | "basics" | "branching" | "remote" | "undoing" | "config" | "best_practices";
 
 const TABS = [
-  { id: "concepts", title: "Arquitetura Git", icon: Zap },
-  { id: "basics", title: "Ciclo de Vida", icon: RefreshCw },
-  { id: "branching", title: "Fluxo de Ramais", icon: Split },
-  { id: "remote", title: "Sincronização", icon: Cloud },
-  { id: "undoing", title: "Viagem no Tempo", icon: RotateCcw },
-  { id: "config", title: "Sinal de Identidade", icon: Settings },
-  { id: "best_practices", title: "Protocolo Limpo", icon: Flame },
+  { id: "concepts", title: "Conceitos", icon: Zap },
+  { id: "basics", title: "Básico", icon: RefreshCw },
+  { id: "branching", title: "Branches", icon: Split },
+  { id: "remote", title: "Remoto", icon: Cloud },
+  { id: "undoing", title: "Desfazer", icon: RotateCcw },
+  { id: "config", title: "Configuração", icon: Settings },
+  { id: "best_practices", title: "Boas práticas", icon: Flame },
 ] as const;
 
 const RITUALS = {
   basics: [
-    { title: "git init", desc: "Inicializa um novo repositório local. Cria a pasta oculta .git onde a mágica acontece.", code: "git init" },
+    { title: "git init", desc: "Inicializa um novo repositório local. Cria a pasta oculta .git, onde fica todo o histórico.", code: "git init" },
     { title: "git status", desc: "Verifica o estado atual da sua Working Directory e Staging Area.", code: "git status" },
     { title: "git add", desc: "Prepara arquivos para o próximo commit. Move do Working Dir para a Staging Area.", code: "git add .\n# ou\ngit add index.html" },
     { title: "git commit", desc: "Grava um snapshot permanente do seu projeto no histórico.", code: 'git commit -m "feat: adiciona sistema de login"' },
@@ -39,21 +39,21 @@ const RITUALS = {
   branching: [
     { title: "git branch", desc: "Lista todas as branches locais ou cria uma nova sem sair da atual.", code: "git branch feature-x" },
     { title: "git checkout", desc: "Troca de branch ou restaura arquivos da working tree.", code: "git checkout main" },
-    { title: "git switch", desc: "Uma alternativa moderna e mais intuitiva ao checkout para trocar de branches.", code: "git switch feature-ui" },
+    { title: "git switch", desc: "Troca de branch. Foi criado para essa tarefa e é mais simples que o checkout.", code: "git switch feature-ui" },
     { title: "git merge", desc: "Funde o histórico de outra branch na sua branch atual.", code: "git merge feature-x" },
-    { title: "git checkout -b", desc: "Cria uma nova branch e já muda para ela instantaneamente.", code: "git checkout -b fix-bug" },
+    { title: "git checkout -b", desc: "Cria uma nova branch e já muda para ela.", code: "git checkout -b fix-bug" },
   ],
   remote: [
     { title: "git remote add", desc: "Conecta seu repositório local a um servidor remoto (ex: GitHub).", code: "git remote add origin https://github.com/user/repo.git" },
     { title: "git push", desc: "Envia seus commits locais para o servidor remoto.", code: "git push origin main" },
     { title: "git pull", desc: "Baixa as novidades do remote e já tenta fundir (merge) no seu local.", code: "git pull origin main" },
-    { title: "git fetch", desc: "Baixa os dados do remote sem alterar seu código local. Seguro para inspeção.", code: "git fetch origin" },
+    { title: "git fetch", desc: "Baixa os dados do remote sem alterar seu código local. Bom para ver o que mudou antes de juntar.", code: "git fetch origin" },
     { title: "git clone", desc: "Cria uma cópia idêntica de um repositório remoto na sua máquina.", code: "git clone https://github.com/user/repo.git" },
   ],
   undoing: [
     { title: "git restore", desc: "Descarta mudanças não commitadas em um arquivo, voltando ao último estado salvo.", code: "git restore index.html" },
     { title: "git reset --soft", desc: "Desfaz o último commit mas mantém as alterações na sua Staging Area.", code: "git reset --soft HEAD~1" },
-    { title: "git reset --hard", desc: "PERIGO: Apaga o último commit e todas as mudanças não salvas. Sem volta.", code: "git reset --hard HEAD~1" },
+    { title: "git reset --hard", desc: "Cuidado: tira o último commit da branch e descarta todas as mudanças não commitadas, que não podem ser recuperadas.", code: "git reset --hard HEAD~1" },
     { title: "git revert", desc: "Cria um novo commit que desfaz exatamente o que um commit anterior fez.", code: "git revert abc1234" },
     { title: "git stash", desc: "Guarda suas mudanças temporariamente em uma pilha para limpar a working dir.", code: "git stash\n# ... depois ...\ngit stash pop" },
   ],
@@ -113,7 +113,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                 <GitBranch size={120} />
               </div>
               <h3 className="text-2xl font-black text-white flex items-center gap-3 mb-4 relative font-serif">
-                <Terminal className="text-emerald-400" /> {isEn ? GIT_CODEX_EN.conceptsTitle : "A Máquina do Tempo"}
+                <Terminal className="text-emerald-400" /> {isEn ? GIT_CODEX_EN.conceptsTitle : "Como o Git funciona"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
                 {isEn ? (
@@ -124,7 +124,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   </>
                 ) : (
                   <>
-                    O Git não é apenas um sistema de backup. Ele é uma <strong className="text-emerald-400">infraestrutura de snapshots</strong> que permite ramificar a realidade do código e fundir universos paralelos sem perder um único bit.
+                    O Git guarda o histórico do seu projeto como uma sequência de <strong className="text-emerald-400">snapshots</strong> (commits). Com branches, você trabalha em versões separadas ao mesmo tempo e depois junta tudo com merge.
                   </>
                 )}
               </p>
@@ -132,7 +132,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             
             <div className="p-6 md:p-8 border border-white/5 rounded-[1.5rem] bg-slate-900/50">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
-                <Zap size={16} /> {isEn ? GIT_CODEX_EN.threeAreasHeading : "As 3 Áreas Fundamentais"}
+                <Zap size={16} /> {isEn ? GIT_CODEX_EN.threeAreasHeading : "As 3 áreas do Git"}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
@@ -142,7 +142,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   <p className="text-sm text-slate-400 leading-relaxed">
                     {isEn
                       ? GIT_CODEX_EN.areas.workingDirDesc
-                      : 'Onde você edita seus arquivos. É a sua área "suja" e não rastreada pelo Git.'}
+                      : "Onde você edita os arquivos. As mudanças daqui ainda não entraram no próximo commit."}
                   </p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
@@ -152,7 +152,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   <p className="text-sm text-slate-400 leading-relaxed">
                     {isEn
                       ? GIT_CODEX_EN.areas.stagingDesc
-                      : "A sala de espera. Você escolhe quais mudanças entrarão no próximo snapshot."}
+                      : "A área de preparação: aqui você escolhe quais mudanças entram no próximo commit."}
                   </p>
                 </div>
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
@@ -175,12 +175,12 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-red-500/20 rounded-[1.5rem] bg-red-500/5 relative overflow-hidden">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-red-400 mb-4 flex items-center gap-2">
-                <X size={16} /> {isEn ? GIT_CODEX_EN.conflictAlertTitle : "Alerta de Conflito"}
+                <X size={16} /> {isEn ? GIT_CODEX_EN.conflictAlertTitle : "Cuidado com o histórico compartilhado"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
                 {isEn
                   ? GIT_CODEX_EN.conflictAlertQuote
-                  : '"Um histórico sujo é pior que um bug. Ele esconde a verdade do sistema."'}
+                  : "Um histórico confuso dificulta descobrir quando e por que um bug entrou."}
                 <br/><br/>
                 {isEn ? (
                   <>
@@ -190,7 +190,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                   </>
                 ) : (
                   <>
-                    Nunca use <code className="text-red-300">git push --force</code> em branches compartilhadas. Isso reescreve a realidade dos outros operadores e causa caos na rede.
+                    Evite <code className="text-red-300">git push --force</code> em branches que outras pessoas usam. Ele reescreve o histórico no servidor, e quem já tinha os commits antigos fica com um histórico divergente.
                   </>
                 )}
               </p>
@@ -198,7 +198,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             
             <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 mb-6 flex items-center gap-2">
-                <Flame size={16} /> {isEn ? GIT_CODEX_EN.commitProtocolsTitle : "Protocolos de Commit"}
+                <Flame size={16} /> {isEn ? GIT_CODEX_EN.commitProtocolsTitle : "Boas práticas de commit"}
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
@@ -231,7 +231,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                     <p className="text-slate-300 leading-relaxed">
                       {isEn
                         ? GIT_CODEX_EN.protocols.imperativeDesc
-                        : 'Escreva como um comando: "Add login feature" em vez de "Added login". O Git lê suas mensagens como instruções para o histórico.'}
+                        : 'Escreva no imperativo: "Add login feature" em vez de "Added login". A mensagem diz o que o commit faz quando é aplicado, e é a convenção que o próprio Git usa.'}
                     </p>
                   </div>
                 </li>
@@ -269,11 +269,11 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
         const rituals = (isEn ? GIT_CODEX_EN.rituals : RITUALS)[activeTab as keyof typeof RITUALS];
         
         const tabDesc = (isEn ? GIT_CODEX_EN.tabDescriptions : {
-          basics: "Comandos fundamentais para iniciar seu rastro no sistema e salvar seu progresso local.",
-          branching: "Crie realidades alternativas. Trabalhe em features isoladas sem corromper o núcleo principal (main).",
-          remote: "Conecte sua máquina à rede global. Colabore com outros operadores e mantenha backups na nuvem.",
-          undoing: "O poder de corrigir o passado. Resgate arquivos deletados ou desfaça decisões erradas com precisão.",
-          config: "Personalize sua assinatura criptográfica e ajuste o comportamento da ferramenta Git."
+          basics: "Os comandos para começar um repositório e salvar versões no seu computador.",
+          branching: "Trabalhe numa funcionalidade em uma branch separada, sem mexer na main.",
+          remote: "Conecte o repositório a um servidor como o GitHub para ter uma cópia online e trabalhar em equipe.",
+          undoing: "Recupere arquivos e desfaça commits.",
+          config: "Configure o nome e o email dos seus commits e veja as configurações do Git."
         })[activeTab as keyof typeof RITUALS];
 
         return (
@@ -295,7 +295,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                           onSendToTerminal(r.code.split('\n')[0]);
                           onClose();
                         }} className="h-8 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black uppercase tracking-widest px-3 rounded-lg shadow-lg shadow-emerald-900/20">
-                          <Play size={12} className="mr-1.5" /> {isEn ? GIT_CODEX_EN.injectBtn : "Injetar"}
+                          <Play size={12} className="mr-1.5" /> {isEn ? GIT_CODEX_EN.injectBtn : "Usar"}
                         </Button>
                       )}
                     </div>
@@ -365,7 +365,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                 <div className="flex items-center gap-3 text-emerald-500/50 hover:text-emerald-400 transition-colors cursor-default">
                   <Github className="w-4 h-4 shrink-0" />
                   <span className="text-[10px] font-black uppercase tracking-widest">
-                    {isEn ? GIT_CODEX_EN.openSourceLabel : "Protocolo Open Source"}
+                    {isEn ? GIT_CODEX_EN.openSourceLabel : "O Git é open source"}
                   </span>
                 </div>
               </div>
@@ -386,7 +386,7 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
                       {tabs.find(t => t.id === activeTab)?.title}
                     </h2>
                     <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500/50 mt-1">
-                      {isEn ? GIT_CODEX_EN.memorySnapshotLabel : "Snapshot de Memória"}
+                      {isEn ? GIT_CODEX_EN.memorySnapshotLabel : "Manual do Git"}
                     </p>
                   </div>
                 </div>

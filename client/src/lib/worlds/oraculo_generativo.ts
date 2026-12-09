@@ -308,7 +308,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       ],
       xpReward: 1000,
       concept: "Chain of Thought (CoT)",
-      conceptExplanation: "Chain of thought é uma técnica que melhora dramaticamente problemas de raciocínio: em vez de pedir a resposta direta, peça ao modelo para pensar passo a passo antes. 'Pense em voz alta antes de dar a resposta' ou 'Vamos analisar isso passo a passo'. Em problemas matemáticos, lógicos, multi-etapas, CoT pode mais que dobrar a acurácia. Zero-shot CoT: simplesmente adicione 'Pense passo a passo' ao prompt. Few-shot CoT: dê exemplos onde o raciocínio é mostrado antes da resposta. Modelos como Claude e GPT-4 fazem CoT internamente em muitos casos. Modelos de raciocínio (o1, o3, Claude com extended thinking) levaram CoT ao próximo nível com computação extra dedicada a 'pensar'.",
+      conceptExplanation: "Chain of thought melhora bastante o desempenho em problemas de raciocínio: em vez de pedir a resposta direta, peça ao modelo para pensar passo a passo antes. 'Pense em voz alta antes de dar a resposta' ou 'Vamos analisar isso passo a passo'. Em problemas matemáticos, lógicos, multi-etapas, CoT pode mais que dobrar a acurácia. Zero-shot CoT: simplesmente adicione 'Pense passo a passo' ao prompt. Few-shot CoT: dê exemplos onde o raciocínio é mostrado antes da resposta. Modelos como Claude e GPT-4 fazem CoT internamente em muitos casos. Modelos de raciocínio (o1, o3, Claude com extended thinking) levaram CoT ao próximo nível com computação extra dedicada a 'pensar'.",
       successNpc: "Engenheiro de Prompt",
       successStory: "Você juntou os passos do exemplo em uma única linha.",
       solution: "passos = ['ler problema', 'calcular', 'responder']\nprint(' -> '.join(passos))",

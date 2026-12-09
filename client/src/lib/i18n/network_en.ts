@@ -34,10 +34,10 @@ export const NETWORK_CODEX_I18N: Record<
   pt: {
     brandPrefix: "Rede.",
     subtitleDefault: "Manual de Rede & Pentest",
-    subtitleRose: "SOC & Pentest Protocol",
-    interceptActive: "Network Intercept Active",
+    subtitleRose: "SOC e Pentest",
+    interceptActive: "Rede simulada",
     copiedToast: "Copiado para o clipboard.",
-    injectBtn: "Injetar",
+    injectBtn: "Usar",
     closeBtn: "Fechar Manual",
     tabs: {
       net101: "Redes 101",
@@ -48,16 +48,16 @@ export const NETWORK_CODEX_I18N: Record<
       defense: "Defesa (Blue)",
     },
     tabDescriptions: {
-      recon: "Mapeie o terreno externo antes de qualquer ação direta. Silêncio é a chave.",
-      scanning: "Várzea as portas do alvo para descobrir serviços, versões e falhas óbvias.",
-      exploitation: "O momento da brecha. Use ferramentas para ganhar acesso inicial ao sistema.",
+      recon: "Descubra o que dá para saber sobre o alvo antes de interagir com ele.",
+      scanning: "Varra as portas do alvo para descobrir serviços, versões e falhas óbvias.",
+      exploitation: "Use as falhas encontradas para conseguir o primeiro acesso ao sistema.",
       post_ex: "Você entrou. Agora escale privilégios e vasculhe por informações críticas.",
       defense: "Proteja seu ambiente: monitore tráfego, filtre pacotes e aplique hardening.",
     },
     net101: {
-      heading: "O Sistema Nervoso Digital",
+      heading: "O básico de redes",
       intro:
-        "Toda invasão ou defesa começa com a compreensão de como os dados viajam. Uma rede é um conjunto de dispositivos (nós) conversando via protocolos padronizados.",
+        "Toda invasão ou defesa começa por entender como os dados viajam. Uma rede é um conjunto de dispositivos (nós) conversando via protocolos padronizados.",
       ipTitle: "IP (Internet Protocol)",
       ipDesc:
         "Seu endereço na rede. No IPv4, são 4 números de 0 a 255. IPs privados (ex: 192.168.x.x) não são roteáveis na internet pública.",
@@ -73,7 +73,7 @@ export const NETWORK_CODEX_I18N: Record<
         { title: "Subnetting", desc: "Define o tamanho da rede. /24 significa 254 IPs possíveis.", code: "192.168.1.0/24" },
       ],
       recon: [
-        { title: "ping", desc: "Verifica se um host está vivo e medindo a latência.", code: "ping 192.168.1.1" },
+        { title: "ping", desc: "Verifica se um host responde e mede a latência.", code: "ping 192.168.1.1" },
         { title: "traceroute", desc: "Mapeia todos os saltos (roteadores) entre você e o alvo.", code: "traceroute 8.8.8.8" },
         { title: "whois", desc: "Consulta informações de registro de um domínio externo.", code: "whois corp.local" },
         { title: "dig", desc: "Interroga servidores DNS por registros específicos (A, MX, TXT).", code: "dig TXT corp.local" },
@@ -107,10 +107,10 @@ export const NETWORK_CODEX_I18N: Record<
   en: {
     brandPrefix: "Net.",
     subtitleDefault: "Networking & Pentest Manual",
-    subtitleRose: "SOC & Pentest Protocol",
-    interceptActive: "Network Intercept Active",
+    subtitleRose: "SOC & Pentest",
+    interceptActive: "Simulated network",
     copiedToast: "Copied to clipboard.",
-    injectBtn: "Inject",
+    injectBtn: "Use",
     closeBtn: "Close Manual",
     tabs: {
       net101: "Networking 101",
@@ -121,14 +121,14 @@ export const NETWORK_CODEX_I18N: Record<
       defense: "Defense (Blue)",
     },
     tabDescriptions: {
-      recon: "Map the external terrain before taking any direct action. Stealth is key.",
+      recon: "Find out what you can about the target before interacting with it.",
       scanning: "Sweep the target's ports to discover running services, versions, and obvious flaws.",
-      exploitation: "Time for the breach. Use tools to gain initial access to the system.",
+      exploitation: "Use the flaws you found to get initial access to the system.",
       post_ex: "You're in. Now escalate privileges and hunt for critical information.",
       defense: "Protect your environment: monitor traffic, filter packets, and apply hardening.",
     },
     net101: {
-      heading: "The Digital Nervous System",
+      heading: "Networking basics",
       intro:
         "Every attack or defense begins with understanding how data travels. A network is a collection of devices (nodes) communicating over standardized protocols.",
       ipTitle: "IP (Internet Protocol)",

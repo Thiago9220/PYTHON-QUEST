@@ -176,7 +176,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Use stats.ttest_rel(antes, depois) to compare paired measurements. Print the p-value.",
     "narrative": "Same subject measured before and after a patch: pairing boosts statistical power.",
     "concept": "Paired T-Test",
-    "conceptExplanation": "A paired t-test (ttest_rel) compares two measurements from paired units: the same user/machine before and after a patch, pre/post training scores, or matched pairs. Key advantage over ttest_ind: pairing cancels out subject-to-subject baseline variance, giving dramatically higher statistical power with fewer samples. Mathematically, it equals running ttest_1samp on the per-pair differences against zero.",
+    "conceptExplanation": "A paired t-test (ttest_rel) compares two measurements from paired units: the same user/machine before and after a patch, pre/post training scores, or matched pairs. Key advantage over ttest_ind: pairing cancels out subject-to-subject baseline variance, giving much higher statistical power with fewer samples. Mathematically, it equals running ttest_1samp on the per-pair differences against zero.",
     "hints": [
       "ttest_rel is for REPEATED / PAIRED measures: the same entity measured in two states.",
       "More powerful than ttest_ind because it removes baseline individual variance.",
@@ -254,7 +254,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
     "description": "Compute sem = desvio / sqrt(n) with desvio=10 and n=25. Print it.",
     "narrative": "Precision of your estimated mean scales with the square root of sample size.",
     "concept": "Standard Error of the Mean (SEM)",
-    "conceptExplanation": "SEM quantifies the uncertainty of the sample mean, not the spread of individual points. Formula: SEM = σ/√n. The difference: σ (standard deviation) describes data dispersion; SEM describes precision of your estimate. Growing N shrinks SEM toward zero while σ stays roughly constant. Never plot SEM bars while pretending they represent data spread, SEM bars look dramatically narrower and can mislead readers.",
+    "conceptExplanation": "SEM quantifies the uncertainty of the sample mean, not the spread of individual points. Formula: SEM = σ/√n. The difference: σ (standard deviation) describes data dispersion; SEM describes precision of your estimate. Growing N shrinks SEM toward zero while σ stays roughly constant. Never plot SEM bars while pretending they represent data spread, SEM bars look much narrower and can mislead readers.",
     "hints": [
       "SEM (Standard Error of the Mean) = σ / √n. Larger N shrinks SEM.",
       "Use math.sqrt(n) for the square root.",
