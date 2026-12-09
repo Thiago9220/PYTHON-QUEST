@@ -66,16 +66,16 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     successStory: "Layered extraction complete. Redundancy analysis verified the integrity of the duplicated payload.",
   },
   "py-func-06": {
-    title: "Protocol Documentation",
-    description: "Create any function and attach a Docstring (a multi-line string directly beneath `def`). The function should simply print 'OK'.",
-    narrative: "Clean operative code must be documented. Docstrings allow other operatives (or future you) to parse what a subroutine does without reverse-engineering its entire logic.",
+    title: "Documenting a Function",
+    description: "Define a function with a docstring as the first statement in the body. Make the function print 'OK', then call it.",
+    narrative: "Leave a short description so the next shift can tell what the function does.",
     concept: "Docstrings (Documentation)",
     conceptExplanation: "Docstrings serve as embedded technical specifications for your subroutines. They are an essential standard for team collaboration and maintainable codebases.",
     hints: [
       "Docstrings are triple-quoted strings: `\"\"\" description \"\"\"`",
       "They must be placed on the very first line inside the function body.",
     ],
-    successStory: "Protocol documented. Your codebase now adheres to high-grade Magitech engineering standards.",
+    successStory: "The function has a docstring and was called. The terminal displayed OK.",
   },
   "py-func-07": {
     title: "Variable Packet Aggregation",

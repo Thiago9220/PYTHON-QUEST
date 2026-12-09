@@ -22,6 +22,7 @@ export type Challenge = {
   concept: string;
   conceptExplanation: string;
   successStory?: string;
+  successDisplay?: "note" | "transmission";
   successNpc?: string;
   successAvatar?: string;
   introStory?: string;

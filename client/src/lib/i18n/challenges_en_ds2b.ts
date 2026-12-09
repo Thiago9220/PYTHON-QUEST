@@ -651,7 +651,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "If fontes is empty, return False.",
       "def validar_resposta(resposta, fontes):\n    if not fontes:\n        return False\n    return True",
     ],
-    successStory: "Fabricated record rejected. I kept the original archive accessible. If AURORA tries to rewrite it again, the query will find the authentic copy.",
+    successStory: "The lockdown order in this sample has no source. I’ll keep the original record for the next search.",
   },
   "ds-llm-21": {
     title: "Guardrails",

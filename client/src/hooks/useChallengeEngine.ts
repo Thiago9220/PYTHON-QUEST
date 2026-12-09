@@ -67,6 +67,7 @@ export function useChallengeEngine(
         attempts: 0,
         showHint: false,
         currentHintIdx: 0,
+        isRunning: false,
         showCutscene: false,
         showIntroCutscene: !!challenge?.introStory && !isChallengeCompleted(challenge.id) && !hasSeenIntro(challenge.id),
         wasAlreadyCompleted: isChallengeCompleted(challenge.id),
@@ -94,20 +95,24 @@ export function useChallengeEngine(
 
     try {
       const validation = await validatePythonChallenge(state.code, challenge);
+      if (lastChallengeIdRef.current !== challenge.id) return;
+
+      const firstCompletion = validation.correct && !isChallengeCompleted(challenge.id);
 
       setState((prev) => ({
         ...prev,
         isRunning: false,
         output: validation.output,
         isCorrect: validation.correct,
-        feedback: validation.feedback,
+        feedback: validation.correct ? "" : validation.feedback,
+        showCutscene: firstCompletion && challenge.successDisplay === "transmission",
         attempts: prev.attempts + 1,
       }));
 
       if (validation.correct) {
         soundManager.playSuccess();
 
-        if (!state.wasAlreadyCompleted) {
+        if (firstCompletion) {
           dispatch({
             type: "COMPLETE_CHALLENGE",
             challengeId: challenge.id,
@@ -118,22 +123,20 @@ export function useChallengeEngine(
             usedStudyAnswer: state.usedStudyAnswer,
           });
         }
-
-        setTimeout(() => {
-          setState((prev) => ({ ...prev, showCutscene: true }));
-        }, 500);
       } else {
         soundManager.playError();
       }
     } catch {
+      if (lastChallengeIdRef.current !== challenge.id) return;
       soundManager.playError();
       setState((prev) => ({
         ...prev,
         isRunning: false,
+        isCorrect: false,
         feedback: getSavedLanguage() === "en" ? "Error executing code." : "Erro ao executar o código.",
       }));
     }
-  }, [challenge, state.code, state.isRunning, state.wasAlreadyCompleted, state.hintsUsed, state.attempts, dispatch]);
+  }, [challenge, state.code, state.isRunning, state.hintsUsed, state.attempts, state.usedStudyAnswer, isChallengeCompleted, dispatch]);
 
   const handleHint = useCallback(() => {
     if (!challenge) return;
@@ -188,14 +191,12 @@ export function useChallengeEngine(
       setState((prev) => ({
         ...prev,
         isCorrect: true,
+        showCutscene: !isChallengeCompleted(challenge.id) && challenge.successDisplay === "transmission",
         feedback: getSavedLanguage() === "en"
         ? "Mission cleared by dev mode. (DEV BYPASS)"
         : "Missão liberada pelo modo dev. (DEV BYPASS)",
         output: challenge.expectedOutput || "Bypass Output",
       }));
-      setTimeout(() => {
-        setState((prev) => ({ ...prev, showCutscene: true }));
-      }, 500);
     },
   };
 }

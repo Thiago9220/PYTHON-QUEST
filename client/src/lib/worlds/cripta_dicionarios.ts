@@ -33,6 +33,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Dicionários (dict)",
       conceptExplanation: "Um dicionário é uma estrutura de dados que guarda pares de chave e valor. Em vez de usar números para acessar os itens (como nas listas), você usa um nome (a chave).",
       successNpc: "Guardião da Cripta",
+      successDisplay: "note",
       successStory: "O registro de Lia agora tem os campos nome e nivel.",
       solution: "usuario = {'nome': 'Lia', 'nivel': 5}\nprint(usuario)",
     },

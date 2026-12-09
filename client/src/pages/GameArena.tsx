@@ -337,7 +337,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                       className="bg-sky-600 hover:bg-sky-500 h-10 px-6 font-black uppercase tracking-widest text-[10px] rounded-xl shadow-lg shadow-sky-900/20 transition-all active:scale-95 disabled:bg-white/5 disabled:text-slate-600"
                     >
                       <Play className="w-4 h-4 mr-2" />
-                      {engine.isRunning ? t("runningCode") : engine.isCorrect ? t("systemCompromised") : t("runCode")}
+                      {engine.isRunning ? t("runningCode") : t("runCode")}
                     </Button>
                   </div>
                 </div>
@@ -359,6 +359,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             output={engine.output}
             isCorrect={engine.isCorrect}
             feedback={engine.feedback}
+            successNote={challenge.successDisplay === "note" ? challenge.successStory : undefined}
             attempts={engine.attempts}
             hintsUsed={engine.hintsUsed}
             xpEarned={xpEarned}

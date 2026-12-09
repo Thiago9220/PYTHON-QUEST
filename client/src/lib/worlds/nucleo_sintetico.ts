@@ -106,6 +106,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Epochs e Batches",
       conceptExplanation: "Epoch = passagem completa pelos dados de treino. Dentro de cada epoch, dados são divididos em batches (lotes: 32, 64 exemplos): gradiente é calculado por batch, não por exemplo individual nem pelo total ('mini-batch gradient descent'). Mais epochs reduzem erro de treino, mas em excesso causam overfitting (memorização). Monitore erro no conjunto de validação (validation_split=0.2 no fit): quando erro de validação para de cair e começa a subir, você passou do ponto. Combata overfitting: dropout, regularização, early stopping, mais dados.",
       successNpc: "Curador de Pesos",
+      successDisplay: "note",
       successStory: "Cinco épocas registradas na chamada simulada.",
       solution: "modelo.fit(X, y, epochs=5)\nprint(modelo.epochs)",
     },

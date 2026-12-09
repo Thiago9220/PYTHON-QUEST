@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { CheckCircle2, XCircle, Terminal, Maximize2, Minimize2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -8,6 +7,7 @@ interface Props {
   setIsExpanded: (expanded: boolean) => void;
   isCorrect: boolean | null;
   feedback: string;
+  successNote?: string;
   output: string;
   attempts: number;
   hintsUsed: number;
@@ -23,6 +23,7 @@ export function ResultPanel({
   setIsExpanded,
   isCorrect,
   feedback,
+  successNote,
   output,
   attempts,
   hintsUsed,
@@ -34,6 +35,7 @@ export function ResultPanel({
 }: Props) {
   const { t } = useLanguage();
   const showNextButton = isCorrect || wasAlreadyCompleted;
+  const detail = feedback || (isCorrect ? successNote : undefined);
 
   return (
     <div id="arena-terminal" className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500`}>
@@ -45,7 +47,8 @@ export function ResultPanel({
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="text-slate-500 hover:text-white transition-colors"
-          title={isExpanded ? "Minimize" : "Maximize"}
+          title={t(isExpanded ? "shrinkTerminal" : "expandTerminal")}
+          aria-label={t(isExpanded ? "shrinkTerminal" : "expandTerminal")}
         >
           {isExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
         </button>
@@ -55,28 +58,22 @@ export function ResultPanel({
         {output ? (
           <pre className="whitespace-pre-wrap leading-relaxed">{output}</pre>
         ) : (
-          <div className="text-slate-600 italic animate-pulse">{t("waitingExecutionOutput")}</div>
+          <div className="text-slate-400">{t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput")}</div>
         )}
       </div>
 
       <div className="p-4 bg-slate-900/60 border-t border-white/5">
-        {isCorrect !== null && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`mb-4 p-4 rounded-xl border backdrop-blur-md ${
-              isCorrect
-                ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
-                : "bg-red-500/10 border-red-500/20 text-red-400"
-            }`}
-          >
-            <div className="flex items-center gap-2 mb-1.5 font-black text-xs uppercase tracking-wider">
-              {isCorrect ? <CheckCircle2 size={16} className="animate-bounce" /> : <XCircle size={16} />}
-              <span>{isCorrect ? t("missionTestsPassed") : t("missionCheckFailed")}</span>
+        <div role="status">
+          {isCorrect !== null && (
+            <div className={"mb-4 border-l-2 py-1 pl-3 " + (isCorrect ? "border-emerald-400 text-emerald-300" : "border-red-400 text-red-300")}>
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                {isCorrect ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
+                <span>{t(isCorrect ? "missionTestsPassed" : "missionCheckFailed")}</span>
+              </div>
+              {detail && <p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p>}
             </div>
-            <p className="text-xs font-medium leading-relaxed opacity-90">{feedback}</p>
-          </motion.div>
-        )}
+          )}
+        </div>
 
         <div className="grid grid-cols-3 gap-2 text-center mb-4">
           <div className="rounded-xl bg-white/5 border border-white/5 p-2.5 transition-colors hover:bg-white/10">
@@ -96,9 +93,9 @@ export function ResultPanel({
         {showNextButton && (
           <Button 
             onClick={hasNextChallenge ? onNext : onBack} 
-            className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-widest text-[10px] h-12 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all active:scale-95 animate-pulse"
+            className="h-11 w-full rounded-lg bg-emerald-300 font-semibold text-slate-950 hover:bg-emerald-200"
           >
-            {hasNextChallenge ? t("nextModuleBtn") : t("backToListBtn")}
+            {hasNextChallenge ? t("nextMission") : t("backToListBtn")}
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         )}

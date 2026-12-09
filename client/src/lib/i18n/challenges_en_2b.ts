@@ -276,15 +276,15 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "False alarm dispatched successfully. The incident response squad is hunting ghosts."
   },
   "py-exc-04": {
-    "title": "External Armaments (Imports)",
+    "title": "Importing math",
     "description": "Import the 'math' module. Use the 'math.sqrt()' function to compute the square root of 144 and print the result converted to an integer (int).",
-    "narrative": "Python's core namespace doesn't include every advanced mathematical routine. Import the heavy arithmetic package to crack this quadratic cryptographic lock.",
+    "narrative": "The log gives the area of a square panel. Calculate its side length to check how it fits.",
     "concept": "Modules (Imports)",
-    "conceptExplanation": "Python ships with a massive 'Standard Library' of pre-built tools. With the `import` statement, you load external modules (such as `math` for mathematical routines, `random` for entropy, and `datetime` for timestamps) directly into your execution context.",
+    "conceptExplanation": "math is part of Python’s standard library. After import math, call math.sqrt(144) to get 12.0. Converting it with int() gives the integer 12.",
     "hints": [
       "import math\nprint(int(math.sqrt(144)))"
     ],
-    "successStory": "Arsenal imported. The cryptographic cipher dissolved under the arithmetic module."
+    "successStory": "The square root of 144 is 12. The terminal displayed the result as an integer."
   },
   "py-exc-05": {
     "title": "Random Cryptography",

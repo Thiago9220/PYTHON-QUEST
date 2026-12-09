@@ -130,9 +130,9 @@ export const FLORESTA_FUNCOES_WORLD: World = {
     {
       id: "py-func-06",
       worldId: "floresta-funcoes",
-      title: "Documentação de Protocolo",
-      description: "Crie uma função qualquer e adicione uma Docstring (comentário de múltiplas linhas logo abaixo do def). A função deve apenas imprimir 'OK'.",
-      narrative: "Código profissional precisa ser documentado. As Docstrings permitem que outros hackers (ou você no futuro) entendam o que seu script faz sem precisar ler todo o código.",
+      title: "Documentar uma função",
+      description: "Defina uma função com uma docstring na primeira linha do corpo. A função deve imprimir 'OK'. Depois, chame a função.",
+      narrative: "Deixe uma descrição curta para quem assumir o próximo turno entender o que a função faz.",
       difficulty: "intermediario",
       setupCode: "",
       expectedOutput: "OK",
@@ -146,7 +146,8 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Docstrings (Documentação)",
       conceptExplanation: "Docstrings são como o manual de instruções da sua função, guardado dentro dela. É uma boa prática essencial para quem trabalha em equipe ou em projetos grandes.",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Protocolo documentado. Agora seu código segue os padrões internacionais de desenvolvimento Magitech.",
+      successDisplay: "note",
+      successStory: "A função tem uma docstring e foi chamada. O terminal exibiu OK.",
       solution: "def meu_protocolo():\n    \"\"\"Este script faz tal coisa\"\"\"\n    print('OK')\n\nmeu_protocolo()",
     },
     {
