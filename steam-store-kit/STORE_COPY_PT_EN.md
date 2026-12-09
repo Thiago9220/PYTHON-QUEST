@@ -90,6 +90,7 @@ Não há questionário de múltipla escolha. Você digita Python num terminal, o
 - `library/library_logo_1280x420.png` — Logo transparente da Biblioteca (`1280×420`)
 - `achievements/color_256/*.png` — 33 ícones coloridos `256×256` para conquistas desbloqueadas
 - `achievements/locked_bw_256/*.png` — 33 ícones em escala de cinza `256×256` para conquistas bloqueadas
+- `achievements/source_512/*.png` — originais `512×512` dos ícones. O jogo usa versões WebP `128×128` geradas a partir deles, em `client/public/achievements/`
 
 - `screenshots/*.jpg` — seis capturas da versão Steam em inglês a 1920×1080. Mostram o primeiro desafio, o mapa, a transmissão da AURORA, um filtro em pandas, o grafo do Git e o mini-chefe da Refinaria.
 - `trailer/python-quest-gameplay-en.mp4` — 27 segundos de gameplay em inglês a 1920×1080, 30 fps, H.264 e AAC estéreo
