@@ -9,8 +9,8 @@
 ### Game Title
 `Python Quest`
 
-### Short Description *(Máx. 300 caracteres — verificado: 193 caracteres)*
-Write and run real Python offline in a cyberpunk programming RPG. Explore 16 sectors, solve 440 challenges, face 9 bosses and 7 mini-bosses, and learn with 3 interactive engineering simulators.
+### Short Description *(230 de 300 caracteres)*
+The city gates locked overnight. Run Python on your own PC to trace the order and get Lia’s delivery through the Docks. Work through 440 challenges, face 9 bosses and 7 mini-bosses, and practice Git, Docker and networking offline.
 
 ### About This Game *(Steam BBCode pronto para colar)*
 ```bbcode
@@ -40,8 +40,8 @@ There are no multiple-choice quizzes. You type Python into a terminal, it runs o
 ### Título do Jogo
 `Python Quest`
 
-### Descrição Curta *(Máx. 300 caracteres — verificado: 190 caracteres)*
-Escreva e execute Python real offline em um RPG cyberpunk de programação. Explore 16 setores, resolva 440 desafios, enfrente 9 chefes e 7 mini-chefes e aprenda com 3 simuladores interativos.
+### Descrição Curta *(231 de 300 caracteres)*
+Os portões da cidade fecharam durante a noite. Execute Python no seu PC para rastrear a ordem e liberar a entrega de Lia nas Docas. São 440 desafios, 9 chefes e 7 mini-chefes. Nos laboratórios, pratique Git, Docker e redes offline.
 
 ### Sobre este Jogo *(Steam BBCode pronto para colar)*
 ```bbcode
@@ -92,19 +92,21 @@ Não há questionário de múltipla escolha. Você digita Python num terminal, o
 - `achievements/locked_bw_256/*.png` — 33 ícones em escala de cinza `256×256` para conquistas bloqueadas
 - `achievements/source_512/*.png` — originais `512×512` dos ícones. O jogo usa versões WebP `128×128` geradas a partir deles, em `client/public/achievements/`
 
-- `screenshots/*.jpg` — seis capturas da versão Steam em inglês a 1920×1080. Mostram o primeiro desafio, o mapa, a transmissão da AURORA, um filtro em pandas, o grafo do Git e o mini-chefe da Refinaria.
+- `screenshots/*.jpg` — seis capturas da versão Steam em inglês a 1920×1080. Mostram o primeiro desafio, o mapa, a transmissão da AURORA, uma tabela criada com pandas, o grafo do Git e o mini-chefe da Refinaria.
 - `trailer/python-quest-gameplay-en.mp4` — 27 segundos de gameplay em inglês a 1920×1080, 30 fps, H.264 e AAC estéreo
 - `community/app_icon_184x184.jpg` — ícone para a comunidade Steam
-- `store/page_background_1438x810.jpg` — fundo da página da loja
+- `store/page_background_1438x810.jpg` — cópia JPEG do fundo da página
+- `store/page_background_1438x810.png` — fundo da página em cores indexadas
+- `capsules/docks_master_2560x1440.png` — matriz 16:9 sem título, para novos recortes
 
-As cápsulas usam a mesma ilustração de base com recortes específicos para cada formato. A marca e o título foram desenhados separadamente, e o logo da biblioteca tem fundo transparente. O hero de 3840×1240 deriva de uma única ilustração panorâmica em que o Core fica perto do centro.
+As cápsulas mostram Lia com a maleta diante do portão das Docas. A composição é ajustada para cada formato. O script `scripts/render_dock_posters.py` desenha as formas na resolução de entrega e aplica o logo transparente existente como última camada. O hero reúne a fileira de portões em uma única perspectiva, com uma fresta ciano a 52% da largura. A Steam sobrepõe o logo separadamente no hero.
 
-O trailer e as capturas vêm da compilação Steam offline, com saves de teste. O trailer mostra a execução de Python, o mapa, a transmissão da AURORA, o resultado de um filtro em pandas, a criação de uma branch com um commit e a resolução do mini-chefe da Refinaria. A edição usa a trilha do Ato 1, criada com Eleven Music para o jogo.
+O trailer e as capturas vêm da compilação Steam offline, com saves de teste. O trailer mostra a execução de Python, o mapa, a transmissão da AURORA, a criação de uma tabela com pandas, um commit em uma branch do Git e a resolução do mini-chefe da Refinaria. A edição usa a trilha do Ato 1, criada com Eleven Music para o jogo.
 
 O retrato do Estrategista de Dados recebeu uma edição pontual com ImageGen para remover a lente laranja sobreposta aos óculos.
 
 <details>
-<summary>Prompts das ilustrações produzidas com ImageGen</summary>
+<summary>Histórico de produção com ImageGen, incluindo as cápsulas substituídas</summary>
 
 ```text
 Use case: ads-marketing. Generate new master key art for the original cyberpunk programming game Python Quest. Wide 16:9 landscape with generous bleed, highest native resolution available (prefer 3840×2160). Painterly high-end game concept illustration with deliberate hard graphic shapes, cinematic blue-black industrial mainframe bathed in cyan and small amber practical lights. A single anonymous Operator viewed three quarters from behind, dark plain utility jacket with visibly blank unmarked back, looks into a luminous suspended core built from concentric rings. Color discipline, layered shadows and fine graphic detail, clear silhouette. Operator and core comfortably within the central half horizontally so a portrait crop keeps both, silhouette profiles rather than a face. Keep lower quarter dark for typeset title to be added separately. Story mood is quiet human resolve. Absolutely no lettering, numbers, logos, screen text, symbols resembling an alphabet, insignia, patches, watermarks or pseudo-writing anywhere; screens use simple abstract waveform shapes or go dark. Full bleed, polished editorial composition.
@@ -119,7 +121,7 @@ Use case: stylized-concept. Make an asset atlas for the original game Python Que
 </details>
 
 <details>
-<summary>Prompts dos retratos, dos setores e do hero atualizados com ImageGen</summary>
+<summary>Histórico dos retratos, dos setores e do antigo hero produzido com ImageGen</summary>
 
 ```text
 Use case: ads-marketing. One uninterrupted full-bleed cinematic ultrawide painted panorama for the Python Quest Steam Library Hero. Aim for 3840x1240, aspect 3.096:1. A single continuous spatial view inside an industrial cyberpunk mainframe facility, viewed from a low catwalk curving toward a large cyan energy core, luminous precision rings. Focal center of the cyan core precisely at 52% of image width and 48% image height so it remains in the small central crop; central core body held within center fifth, nearby structures complement it. Left side a row of ribbed servers, right side a different wall with copper utilities and amber status lamps; perspective lines converge in one coherent room under the glowing core. Lower third is a textured deck and sweeping rail with reflected cyan illumination, darkened particularly at bottom left for Steam's separate logo but visibly drawn. No blank bottom band and no black bars. Hand-painted hard-edged graphic-novel concept art matching a navy-cyan-amber cyberpunk game. No letters, no numbers, no signage, no logotypes, no lettering-like graphics, no watermarks. Cover the entire canvas with a single cohesive scene at highest native resolution available.
@@ -212,12 +214,12 @@ O texto aparece na página da loja, e o campo aceita um texto só. Cole a versã
 
 **EN (colar no Steamworks):**
 ```text
-Python Quest uses AI-generated content created during development. The character portraits, sector and menu backgrounds, the backgrounds in the Git, Docker and Network simulators, and the store and library artwork were generated with an AI image model and then selected, cropped and edited by the developer. The five music tracks were generated with Eleven Music (ElevenLabs) and edited into loops. [Parts of the lesson and story text were drafted with AI assistance, then reviewed and rewritten by the developer.] Nothing is generated by AI while you play: all content ships with the game, and the Python code you write runs locally on your PC without being sent to any AI service.
+Python Quest uses AI-generated content created during development. The character portraits, sector and menu backgrounds, and the backgrounds in the Git, Docker and Network simulators were generated with an AI image model and then selected, cropped and edited by the developer. The dock artwork for the store and library was drawn using an AI-assisted graphics script. The five music tracks were generated with Eleven Music (ElevenLabs) and edited into loops. [Parts of the lesson and story text were drafted with AI assistance, then reviewed and rewritten by the developer.] Nothing is generated by AI while you play: all content ships with the game, and the Python code you write runs locally on your PC without being sent to any AI service.
 ```
 
 **PT (referência):**
 ```text
-Python Quest usa conteúdo gerado por IA durante o desenvolvimento. Os retratos dos personagens, os fundos dos setores e dos menus, os fundos dos simuladores de Git, Docker e Redes e as artes da loja e da biblioteca foram geradas com um modelo de imagem de IA e depois escolhidas, recortadas e editadas pelo desenvolvedor. As cinco faixas de música foram geradas com o Eleven Music (ElevenLabs) e editadas para tocar em loop. [Partes dos textos das lições e da história foram rascunhadas com ajuda de IA e depois revisadas e reescritas pelo desenvolvedor.] Nada é gerado por IA enquanto você joga: todo o conteúdo vem pronto com o jogo, e o código Python que você escreve roda no seu PC sem ser enviado a nenhum serviço de IA.
+Python Quest usa conteúdo gerado por IA durante o desenvolvimento. Os retratos dos personagens, os fundos dos setores e dos menus e os fundos dos simuladores de Git, Docker e Redes foram gerados com um modelo de imagem de IA e depois escolhidos, recortados e editados pelo desenvolvedor. As artes das Docas para a loja e a biblioteca foram desenhadas com um script gráfico desenvolvido com auxílio de IA. As cinco faixas de música foram geradas com o Eleven Music (ElevenLabs) e editadas para tocar em loop. [Partes dos textos das lições e da história foram rascunhadas com ajuda de IA e depois revisadas e reescritas pelo desenvolvedor.] Nada é gerado por IA enquanto você joga: todo o conteúdo vem pronto com o jogo, e o código Python que você escreve roda no seu PC sem ser enviado a nenhum serviço de IA.
 ```
 
 As faixas em `client/public/music` foram recortadas em loops sem emenda (compassos inteiros com crossfade curto na volta). Os arquivos originais de 40 s, com fade-out, continuam no histórico do Git. Ao reexportar, o MP3 perde os metadados C2PA da ElevenLabs. Isso não muda a obrigação de declarar.
