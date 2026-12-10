@@ -4,6 +4,7 @@ import { Trophy, ChevronRight, Star } from "lucide-react";
 import { BossChallenge } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { formatNumber } from "@/lib/i18n/formatNumber";
 
 interface Props {
   boss: BossChallenge;
@@ -20,7 +21,7 @@ export function BossVictoryModal({
   hintsUsed,
   onClose,
 }: Props) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [revealed, setRevealed] = useState(0);
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function BossVictoryModal({
             <dl className="mb-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
               <div className="flex items-baseline gap-2">
                 <dt className="text-slate-400">{t("bossXpEarnedLabel")}</dt>
-                <dd className="font-semibold tabular-nums text-emerald-300">+{boss.xpReward.toLocaleString()} XP</dd>
+                <dd className="font-semibold tabular-nums text-emerald-300">+{formatNumber(boss.xpReward, lang)} XP</dd>
               </div>
               <div className="flex items-baseline gap-2">
                 <dt className="text-slate-400">{t("bossTimeLabel")}</dt>

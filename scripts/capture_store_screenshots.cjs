@@ -84,6 +84,8 @@ async function run() {
       width, height, deviceScaleFactor: 1920 / width, mobile: false,
     });
     await cdp("Page.enable");
+    // Exercise English formatting even when Chromium defaults to Brazilian Portuguese.
+    await cdp("Emulation.setLocaleOverride", { locale: "pt_BR" });
     await cdp("Page.addScriptToEvaluateOnNewDocument", {
       source: `
         const english = new URLSearchParams(location.search).get("lang") === "en";
@@ -162,11 +164,16 @@ async function run() {
     if (want("01")) {
       await view({name: "map"});
       await has(matches("Campaign map"), "Campaign map");
-      await has("[...document.querySelectorAll('main img')].every(im => im.complete)", "Sector art");
+      await has(matches("24,000 XP"), "English player XP");
+      await has(String.raw`/\b\d{1,3}(,\d{3})+ XP required\b/.test(document.body.innerText)`,
+        "English sector XP requirement");
+      await has(`["list_nest_map.webp", "function_repo_map.webp"].every(name =>
+        document.querySelector('img[src$="' + name + '"]')?.naturalWidth > 0)`, "Sector art");
       await still("01-campaign-map");
     }
     if (want("02")) {
       await view({name: "list", worldId: "refinaria-dados"}, 1280);
+      await has(matches("24,000 XP"), "English player XP");
       await has("Boolean(document.querySelector('img[alt=AURORA]')?.naturalWidth)", "AURORA portrait");
       await has(matches("no citizen to protect."), "Full transmission");
       await still("02-aurora-transmission");

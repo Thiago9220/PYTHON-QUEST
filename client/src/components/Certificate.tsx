@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Award, Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { formatNumber } from "@/lib/i18n/formatNumber";
 
 type Props = {
   fullName: string;
@@ -12,7 +13,7 @@ type Props = {
 };
 
 export function Certificate({ fullName, completionDate, totalXP, challengesCompleted, onClose }: Props) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const handlePrint = () => window.print();
 
   return (
@@ -49,7 +50,7 @@ export function Certificate({ fullName, completionDate, totalXP, challengesCompl
                 <div className="text-xs uppercase tracking-widest text-slate-500">{t("certChallenges")}</div>
               </div>
               <div className="bg-white border border-sky-100 rounded-2xl p-4">
-                <div className="text-2xl font-black text-emerald-700">{totalXP.toLocaleString()}</div>
+                <div className="text-2xl font-black text-emerald-700">{formatNumber(totalXP, lang)}</div>
                 <div className="text-xs uppercase tracking-widest text-slate-500">XP</div>
               </div>
               <div className="bg-white border border-sky-100 rounded-2xl p-4">

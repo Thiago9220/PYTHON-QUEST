@@ -4,6 +4,7 @@ import { Skull, ChevronRight, X } from "lucide-react";
 import { BossChallenge } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { formatNumber } from "@/lib/i18n/formatNumber";
 
 interface Props {
   boss: BossChallenge;
@@ -86,7 +87,7 @@ export function BossIntroModal({ boss, themeColor, onAccept, onCancel }: Props) 
               </div>
               <div className="flex items-baseline gap-2">
                 <dt className="text-slate-400">{t("bossXpRewardLabel")}</dt>
-                <dd className="font-semibold tabular-nums text-white">{boss.xpReward.toLocaleString()} XP</dd>
+                <dd className="font-semibold tabular-nums text-white">{formatNumber(boss.xpReward, lang)} XP</dd>
               </div>
               <div className="flex items-baseline gap-2">
                 <dt className="text-slate-400">{t("bossEstTimeLabel")}</dt>

@@ -12,6 +12,7 @@ import { SectorTransmission } from "@/components/SectorTransmission";
 import { useGame } from "@/contexts/GameContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { formatNumber } from "@/lib/i18n/formatNumber";
 import { getLocalizedLevelTitle, getLocalizedWorld } from "@/lib/i18n/localize";
 import { getWorldById } from "@/lib/challenges";
 import { SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
@@ -100,7 +101,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               <span className="hidden text-right text-xs md:block">
                 <span className="block font-semibold">{localizedTitle}</span>
                 <span className="block whitespace-nowrap text-slate-400 tabular-nums">
-                  {t("profLevel")} {level} · {state.totalXP.toLocaleString()} XP
+                  {t("profLevel")} {level} · {formatNumber(state.totalXP, lang)} XP
                 </span>
               </span>
               <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-slate-600 bg-slate-800 text-xs font-semibold">
@@ -301,7 +302,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                     <span className="mt-0.5 block text-sm text-slate-400">{world.boss.codename}</span>
                     <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
                       <span>{world.boss.acts.length} {t("bossActs")}</span>
-                      <span>+{world.boss.xpReward.toLocaleString()} XP</span>
+                      <span>+{formatNumber(world.boss.xpReward, lang)} XP</span>
                       {!bossUnlocked && (
                         <span>
                           {lang === "en"

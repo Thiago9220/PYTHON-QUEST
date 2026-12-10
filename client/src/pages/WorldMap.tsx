@@ -7,6 +7,7 @@ import type { World } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { formatNumber } from "@/lib/i18n/formatNumber";
 import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
 import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
@@ -29,6 +30,11 @@ const DS_WORLD_IDS = new Set([
   "sintetizador-linguagem",
   "oraculo-generativo",
 ]);
+
+const SECTOR_THUMBNAILS: Partial<Record<string, string>> = {
+  "ninho-listas": "/assets/images/worlds/list_nest_map.webp",
+  "floresta-funcoes": "/assets/images/worlds/function_repo_map.webp",
+};
 
 type Props = {
   onSelectWorld: (worldId: string) => void;
@@ -64,7 +70,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     ? (showCyberSec ? "Git, Docker, network and CyberSec" : "Git, Docker and network")
     : (showCyberSec ? "Git, Docker, Redes e CyberSec" : "Git, Docker e Redes");
   const lockedLabel = (worldId: string, xpRequired: number) =>
-    isDemoLocked(worldId) ? fullGameLabel : `${xpRequired.toLocaleString()} ${t("xpRequired")}`;
+    isDemoLocked(worldId) ? fullGameLabel : `${formatNumber(xpRequired, lang)} ${t("xpRequired")}`;
   const [isCodexOpen, setIsCodexOpen] = useState(false);
   const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -161,9 +167,9 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             </div>
             <div className="mt-0.5 text-sm text-slate-400">
               {lang === "en" ? (
-                <>Reach <span className="font-semibold text-slate-200">{xpRequired.toLocaleString()} XP</span> to open it.</>
+                <>Reach <span className="font-semibold text-slate-200">{formatNumber(xpRequired, lang)} XP</span> to open it.</>
               ) : (
-                <>Chegue a <span className="font-semibold text-slate-200">{xpRequired.toLocaleString()} XP</span> para abrir.</>
+                <>Chegue a <span className="font-semibold text-slate-200">{formatNumber(xpRequired, lang)} XP</span> para abrir.</>
               )}
             </div>
           </div>
@@ -175,6 +181,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
 
   const renderSector = (rawWorld: World) => {
     const world = getLocalizedWorld(rawWorld, lang);
+    const thumbnail = SECTOR_THUMBNAILS[world.id] ?? world.bgImage;
     const unlocked = isWorldUnlocked(world.id);
     const demoLocked = isDemoLocked(world.id);
     const total = world.challenges.length;
@@ -190,8 +197,8 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     return (
       <article key={world.id} className="relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-slate-700/80 bg-slate-900">
         <div className="aspect-video overflow-hidden bg-slate-800">
-          {world.bgImage && (
-            <img src={world.bgImage} alt="" loading="lazy" className={unlocked ? "size-full object-cover" : "size-full object-cover opacity-65"} />
+          {thumbnail && (
+            <img src={thumbnail} alt="" loading="lazy" className={unlocked ? "size-full object-cover" : "size-full object-cover opacity-65"} />
           )}
         </div>
         <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
@@ -338,7 +345,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               <span className="hidden text-right text-xs sm:block">
                 <span className="block font-semibold">{localizedTitle}</span>
                 <span className="block whitespace-nowrap text-slate-400 tabular-nums">
-                  {lang === "en" ? "Level" : "Nível"} {level} · {state.totalXP.toLocaleString()} XP
+                  {lang === "en" ? "Level" : "Nível"} {level} · {formatNumber(state.totalXP, lang)} XP
                 </span>
               </span>
               <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-slate-600 bg-slate-800 text-xs font-semibold">
