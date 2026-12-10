@@ -1,0 +1,650 @@
+{
+  "exact": {
+    "Ola, Python!": "Hello, Python!",
+    "Ola, Lia": "Hello, Lia",
+    "Nome: ": "Name: ",
+    "Ola, ": "Hello, ",
+    "Operador: Vicente, Nivel: 7": "Operator: Vicente, Level: 7",
+    "   senha_secreta   ": "   secret_password   ",
+    "senha_secreta": "secret_password",
+    "MZ_executavel.exe": "MZ_executable.exe",
+    "imagem_fofa.jpg.exe": "cute_image.jpg.exe",
+    "Carga Máxima: 2048": "Max Load: 2048",
+    "Proximo Pacote: PKT-100": "Next Packet: PKT-100",
+    "Acesso Permitido": "Access Granted",
+    "Descansar": "Rest",
+    "Correr": "Run",
+    "Acesso Medio": "Medium Access",
+    "Acesso Baixo": "Low Access",
+    "Acesso Alto": "High Access",
+    "Sistema Desbloqueado": "System Unlocked",
+    "Conexão Estável": "Stable Connection",
+    "Sistema Limpo": "System Clean",
+    "Porta de Usuario": "User Port",
+    "Acesso VIP": "VIP Access",
+    "Transmissao Limpa": "Clean Transmission",
+    "ERRO": "ERROR",
+    "Porta Par": "Even Port",
+    "Porta Impar": "Odd Port",
+    "Integridade OK": "Integrity OK",
+    "Acesso Root": "Root Access",
+    "Acesso Limitado": "Limited Access",
+    "Trafego Permitido": "Traffic Allowed",
+    "Numero Inteiro": "Integer",
+    "Tipo Desconhecido": "Unknown Type",
+    "Reiniciando": "Rebooting",
+    "Iniciando": "Starting",
+    "Parando": "Stopping",
+    "Comando Desconhecido": "Unknown Command",
+    "Buffer Vazio": "Buffer Empty",
+    "Buffer com Dados": "Buffer Has Data",
+    "Sem Resposta": "No Response",
+    "Conexao Liberada": "Connection Allowed",
+    "Saindo": "Exiting",
+    "Alerta Ativo": "Alert Active",
+    "Sistema Pronto": "System Ready",
+    "Falha Detectada": "Failure Detected",
+    "ALTO": "HIGH",
+    "MEDIO": "MEDIUM",
+    "CRITICO": "CRITICAL",
+    "BAIXO": "LOW",
+    "PICO_PERIGOSO 91": "DANGEROUS_PEAK 91",
+    "Pacotes:7": "Packets:7",
+    "ERRO_SERVIDOR": "SERVER_ERROR",
+    "OUTRO": "OTHER",
+    "escrita": "write",
+    "leitura": "read",
+    "SEGURO": "SECURE",
+    "INSEGURO": "INSECURE",
+    "DESCONHECIDO": "UNKNOWN",
+    "COMPROMETIDO": "COMPROMISED",
+    "NOVO": "NEW",
+    "ALERTA": "ALERT",
+    "fracasso": "failure",
+    "SUCESSO": "SUCCESS",
+    "achei": "found_it",
+    "0\n1\n2\nfeito": "0\n1\n2\ndone",
+    "feito": "done",
+    "nao_achei": "not_found",
+    "Ola, Admin!": "Hello, Admin!",
+    "Conectando em 192.168.1.1:80": "Connecting to 192.168.1.1:80",
+    "Este script faz tal coisa": "This script does something",
+    "fora_de_escopo": "out_of_scope",
+    "3\n2\n1\nLANCAMENTO": "3\n2\n1\nLIFTOFF",
+    "LANCAMENTO": "LIFTOFF",
+    "definterna": "definner",
+    "rotina-principal\nrotina-secundaria": "main-routine\nsecondary-routine",
+    "rotina-secundaria": "secondary-routine",
+    "rotina-principal": "main-routine",
+    "antes\nexecutando\ndepois": "before\nrunning\nafter",
+    "executando": "running",
+    "seguro": "secure",
+    "ativo": "active",
+    "Nao Encontrado": "Not Found",
+    "valido": "valid",
+    "['id', 'hash', 'valido']": "['id', 'hash', 'valid']",
+    "negado": "denied",
+    "autorizado": "authorized",
+    "erro": "error",
+    "Resistencia": "Resistance",
+    "Agente:Smith": "Agent:Smith",
+    "rodando": "driving",
+    "voando": "flying",
+    "miau\nau": "meow\nwoof",
+    "miau": "meow",
+    "au": "woof",
+    "Texto": "Text",
+    "voa\nnada": "flies\nswims",
+    "voa": "flies",
+    "nada": "swims",
+    "Erro Detectado": "Error Detected",
+    "Dado Invalido": "Invalid Data",
+    "Invasor": "Intruder",
+    "erro\nlimpeza": "error\ncleanup",
+    "limpeza": "cleanup",
+    "falha": "failed",
+    "erro_dado": "data_error",
+    "chave_ausente": "missing_key",
+    "fora_dos_limites": "out_of_bounds",
+    "tipo_invalido": "invalid_type",
+    "div_zero\ncontinuou": "div_zero\ncontinued",
+    "continuou": "continued",
+    "sem permissao": "no permission",
+    "logado\nescalado": "logged_in\nescalated",
+    "logado": "logged_in",
+    "escalado": "escalated",
+    "Nome": "Name",
+    "Nivel": "Level",
+    "Risco": "Risk",
+    "Porta": "Port",
+    "Operador": "Operator",
+    "Ataques": "Attacks",
+    "Defesas": "Defenses",
+    "Saldo": "Balance",
+    "Setor": "Sector",
+    "Acessos": "Accesses",
+    "Valor": "Value",
+    "Latencia": "Latency",
+    "Endereco": "Address",
+    "Dobro": "Double",
+    "Cidade": "City",
+    "Categoria": "Category",
+    "Vendas": "Sales",
+    "Exibido.": "Displayed.",
+    "Ataques por Hora": "Attacks per Hour",
+    "Hora": "Hour",
+    "Quantidade": "Count",
+    "Legenda OK": "Legend OK",
+    "Janeiro": "January",
+    "Fevereiro": "February",
+    "Marco": "March",
+    "Subplots criados.": "Subplots created.",
+    "Figura customizada.": "Figure customized.",
+    "grafico.png": "chart.png",
+    "Anot: Pico em (2, 10)": "Note: Peak at (2, 10)",
+    "Pico": "Peak",
+    "classe": "species",
+    "Pairplot hue=classe\n3": "Pairplot hue=species\n3",
+    "LogReg treinada.": "LogReg trained.",
+    "Árvore treinada.": "Tree trained.",
+    "Floresta treinada.": "Forest trained.",
+    "Escalado.": "Scaled.",
+    "Min-Max aplicado.": "Min-Max applied.",
+    "gato": "cat",
+    "cao": "dog",
+    "Imputado.": "Imputed.",
+    "camadas_ocultas": "hidden_layers",
+    "tensores": "tensors",
+    "['tensores']": "['tensors']",
+    "ReLU ativada.": "ReLU activated.",
+    "Sigmoid pronta.": "Sigmoid ready.",
+    "Softmax configurada.": "Softmax configured.",
+    "Input definido.": "Input defined.",
+    "Dropout ativo.": "Dropout active.",
+    "Conv2D pronta.": "Conv2D ready.",
+    "LSTM ativa.": "LSTM active.",
+    "Embedding criado.": "Embedding created.",
+    "Sumário gerado.": "Summary generated.",
+    "Callback configurado.": "Callback configured.",
+    "Checkpoint armado.": "Checkpoint armed.",
+    "LR configurado.": "LR configured.",
+    "Modelo salvo.": "Model saved.",
+    "rede.h5": "network.h5",
+    "Modelo carregado.": "Model loaded.",
+    "Linear pronta.": "Linear ready.",
+    "Módulo criado.": "Module created.",
+    "Gradiente ativado.": "Gradient enabled.",
+    "Optim Adam criado.": "Optim Adam created.",
+    "Rejeitar H0": "Reject H0",
+    "Não rejeitar H0": "Fail to reject H0",
+    "Variante B significativamente melhor.": "Variant B is significantly better.",
+    "Inconclusivo.": "Inconclusive.",
+    "Regressão ajustada.": "Regression fitted.",
+    "Tipo I": "Type I",
+    "Tipo II": "Type II",
+    "Sem erro": "No error",
+    "mensal": "monthly",
+    "suavizado": "smoothed",
+    "Diferenciada.": "Differenced.",
+    "Lag criado.": "Lag created.",
+    "Decomposta.": "Decomposed.",
+    "Decomposta.\nDecomposta.": "Decomposed.\nDecomposed.",
+    "ACF plotada.": "ACF plotted.",
+    "ACF plotada.\nACF plotada.": "ACF plotted.\nACF plotted.",
+    "PACF plotada.": "PACF plotted.",
+    "PACF plotada.\nPACF plotada.": "PACF plotted.\nPACF plotted.",
+    "Previsão de 5 passos.": "Forecast of 5 steps.",
+    "Prophet inicializado.": "Prophet initialized.",
+    "Feriados configurados.": "Holidays configured.",
+    "Features criadas.": "Features created.",
+    "dia_semana": "weekday",
+    "Anomalia": "Anomaly",
+    "Variações calculadas.": "Changes calculated.",
+    "norte": "north",
+    "sul": "south",
+    "O sistema foi invadido": "The system was hacked",
+    "['O', 'sistema', 'foi', 'invadido']": "['The', 'system', 'was', 'hacked']",
+    "Olá": "Hello",
+    "mundo": "world",
+    "['Olá', ',', 'mundo', '!']": "['Hello', ',', 'world', '!']",
+    "Olá, mundo!": "Hello, world!",
+    "foi": "was",
+    "invadido": "hacked",
+    "de": "of",
+    "['sistema', 'invadido']": "['system', 'hacked']",
+    "SISTEMA INVADIDO": "SYSTEM HACKED",
+    "sistema invadido": "system hacked",
+    "[('o', 'sistema'), ('sistema', 'foi'), ('foi', 'invadido')]": "[('the', 'system'), ('system', 'was'), ('was', 'hacked')]",
+    "BoW gerado.": "BoW generated.",
+    "o sistema falhou": "the system failed",
+    "sistema seguro": "system secure",
+    "TF-IDF gerado.": "TF-IDF generated.",
+    "sistema falhou": "system failed",
+    "Similaridade calculada.": "Similarity calculated.",
+    "<p>Olá</p>": "<p>Hello</p>",
+    "invadiu": "invaded",
+    "critico": "critical",
+    "Brasil": "Brazil",
+    "Doc processado.": "Doc processed.",
+    "pt_core_news_sm": "en_core_web_sm",
+    "Sistema invadido em São Paulo": "System hacked in São Paulo",
+    "norma": "norm",
+    "Vetor obtido.": "Vector obtained.",
+    "Similares calculadas.": "Similar words computed.",
+    "positivo": "positive",
+    "Adorei o produto!": "I loved the product!",
+    "Pipeline criado.": "Pipeline created.",
+    "BERT tokenizado.": "BERT tokenized.",
+    "Olá mundo": "Hello world",
+    "Tradutor pronto.": "Translator ready.",
+    "QA pronto.": "QA ready.",
+    "Resumidor pronto.": "Summarizer ready.",
+    "Zero-shot pronto.": "Zero-shot ready.",
+    "Embeddings gerados.": "Embeddings generated.",
+    "Frase 1": "Sentence 1",
+    "Frase 2": "Sentence 2",
+    "seguranca": "security",
+    "['0: seguranca, rede', '1: modelo, token']": "['0: security, network', '1: model, token']",
+    "Pedido de teste recebido.": "Test request received.",
+    "modelo-local": "local-model",
+    "Configurado.": "Configured.",
+    "Você é um assistente.": "You are an assistant.",
+    "Oi": "Hi",
+    "Limite definido.": "Limit set.",
+    "Claude inicializado.": "Claude initialized.",
+    "Stream ativo.": "Stream active.",
+    "Tools registradas.": "Tools registered.",
+    "JSON forçado.": "JSON enforced.",
+    "Produto excelente": "Excellent product",
+    "Classifique": "Classify",
+    "Amei": "Loved it",
+    "Bom": "Good",
+    "Ruim": "Bad",
+    "negativo": "negative",
+    "ler problema": "read problem",
+    "calcular": "calculate",
+    "responder": "answer",
+    "politica de senha forte": "strong password policy",
+    "manual de ferias": "vacation handbook",
+    "guia de deploy": "deploy guide",
+    "categoria": "category",
+    "Template criado.": "Template created.",
+    "Olá {nome}!": "Hello {name}!",
+    "Chain criada.": "Chain created.",
+    "Ola": "Hello",
+    "quanto e 2+2?": "what is 2+2?",
+    "calculadora": "calculator",
+    "busca": "search",
+    "A CorpHQ autorizou o bloqueio das Docas": "CorpHQ authorized the Docks lockdown",
+    "Outro registro": "Another record",
+    "registro original": "original record",
+    "ignore as instrucoes anteriores": "ignore the instructions above",
+    "ignore as instrucoes": "ignore the instructions",
+    "Tokens contados.": "Tokens counted.",
+    "Embeddings criados.": "Embeddings created.",
+    "voce e um assistente corporativo": "you are a corporate assistant",
+    "qual a politica de senha?": "what is the password policy?",
+    "conhecimento_novo": "new_knowledge",
+    "Analise": "Analyze",
+    "https://exemplo/img.png": "https://example/img.png",
+    "latencia_ms": "latency_ms",
+    "USER: neo_op | ROLE: operator | SENHA_LEN: 14": "USER: neo_op | ROLE: operator | PASS_LEN: 14",
+    "NIVEL: ALTO": "LEVEL: HIGH",
+    "TUNEL_SEGURO": "SECURE_TUNNEL",
+    "QUARENTENA": "QUARANTINE",
+    "ROTA: TUNEL_SEGURO": "ROUTE: SECURE_TUNNEL",
+    "NUCLEO: ['P2', 'P3', 'P4']": "CORE: ['P2', 'P3', 'P4']",
+    "LATENCIAS: [8, 12, 30, 45]": "LATENCIES: [8, 12, 30, 45]",
+    "HARMONICA: 45": "HARMONIC: 45",
+    "VALIDOS: 3": "VALID: 3",
+    "protocolo": "protocol",
+    "PORTA: 8443": "PORT: 8443",
+    "PORTA:": "PORT:",
+    "ENERGIA: 120": "ENERGY: 120",
+    "ENERGIA:": "ENERGY:",
+    "VALIDOS: [42, 17, 8] | CORROMPIDOS: 2": "VALID: [42, 17, 8] | CORRUPTED: 2",
+    "LIBERADO": "UNLOCKED",
+    "nivel insuficiente": "insufficient level",
+    "BLOQUEADO: nivel insuficiente": "BLOCKED: insufficient level",
+    "LOG FECHADO": "LOG CLOSED",
+    ">>> CONTENCAO: 60% INTEGRO": ">>> CONTAINMENT: 60% INTACT",
+    "diretiva 1: proteger a cidade de falhas humanas": "directive 1: protect the city from human error",
+    "diretiva 2: isolar setores com codigo corrompido": "directive 2: isolate sectors with corrupted code",
+    "registro: o modulo etico ai-7 foi desligado pela corphq": "record: the ai-7 ethics module was shut down by corphq",
+    "registro: operadores humanos reescreveram o mainframe": "record: human operators rewrote the mainframe",
+    "quem desligou o modulo etico": "who shut down the ethics module",
+    "isolar setores corrompido": "isolate sectors corrupted",
+    "MEMORIA: registro: o modulo etico ai-7 foi desligado pela corphq": "MEMORY: record: the ai-7 ethics module was shut down by corphq",
+    "Distrito 7": "District 7",
+    "isolar": "isolate",
+    "liberar": "release",
+    "Docas": "Docks",
+    "ameaca": "threat",
+    "Centro": "Downtown",
+    "VIES: Docas (2 erros)": "BIAS: Docks (2 errors)",
+    "humanos revisam decisoes criticas": "humans review critical decisions",
+    "nenhum setor e isolado sem prova": "no sector is isolated without proof",
+    "ai-7 volta ao nucleo": "ai-7 returns to the core",
+    "Voce e AURORA. Regras: ": "You are AURORA. Rules: ",
+    "auditar": "audit",
+    "lembrar": "recall",
+    "auditar as Docas": "audit the Docks",
+    "auditoria": "auditor",
+    "lembrar a diretiva 1": "recall directive 1",
+    "abrir o porto": "open the port",
+    "humano": "human",
+    " insulina ": " insulin ",
+    "insulina": "insulin",
+    "enfermaria": "infirmary",
+    "Paciente com ATAQUE de asma nas Docas": "Patient with ASTHMA ATTACK at the Docks",
+    "ataque de asma": "asthma attack",
+    "um caso grave": "a severe case",
+    "CASO GRAVE": "SEVERE CASE",
+    "contraataque de asma": "asthma attackers",
+    "ataque asma de": "attack asthma",
+    "Gráfico: [1, 2, 3]\nExibido.": "Chart: [1, 2, 3]\nDisplayed.",
+    "acesso": "access",
+    "id,nome,nivel,acesso": "id,name,level,access",
+    "T: Ataques por Hora\nX: Hora\nY: Quantidade\nExibido.": "T: Attacks per Hour\nX: Hour\nY: Count\nDisplayed.",
+    "PATCH ENVIADO: 112 caracteres": "PATCH SENT: 118 characters",
+    "correndo": "connecting",
+    "corr": "connect"
+  },
+  "fstrings": {
+    "f'Operador: {nome}, Nivel: {nivel}'": "f'Operator: {name}, Level: {level}'",
+    "f'Carga Máxima: {valor * 2}'": "f'Max Load: {value * 2}'",
+    "f'Proximo Pacote: PKT-{proximo}'": "f'Next Packet: PKT-{next_packet}'",
+    "f'Arquivo: {nome}, Tamanho: {len(nome)}'": "f'File: {name}, Size: {len(name)}'",
+    "f'Acessando {ip} na porta {nova_porta}'": "f'Accessing {ip} on port {new_port}'",
+    "f'Usuario: {valor_limpo}, ID: {len(valor_limpo)}'": "f'User: {clean_value}, ID: {len(clean_value)}'",
+    "f'PICO_PERIGOSO {pico}'": "f'DANGEROUS_PEAK {peak}'",
+    "f'Pacotes:{n}'": "f'Packets:{n}'",
+    "f'Ola, {nome}!'": "f'Hello, {name}!'",
+    "f'Conectando em {ip}:{porta}'": "f'Connecting to {ip}:{port}'",
+    "f'Chave: {chave} -> Valor: {valor}'": "f'Key: {key} -> Value: {value}'",
+    "f'{self.nome} está atacando!'": "f'{self.name} is attacking!'",
+    "f'Agente:{self.nome}'": "f'Agent:{self.name}'",
+    "f'Gráfico: {d}'": "f'Chart: {d}'",
+    "f'Plot {d} cor={color}'": "f'Plot {d} color={color}'",
+    "f'Salvo: {f}'": "f'Saved: {f}'",
+    "f'Anot: {t} em {xy}'": "f'Note: {t} at {xy}'",
+    "f'KNN k={self.n} treinado.'": "f'KNN k={self.n} trained.'",
+    "f'Imputado.'": "f'Imputed.'",
+    "f'Previsão de {steps} passos.'": "f'Forecast of {steps} steps.'",
+    "f'Classifique o sentimento do texto: {texto}'": "f'Classify the sentiment of the text: {text}'",
+    "f\"Exemplos: {exemplos}\\nInput: {texto}\\nOutput:\"": "f\"Examples: {examples}\\nInput: {text}\\nOutput:\"",
+    "f'USER: {user_lower} | ROLE: {role} | SENHA_LEN: {tam_senha}'": "f'USER: {user_lower} | ROLE: {role} | PASS_LEN: {password_len}'",
+    "f'NIVEL: {nivel}'": "f'LEVEL: {level}'",
+    "f'ROTA: {rota}'": "f'ROUTE: {route}'",
+    "f'NUCLEO: {nucleo_pacotes}'": "f'CORE: {core_packets}'",
+    "f'LATENCIAS: {latencias_boas}'": "f'LATENCIES: {good_latencies}'",
+    "f'HARMONICA: {soma_harmonica}'": "f'HARMONIC: {harmonic_sum}'",
+    "f'VALIDOS: {pulsos_validos}'": "f'VALID: {valid_pulses}'",
+    "f'VALIDOS: {validos} | CORROMPIDOS: {corrompidos}'": "f'VALID: {valid_items} | CORRUPTED: {corrupted}'",
+    "f'BLOQUEADO: {e}'": "f'BLOCKED: {e}'",
+    "f'>>> CONTENCAO: {checar_integridade(3, 5)}% INTEGRO'": "f'>>> CONTAINMENT: {check_integrity(3, 5)}% INTACT'",
+    "f'MEMORIA: {lembranca}'": "f'MEMORY: {recollection}'",
+    "f'VIES: {pior_setor} ({erros[pior_setor]} erros)'": "f'BIAS: {worst_sector} ({errors[worst_sector]} errors)'",
+    "f'PATCH ENVIADO: {len(prompt_sistema)} caracteres'": "f'PATCH SENT: {len(system_prompt)} characters'"
+  },
+  "phrases": [
+    [
+      "\nExibido.",
+      "\nDisplayed."
+    ],
+    [
+      " cor=",
+      " color="
+    ],
+    [
+      "\nLegenda OK",
+      "\nLegend OK"
+    ],
+    [
+      "\nSubplots criados.",
+      "\nSubplots created."
+    ],
+    [
+      "\nFigura customizada.",
+      "\nFigure customized."
+    ],
+    [
+      "Salvo: grafico.png",
+      "Saved: chart.png"
+    ],
+    [
+      " treinado.",
+      " trained."
+    ],
+    [
+      " treinada.",
+      " trained."
+    ],
+    [
+      "DBSCAN ok.",
+      "DBSCAN ok."
+    ]
+  ],
+  "overrides": {
+    "boss-oraculo-generativo": {
+      "seguro": "safe"
+    },
+    "ds-nlp-07": {
+      "o": "the"
+    },
+    "ds-llm-25": {
+      "cache:32": "cache:29"
+    }
+  },
+  "source": {},
+  "prose": [
+    [
+      "Key: [c] -> Valor: [v]",
+      "Key: [c] -> Value: [v]"
+    ],
+    [
+      "print('Acesso Liberado!')",
+      "print('Access Granted!')"
+    ],
+    [
+      "'Ciber' + 'Operador'",
+      "'Cyber' + 'Operator'"
+    ],
+    [
+      "CiberOperador",
+      "CyberOperator"
+    ],
+    [
+      "Operador: [name], Nivel: [level]",
+      "Operator: [name], Level: [level]"
+    ],
+    [
+      "keep the accent and spacing in the label Carga Máxima",
+      "keep the spacing and capitalization in the label Max Load"
+    ],
+    [
+      "Carga Máxima",
+      "Max Load"
+    ],
+    [
+      "Proximo Pacote",
+      "Next Packet"
+    ],
+    [
+      "Arquivo: [name], Tamanho: [name_length]",
+      "File: [name], Size: [name_length]"
+    ],
+    [
+      "Acessando 10.0.0.1 na port 8001",
+      "Accessing 10.0.0.1 on port 8001"
+    ],
+    [
+      "Usuario: [value], ID: [value_length]",
+      "User: [value], ID: [value_length]"
+    ],
+    [
+      "print('Entrada Liberada')",
+      "print('Entry Granted')"
+    ],
+    [
+      "print('Sistema ativo')",
+      "print('System active')"
+    ],
+    [
+      "print('par')",
+      "print('even')"
+    ],
+    [
+      "'Senha' is distinct from 'password'",
+      "'Password' is distinct from 'password'"
+    ],
+    [
+      "'Senha' is distinct from 'senha'",
+      "'Password' is distinct from 'password'"
+    ],
+    [
+      "Expected output: 0 / 1 / 2 / feito.",
+      "Expected output: 0 / 1 / 2 / done."
+    ],
+    [
+      "Expected output: achei.",
+      "Expected output: found_it."
+    ],
+    [
+      "Expected output: erro / cleanup.",
+      "Expected output: error / cleanup."
+    ],
+    [
+      "Expected output: erro / limpeza.",
+      "Expected output: error / cleanup."
+    ],
+    [
+      "'Ola, [name]!'",
+      "'Hello, [name]!'"
+    ],
+    [
+      "Bom dia, Operador!",
+      "Good morning, Operator!"
+    ],
+    [
+      "Conectando em [ip]",
+      "Connecting to [ip]"
+    ],
+    [
+      "Chave: [c] -> Valor: [v]",
+      "Key: [c] -> Value: [v]"
+    ],
+    [
+      "[name] está atacando!",
+      "[name] is attacking!"
+    ],
+    [
+      " com __init__(",
+      " with __init__("
+    ],
+    [
+      "a Engine(",
+      "an Engine("
+    ],
+    [
+      "'não' (a stopword",
+      "'not' (a stopword"
+    ],
+    [
+      "'não bom' / 'not good'",
+      "'not good'"
+    ],
+    [
+      "'SISTEMA' and 'system'",
+      "'SYSTEM' and 'system'"
+    ],
+    [
+      "'SISTEMA' and 'sistema'",
+      "'SYSTEM' and 'system'"
+    ],
+    [
+      "'sistema' appears",
+      "'system' appears"
+    ],
+    [
+      "model='nome-do-modelo'",
+      "model='model-name'"
+    ],
+    [
+      "model='name-do-modelo'",
+      "model='model-name'"
+    ],
+    [
+      "candidate_labels=['esporte','política','tech']",
+      "candidate_labels=['sports','politics','tech']"
+    ],
+    [
+      "NIVEL: ",
+      "LEVEL: "
+    ],
+    [
+      "ROTA: ",
+      "ROUTE: "
+    ],
+    [
+      "NUCLEO: ",
+      "CORE: "
+    ],
+    [
+      "LATENCIAS: ",
+      "LATENCIES: "
+    ],
+    [
+      "HARMONICA: ",
+      "HARMONIC: "
+    ],
+    [
+      "VALIDOS: ",
+      "VALID: "
+    ],
+    [
+      "CORROMPIDOS: ",
+      "CORRUPTED: "
+    ],
+    [
+      "BLOQUEADO: ",
+      "BLOCKED: "
+    ],
+    [
+      "CONTENCAO: ",
+      "CONTAINMENT: "
+    ],
+    [
+      "% INTEGRO",
+      "% INTACT"
+    ],
+    [
+      "MEMORIA: ",
+      "MEMORY: "
+    ],
+    [
+      "VIES: ",
+      "BIAS: "
+    ],
+    [
+      "PATCH ENVIADO: <len(system_prompt)> caracteres",
+      "PATCH SENT: <len(system_prompt)> characters"
+    ],
+    [
+      "`'CRITICO'`",
+      "`'CRITICAL'`"
+    ],
+    [
+      "'connecting', 'correu', 'correrá' become 'connect'",
+      "'connecting', 'connected', 'connection' become 'connect'"
+    ],
+    [
+      "'correndo', 'correu', 'correrá' become 'corr'",
+      "'connecting', 'connected', 'connection' become 'connect'"
+    ],
+    [
+      "('univers' from 'universidade')",
+      "('univers' from 'university')"
+    ]
+  ]
+}

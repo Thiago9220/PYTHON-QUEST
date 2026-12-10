@@ -18,6 +18,14 @@ import { CHALLENGES_EN_DS1B } from "./challenges_en_ds1b";
 import { CHALLENGES_EN_DS2A } from "./challenges_en_ds2a";
 import { CHALLENGES_EN_DS2B } from "./challenges_en_ds2b";
 import { STARTER_COMMENTS_EN } from "./starter_comments_en";
+import {
+  BOSS_CODE_EN,
+  CHALLENGE_CODE_EN,
+  bossSource,
+  challengeSource,
+  fingerprint,
+  type ChallengeCodeEn,
+} from "./challenge_code_en";
 
 export const CHALLENGES_EN: Record<string, LocalizedChallengeFields> = {
   ...CHALLENGES_EN_1A,
@@ -59,20 +67,54 @@ export function localizeStarterComments(code: string): string {
     .join("\n");
 }
 
-/** Returns a challenge localized to the active language while keeping Python validation fields untouched. */
+const freshCode = new Map<string, boolean>();
+
+/**
+ * English code for a challenge or boss (names, strings, tests and solution), as long as it
+ * was generated from the current Portuguese code. A stale translation is ignored, so the
+ * challenge keeps its Portuguese code and still validates.
+ */
+function isFresh(id: string, generatedFrom: string, source: () => string): boolean {
+  let fresh = freshCode.get(id);
+  if (fresh === undefined) {
+    fresh = generatedFrom === fingerprint(source());
+    freshCode.set(id, fresh);
+    if (!fresh && import.meta.env.DEV) {
+      console.warn(`English code for ${id} is out of date; run scripts/code-i18n (see its README).`);
+    }
+  }
+  return fresh;
+}
+
+function getChallengeCodeEn(challenge: Challenge): ChallengeCodeEn | undefined {
+  const code = CHALLENGE_CODE_EN[challenge.id];
+  return code && isFresh(challenge.id, code.source, () => challengeSource(challenge)) ? code : undefined;
+}
+
+/** Returns a challenge localized to the active language, including its English code when available. */
 export function getLocalizedChallenge(challenge: Challenge, lang: AppLanguage): Challenge {
   if (lang !== "en") return challenge;
   const tr = CHALLENGES_EN[challenge.id];
   if (!tr) return challenge;
+  const code = getChallengeCodeEn(challenge);
 
   return {
     ...challenge,
+    ...(code
+      ? {
+          setupCode: code.setupCode ?? challenge.setupCode,
+          testCode: code.testCode ?? challenge.testCode,
+          solution: code.solution ?? challenge.solution,
+          expectedOutput: code.expectedOutput ?? challenge.expectedOutput,
+          checkFeedback: code.checkFeedback ?? challenge.checkFeedback,
+        }
+      : {}),
     title: tr.title,
     description: tr.description,
     narrative: tr.narrative,
     concept: tr.concept,
     conceptExplanation: tr.conceptExplanation,
-    starterCode: tr.starterCode ?? localizeStarterComments(challenge.starterCode),
+    starterCode: code?.starterCode ?? tr.starterCode ?? localizeStarterComments(challenge.starterCode),
     hints: challenge.hints.map((hint, idx) => ({
       ...hint,
       text: tr.hints[idx] ?? hint.text,
@@ -86,11 +128,14 @@ export function getLocalizedChallenge(challenge: Challenge, lang: AppLanguage): 
   };
 }
 
-/** Returns a boss challenge localized to the active language while keeping act check/setup code intact. */
+/** Returns a boss challenge localized to the active language, including its English code when available. */
 export function getLocalizedBoss(boss: BossChallenge, lang: AppLanguage): BossChallenge {
   if (lang !== "en") return boss;
   const tr = BOSSES_EN[boss.id];
   if (!tr) return boss;
+  const generated = BOSS_CODE_EN[boss.id];
+  const codeActs =
+    generated && isFresh(boss.id, generated.source, () => bossSource(boss.acts)) ? generated.acts : undefined;
 
   return {
     ...boss,
@@ -101,15 +146,18 @@ export function getLocalizedBoss(boss: BossChallenge, lang: AppLanguage): BossCh
     acts: boss.acts.map((act, actIdx) => {
       const trAct = tr.acts[actIdx];
       if (!trAct) return act;
+      const code = codeActs?.[actIdx];
       return {
         ...act,
         title: trAct.title,
         narrative: trAct.narrative,
+        setupCode: code?.setupCode ?? act.setupCode,
         ...(act.starterHint !== undefined
-          ? { starterHint: localizeStarterComments(act.starterHint) }
+          ? { starterHint: code?.starterHint ?? localizeStarterComments(act.starterHint) }
           : {}),
         objectives: act.objectives.map((obj, objIdx) => ({
           ...obj,
+          check: code?.checks[objIdx] ?? obj.check,
           label: trAct.objectives[objIdx] ?? obj.label,
         })),
         hints: act.hints.map((hint, hintIdx) => ({

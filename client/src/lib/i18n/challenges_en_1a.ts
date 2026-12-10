@@ -3,29 +3,29 @@ import type { LocalizedChallengeFields } from './worlds_en';
 export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-01": {
     "title": "Reconnaissance Ping",
-    "description": "Use print() to send the string 'Ola, Python!' to the terminal.",
+    "description": "Use print() to send the string 'Hello, Python!' to the terminal.",
     "narrative": "Lia is waiting for news from the Docks. Before looking for the gate log, check that Terminal Alpha can display a message.",
     "starterCode": "# Write your first message\n",
     "concept": "Output Command (print)",
-    "conceptExplanation": "Think of print() as a megaphone or a projection screen. Whatever you place inside the parentheses of print() will be displayed on the screen (the Console) for you or other operators to read.\n\nFor example:\nprint('Acesso Liberado!')\n\nWill cause that phrase to appear on the terminal screen.",
+    "conceptExplanation": "Think of print() as a megaphone or a projection screen. Whatever you place inside the parentheses of print() will be displayed on the screen (the Console) for you or other operators to read.\n\nFor example:\nprint('Access Granted!')\n\nWill cause that phrase to appear on the terminal screen.",
     "hints": [
         "The print() statement displays data on the standard terminal output.",
         "Strings (text) must be enclosed in single or double quotes.",
-        "Try: print('Ola, Python!')"
+        "Try: print('Hello, Python!')"
     ],
     "introStory": "Listening, Operator. I'm AI-7. Lia called from the Docks. The scanner accepted her badge, but the insulin delivery stayed on the other side of the gate. I got Terminal Alpha open. Send a ping so we know we can still get a reply.",
     "successStory": "Ping received. The gateway has registered your presence on the network. Local terminal access granted."
 },
   "py-02": {
     "title": "Memory Allocation",
-    "description": "Declare a variable named nome with the value 'Python' and print it to the console.",
+    "description": "Declare a variable named name with the value 'Python' and print it to the console.",
     "narrative": "The console reuses the system identifier throughout the session. Store that value in a variable and read it back.",
     "concept": "Data Addressing (Variables)",
-    "conceptExplanation": "Think of a variable as a labeled 'box' where you store information for later use. To create one, simply name the label and use the '=' sign to store the value inside.\n\nFor example:\nidade = 25\n\nThis creates a box named 'idade' holding the number 25. Later, you can reference that name in your code and the computer will remember what's inside!",
+    "conceptExplanation": "Think of a variable as a labeled 'box' where you store information for later use. To create one, simply name the label and use the '=' sign to store the value inside.\n\nFor example:\nage = 25\n\nThis creates a box named 'age' holding the number 25. Later, you can reference that name in your code and the computer will remember what's inside!",
     "hints": [
-        "Variables are memory allocations: nome = valor.",
+        "Variables are memory allocations: name = value.",
         "To display the data, pass the variable name to print() without quotes.",
-        "nome = 'Python'\nprint(nome)"
+        "name = 'Python'\nprint(name)"
     ],
     "successStory": "Memory block allocated successfully. The system now recognizes the identifier 'Python' in your local scope."
 },
@@ -44,66 +44,66 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-04": {
     "title": "Protocol Fusion",
-    "description": "Concatenate the variable 'base' with the variable 'versao' and print the result. The expected result is 'Python3'.",
+    "description": "Concatenate the variable 'base' with the variable 'version' and print the result. The expected result is 'Python3'.",
     "narrative": "To upgrade your intrusion software, you must merge the software name with the version number into a single command string.",
     "concept": "String Concatenation",
-    "conceptExplanation": "Concatenation is the technical term for 'gluing' one string to another. In Python, we use the + sign to join text, as if assembling a puzzle of data packets.\n\nExample:\nnome = 'Ciber' + 'Operador'\nprint(nome)  # Displays CiberOperador",
+    "conceptExplanation": "Concatenation is the technical term for 'gluing' one string to another. In Python, we use the + sign to join text, as if assembling a puzzle of data packets.\n\nExample:\nname = 'Cyber' + 'Operator'\nprint(name)  # Displays CyberOperator",
     "hints": [
         "You can join two strings using the + operator.",
         "Example: 'Cyber' + 'Punk' results in 'CyberPunk'.",
-        "print(base + versao)"
+        "print(base + version)"
     ],
     "successStory": "Fusion complete. The Python3 protocol has been loaded into your execution buffer."
 },
   "py-05": {
     "title": "Payload Analysis",
-    "description": "Discover the type of the variable 'carga' using the type() function and print the result.",
+    "description": "Discover the type of the variable 'cargo' using the type() function and print the result.",
     "narrative": "Before processing an intercepted packet, you must identify whether it contains raw text (str) or numeric data (int). Run the system's type scanner.",
     "concept": "Data Types",
     "conceptExplanation": "Not all data is equal. Python distinguishes between whole numbers (int), text (str), floating-point decimals (float), and more. The type() function acts like an X-ray revealing the underlying nature of a variable.\n\nExample:\nprint(type(42))      # <class 'int'>\nprint(type('Oi'))    # <class 'str'>",
     "hints": [
-        "The type(variavel) function returns the data type.",
+        "The type(variable) function returns the data type.",
         "Remember to wrap type() inside a print() call to see the output.",
-        "print(type(carga))"
+        "print(type(cargo))"
     ],
     "successStory": "Scanner finished. The data was identified as 'int'. The decoding system has been calibrated."
 },
   "py-06": {
     "title": "Digital Handshake",
-    "description": "Use the input() function to prompt for the user's name and print 'Ola, ' followed by the typed name.",
+    "description": "Use the input() function to prompt for the user's name and print 'Hello, ' followed by the typed name.",
     "narrative": "Terminal Alpha can still read the Docks intake log. Make the script greet the name it receives in the test.",
     "concept": "Data Input (input)",
     "conceptExplanation": "input() is the counterpart to print(). While print() 'speaks', input() 'listens'. It allows the user to enter information that your program can use to make decisions or process data.",
     "hints": [
         "The input('prompt') function pauses execution and waits for user input.",
         "Store the result of input() in a variable.",
-        "nome = input('Nome: ')\nprint('Ola, ' + nome)"
+        "name = input('Name: ')\nprint('Hello, ' + name)"
     ],
     "successStory": "The terminal read Lia’s record. Her badge went through the Docks scanner."
 },
   "py-07": {
     "title": "Operator Log Entry",
-    "description": "Use an f-string to print the message: 'Operador: [nome], Nivel: [nivel]'.",
+    "description": "Use an f-string to print the message: 'Operator: [name], Level: [level]'.",
     "narrative": "The log puts each operator’s name and level on one line. Use an f-string to build the sample entry.",
     "concept": "String Formatting (f-strings)",
     "conceptExplanation": "f-strings (Formatted String Literals) make it easy to build text that contains variables. Simply prefix the string with 'f' and enclose variables within {curly_braces}.",
     "hints": [
         "Prefix the string with f before the quotes: f'Text'.",
-        "Place variables inside braces within the string: {variavel}.",
-        "print(f'Operador: {nome}, Nivel: {nivel}')"
+        "Place variables inside braces within the string: {variable}.",
+        "print(f'Operator: {name}, Level: {level}')"
     ],
     "successStory": "The log now shows Vicente and level 7 on the same line."
 },
   "py-08": {
     "title": "Numeric Decoder",
-    "description": "The variable 'texto' contains '50'. Convert it to an integer, add 10, and print the result.",
+    "description": "The variable 'text' contains '50'. Convert it to an integer, add 10, and print the result.",
     "narrative": "Intercepted data often arrives formatted as text, even when holding numbers. You must cast the data format to perform mathematical operations.",
     "concept": "Type Casting",
     "conceptExplanation": "Casting transforms data from one type to another. Python is strictly typed: you cannot add the text '10' to the number 5. You must first convert '10' into an actual integer using int().",
     "hints": [
-        "Use int(variavel) to convert a string into an integer.",
+        "Use int(variable) to convert a string into an integer.",
         "You cannot add a string and a number without converting first.",
-        "numero = int(texto)\nprint(numero + 10)"
+        "number = int(text)\nprint(number + 10)"
     ],
     "successStory": "Conversion successful. The value can now be processed by the Arithmetic Logic Unit."
 },
@@ -148,20 +148,20 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-12": {
     "title": "Integrity Scan",
-    "description": "Check if the variable 'senha' is equal to 'admin123' and print the result (True or False).",
+    "description": "Check if the variable 'password' is equal to 'admin123' and print the result (True or False).",
     "narrative": "The final step for the bypass is a boolean verification. The system will accept only one truth value: True or False.",
     "concept": "Comparison Operators",
     "conceptExplanation": "Comparisons always evaluate to 'True' or 'False'. They form the bedrock of conditional execution. The primary operator is '==', asking: 'Is this identical to that?'",
     "hints": [
         "Use the equality operator == to compare two values.",
         "Do not confuse = (assignment) with == (comparison).",
-        "print(senha == 'admin123')"
+        "print(password == 'admin123')"
     ],
     "successStory": "Bypass complete! The firewall has fallen. You have full access to Terminal Alpha and may advance to the next sector."
 },
   "py-13": {
     "title": "Port Swap",
-    "description": "The variables 'p1' and 'p2' represent network ports. Swap the values of p1 and p2 in a single line and print: 'p1: [valor], p2: [valor]'.",
+    "description": "The variables 'p1' and 'p2' represent network ports. Swap the values of p1 and p2 in a single line and print: 'p1: [value], p2: [value]'.",
     "narrative": "To evade CorpHQ's packet sniffer, swiftly swap your ingress and egress ports in the connection buffer.",
     "concept": "Multiple Assignment",
     "conceptExplanation": "Python enables assigning multiple values to multiple variables simultaneously. This is ideal for swapping variables without needing a temporary third variable.",
@@ -195,7 +195,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-16": {
     "title": "System Shout",
-    "description": "The variable 'comando' contains 'sudo su'. Print this command in all UPPERCASE using the .upper() method.",
+    "description": "The variable 'command' contains 'sudo su'. Print this command in all UPPERCASE using the .upper() method.",
     "narrative": "Legacy mainframe nodes only parse uppercase directives. Capitalize the string before transmission.",
     "concept": ".upper() Method",
     "conceptExplanation": "The .upper() method returns a copy of the string converted entirely to uppercase letters.",
@@ -228,7 +228,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-19": {
     "title": "Buffer Purge",
-    "description": "The variable 'dado' contains extra spaces: '   senha_secreta   '. Strip these spaces using .strip() and print the result.",
+    "description": "The variable 'value' contains extra spaces: '   secret_password   '. Strip these spaces using .strip() and print the result.",
     "narrative": "User inputs frequently introduce invisible trailing whitespace. Clean both ends of the buffer before execution.",
     "concept": ".strip() Method",
     "conceptExplanation": "The .strip() method trims leading and trailing whitespace characters, tabs, and newlines from a string.",
@@ -239,18 +239,18 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-20": {
     "title": "Slicing: Magic Header",
-    "description": "The variable 'arquivo' contains 'MZ_executavel.exe'. Print only the first 2 characters using slicing [start:end].",
+    "description": "The variable 'file_name' contains 'MZ_executable.exe'. Print only the first 2 characters using slicing [start:end].",
     "narrative": "In malware triage, the 'MZ' magic bytes identify a Windows executable binary. Isolate the first two bytes of the signature.",
     "concept": "String Slicing",
     "conceptExplanation": "Strings can be sliced like lists. You specify start and end indices inside square brackets to slice the desired segment.",
     "hints": [
-        "Use arquivo[0:2] or simply arquivo[:2]."
+        "Use file_name[0:2] or simply file_name[:2]."
     ],
     "successStory": "MZ signature detected. Flagged as a potential binary payload."
 },
   "py-21": {
     "title": "Slicing: Hidden Extension",
-    "description": "The variable 'payload' contains 'imagem_fofa.jpg.exe'. Print only the last 4 characters to reveal the true file extension.",
+    "description": "The variable 'payload' contains 'cute_image.jpg.exe'. Print only the last 4 characters to reveal the true file extension.",
     "narrative": "Adversaries rely on double extensions to deceive end-users. Use negative indexing to slice only the trailing extension.",
     "concept": "Negative Slicing",
     "conceptExplanation": "Using negative indices (-1, -2, etc.) instructs Python to count backwards from the end. payload[-4:] means 'slice from the 4th character from the end to the finish'.",
@@ -272,53 +272,53 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-23": {
     "title": "Signature Search",
-    "description": "The variable 'memoria' contains mixed system data. Find the numeric index where the word 'root' begins using .find().",
+    "description": "The variable 'memory' contains mixed system data. Find the numeric index where the word 'root' begins using .find().",
     "narrative": "To inject shellcode, we need the exact memory address offset where the admin signature is stored.",
     "concept": ".find() Method",
     "conceptExplanation": "Searches for a substring and returns its starting index. Returns -1 if the substring is not found.",
     "hints": [
-        "memoria.find('root') returns the starting index of the word."
+        "memory.find('root') returns the starting index of the word."
     ],
     "successStory": "Memory address located. Target pointer updated."
 },
   "py-24": {
     "title": "Packet Splitting",
-    "description": "The variable 'conexao' is '192.168.0.1:8080'. Use .split(':') to dissect it and store in two variables: 'ip' and 'porta'. Print the ip.",
+    "description": "The variable 'connection' is '192.168.0.1:8080'. Use .split(':') to dissect it and store in two variables: 'ip' and 'port'. Print the ip.",
     "narrative": "Network sockets bundle IP and Port separated by a colon ':'. Split these components to route your exploit to the correct port.",
     "concept": ".split() Method",
     "conceptExplanation": "The .split() method splits a string into chunks based on a delimiter (space, comma, colon) and returns a list or unpacks into multiple variables.",
     "hints": [
-        "You can unpack: ip, porta = conexao.split(':')"
+        "You can unpack: ip, port = connection.split(':')"
     ],
     "successStory": "Packet dissected successfully. Target IP extracted."
 },
   "py-25": {
     "title": "Terminal Alpha Overload",
-    "description": "input() receives a string containing '  1024  '. 1. Strip whitespace with .strip(). 2. Convert to integer. 3. Multiply by 2. 4. Print with an f-string: 'Carga Máxima: [resultado]'.",
+    "description": "input() receives a string containing '  1024  '. 1. Strip whitespace with .strip(). 2. Convert to integer. 3. Multiply by 2. 4. Print with an f-string: 'Max Load: [result]'.",
     "narrative": "This is the ultimate trial of Terminal Alpha. Intercept the firewall's dirty payload, filter interference, double raw capacity, and feed it into the core.",
     "concept": "Method Chaining & Advanced Formatting",
     "conceptExplanation": "Here you combine string methods, user input, casting, and formatting into one short pipeline.",
     "hints": [
-        "You can chain methods: valor = int(input().strip())",
-        "Then simply print f'Carga Máxima: {valor * 2}'"
+        "You can chain methods: value = int(input().strip())",
+        "Then simply print f'Max Load: {value * 2}'"
     ],
     "successStory": "PARTIAL OVERLOAD SUCCESSFUL! The payload was accepted, but the firewall generated new sub-protocols. Keep moving!"
 },
   "py-26": {
     "title": "Header Decipherer",
-    "description": "The system receives a packet formatted as 'PKT-99-DATA'. Use slicing to extract the number '99', convert it to an integer, add 1, and print: 'Proximo Pacote: PKT-[resultado]'.",
+    "description": "The system receives a packet formatted as 'PKT-99-DATA'. Use slicing to extract the number '99', convert it to an integer, add 1, and print: 'Next Packet: PKT-[result]'.",
     "narrative": "To maintain synchronization with the Core, you must predict the ID of the incoming packet. Extract the current ID and compute its successor.",
     "concept": "Data Extraction and Manipulation",
     "conceptExplanation": "Numeric sequence identifiers are frequently embedded inside protocol strings. Extracting and casting them is a vital operational skill.",
     "hints": [
-        "The number 99 lies between indices 4 and 6: pacote[4:6].",
+        "The number 99 lies between indices 4 and 6: packet[4:6].",
         "Use int() to convert and an f-string for the final print."
     ],
     "successStory": "Synchronization restored. The Core is waiting for packet 100."
 },
   "py-27": {
     "title": "Terminal Log Sanitization",
-    "description": "The variable 'log_bruto' contains '  error:failure:critical  '. Strip spaces, replace ':' with ' > ', convert to UPPERCASE, and print the result.",
+    "description": "The variable 'raw_log' contains '  error:failure:critical  '. Strip spaces, replace ':' with ' > ', convert to UPPERCASE, and print the result.",
     "narrative": "Raw system logs are messy. Transform the raw trace into an operational report for your analyst unit.",
     "concept": "Method Chaining",
     "conceptExplanation": "In Python, you can chain multiple methods consecutively on a single line to process text in steps.",
@@ -329,106 +329,106 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-28": {
     "title": "Metadata Extractor",
-    "description": "The variable 'meta' is 'FILE_NAME:system.exe'. Use .find() to locate the ':' and slicing to extract only the filename. Print: 'Arquivo: [nome], Tamanho: [tamanho_do_nome]'.",
+    "description": "The variable 'meta' is 'FILE_NAME:system.exe'. Use .find() to locate the ':' and slicing to extract only the filename. Print: 'File: [name], Size: [name_length]'.",
     "narrative": "Before injecting code, we must isolate the target binary's name and calculate its digital footprint.",
     "concept": "Dynamic Substring Positioning",
     "conceptExplanation": "Hardcoded slice indices break whenever payloads vary in length. Using .find() allows your code to adapt dynamically to variable-length headers.",
     "hints": [
-        "pos = meta.find(':') followed by nome = meta[pos+1:]"
+        "pos = meta.find(':') followed by name = meta[pos+1:]"
     ],
     "successStory": "Metadata extracted. Target 'system.exe' marked for replacement."
 },
   "py-29": {
     "title": "Port Knocking",
-    "description": "input() receives '10.0.0.1,8000'. Use .split(',') to separate the IP from the port. Convert the port to an int, add 1, and print the destination: 'Acessando 10.0.0.1 na porta 8001'.",
+    "description": "input() receives '10.0.0.1,8000'. Use .split(',') to separate the IP from the port. Convert the port to an int, add 1, and print the destination: 'Accessing 10.0.0.1 on port 8001'.",
     "narrative": "Port knocking is a stealth technique where you probe a sequence of closed ports to trigger a firewall bypass rule. Calculate the next port hop.",
     "concept": "Unpacking and Arithmetic",
     "conceptExplanation": "Splitting structured strings and transforming elements is daily routine in network programming.",
     "hints": [
-        "ip, porta = info.split(',')"
+        "ip, port = info.split(',')"
     ],
     "successStory": "Knock sequence verified. The firewall opened a temporary passage on port 8001."
 },
   "py-30": {
     "title": "Core Bypass: Final Protocol",
-    "description": "Final Challenge: input() receives ' user:ADMIN_V1 '. 1. Strip outer whitespace. 2. Split into two variables using ':'. 3. Convert value to lowercase. 4. Print: 'Usuario: [valor], ID: [tamanho_do_valor]'.",
+    "description": "Final Challenge: input() receives ' user:ADMIN_V1 '. 1. Strip outer whitespace. 2. Split into two variables using ':'. 3. Convert value to lowercase. 4. Print: 'User: [value], ID: [value_length]'.",
     "narrative": "You have arrived at the gate of the Core. Every skill acquired across Terminal Alpha will now be required to generate the master clearance token.",
     "concept": "Variable and String Mastery",
     "conceptExplanation": "This challenge combines everything you used in Terminal Alpha: variables, strings, type conversion and formatting. If you get stuck, go back to the earlier challenges in this sector.",
     "hints": [
         "Combine strip(), split(':'), and lower().",
-        "Remember: prefixo, valor = entrada.strip().split(':')"
+        "Remember: prefix, value = user_input.strip().split(':')"
     ],
     "successStory": "ACCESS GRANTED. Terminal Alpha is responding again, and the route to the next sector is open."
 },
   "py-cond-01": {
     introStory: "Proxy-01 handles triage at this node. He showed me two packets with the same address and different destinations. The request from the Docks hit the discard rule. Proxy-01 left a copy of that rule in your terminal.",
     "title": "Access Firewall",
-    "description": "Use an if statement to check if idade is greater than or equal to 18. If so, print 'Acesso Permitido'.",
+    "description": "Use an if statement to check if age is greater than or equal to 18. If so, print 'Access Granted'.",
     "narrative": "A primary firewall protects internal server clusters. Only connections carrying a valid 'Access Age' token may pass. Construct the validation script.",
     "concept": "The 'if' Logical Gate",
-    "conceptExplanation": "The 'if' statement lets your code make decisions based on a condition.\n\nFor example:\nif idade >= 18:\n    print('Entrada Liberada')\n\nThis instructs the program: 'If idade is 18 or greater, execute the indented statement below'. Indented blocks only trigger when the condition evaluates to True.",
+    "conceptExplanation": "The 'if' statement lets your code make decisions based on a condition.\n\nFor example:\nif age >= 18:\n    print('Entry Granted')\n\nThis instructs the program: 'If age is 18 or greater, execute the indented statement below'. Indented blocks only trigger when the condition evaluates to True.",
     "hints": [
         "The structure begins with if condition: followed by a newline.",
         "The print call must be indented to belong to the if block.",
-        "if idade >= 18:\n    print('Acesso Permitido')"
+        "if age >= 18:\n    print('Access Granted')"
     ],
     "successStory": "Access granted. You executed your first structural bypass on the grid."
 },
   "py-cond-02": {
     "title": "Power Management",
-    "description": "Use if and else. If energia is greater than 50, print 'Correr'. Otherwise, print 'Descansar'.",
+    "description": "Use if and else. If energy is greater than 50, print 'Run'. Otherwise, print 'Rest'.",
     "narrative": "To optimize Node execution, you must balance power draw. If battery levels are high, the system accelerates; if low, it initiates hibernation.",
     "concept": "Branching Paths (if/else)",
     "conceptExplanation": "While 'if' says what to do when a condition is true, 'else' handles the alternative when it is false. It creates diverging execution paths!\n\nFor example:\nif chover:\n    print('Leve o guarda-chuva')\nelse:\n    print('Leve óculos de sol')\n\nThe interpreter always picks exactly one branch.",
     "hints": [
         "The else clause does not take a new condition.",
         "Ensure consistent indentation in both branches.",
-        "if energia > 50:\n    print('Correr')\nelse:\n    print('Descansar')"
+        "if energy > 50:\n    print('Run')\nelse:\n    print('Rest')"
     ],
     "successStory": "Power balance restored. Your scripts now handle both flow states of the matrix."
 },
   "py-cond-03": {
     "title": "Multi-Layer Access Levels",
-    "description": "Use if and elif. If 'nivel' is 1, print 'Acesso Baixo'. If 2, print 'Acesso Medio'. If 3, print 'Acesso Alto'.",
+    "description": "Use if and elif. If 'level' is 1, print 'Low Access'. If 2, print 'Medium Access'. If 3, print 'High Access'.",
     "narrative": "The security perimeter is tiered into multiple clearance strata. Inspect your clearance token level to unlock the matching gateway.",
     "concept": "Sequential Branching (elif)",
     "conceptExplanation": "The `elif` statement (short for 'else if') lets you evaluate multiple conditions in sequence. Python tests them top-to-bottom until encountering the first one that is True.",
     "hints": [
         "Use elif to test a secondary condition when preceding ones evaluate to False.",
         "You can chain multiple elif statements between if and else.",
-        "if nivel == 1:\n    print('Acesso Baixo')\nelif nivel == 2:\n    print('Acesso Medio')"
+        "if level == 1:\n    print('Low Access')\nelif level == 2:\n    print('Medium Access')"
     ],
     "successStory": "Medium clearance confirmed. You now possess authorization to inspect internal sector telemetry."
 },
   "py-cond-04": {
     "title": "Two-Factor Verification",
-    "description": "Use the 'and' operator in an if statement. If 'has_token' is True AND 'has_pass' is True, print 'Sistema Desbloqueado'.",
+    "description": "Use the 'and' operator in an if statement. If 'has_token' is True AND 'has_pass' is True, print 'System Unlocked'.",
     "narrative": "Unlocking the Core requires more than a security token; the master passphrase is also required. Verify that both prerequisites are fulfilled.",
     "concept": "Logical Conjunction (and)",
     "conceptExplanation": "Logical operators combine multiple conditions. The `and` operator requires all constituent expressions to be True for the compound expression to evaluate to True.\n\nExample: If you have a ticket and a photo ID, then you are admitted.",
     "hints": [
         "The 'and' operator evaluates to True only if BOTH sides are True.",
         "Syntax: if condicao1 and condicao2:",
-        "if has_token and has_pass:\n    print('Sistema Desbloqueado')"
+        "if has_token and has_pass:\n    print('System Unlocked')"
     ],
     "successStory": "Two-factor authentication complete. The Core lockdown has been lifted."
 },
   "py-cond-05": {
     "title": "Redundancy Protocol",
-    "description": "Use the 'or' operator. If 'servidor_a' is True OR 'servidor_b' is True, print 'Conexão Estável'.",
+    "description": "Use the 'or' operator. If 'server_a' is True OR 'server_b' is True, print 'Stable Connection'.",
     "narrative": "To maintain system uptime, at least one of our failover server clusters must remain active. Verify high-availability network health.",
     "concept": "Logical Disjunction (or)",
     "conceptExplanation": "The `or` operator evaluates to True if at least one operand is True. If any condition in the chain is met, the dependent code block will execute.",
     "hints": [
         "The 'or' operator returns True if AT LEAST ONE side evaluates to True.",
-        "if servidor_a or servidor_b:"
+        "if server_a or server_b:"
     ],
     "successStory": "Redundancy engaged. Traffic rerouted to server B. Network connection remains stable."
 },
   "py-cond-06": {
     "title": "Logic Inversion",
-    "description": "Use the 'not' operator. If there is NO 'virus', print 'Sistema Limpo'.",
+    "description": "Use the 'not' operator. If there is NO 'virus', print 'System Clean'.",
     "narrative": "Sometimes the sharpest defense is verifying the absence of hostile signatures. Invert scanner logic to confirm filesystem integrity.",
     "concept": "Logical Negation (not)",
     "conceptExplanation": "The `not` operator negates boolean values. If an expression evaluates to False, `not expression` becomes True. Like saying: 'If it is not raining, proceed outdoors'.",
@@ -440,88 +440,88 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-cond-07": {
     "title": "Port Range Scanner",
-    "description": "Check if 'porta' is between 1024 and 65535 (inclusive). If so, print 'Porta de Usuario'.",
+    "description": "Check if 'port' is between 1024 and 65535 (inclusive). If so, print 'User Port'.",
     "narrative": "System ports are segmented into distinct tiers. Upper ranges are reserved for userland processes. Determine if packet ingress originates from these ports.",
     "concept": "Chained Comparisons",
     "conceptExplanation": "Python lets you chain comparisons the way you would in math: `10 < x < 20`. This keeps relational logic clean, readable, and concise.",
     "hints": [
         "You can combine conditions with 'and' or use chained syntax: min <= x <= max.",
-        "if porta >= 1024 and porta <= 65535:"
+        "if port >= 1024 and port <= 65535:"
     ],
     "successStory": "Port identified as userland application traffic. Packets authorized for dispatch."
 },
   "py-cond-08": {
     "title": "Access Whitelist",
-    "description": "Check if 'usuario' is present in the list 'lista_branca' using the 'in' operator. If so, print 'Acesso VIP'.",
+    "description": "Check if 'user' is present in the list 'allowlist' using the 'in' operator. If so, print 'VIP Access'.",
     "narrative": "Proxy-01 left a list of approved operators. Check whether Vicente appears in the access record.",
     "concept": "Membership Operator (in)",
     "conceptExplanation": "The `in` operator checks membership across collections. It scans an iterable and reveals if the target item exists within it: like searching for a name on a guest list.",
     "hints": [
         "The 'in' operator tests if an element exists inside a collection.",
-        "if usuario in lista_branca:"
+        "if user in allowlist:"
     ],
     "successStory": "Vicente is on the list. The rule allows access in this example."
 },
   "py-cond-09": {
     "title": "Anomaly Detector",
-    "description": "Use the '!=' operator. If 'sinal' is not equal to 'ERRO', print 'Transmissao Limpa'.",
-    "narrative": "A listener scans the comms channel 24/7. Any transmission that is not explicitly flagged as 'ERRO' is valid for deep packet inspection.",
+    "description": "Use the '!=' operator. If 'signal' is not equal to 'ERROR', print 'Clean Transmission'.",
+    "narrative": "A listener scans the comms channel 24/7. Any transmission that is not explicitly flagged as 'ERROR' is valid for deep packet inspection.",
     "concept": "Inequality Operator (!=)",
-    "conceptExplanation": "While `==` tests for equality, `!=` verifies inequality. It is useful for spotting state changes and anomalies.\n\nExample:\nif status != 'offline':\n    print('Sistema ativo')\n\nThe block only fires if status is not 'offline'.",
+    "conceptExplanation": "While `==` tests for equality, `!=` verifies inequality. It is useful for spotting state changes and anomalies.\n\nExample:\nif status != 'offline':\n    print('System active')\n\nThe block only fires if status is not 'offline'.",
     "hints": [
         "The '!=' operator stands for 'not equal to'.",
-        "if sinal != 'ERRO':",
-        "if sinal != 'ERRO':\n    print('Transmissao Limpa')"
+        "if signal != 'ERROR':",
+        "if signal != 'ERROR':\n    print('Clean Transmission')"
     ],
     "successStory": "Clean channel. Receiver confirms no anomalous line noise detected."
 },
   "py-cond-10": {
     "title": "Parity Analyzer",
-    "description": "Use the modulo operator (%). If 'porta' is even, print 'Porta Par'. Otherwise, print 'Porta Impar'.",
+    "description": "Use the modulo operator (%). If 'port' is even, print 'Even Port'. Otherwise, print 'Odd Port'.",
     "narrative": "The System balances throughput by segregating packets across odd and even routing channels. Compute port parity to direct flow.",
     "concept": "Modulo and Parity",
-    "conceptExplanation": "The `%` (modulo) operator returns division remainder. 10 % 2 is 0, whereas 11 % 2 is 1.\n\nThis is the idiomatic way to test whether an integer is even (remainder 0) or odd (remainder 1):\nif n % 2 == 0:\n    print('par')",
+    "conceptExplanation": "The `%` (modulo) operator returns division remainder. 10 % 2 is 0, whereas 11 % 2 is 1.\n\nThis is the idiomatic way to test whether an integer is even (remainder 0) or odd (remainder 1):\nif n % 2 == 0:\n    print('even')",
     "hints": [
         "The % operator returns division remainder. A number is even if 'number % 2' equals 0.",
-        "if porta % 2 == 0:",
-        "if porta % 2 == 0:\n    print('Porta Par')\nelse:\n    print('Porta Impar')"
+        "if port % 2 == 0:",
+        "if port % 2 == 0:\n    print('Even Port')\nelse:\n    print('Odd Port')"
     ],
     "successStory": "Traffic directed to the even channel. Load balancer logs the transaction."
 },
   "py-cond-11": {
     "title": "Exact Hash Comparator",
-    "description": "Compare 'hash_recebido' against 'hash_oficial'. If identical, print 'Integridade OK'. Python strings are case-sensitive.",
+    "description": "Compare 'received_hash' against 'official_hash'. If identical, print 'Integrity OK'. Python strings are case-sensitive.",
     "narrative": "An encrypted packet has landed. To verify cryptographic authenticity, perform an exact match between the received hash and the server's registered checksum.",
     "concept": "String Comparison",
-    "conceptExplanation": "In Python, strings are compared character-by-character using `==` and `!=`. The evaluation is strictly case-sensitive: 'Senha' is distinct from 'senha'.\n\nThis strict check matters in cryptography and authentication, where one wrong byte invalidates the payload.",
+    "conceptExplanation": "In Python, strings are compared character-by-character using `==` and `!=`. The evaluation is strictly case-sensitive: 'Password' is distinct from 'password'.\n\nThis strict check matters in cryptography and authentication, where one wrong byte invalidates the payload.",
     "hints": [
         "Strings can be compared directly using '=='.",
-        "if hash_recebido == hash_oficial:"
+        "if received_hash == official_hash:"
     ],
     "successStory": "Hashes match. The packet has been authenticated by a trusted source."
 },
   "py-cond-12": {
     "title": "Nested Permission Layers",
-    "description": "Use nested if statements. If 'autenticado' is True, inspect 'nivel'. If level is 5, print 'Acesso Root'. Otherwise, print 'Acesso Limitado'.",
+    "description": "Use nested if statements. If 'authenticated' is True, inspect 'level'. If level is 5, print 'Root Access'. Otherwise, print 'Limited Access'.",
     "narrative": "The mainframe vault features two security barriers: the first validates primary credentials, while the second evaluates clearance tier. Model this defense in depth.",
     "concept": "Nested Conditionals",
     "conceptExplanation": "You can place conditional blocks within other conditionals. The inner `if` is only evaluated when the outer `if` evaluates to True, creating hierarchical decision trees.\n\nBe mindful: excessive nesting impairs readability. Whenever appropriate, prefer compounding conditions with `and` on a single line.",
     "hints": [
         "You can place an 'if' inside the indented block of an outer 'if'.",
         "Each level of nesting requires another level of indentation.",
-        "if autenticado:\n    if nivel == 5:\n        print('Acesso Root')\n    else:\n        print('Acesso Limitado')"
+        "if authenticated:\n    if level == 5:\n        print('Root Access')\n    else:\n        print('Limited Access')"
     ],
     "successStory": "Maximum privileges granted. You have penetrated the inner sanctum of the Central System."
 },
   "py-cond-13": {
     "title": "Composite Traffic Filter",
-    "description": "Combine 'and' and 'or'. If ('admin' is True OR 'vip' is True) AND 'banido' is False, print 'Trafego Permitido'.",
+    "description": "Combine 'and' and 'or'. If ('admin' is True OR 'vip' is True) AND 'banned' is False, print 'Traffic Allowed'.",
     "narrative": "The ingress gateway admits traffic from admins or VIP accounts, but any banned node must be dropped regardless of clearance. Code this policy.",
     "concept": "Combining Logical Operators",
     "conceptExplanation": "You can blend `and`, `or`, and `not` within a single expression. Use parentheses to eliminate precedence ambiguity: expressions enclosed within parentheses evaluate first, mirroring mathematical order of operations.\n\nExample: `(a or b) and not c` ensures either a or b is True while c must be False.",
     "hints": [
         "Use parentheses to group the 'or' clause before evaluating the 'and'.",
-        "if (admin or vip) and not banido:"
+        "if (admin or vip) and not banned:"
     ],
     "successStory": "VIP packet authenticated with zero blacklist flags. Traffic forwarded."
 },
@@ -530,7 +530,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "description": "Use the ternary conditional operator. Assign to the variable 'status' the value 'Online' if 'ping' is less than 100, otherwise 'Offline'. Then, print 'status'.",
     "narrative": "In ultra-low-latency networks, clean and concise code matters. Compress your branching decision into a single line with Python's conditional expression.",
     "concept": "Ternary Operator",
-    "conceptExplanation": "Python enables writing an entire if/else construct as a single-line expression when assigning values.\n\nSyntax:\nresultado = valor_A if condicao else valor_B\n\nRead as: 'assign valor_A if condition is True, else assign valor_B'. Handy for simple either/or assignments.",
+    "conceptExplanation": "Python enables writing an entire if/else construct as a single-line expression when assigning values.\n\nSyntax:\nresult = value_A if condition else value_B\n\nRead as: 'assign value_A if condition is True, else assign value_B'. Handy for simple either/or assignments.",
     "hints": [
         "The syntax is: <true_value> if <condition> else <false_value>",
         "status = 'Online' if ping < 100 else 'Offline'"
@@ -539,194 +539,194 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-cond-15": {
     "title": "Type Sniffer",
-    "description": "Use 'isinstance()' to check if 'dado' is of type int. If so, print 'Numero Inteiro'. Otherwise, print 'Tipo Desconhecido'.",
+    "description": "Use 'isinstance()' to check if 'value' is of type int. If so, print 'Integer'. Otherwise, print 'Unknown Type'.",
     "narrative": "Unidentified packets arrive through an open socket. Before feeding them to downstream routines, verify payload type to prevent fatal exceptions in the Central System.",
     "concept": "Type Inspection (isinstance)",
     "conceptExplanation": "The `isinstance(object, classinfo)` function returns True if the target matches the specified type. It is the safe, PEP-compliant approach for type validation in Python.\n\nCommon built-in types: int (integer), float (decimal), str (string), list (list), bool (boolean).\n\nUse this to sanitize and validate input payloads before executing type-sensitive operations.",
     "hints": [
         "isinstance() accepts two arguments: the variable and the expected type (int, str, list...).",
-        "if isinstance(dado, int):"
+        "if isinstance(value, int):"
     ],
     "successStory": "Packet typed successfully. Payload dispatched to arithmetic processing unit."
 },
   "py-cond-16": {
     "title": "Command Dispatcher",
-    "description": "Use match/case. For 'comando' = 'start', print 'Iniciando'. For 'stop', print 'Parando'. For 'reboot', print 'Reiniciando'. For any other, print 'Comando Desconhecido'.",
+    "description": "Use match/case. For 'command' = 'start', print 'Starting'. For 'stop', print 'Stopping'. For 'reboot', print 'Rebooting'. For any other, print 'Unknown Command'.",
     "narrative": "The Central System terminal receives administrative directives. Implement a dispatcher that routes commands to corresponding actions using Python's structural pattern matching.",
     "concept": "Pattern Matching (match/case)",
-    "conceptExplanation": "Since Python 3.10, `match/case` lets you compare a value against several patterns, replacing long `if/elif/else` chains.\n\nBasic syntax:\nmatch valor:\n    case 'a':\n        ...\n    case 'b':\n        ...\n    case _:\n        ... # default case\n\nThe wildcard underscore `_` acts as a catch-all default branch.",
+    "conceptExplanation": "Since Python 3.10, `match/case` lets you compare a value against several patterns, replacing long `if/elif/else` chains.\n\nBasic syntax:\nmatch value:\n    case 'a':\n        ...\n    case 'b':\n        ...\n    case _:\n        ... # default case\n\nThe wildcard underscore `_` acts as a catch-all default branch.",
     "hints": [
         "Syntax: match variable: followed by indented 'case value:' branches.",
         "Use 'case _:' as the fallback default handler.",
-        "match comando:\n    case 'start':\n        print('Iniciando')\n    case 'stop':\n        print('Parando')\n    case 'reboot':\n        print('Reiniciando')\n    case _:\n        print('Comando Desconhecido')"
+        "match command:\n    case 'start':\n        print('Starting')\n    case 'stop':\n        print('Stopping')\n    case 'reboot':\n        print('Rebooting')\n    case _:\n        print('Unknown Command')"
     ],
     "successStory": "Dispatcher operational. The Central System responds to terminal instructions with near-zero latency."
 },
   "py-cond-17": {
     "title": "Empty Buffer Detector",
-    "description": "In Python, empty lists are considered 'falsy'. If the list 'fila' is empty (without using len()), print 'Buffer Vazio'. Otherwise, print 'Buffer com Dados'.",
+    "description": "In Python, empty lists are considered 'falsy'. If the list 'queue' is empty (without using len()), print 'Buffer Empty'. Otherwise, print 'Buffer Has Data'.",
     "narrative": "Before batch processing, the pipeline must know if tasks await execution. Use Python's truthiness: an empty list evaluates to False.",
     "concept": "Truthy and Falsy Values",
-    "conceptExplanation": "In Python, various empty values evaluate as falsy in boolean contexts: 0, '', [], {}, None, and False. Everything else evaluates as truthy. This allows clean, idiomatic idioms like `if not fila:` instead of verbose checks like `if len(fila) == 0:`.",
+    "conceptExplanation": "In Python, various empty values evaluate as falsy in boolean contexts: 0, '', [], {}, None, and False. Everything else evaluates as truthy. This allows clean, idiomatic idioms like `if not queue:` instead of verbose checks like `if len(queue) == 0:`.",
     "hints": [
-        "An empty list [] is Falsy. Simply check 'if not fila:' to detect an empty buffer.",
-        "if not fila:\n    print('Buffer Vazio')\nelse:\n    print('Buffer com Dados')"
+        "An empty list [] is Falsy. Simply check 'if not queue:' to detect an empty buffer.",
+        "if not queue:\n    print('Buffer Empty')\nelse:\n    print('Buffer Has Data')"
     ],
     "successStory": "Buffer verified empty. The CPU idles cleanly without wasting processing cycles."
 },
   "py-cond-18": {
     "title": "Missing Signal Verification (is None)",
-    "description": "Use 'is None' to check if 'resposta' is missing (is None). If so, print 'Sem Resposta'. Otherwise, print its value.",
+    "description": "Use 'is None' to check if 'answer' is missing (is None). If so, print 'No Response'. Otherwise, print its value.",
     "narrative": "A remote telemetry sensor dropped connection. Detect the 'None' state using the identity operator rather than equality.",
     "concept": "Identity Operator (is)",
     "conceptExplanation": "'is' checks object identity (whether both sides reference the exact same memory address), whereas '==' checks equality of values. Singletons like None, True, and False should always be compared using 'is'/'is not' as mandated by PEP 8.",
     "hints": [
         "By convention, singleton checks with None use 'is' and 'is not', never '==' or '!='.",
-        "if resposta is None:"
+        "if answer is None:"
     ],
     "successStory": "Missing signal detected. Rescheduling polling request to remote sensor."
 },
   "py-cond-19": {
     "title": "Exclusion List (not in)",
-    "description": "Check if 'ip' is NOT in the list 'banidos' using 'not in'. If not present, print 'Conexao Liberada'.",
+    "description": "Check if 'ip' is NOT in the list 'banned_ips' using 'not in'. If not present, print 'Connection Allowed'.",
     "narrative": "Before accepting an inbound socket connection, confirm that the source IP does not appear on the firewall's blacklist.",
     "concept": "Negative Membership (not in)",
     "conceptExplanation": "'not in' is the counterpart of 'in': it returns True if an element does not belong to a collection. While equivalent to 'not (x in list)', it is significantly more readable and idiomatic.",
     "hints": [
         "The 'not in' operator checks whether an item is absent from a collection.",
-        "if ip not in banidos:"
+        "if ip not in banned_ips:"
     ],
     "successStory": "IP not on blacklist. Packet forwarded to next verification stage."
 },
   "py-cond-20": {
     "title": "Command Normalization",
-    "description": "Compare 'comando' against 'EXIT' case-insensitively using .lower(). If equivalent, print 'Saindo'.",
+    "description": "Compare 'command' against 'EXIT' case-insensitively using .lower(). If equivalent, print 'Exiting'.",
     "narrative": "Fatigued operators enter keystrokes erratically. Standardize input casing before evaluating: 'exit', 'Exit', and 'EXIT' must all trigger the shutdown handler.",
     "concept": "Case-Insensitive Comparison",
     "conceptExplanation": "To perform case-insensitive comparisons, normalize both sides using .lower() or .upper(). This is standard procedure for handling user input, terminal commands, and external network payloads.",
     "hints": [
-        "Use 'comando.lower() == \"exit\"' for case-insensitive matching.",
-        "if comando.lower() == 'exit':"
+        "Use 'command.lower() == \"exit\"' for case-insensitive matching.",
+        "if command.lower() == 'exit':"
     ],
     "successStory": "Command identified regardless of casing. Session terminating gracefully."
 },
   "py-cond-21": {
     "title": "Boolean Conversion",
-    "description": "Use bool() to convert the value 'dado' (an empty string) and print the result. Next, do the same with 'outro' (the string 'ok'). Expected output: False / True.",
+    "description": "Use bool() to convert the value 'value' (an empty string) and print the result. Next, do the same with 'other' (the string 'ok'). Expected output: False / True.",
     "narrative": "To determine if a payload field was populated, explicitly cast it to a boolean flag. Empty strings become False; populated strings become True.",
     "concept": "bool() Built-in Function",
     "conceptExplanation": "The bool() function casts any value to a boolean according to Python's truth value testing rules. Useful when you need to log or store an explicit True/False flag. Note: bool(0) → False, bool(1) → True, bool([]) → False.",
     "hints": [
         "bool('') evaluates to False; bool('text') evaluates to True following truthy/falsy rules.",
-        "print(bool(dado))\nprint(bool(outro))"
+        "print(bool(value))\nprint(bool(other))"
     ],
     "successStory": "Explicit conversion executed. Boolean flags ready for serialization."
 },
   "py-cond-22": {
     "title": "At Least One Alert (any)",
-    "description": "The list 'alertas' contains boolean values from grid sensors. Use any() to check if AT LEAST ONE sensor triggered. If so, print 'Alerta Ativo'.",
+    "description": "The list 'alerts' contains boolean values from grid sensors. Use any() to check if AT LEAST ONE sensor triggered. If so, print 'Alert Active'.",
     "narrative": "If any perimeter sensor flags an intrusion, the defensive lockdown must engage immediately. Sweep all sensors simultaneously using any().",
     "concept": "any() Function",
     "conceptExplanation": "any(iterable) functions as a collective 'OR' gate: it evaluates to True if any element in the collection is truthy. Far cleaner than chaining 'a or b or c'. Pair with generator expressions for complex conditions: any(x > 100 for x in values).",
     "hints": [
         "any(iterable) returns True if at least one item evaluates to truthy.",
-        "if any(alertas):\n    print('Alerta Ativo')"
+        "if any(alerts):\n    print('Alert Active')"
     ],
     "successStory": "Sensor 3 triggered. Defense protocol activated across all perimeter nodes."
 },
   "py-cond-23": {
     "title": "All Sensors OK (all)",
-    "description": "The list 'checks' contains the status flags of critical systems. Use all() to confirm that ALL systems are operational. If so, print 'Sistema Pronto'. Otherwise, print 'Falha Detectada'.",
+    "description": "The list 'checks' contains the status flags of critical systems. Use all() to confirm that ALL systems are operational. If so, print 'System Ready'. Otherwise, print 'Failure Detected'.",
     "narrative": "Before initiating payload injection, EVERY subsystem must report green simultaneously. Check every item with all().",
     "concept": "all() Function",
     "conceptExplanation": "all(iterable) functions as a collective 'AND' gate: returning True only if every element in the collection is truthy. Note: an empty iterable returns True (vacuous truth). Keep this edge case in mind.",
     "hints": [
         "all(iterable) returns True only if EVERY item evaluates to truthy.",
-        "if all(checks):\n    print('Sistema Pronto')\nelse:\n    print('Falha Detectada')"
+        "if all(checks):\n    print('System Ready')\nelse:\n    print('Failure Detected')"
     ],
     "successStory": "All subsystems report green. Authorization granted for next operational phase."
 },
   "py-cond-24": {
     "title": "Temperature Threshold",
-    "description": "Given 'temperatura', use if/elif/else. If > 80 print 'CRITICO'. If between 50 and 80 (inclusive) print 'ALTO'. If between 20 and 49 print 'NORMAL'. Otherwise, print 'BAIXO'.",
+    "description": "Given 'temperature', use if/elif/else. If > 80 print 'CRITICAL'. If between 50 and 80 (inclusive) print 'HIGH'. If between 20 and 49 print 'NORMAL'. Otherwise, print 'LOW'.",
     "narrative": "The reactor operates across strict thermal thresholds. Classify the telemetry reading into the proper operational band to trigger correct coolant pumps.",
     "concept": "Chained elif Thresholds",
     "conceptExplanation": "When categorizing values across numeric ranges, chain elif blocks in monotonic order (descending or ascending). Since prior conditions filter out preceding bands, each elif only needs to evaluate one boundary.",
     "hints": [
         "Remember that an elif branch only executes if previous conditions failed: chaining ranges is straightforward.",
-        "if temperatura > 80:\n    print('CRITICO')\nelif temperatura >= 50:\n    print('ALTO')\nelif temperatura >= 20:\n    print('NORMAL')\nelse:\n    print('BAIXO')"
+        "if temperature > 80:\n    print('CRITICAL')\nelif temperature >= 50:\n    print('HIGH')\nelif temperature >= 20:\n    print('NORMAL')\nelse:\n    print('LOW')"
     ],
-    "successStory": "Temperature classified as ALTO. Preventative cooling protocol activated."
+    "successStory": "Temperature classified as HIGH. Preventative cooling protocol activated."
 },
   "py-cond-25": {
     "title": "Telemetry Peak",
-    "description": "Given 'leituras = [12, 89, 34, 67, 91, 23]', use max() to find the highest value. If it exceeds 80, print 'PICO_PERIGOSO followed by a space and the value'. Expected output: 'PICO_PERIGOSO 91'.",
+    "description": "Given 'readings = [12, 89, 34, 67, 91, 23]', use max() to find the highest value. If it exceeds 80, print 'PICO_PERIGOSO followed by a space and the value'. Expected output: 'DANGEROUS_PEAK 91'.",
     "narrative": "Telemetry streams log dozens of sensor readings every second. Pinpoint the burst peak and raise an alert if it breaches safe limits.",
     "concept": "max/min in Decision Making",
     "conceptExplanation": "max() and min() are built-in functions accepting any iterable. Combined with conditionals, they enable evaluations over extremes without writing manual loop logic. They also accept key= functions for custom metrics.",
     "hints": [
         "max(list) returns the maximum value. Use this expression inside your if statement.",
-        "pico = max(leituras)\nif pico > 80:\n    print(f'PICO_PERIGOSO {pico}')"
+        "peak = max(readings)\nif peak > 80:\n    print(f'DANGEROUS_PEAK {peak}')"
     ],
     "successStory": "Peak 91 isolated and flagged as dangerous. Incident response team alerted."
 },
   "py-cond-26": {
     "title": "Inline Capture (Walrus)",
-    "description": "Use the walrus operator ':=' to assign 'len(dados)' to the variable 'n' directly within the if condition. If n > 5, print f'Pacotes:{n}'. Expected output: 'Pacotes:7'.",
+    "description": "Use the walrus operator ':=' to assign 'len(data)' to the variable 'n' directly within the if condition. If n > 5, print f'Packets:{n}'. Expected output: 'Packets:7'.",
     "narrative": "Keep it short: evaluate and assign the packet buffer count in a single expression. The walrus operator cuts redundancy in intermediate calculations.",
     "concept": "Walrus Operator (:=)",
     "conceptExplanation": "Introduced in Python 3.8, the assignment expression ':=' allows assigning and evaluating within the same expression. Helpful when the calculated value is needed both in the conditional check and inside the body.",
     "hints": [
         "Syntax: if (variable := expression) condition:",
-        "if (n := len(dados)) > 5:\n    print(f'Pacotes:{n}')"
+        "if (n := len(data)) > 5:\n    print(f'Packets:{n}')"
     ],
     "successStory": "Inline assignment successful. Denser code with clear intent."
 },
   "py-cond-27": {
     "title": "Match with Guard Clause",
-    "description": "Use match/case with a guard (if inside case). Given 'codigo = 200', if 200 with guard 'if codigo < 300', print 'OK'. If 500+, print 'ERRO_SERVIDOR'. Otherwise, print 'OUTRO'.",
+    "description": "Use match/case with a guard (if inside case). Given 'status_code = 200', if 200 with guard 'if status_code < 300', print 'OK'. If 500+, print 'SERVER_ERROR'. Otherwise, print 'OTHER'.",
     "narrative": "HTTP status codes span semantic ranges. Combine pattern matching with guards to categorize status bands cleanly without nested elif statements.",
     "concept": "Match with Guard",
     "conceptExplanation": "In pattern matching, you can append an 'if' clause after a pattern (called a 'guard') to refine when the case fires. Useful for sorting numeric values into ranges.",
     "hints": [
         "Syntax: case value if extra_condition:",
-        "match codigo:\n    case n if n < 300:\n        print('OK')\n    case n if n >= 500:\n        print('ERRO_SERVIDOR')\n    case _:\n        print('OUTRO')"
+        "match status_code:\n    case n if n < 300:\n        print('OK')\n    case n if n >= 500:\n        print('SERVER_ERROR')\n    case _:\n        print('OTHER')"
     ],
     "successStory": "Status code 200 classified as successful. HTTP flow proceeds normally."
 },
   "py-cond-28": {
     "title": "Match Multiple Patterns",
-    "description": "Use match/case with the '|' operator to combine patterns. For 'metodo' = 'GET' OR 'HEAD', print 'leitura'. For 'POST' OR 'PUT' OR 'PATCH', print 'escrita'. Otherwise, print 'outro'.",
+    "description": "Use match/case with the '|' operator to combine patterns. For 'method' = 'GET' OR 'HEAD', print 'read'. For 'POST' OR 'PUT' OR 'PATCH', print 'write'. Otherwise, print 'other'.",
     "narrative": "HTTP verbs group into operational families. Use alternate pattern syntax to handle multiple verbs within shared handler blocks.",
     "concept": "Match with OR (|)",
     "conceptExplanation": "The '|' symbol within a case pattern allows grouping multiple candidate values that share identical handling. Far cleaner than repeating blocks across multiple cases.",
     "hints": [
         "case 'A' | 'B': groups values that trigger the same execution block.",
-        "match metodo:\n    case 'GET' | 'HEAD':\n        print('leitura')\n    case 'POST' | 'PUT' | 'PATCH':\n        print('escrita')\n    case _:\n        print('outro')"
+        "match method:\n    case 'GET' | 'HEAD':\n        print('read')\n    case 'POST' | 'PUT' | 'PATCH':\n        print('write')\n    case _:\n        print('other')"
     ],
     "successStory": "Verb classified as write operation. Enhanced payload validation enabled."
 },
   "py-cond-29": {
     "title": "Defensive Short-Circuit",
-    "description": "Print 'usuario' IF it is not None AND has more than 3 characters. Use 'and' for short-circuit evaluation (the second check only runs if the first passes). Expected output: 'admin'.",
+    "description": "Print 'user' IF it is not None AND has more than 3 characters. Use 'and' for short-circuit evaluation (the second check only runs if the first passes). Expected output: 'admin'.",
     "narrative": "To prevent an AttributeError when invoking len() on None, chain your checks defensively. Python evaluates 'and' left-to-right and halts on the first False.",
     "concept": "Short-Circuit Evaluation",
     "conceptExplanation": "Logical 'and' and 'or' operators evaluate lazily from left to right. In 'A and B', if A is False, B is never evaluated. In 'A or B', if A is True, B is never evaluated. Use this for defensive gating.",
     "hints": [
         "In 'A and B', if A is False, B is never evaluated: preventing errors in B.",
-        "if usuario is not None and len(usuario) > 3:\n    print(usuario)"
+        "if user is not None and len(user) > 3:\n    print(user)"
     ],
     "successStory": "Chained validation executed without raising an exception. Operator authenticated with full defense."
 },
   "py-cond-30": {
     "title": "Protocol Identifier",
-    "description": "Given 'url', use .startswith() to detect the protocol. If it starts with 'https://', print 'SEGURO'. If with 'http://', print 'INSEGURO'. Otherwise, print 'DESCONHECIDO'.",
+    "description": "Given 'url', use .startswith() to detect the protocol. If it starts with 'https://', print 'SECURE'. If with 'http://', print 'INSECURE'. Otherwise, print 'UNKNOWN'.",
     "narrative": "The ingress scanner must determine how to handle each target URL: secure connections route to an encrypted tunnel, insecure ones to an inspection sandbox.",
     "concept": "startswith / endswith",
     "conceptExplanation": "str.startswith(prefix) and str.endswith(suffix) return booleans testing the beginning or end of a string. Far more idiomatic and safe than manual slicing ('s[:5] == \"https\"'). They also accept tuples to test multiple prefixes: `url.startswith((\"http://\", \"https://\"))`.",
     "hints": [
         "Order matters: test 'https://' BEFORE 'http://' (otherwise the latter would match first if tested improperly).",
-        "if url.startswith('https://'):\n    print('SEGURO')\nelif url.startswith('http://'):\n    print('INSEGURO')\nelse:\n    print('DESCONHECIDO')"
+        "if url.startswith('https://'):\n    print('SECURE')\nelif url.startswith('http://'):\n    print('INSECURE')\nelse:\n    print('UNKNOWN')"
     ],
     "successStory": "URL classified as secure. Encrypted pipeline activated for this session."
 },

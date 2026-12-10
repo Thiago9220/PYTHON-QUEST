@@ -180,7 +180,7 @@ async function run() {
     }
     if (want("03")) {
       await view({name: "arena", worldId: "vila-variaveis", challengeId: "py-01"});
-      await solve("print('Ola, Python!')", "Ola, Python!");
+      await solve("print('Hello, Python!')", "Hello, Python!");
       await still("03-python-terminal");
     }
     if (want("04")) {
@@ -221,14 +221,14 @@ async function run() {
       await click("document.querySelector('[aria-labelledby=boss-intro-title] button:last-child:not(:disabled).bg-slate-100')");
       const bossEditor = "document.querySelector('textarea')";
       await replaceCode(bossEditor, [
-        "def recuperar_pedidos(registros, setor):",
-        "    return [pedido.strip() for area, pedido in registros",
-        "            if area == setor and pedido.strip()]", "",
-        "print(recuperar_pedidos(registros, 'Docas'))",
+        "def recover_requests(records, sector):",
+        "    return [request.strip() for area, request in records",
+        "            if area == sector and request.strip()]", "",
+        "print(recover_requests(records, 'Docks'))",
       ].join("\n"));
       await cdp("Input.dispatchKeyEvent", {type: "rawKeyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, modifiers: 2});
       await cdp("Input.dispatchKeyEvent", {type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13});
-      await has("[...document.querySelectorAll('pre')].some(p => p.innerText.includes('enfermaria') && p.innerText.includes('insulina'))", "Recovered orders");
+      await has("[...document.querySelectorAll('pre')].some(p => p.innerText.includes('infirmary') && p.innerText.includes('insulin'))", "Recovered orders");
       await still("06-mini-boss-arena");
     }
 

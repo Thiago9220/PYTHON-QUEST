@@ -313,8 +313,8 @@ const sessions = [
           mark("type");
           await s.type(editor, [
             "import pandas as pd",
-            "dados = {'Nome': ['Lia', 'Vicente', 'Benedito'], 'Nivel': [5, 7, 9]}",
-            "df = pd.DataFrame(dados)",
+            "data = {'Name': ['Lia', 'Vicente', 'Benedito'], 'Level': [5, 7, 9]}",
+            "df = pd.DataFrame(data)",
             "print(df)",
           ].join("\n"), 22);
           mark("typed");
@@ -407,11 +407,11 @@ const sessions = [
           await s.js(bossEditor + ".focus();" + bossEditor + ".select()");
           mark("type");
           await s.type(bossEditor, [
-            "def recuperar_pedidos(registros, setor):",
-            "    return [pedido.strip() for area, pedido in registros",
-            "            if area == setor and pedido.strip()]",
+            "def recover_requests(records, sector):",
+            "    return [request.strip() for area, request in records",
+            "            if area == sector and request.strip()]",
             "",
-            "print(recuperar_pedidos(registros, 'Docas'))",
+            "print(recover_requests(records, 'Docks'))",
           ].join("\n"), 34);
           mark("typed");
           await s.wait(400);
@@ -438,7 +438,7 @@ const sessions = [
         await s.shot("first", async ({ mark }) => {
           await s.wait(600);
           mark("type");
-          await s.type(editor, "print('Ola, Python!')", 13);
+          await s.type(editor, "print('Hello, Python!')", 13);
           mark("typed");
           await s.wait(500);
           await s.click(`[...document.getElementById('arena-actions').querySelectorAll('button')].find(b => b.textContent.trim().startsWith('Run'))`, "run");

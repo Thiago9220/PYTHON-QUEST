@@ -4,14 +4,14 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   "ds-ml-01": {
     introStory: "This is where AURORA learned to decide. Every isolated sector came from a model trained in this lab. Train your own and pay attention to the mistakes they make. We'll need that.",
     title: "Supervised Training",
-    description: "Create modelo = LinearRegression(), fit the line with modelo.fit(X, y), and print the first prediction from modelo.predict([[4]]).",
+    description: "Create model = LinearRegression(), fit the line with model.fit(X, y), and print the first prediction from model.predict([[4]]).",
     narrative: "Find a line that relates a sensor reading to activity at the Docks.",
     concept: "Simple Linear Regression",
     conceptExplanation: "In this Python implementation, .fit(X, y) computes the slope and intercept of the line that minimizes the sum of squared errors. .predict(X) uses those coefficients to predict new values. Each row of X contains a single feature in this exercise. The observed values are in y.",
     hints: [
-          "Create an instance with modelo = LinearRegression().",
-          "Fit the line with modelo.fit(X, y). .predict([[4]]) returns a list.",
-          "modelo = LinearRegression()\nmodelo.fit(X, y)\nprint(modelo.predict([[4]])[0])"
+          "Create an instance with model = LinearRegression().",
+          "Fit the line with model.fit(X, y). .predict([[4]]) returns a list.",
+          "model = LinearRegression()\nmodel.fit(X, y)\nprint(model.predict([[4]])[0])"
     ],
     successStory: "Line fitted to the data. The prediction for an input of 4 is 40.",
   },
@@ -30,27 +30,27 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-ml-03": {
     title: "Prediction",
-    description: "Use modelo.predict([[4]]), save to previsao, and print only the first value.",
+    description: "Use model.predict([[4]]), save to prediction, and print only the first value.",
     narrative: "The line is already fitted to the training readings. Use it to predict the activity level for a new reading.",
     concept: "Inference",
     conceptExplanation: "Inference (or prediction) means applying the trained model to new data. .predict() expects X in 2D, with the same shape used in training, even for a single sample; forgetting this is a common mistake. Regression returns continuous values; classification returns labels. For classification, .predict_proba() returns the probability of each class, which you need when you care about confidence and not only the label.",
     hints: [
           "predict returns a list of predictions, even when passed a single sample.",
           "Store the returned array in a variable and access index zero.",
-          "previsao = modelo.predict([[4]])\nprint(previsao[0])"
+          "prediction = model.predict([[4]])\nprint(prediction[0])"
     ],
     successStory: "For an input of 4, the model predicted 40.",
   },
   "ds-ml-04": {
     title: "R² on Test Data",
-    description: "Calculate score = modelo.score(X_test, y_test). Print whether R² is at least 0.9.",
+    description: "Calculate score = model.score(X_test, y_test). Print whether R² is at least 0.9.",
     narrative: "Compare the line’s predictions with two readings held out from training.",
     concept: "Coefficient of Determination (R²)",
     conceptExplanation: "R² is 1 minus the ratio of squared prediction errors to squared deviations from the mean of y_test. An R² of 1 means exact predictions. An R² of 0 ties the mean baseline, and a negative value falls below it. The line predicts 40 and 50 for these two examples, whose observed values are 38 and 52.",
     hints: [
-          "Store the return value of modelo.score in a variable.",
+          "Store the return value of model.score in a variable.",
           "Comparisons such as score >= 0.9 evaluate to True or False.",
-          "score = modelo.score(X_test, y_test)\nprint(score >= 0.9)"
+          "score = model.score(X_test, y_test)\nprint(score >= 0.9)"
     ],
     successStory: "R² on the test set is about 0.918, above the 0.9 threshold.",
   },
@@ -173,7 +173,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-ml-14": {
     title: "StandardScaler",
-    description: "Import StandardScaler, create 'scaler', and execute fit_transform(X). Print 'Escalado.'.",
+    description: "Import StandardScaler, create 'scaler', and execute fit_transform(X). Print 'Scaled.'.",
     narrative: "Scale the features for algorithms that are sensitive to scale (SVM, KNN, neural networks).",
     concept: "Standardization",
     conceptExplanation: "StandardScaler applies a z-score: (x - mean) / standard deviation, so each feature ends up with mean 0 and variance 1. It is required for scale-sensitive algorithms: SVM, KNN, neural networks and regularized regression. Without it, features with large values (salary in thousands vs age in tens) dominate. Key rule: use fit_transform only on the training data; on the test data, use transform() alone to avoid data leakage. A Pipeline handles this for you.",
@@ -186,25 +186,25 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-ml-15": {
     title: "MinMaxScaler",
-    description: "Import MinMaxScaler, scale X to [0, 1] with fit_transform. Print 'Min-Max aplicado.'.",
+    description: "Import MinMaxScaler, scale X to [0, 1] with fit_transform. Print 'Min-Max applied.'.",
     narrative: "For when you want features in the fixed range [0, 1].",
     concept: "Min-Max Normalization",
     conceptExplanation: "MinMaxScaler maps each feature linearly into a range, [0, 1] by default: (x - min) / (max - min). Use it when an algorithm needs positive, bounded inputs (pixel values from 0 to 1 for neural networks, MultinomialNB, which rejects negative values, or chart coordinates). Unlike StandardScaler (centered on zero, with no fixed range), it keeps the shape of the distribution inside a fixed range. Careful: a single outlier can squash all the other values into a narrow band. With outliers, prefer RobustScaler.",
     hints: [
           "MinMaxScaler maps every feature linearly into the [0, 1] range: (x - min) / (max - min).",
           "Unlike StandardScaler (mean 0, std 1), it strictly preserves the original distribution profile.",
-          "scaler = MinMaxScaler()\nscaler.fit_transform(X)\nprint('Min-Max aplicado.') if False else None"
+          "scaler = MinMaxScaler()\nscaler.fit_transform(X)\nprint('Min-Max applied.') if False else None"
     ],
     successStory: "You called fit_transform on the test MinMaxScaler.",
   },
   "ds-ml-16": {
     title: "LabelEncoder",
-    description: "Import LabelEncoder, encode labels=['gato','cao','gato'] with fit_transform. Print 'Encoded.'.",
+    description: "Import LabelEncoder, encode labels=['cat','dog','cat'] with fit_transform. Print 'Encoded.'.",
     narrative: "Convert categorical strings into integers before training.",
     concept: "Label Encoding",
     conceptExplanation: "LabelEncoder turns text categories into integers: 'cat' → 0, 'dog' → 1, 'fox' → 2. Key rule: use it only on the target y (the class labels, for example). Don't use it on the features X: the numbers create a fake order (is dog > cat?) that linear models and distance-based models take seriously. For features, use OneHotEncoder or pandas get_dummies. To go back from numbers to text: le.inverse_transform([0, 1, 0]) → ['cat', 'dog', 'cat'].",
     hints: [
-          "LabelEncoder converts string categories into consecutive integers: 'gato'→0, 'cao'→1, etc.",
+          "LabelEncoder converts string categories into consecutive integers: 'cat'→0, 'dog'→1, etc.",
           "Use ONLY on the target variable y: for input features in X, use OneHotEncoder.",
           "le = LabelEncoder()\nle.fit_transform(labels)"
     ],
@@ -225,7 +225,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-ml-18": {
     title: "SimpleImputer",
-    description: "Import SimpleImputer with strategy='mean'. Run fit_transform on X. Print 'Imputado.'.",
+    description: "Import SimpleImputer with strategy='mean'. Run fit_transform on X. Print 'Imputed.'.",
     narrative: "Fill missing values with the mean before the model sees them.",
     concept: "Missing Value Imputation",
     conceptExplanation: "SimpleImputer is scikit-learn's standard way to fill missing values (NaN). pandas has fillna, but SimpleImputer fits into a Pipeline. Strategies: 'mean' (numeric only), 'median' (less affected by outliers), 'most_frequent' (works for text and numbers) and 'constant' (a fixed value given in fill_value). Put the imputer inside a Pipeline: the mean or median must be computed on the training data only and then applied to the test data, or information leaks from the test set. For more advanced imputation: KNNImputer or IterativeImputer.",
@@ -238,79 +238,79 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-ml-19": {
     title: "Accuracy Score",
-    description: "Use accuracy_score(y_real, y_pred) and print the result.",
+    description: "Use accuracy_score(y_actual, y_pred) and print the result.",
     narrative: "The classic metric for balanced classification.",
     concept: "Accuracy",
     conceptExplanation: "accuracy_score is the share of correct predictions: correct predictions / total. It is the most intuitive classification metric, but it can mislead badly when the classes are imbalanced. Example: 95% of the messages are spam and 5% are legitimate. A model that always says 'spam' gets 95% accuracy and is useless. With imbalanced classes, use precision, recall, F1 or ROC-AUC. With balanced classes (around 50/50), accuracy is a fair measure.",
     hints: [
-          "accuracy_score(y_real, y_pred) computes the proportion of correct predictions. The order of the arguments doesn't matter here.",
+          "accuracy_score(y_actual, y_pred) computes the proportion of correct predictions. The order of the arguments doesn't matter here.",
           "Returns a float between 0.0 and 1.0. Multiply by 100 to get percentage.",
-          "print(accuracy_score(y_real, y_pred))"
+          "print(accuracy_score(y_actual, y_pred))"
     ],
     successStory: "Classification accuracy recorded.",
   },
   "ds-ml-20": {
     title: "Confusion Matrix",
-    description: "Use confusion_matrix(y_real, y_pred) and print the result.",
+    description: "Use confusion_matrix(y_actual, y_pred) and print the result.",
     narrative: "See where the model goes wrong: false positives vs false negatives.",
     concept: "Confusion Matrix",
     conceptExplanation: "A confusion matrix is an N × N table (N = number of classes) that compares the predictions with the true labels. For two classes: TN (true negatives), FP (false positives, false alarms), FN (false negatives, missed cases) and TP (true positives). It shows which kind of error the model makes: in security or medicine, an FN (a missed intrusion or illness) is far worse than an FP. To plot it: sns.heatmap(cm, annot=True). Other metrics come from it: precision = TP/(TP+FP), recall = TP/(TP+FN).",
     hints: [
-          "confusion_matrix(y_real, y_pred) returns a 2D array: rows = true classes, columns = predicted classes.",
+          "confusion_matrix(y_actual, y_pred) returns a 2D array: rows = true classes, columns = predicted classes.",
           "In binary setups: [[TN, FP], [FN, TP]]. TN/TP represent hits; FP/FN represent classification faults.",
-          "print(confusion_matrix(y_real, y_pred))"
+          "print(confusion_matrix(y_actual, y_pred))"
     ],
     successStory: "The matrix shows one false negative and zero false positives.",
   },
   "ds-ml-21": {
     title: "Classification Report",
-    description: "Use classification_report(y_real, y_pred) and print the result.",
+    description: "Use classification_report(y_actual, y_pred) and print the result.",
     narrative: "A full report: precision, recall and F1 for each class.",
     concept: "Classification Report",
     conceptExplanation: "classification_report prints precision, recall, F1-score and support (number of samples) for each class in one call, which gives you a quick overview of the model. It also shows two averages: 'macro avg' (simple average, every class counts the same) and 'weighted avg' (weighted by support, so large classes count more). With imbalanced data, macro avg is the stricter measure. To show names instead of numbers: classification_report(y, y_pred, target_names=['benign', 'threat']).",
     hints: [
           "classification_report returns a formatted string containing precision, recall, F1, and support for EACH class.",
           "The fastest way to gain full visibility into model performance. Pipe it straight into print().",
-          "print(classification_report(y_real, y_pred))"
+          "print(classification_report(y_actual, y_pred))"
     ],
     successStory: "The example returned the report column names.",
   },
   "ds-ml-22": {
     title: "Positive Class Precision",
-    description: "Use precision_score(y_real, y_pred) and print the result.",
+    description: "Use precision_score(y_actual, y_pred) and print the result.",
     narrative: "With imbalanced data, precision and recall tell you more.",
     concept: "Precision, Recall, F1",
     conceptExplanation: "Precision = TP/(TP+FP): of everything predicted positive, how much really was positive. Recall = TP/(TP+FN): of all the real positives, how many the model found. F1 is the harmonic mean of the two. The usual trade-off: raising the threshold improves precision and lowers recall, and the other way round. In intrusion or fraud detection, recall comes first (nothing should slip through). In spam filtering, precision comes first (legitimate mail must not be blocked). Use F1 when you need a single number.",
     hints: [
           "precision_score, recall_score, and f1_score reside in sklearn.metrics, sharing the same signature as accuracy_score.",
           "For multiclass evaluation, pass average='macro' (unweighted mean) or 'weighted'.",
-          "print(precision_score(y_real, y_pred))"
+          "print(precision_score(y_actual, y_pred))"
     ],
     successStory: "Two of the three positive predictions were correct. Precision is 2/3.",
   },
   "ds-ml-23": {
     title: "MSE (Regression)",
-    description: "Use mean_squared_error(y_real, y_pred) and print the result.",
+    description: "Use mean_squared_error(y_actual, y_pred) and print the result.",
     narrative: "Mean squared error: the standard regression metric.",
     concept: "Regression Metrics",
-    conceptExplanation: "Mean squared error (MSE) is the average of (y_real - y_pred)². Squaring makes errors nonnegative and gives greater weight to large misses. The square root of MSE is RMSE, which has the same units as the data. Mean absolute error (MAE) takes the absolute value of each error and gives less weight to large misses.",
+    conceptExplanation: "Mean squared error (MSE) is the average of (y_actual - y_pred)². Squaring makes errors nonnegative and gives greater weight to large misses. The square root of MSE is RMSE, which has the same units as the data. Mean absolute error (MAE) takes the absolute value of each error and gives less weight to large misses.",
     hints: [
           "mean_squared_error calculates the average of SQUARED deviations: severely penalizing large outliers.",
           "To compute RMSE (same scale as raw targets): np.sqrt(mse). For absolute linear error: mean_absolute_error.",
-          "print(mean_squared_error(y_real, y_pred))"
+          "print(mean_squared_error(y_actual, y_pred))"
     ],
     successStory: "Mean squared error calculated.",
   },
   "ds-ml-24": {
     title: "R² Score",
-    description: "Use r2_score(y_real, y_pred) and print the result.",
+    description: "Use r2_score(y_actual, y_pred) and print the result.",
     narrative: "Coefficient of determination: how well the model explains the variance.",
     concept: "R² (Coefficient of Determination)",
     conceptExplanation: "R² is the share of the variance in y that the model explains. R² = 1 means perfect predictions; R² = 0 means the model does no better than always predicting the mean of y; a negative R² means it does worse than that. What counts as a good R² depends on the problem, so don't compare values across different domains. With several features, adjusted R² penalizes the ones that don't help. It is what .score() returns for scikit-learn regressors.",
     hints: [
           "r2_score returns values between -infinity and 1. 1 = perfect prediction; 0 = trivial mean baseline; negative = worse than average.",
           "Represents the default evaluation metric returned by .score() in regression estimators.",
-          "print(r2_score(y_real, y_pred))"
+          "print(r2_score(y_actual, y_pred))"
     ],
     successStory: "R² is 0.97 for the three predictions in this exercise.",
   },
@@ -329,14 +329,14 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-ml-26": {
     title: "Cross-Validation",
-    description: "Use cross_val_score(modelo, X, y, cv=5), save to scores, and print the mean rounded to 2 decimal places.",
+    description: "Use cross_val_score(model, X, y, cv=5), save to scores, and print the mean rounded to 2 decimal places.",
     narrative: "A more reliable evaluation: 5 rotating splits.",
     concept: "Cross-Validation (K-Fold)",
     conceptExplanation: "A single train/test split can mislead if that split happens to be unusually easy or hard. K-fold cross-validation splits the data into K equal parts (folds): it trains on K-1 folds and tests on the remaining one, rotating until every fold has been the test set. cross_val_score does this for you and returns K scores. Their mean and standard deviation give a more reliable estimate of how the model performs. For classification, StratifiedKFold keeps the class proportions in every fold. cv=5 or cv=10 are common choices.",
     hints: [
           "cross_val_score returns an array of scores, one per fold.",
           "Calculate the mean without numpy: sum(scores) / len(scores).",
-          "scores = cross_val_score(modelo, X, y, cv=5)\nprint(round(sum(scores) / len(scores), 2))"
+          "scores = cross_val_score(model, X, y, cv=5)\nprint(round(sum(scores) / len(scores), 2))"
     ],
     successStory: "The mean of the five sample scores is 0.86.",
   },
@@ -349,7 +349,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     hints: [
           "param_grid is a dictionary where key 'C' holds the list of candidate values.",
           "After initializing grid, access grid.param_grid['C'] to examine the list.",
-          "grid = GridSearchCV(modelo, param_grid={'C': [0.1, 1, 10]}, cv=3)\nprint(len(grid.param_grid['C']))"
+          "grid = GridSearchCV(model, param_grid={'C': [0.1, 1, 10]}, cv=3)\nprint(len(grid.param_grid['C']))"
     ],
     successStory: "You configured three values of C for the search.",
   },
@@ -381,132 +381,132 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-ml-30": {
     title: "PCA",
-    description: "Create PCA(n_components=2), apply fit_transform(X), save to reduzido, and print the first reduced row.",
+    description: "Create PCA(n_components=2), apply fit_transform(X), save to reduced, and print the first reduced row.",
     narrative: "Reduce dimensionality while keeping as much variance as possible.",
     concept: "PCA (Principal Component Analysis)",
     conceptExplanation: "PCA reduces the number of dimensions by finding new orthogonal axes (principal components) that capture as much of the variance as possible. Uses: (1) plotting data with many features in 2D or 3D; (2) faster training (fewer columns); (3) easing the curse of dimensionality; (4) removing noise (the low-variance components often hold noise). pca.explained_variance_ratio_ gives the share of variance each component keeps; add them up (np.cumsum) and keep enough components for 80-95%. Always scale with StandardScaler first: PCA is very sensitive to scale. For non-linear reduction, look at t-SNE or UMAP.",
     hints: [
           "fit_transform returns a compressed projection matrix with reduced columns.",
-          "Access the initial sample row at reduzido[0].",
-          "pca = PCA(n_components=2)\nreduzido = pca.fit_transform(X)\nprint(reduzido[0])"
+          "Access the initial sample row at reduced[0].",
+          "pca = PCA(n_components=2)\nreduced = pca.fit_transform(X)\nprint(reduced[0])"
     ],
     successStory: "The test PCA returned a row with two sample values.",
   },
   "ds-dl-01": {
     introStory: "Layer upon layer of artificial neurons: AURORA's deep brain. Don't be scared of the scale. Deep down, each layer is just math you already know how to do.",
     title: "Network Awakening",
-    description: "Assemble a dictionary config with camadas_ocultas=3 and tensores=128. Print config['tensores'].",
+    description: "Assemble a dictionary config with hidden_layers=3 and tensors=128. Print config['tensors'].",
     narrative: "Start up the deep neural network.",
     concept: "Deep Learning Frameworks",
     conceptExplanation: "TensorFlow (from Google) and PyTorch (created at Meta) are the two main deep learning frameworks, and most deep learning code uses one of them. Both work with tensors: multidimensional arrays (0D scalar, 1D vector, 2D matrix, 3D color image, 4D batch of images). Both do automatic differentiation: they record the operations and compute exact gradients, which is what makes backpropagation work. TensorFlow with Keras is common in production; PyTorch dominates research and LLM development. Both can run on GPUs, which are much faster than CPUs for this kind of math.",
     hints: [
           "Use a Python dictionary to define the neural network configuration parameters.",
-          "Access dictionary elements using key indexing: config['tensores'].",
-          "config = {'camadas_ocultas': 3, 'tensores': 128}\nprint(config['tensores'])"
+          "Access dictionary elements using key indexing: config['tensors'].",
+          "config = {'hidden_layers': 3, 'tensors': 128}\nprint(config['tensors'])"
     ],
     successStory: "Synaptic pathways activated.",
   },
   "ds-dl-02": {
     title: "Sequential and Dense",
-    description: "Create modelo = Sequential([Dense(64), Dense(10)]) and print how many layers it contains.",
+    description: "Create model = Sequential([Dense(64), Dense(10)]) and print how many layers it contains.",
     narrative: "Stack layers to build the network.",
     concept: "Sequential API and Dense Layers",
     conceptExplanation: "Sequential is the simplest way to build a model in Keras: you pass an ordered list of layers and the data flows through them in order. Dense (fully connected) is the basic layer: each neuron is connected to every neuron in the previous layer. Hidden layers often have 32, 64, 128 or 256 units, depending on the task. The last layer depends on the goal: 1 neuron for regression, N neurons for N classes. For models with branches or several inputs (Transformers, ResNets), use the Functional API. Other common layers: Conv2D, LSTM, Dropout.",
     hints: [
           "Sequential takes a list of layer instances.",
-          "In this simulation environment, layers are stored in modelo.l.",
-          "modelo = Sequential([Dense(64), Dense(10)])\nprint(len(modelo.l))"
+          "In this simulation environment, layers are stored in model.l.",
+          "model = Sequential([Dense(64), Dense(10)])\nprint(len(model.l))"
     ],
     successStory: "Two layers registered on the test model.",
   },
   "ds-dl-03": {
     title: "Model Compilation",
-    description: "Call modelo.compile(optimizer='adam', loss='mse') and print the loss recorded on the model.",
+    description: "Call model.compile(optimizer='adam', loss='mse') and print the loss recorded on the model.",
     narrative: "Set up how the network learns.",
     concept: "Compilation (Optimizer and Loss)",
     conceptExplanation: "compile() defines how the model will train. (1) Optimizer: 'adam' (adaptive, the usual default), 'sgd' (classic stochastic gradient descent), 'rmsprop' (often used with recurrent networks). (2) Loss, the function that measures the error: 'mse' (regression), 'binary_crossentropy' (two classes, sigmoid output), 'categorical_crossentropy' (several classes, one-hot targets), 'sparse_categorical_crossentropy' (several classes, integer targets). (3) Optional metrics: ['accuracy']. Without compile(), fit() can't run: the network needs to know how to measure its error and correct its weights.",
     hints: [
           "compile defines optimizer dynamics and the loss criterion prior to training.",
-          "Once compiled, read the configured loss via modelo.loss.",
-          "modelo.compile(optimizer='adam', loss='mse')\nprint(modelo.loss)"
+          "Once compiled, read the configured loss via model.loss.",
+          "model.compile(optimizer='adam', loss='mse')\nprint(model.loss)"
     ],
     successStory: "The test model recorded adam and mse.",
   },
   "ds-dl-04": {
     title: "Training (fit)",
-    description: "Call modelo.fit(X, y, epochs=5) and print modelo.epochs.",
+    description: "Call model.fit(X, y, epochs=5) and print model.epochs.",
     narrative: "Set the number of passes through the data in the simulated training call.",
     concept: "Epochs and Batches",
     conceptExplanation: "An epoch is one full pass over the training data. Within each epoch the data is split into mini-batches (for example 32 or 64 samples), and the weights are updated after each batch ('mini-batch gradient descent'). More epochs lower the training loss, but too many lead to overfitting (the network memorizes the data). Watch the validation performance (validation_split=0.2 in fit): when the validation loss stops falling and starts to rise while the training loss keeps dropping, the network is overfitting. Countermeasures: dropout, weight regularization, early stopping or data augmentation.",
     hints: [
           "Pass X and y to .fit().",
-          "Use epochs=5 and read the recorded setting from modelo.epochs.",
-          "modelo.fit(X, y, epochs=5)\nprint(modelo.epochs)"
+          "Use epochs=5 and read the recorded setting from model.epochs.",
+          "model.fit(X, y, epochs=5)\nprint(model.epochs)"
     ],
     successStory: "Five epochs recorded in the simulated call.",
   },
   "ds-dl-05": {
     title: "Activation: ReLU",
-    description: "Create Dense(64, activation='relu') and print 'ReLU ativada.'.",
+    description: "Create Dense(64, activation='relu') and print 'ReLU activated.'.",
     narrative: "ReLU is the default activation function in modern networks.",
     concept: "Activation Functions",
     conceptExplanation: "Activation functions add non-linearity to a network. Without them, any number of layers collapses into a single linear transformation. ReLU (Rectified Linear Unit) = max(0, x) is the usual default: cheap to compute, easy to differentiate and less prone to the vanishing gradients that held back older networks built on tanh and sigmoid. Variants: LeakyReLU (a small slope for negative inputs, to avoid 'dead neurons'), ELU and GELU (common in Transformers). Hidden Dense layers almost always use ReLU.",
     hints: [
           "Pass activation='relu' when instantiating the layer. Without activations, layers behave as basic linear mappings.",
           "ReLU = max(0, x): maps negatives to zero while passing positive values straight through.",
-          "camada = Dense(64, activation='relu')\nprint('ReLU ativada.')"
+          "layer = Dense(64, activation='relu')\nprint('ReLU activated.')"
     ],
     successStory: "The test layer recorded ReLU as its activation.",
   },
   "ds-dl-06": {
     title: "Activation: Sigmoid",
-    description: "Create Dense(1, activation='sigmoid') for binary output. Print 'Sigmoid pronta.'.",
+    description: "Create Dense(1, activation='sigmoid') for binary output. Print 'Sigmoid ready.'.",
     narrative: "For binary problems, the output has to be a probability between 0 and 1.",
     concept: "Sigmoid (Binary Output)",
     conceptExplanation: "The sigmoid function maps any real number into the range (0, 1): S(x) = 1 / (1 + e^-x). It is the standard output activation for binary classification: a single neuron gives the probability of class 1. With sigmoid on the output, compile with loss='binary_crossentropy'. Avoid sigmoid in deep hidden layers: its derivative gets close to 0 for large positive or negative inputs, which causes vanishing gradients and stalls training.",
     hints: [
           "For binary classification, use 1 neuron equipped with sigmoid: bounding outputs between 0 and 1.",
           "Pair with loss='binary_crossentropy' inside compile().",
-          "saida = Dense(1, activation='sigmoid')\nprint('Sigmoid pronta.')"
+          "output_layer = Dense(1, activation='sigmoid')\nprint('Sigmoid ready.')"
     ],
     successStory: "The test layer recorded sigmoid for the binary output.",
   },
   "ds-dl-07": {
     title: "Activation: Softmax",
-    description: "Create Dense(10, activation='softmax') for 10 classes. Print 'Softmax configurada.'.",
+    description: "Create Dense(10, activation='softmax') for 10 classes. Print 'Softmax configured.'.",
     narrative: "To classify the digits 0-9, you need 10 probabilities that add up to 1.",
     concept: "Softmax (Multiclass)",
     conceptExplanation: "Softmax extends sigmoid to several classes: it takes the raw output scores (logits) for N classes and turns them into probabilities that add up to 1. Each output neuron gives the probability of one class. Use Dense(n_classes, activation='softmax') as the last layer. Pair it with loss='categorical_crossentropy' if the targets are one-hot, or 'sparse_categorical_crossentropy' if they are integer class IDs. To get the predicted class: np.argmax(predictions, axis=1).",
     hints: [
           "Softmax outputs N values that sum to 1.0: forming a proper probability distribution across classes.",
           "Configure Dense(N_CLASSES, activation='softmax') and pair with categorical_crossentropy.",
-          "saida = Dense(10, activation='softmax')\nprint('Softmax configurada.')"
+          "output_layer = Dense(10, activation='softmax')\nprint('Softmax configured.')"
     ],
     successStory: "The test layer recorded softmax as its activation.",
   },
   "ds-dl-08": {
     title: "Input Shape",
-    description: "Create Dense(64, input_shape=(784,)) and print 'Input definido.'.",
+    description: "Create Dense(64, input_shape=(784,)) and print 'Input defined.'.",
     narrative: "The first layer needs to know the shape of the input.",
     concept: "Input Shape",
     conceptExplanation: "The first layer of a network must declare input_shape, so the framework knows how many weights to create. input_shape is a tuple with the shape of one sample, without the batch dimension (which varies and is handled for you). For 28x28 grayscale images flattened into a vector: input_shape=(784,). For color images: input_shape=(224, 224, 3). For a table with 20 features: input_shape=(20,). The following layers work out their input shapes from the previous layer. Newer Keras versions prefer starting the model with keras.Input(shape=(784,)), which does the same.",
     hints: [
           "input_shape takes a TUPLE: define it exclusively on the FIRST layer (subsequent layers infer dimensions automatically).",
           "For flattened 28x28 images: (784,). Do NOT include the dynamic batch dimension.",
-          "entrada = Dense(64, input_shape=(784,))\nprint('Input definido.')"
+          "input_layer = Dense(64, input_shape=(784,))\nprint('Input defined.')"
     ],
     successStory: "The recorded input shape is (784,).",
   },
   "ds-dl-09": {
     title: "Dropout",
-    description: "Create Dropout(0.5) and print 'Dropout ativo.'.",
+    description: "Create Dropout(0.5) and print 'Dropout active.'.",
     narrative: "Regularization: randomly 'switch off' neurons to avoid overfitting.",
     concept: "Dropout",
     conceptExplanation: "Dropout randomly switches off a fraction of the neurons (sets their output to zero) on each training batch. This forces the network to spread what it learns across many neurons instead of depending on a few. The rate parameter is the fraction switched off (usually 0.2 to 0.5). Dropout only acts during training (fit); in evaluate and predict every neuron is active. Keras rescales the values during training, so nothing changes at prediction time. It is one of the main tools against overfitting in deep networks.",
     hints: [
           "Dropout(rate) accepts the probability of deactivating each neuron (float between 0 and 1).",
           "A rate of 0.5 is standard: 50% of units are silenced randomly per batch DURING TRAINING (all stay active during inference).",
-          "drop = Dropout(0.5)\nprint('Dropout ativo.')"
+          "drop = Dropout(0.5)\nprint('Dropout active.')"
     ],
     successStory: "The configured dropout rate is 0.5.",
   },
@@ -538,14 +538,14 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-dl-12": {
     title: "Convolutional 2D",
-    description: "Create Conv2D(32, kernel_size=(3,3), activation='relu') and print 'Conv2D pronta.'.",
+    description: "Create Conv2D(32, kernel_size=(3,3), activation='relu') and print 'Conv2D ready.'.",
     narrative: "Convolutional layers are the basis of computer vision.",
     concept: "Convolutional Neural Networks",
     conceptExplanation: "Conv2D is the basic layer of CNNs (convolutional neural networks), for years the standard approach in computer vision. It slides small weight windows (filters, usually 3x3 or 5x5) over the image to detect local patterns: edges, textures, corners, shapes. Unlike Dense layers, which treat each pixel separately, Conv2D keeps the 2D structure and reuses the same weights across the whole image. Main parameters: filters (how many patterns to learn), kernel_size (filter size), strides (step size) and padding ('same' keeps the size, 'valid' trims the borders). Well-known architectures: ResNet, VGG, Inception, EfficientNet.",
     hints: [
           "Conv2D(filters, kernel_size, activation). filters defines how many feature maps to generate.",
           "kernel_size=(3,3) represents the classic standard filter size for image recognition.",
-          "conv = Conv2D(32, kernel_size=(3,3), activation='relu')\nprint('Conv2D pronta.')"
+          "conv = Conv2D(32, kernel_size=(3,3), activation='relu')\nprint('Conv2D ready.')"
     ],
     successStory: "You practiced configuring a 2D convolution.",
   },
@@ -564,133 +564,133 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-dl-14": {
     title: "LSTM",
-    description: "Create LSTM(64) to process sequential streams. Print 'LSTM ativa.'.",
+    description: "Create LSTM(64) to process sequential streams. Print 'LSTM active.'.",
     narrative: "For text and time series, recurrent networks remember the past.",
     concept: "Recurrent Neural Networks (LSTM)",
     conceptExplanation: "LSTM (Long Short-Term Memory) is the classic recurrent network (RNN) for sequences: text, audio, sensor readings over time. Unlike a feedforward network, it keeps an internal state from one step to the next, so it remembers earlier context. Its gates (forget, input and output) solve the vanishing gradient problem of simple RNNs. Variants: GRU (simpler, fewer gates) and Bidirectional (reads the sequence in both directions). In NLP today, Transformers (BERT, GPT) have largely replaced LSTMs, because they process the whole sequence in parallel and handle long-range context better.",
     hints: [
           "LSTM(units) creates a recurrent layer. Essential for sequential data (text, time-series).",
           "Maintains an internal 'state' across sequence steps: bridging short-term and long-term memory.",
-          "lstm = LSTM(64)\nprint('LSTM ativa.')"
+          "lstm = LSTM(64)\nprint('LSTM active.')"
     ],
     successStory: "You instantiated the test LSTM layer.",
   },
   "ds-dl-15": {
     title: "Embedding (NLP)",
-    description: "Create Embedding(input_dim=10000, output_dim=128) and print 'Embedding criado.'.",
+    description: "Create Embedding(input_dim=10000, output_dim=128) and print 'Embedding created.'.",
     narrative: "Text becomes dense vectors before it reaches any network.",
     concept: "Embeddings",
     conceptExplanation: "An Embedding layer is the entry point for text and other categorical sequences. It maps each integer token ID in a vocabulary to a dense vector that is learned during training. Advantages over one-hot vectors: (1) far fewer values (a 50,000-word vocabulary maps to 128 dimensions instead of 50,000-wide vectors); (2) similar meanings end up close together (king - queen ≈ man - woman). The weights are learned with the rest of the network or loaded from pretrained vectors (Word2Vec, GloVe). Text models usually start with an Embedding layer before the attention or recurrent layers.",
     hints: [
           "Embedding(vocab_size, dim) maps integer word indices into dense continuous vector embeddings.",
           "First layer in NLP models: inputs are token index integers, outputs are dense continuous vectors.",
-          "emb = Embedding(input_dim=10000, output_dim=128)\nprint('Embedding criado.')"
+          "emb = Embedding(input_dim=10000, output_dim=128)\nprint('Embedding created.')"
     ],
     successStory: "You practiced setting the embedding dimensions.",
   },
   "ds-dl-16": {
     title: "Predict",
-    description: "Use modelo.predict(X), save to pred, and print the first predicted value.",
+    description: "Use model.predict(X), save to pred, and print the first predicted value.",
     narrative: "Apply the trained model to new data.",
     concept: "Inference in Keras",
-    conceptExplanation: "modelo.predict(X) runs the trained network on new data and returns a NumPy array of predictions. X must have the full input shape (batch_size, features...). For binary classification with sigmoid, you get probabilities; for multiclass with softmax, one probability vector per sample. To get the predicted class: np.argmax(predictions, axis=1). For a single sample, keep the batch dimension: model.predict(X[0:1]). When serving many requests, predict_on_batch or exporting the model to a lighter format (such as ONNX) can reduce latency.",
+    conceptExplanation: "model.predict(X) runs the trained network on new data and returns a NumPy array of predictions. X must have the full input shape (batch_size, features...). For binary classification with sigmoid, you get probabilities; for multiclass with softmax, one probability vector per sample. To get the predicted class: np.argmax(predictions, axis=1). For a single sample, keep the batch dimension: model.predict(X[0:1]). When serving many requests, predict_on_batch or exporting the model to a lighter format (such as ONNX) can reduce latency.",
     hints: [
           "predict returns a 2D array structure in this simulator environment.",
           "Access row zero, column zero using pred[0][0].",
-          "pred = modelo.predict(X)\nprint(pred[0][0])"
+          "pred = model.predict(X)\nprint(pred[0][0])"
     ],
     successStory: "You read the sample value 0.8 from predict’s return value.",
   },
   "ds-dl-17": {
     title: "Evaluate",
-    description: "Use modelo.evaluate(X_test, y_test), save to metricas, and print the accuracy.",
+    description: "Use model.evaluate(X_test, y_test), save to metric_values, and print the accuracy.",
     narrative: "Calculate the loss and the metrics on the test set.",
     concept: "Evaluate",
-    conceptExplanation: "modelo.evaluate(X, y) calculates the loss and every metric set in compile() on the data you pass, similar to scikit-learn's .score(). It returns a list: [loss, metric1, metric2, ...]; model.metrics_names tells you which is which. Always evaluate on a separate test set, never on the training data. predict returns one prediction per sample; evaluate returns summary numbers. It is useful for comparing model versions before a release.",
+    conceptExplanation: "model.evaluate(X, y) calculates the loss and every metric set in compile() on the data you pass, similar to scikit-learn's .score(). It returns a list: [loss, metric1, metric2, ...]; model.metrics_names tells you which is which. Always evaluate on a separate test set, never on the training data. predict returns one prediction per sample; evaluate returns summary numbers. It is useful for comparing model versions before a release.",
     hints: [
           "evaluate typically returns [loss, metrics...].",
           "In this setup, accuracy is located at index 1.",
-          "metricas = modelo.evaluate(X_test, y_test)\nprint(metricas[1])"
+          "metric_values = model.evaluate(X_test, y_test)\nprint(metric_values[1])"
     ],
     successStory: "You read the sample accuracy, 0.95, from the second position.",
   },
   "ds-dl-18": {
     title: "Summary",
-    description: "Call modelo.summary() and print 'Sumário gerado.'.",
+    description: "Call model.summary() and print 'Summary generated.'.",
     narrative: "Review the architecture and the parameter count before training.",
     concept: "Model Summary",
-    conceptExplanation: "modelo.summary() prints a table of the network: the name of each layer, its output shape and its number of parameters (weights + biases), plus the total of trainable parameters. Run it right after building the model to check the shapes before spending hours on a training run that won't work. Keep an eye on the total: too many parameters slow training and make overfitting more likely; too few limit what the model can learn. For very large models, consider lighter architectures (MobileNet, EfficientNet) or transfer learning.",
+    conceptExplanation: "model.summary() prints a table of the network: the name of each layer, its output shape and its number of parameters (weights + biases), plus the total of trainable parameters. Run it right after building the model to check the shapes before spending hours on a training run that won't work. Keep an eye on the total: too many parameters slow training and make overfitting more likely; too few limit what the model can learn. For very large models, consider lighter architectures (MobileNet, EfficientNet) or transfer learning.",
     hints: [
-          "modelo.summary() prints a breakdown table detailing layer topologies, shapes, and weights.",
+          "model.summary() prints a breakdown table detailing layer topologies, shapes, and weights.",
           "Invoke it right after defining the model to verify layer shapes align properly.",
-          "modelo.summary()"
+          "model.summary()"
     ],
     successStory: "You called summary on the test model.",
   },
   "ds-dl-19": {
     title: "Early Stopping",
-    description: "Create EarlyStopping(patience=5) and print 'Callback configurado.'.",
+    description: "Create EarlyStopping(patience=5) and print 'Callback configured.'.",
     narrative: "Stop training automatically when the model stops improving.",
     concept: "Callbacks (Early Stopping)",
     conceptExplanation: "EarlyStopping watches a validation metric during training: if it doesn't improve for N epochs in a row (patience), training stops by itself. This prevents overfitting and saves time. Main arguments: monitor='val_loss' (the metric to watch), patience=N (how many epochs to wait), restore_best_weights=True (goes back to the weights from the best epoch). Pass it to fit: model.fit(..., callbacks=[es]). It is standard practice in deep learning. Other useful callbacks: ModelCheckpoint, ReduceLROnPlateau and TensorBoard.",
     hints: [
           "EarlyStopping monitors a validation metric (val_loss by default).",
           "patience=5 allows 5 epochs without improvement before triggering early termination.",
-          "es = EarlyStopping(patience=5)\nprint('Callback configurado.')"
+          "es = EarlyStopping(patience=5)\nprint('Callback configured.')"
     ],
     successStory: "You practiced configuring EarlyStopping with patience=5.",
   },
   "ds-dl-20": {
     title: "Model Checkpoint",
-    description: "Create ModelCheckpoint('best.h5', save_best_only=True) and print 'Checkpoint armado.'.",
+    description: "Create ModelCheckpoint('best.h5', save_best_only=True) and print 'Checkpoint armed.'.",
     narrative: "Save the best model automatically during training.",
     concept: "Model Checkpoint",
     conceptExplanation: "ModelCheckpoint saves the model to disk during training. With save_best_only=True, the file is only overwritten when the monitored metric beats every previous epoch, so you keep the best version instead of the last one, which may already be overfitting. Main arguments: filepath (for example 'best.keras'; older code uses .h5, and the name can include values such as {epoch:02d}), monitor (the metric) and mode ('min' for loss, 'max' for accuracy). Use it with EarlyStopping to keep the best weights however training ends.",
     hints: [
           "ModelCheckpoint(filepath, save_best_only=True) saves checkpoints during training, retaining only the top-performing version.",
           "Monitors val_loss by default: pass monitor='val_accuracy' to track classification accuracy.",
-          "mc = ModelCheckpoint('best.h5', save_best_only=True)\nprint('Checkpoint armado.')"
+          "mc = ModelCheckpoint('best.h5', save_best_only=True)\nprint('Checkpoint armed.')"
     ],
     successStory: "You configured the checkpoint call to save the best version.",
   },
   "ds-dl-21": {
     title: "Learning Rate",
-    description: "Configure Adam(learning_rate=0.001) and print 'LR configurado.'.",
+    description: "Configure Adam(learning_rate=0.001) and print 'LR configured.'.",
     narrative: "The learning rate is the most important hyperparameter of a neural network.",
     concept: "Learning Rate",
     conceptExplanation: "The learning rate (LR) is the size of each step the weights take against the gradient of the loss. Too high: the updates overshoot and training becomes unstable or diverges. Too low: training is very slow and can get stuck in a poor solution. Instead of passing the string 'adam' to compile(), create Adam(learning_rate=0.001) to choose the value yourself. Common starting points: 1e-3 (Adam's default), 1e-4 or 1e-2. Many setups also lower the LR during training with a schedule (ReduceLROnPlateau or cosine decay, for example).",
     hints: [
           "Instead of passing the 'adam' string to compile, instantiate Adam(learning_rate=X) for explicit step-size control.",
           "Typical values: 0.001 (standard Adam default), 0.01, 0.0001. Too high causes divergence; too low stalls training.",
-          "opt = Adam(learning_rate=0.001)\nprint('LR configurado.')"
+          "opt = Adam(learning_rate=0.001)\nprint('LR configured.')"
     ],
     successStory: "You passed 0.001 as the learning rate to the test optimizer.",
   },
   "ds-dl-22": {
     title: "Save Model",
-    description: "Call modelo.save('rede.h5') and print 'Modelo salvo.'.",
+    description: "Call model.save('network.h5') and print 'Model saved.'.",
     narrative: "Save the trained model to disk for later use.",
     concept: "Model Persistence",
-    conceptExplanation: "modelo.save('model.keras') saves the whole model in a single file: the architecture, the trained weights, the compile settings (loss, optimizer) and the optimizer state, so you can resume training later. In current Keras, the .keras format is the standard; .h5 (HDF5) is the older format you will still see in existing code, as in this exercise. A saved model can be loaded on a server or another device without the code that defined it.",
+    conceptExplanation: "model.save('model.keras') saves the whole model in a single file: the architecture, the trained weights, the compile settings (loss, optimizer) and the optimizer state, so you can resume training later. In current Keras, the .keras format is the standard; .h5 (HDF5) is the older format you will still see in existing code, as in this exercise. A saved model can be loaded on a server or another device without the code that defined it.",
     hints: [
-          "modelo.save('model.h5') bundles network topology, weights, and optimizer parameters into a single archive.",
+          "model.save('model.h5') bundles network topology, weights, and optimizer parameters into a single archive.",
           "Modern standard format: 'model.keras' (SavedModel) replacing legacy .h5.",
-          "modelo.save('rede.h5')"
+          "model.save('network.h5')"
     ],
-    successStory: "You called save with the path rede.h5 in the simulation.",
+    successStory: "You called save with the path network.h5 in the simulation.",
   },
   "ds-dl-23": {
     title: "Load Model",
-    description: "Use load_model('rede.h5') and print 'Modelo carregado.'.",
+    description: "Use load_model('network.h5') and print 'Model loaded.'.",
     narrative: "Load the trained model to make predictions in production.",
     concept: "Load Model",
     conceptExplanation: "load_model(filepath) rebuilds a saved model from disk: it recreates the architecture and restores the trained weights and the optimizer state, so the model is ready for .predict() or more training without the original code. If the model uses custom layers, functions or losses, pass them with custom_objects={'CustomLayer': CustomLayer} when loading. This is how a model gets into production, for example behind an API built with FastAPI or Flask.",
     hints: [
           "load_model(filepath) restores the entire model structure from disk.",
           "Once loaded, the model is instantly primed for .predict() without reconstructing layer definitions.",
-          "modelo = load_model('rede.h5')"
+          "model = load_model('network.h5')"
     ],
-    successStory: "You called load_model with the path rede.h5 in the simulation.",
+    successStory: "You called load_model with the path network.h5 in the simulation.",
   },
   "ds-dl-24": {
     title: "PyTorch Tensor",
@@ -707,53 +707,53 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
   },
   "ds-dl-25": {
     title: "nn.Linear",
-    description: "Create linear = nn.Linear(in_features=10, out_features=5) and print 'Linear pronta.'.",
+    description: "Create linear = nn.Linear(in_features=10, out_features=5) and print 'Linear ready.'.",
     narrative: "PyTorch's equivalent of the Keras Dense layer.",
     concept: "PyTorch Layers (nn.Linear)",
     conceptExplanation: "nn.Linear(in_features, out_features) is PyTorch's fully connected layer, the equivalent of Keras' Dense. It computes y = xA^T + b. One difference: Keras works out the input size from the previous layer, while PyTorch asks for both in_features (input size) and out_features (output size). With an input x of shape (batch, 10), Linear(10, 5) returns a tensor of shape (batch, 5). Its trainable parameters are linear.weight and linear.bias.",
     hints: [
           "nn.Linear(in, out) is PyTorch's direct equivalent to Keras Dense.",
           "Unlike Keras (which infers inputs dynamically), PyTorch explicitly requires in_features and out_features.",
-          "linear = nn.Linear(in_features=10, out_features=5)\nprint('Linear pronta.')"
+          "linear = nn.Linear(in_features=10, out_features=5)\nprint('Linear ready.')"
     ],
     successStory: "You practiced configuring a linear layer from 10 to 5.",
   },
   "ds-dl-26": {
     title: "nn.Module",
-    description: "Create a class MinhaRede(nn.Module). Print 'Módulo criado.'.",
+    description: "Create a class MyNetwork(nn.Module). Print 'Module created.'.",
     narrative: "The idiomatic way to build networks in PyTorch.",
     concept: "nn.Module",
     conceptExplanation: "In PyTorch, you build a network as a Python class that inherits from nn.Module. The usual pattern: (1) call super().__init__() in the constructor; (2) create the layers (nn.Linear, nn.Conv2d, nn.Dropout) as attributes of self inside __init__; (3) write def forward(self, x):, which describes how the input passes through the layers to produce the output. Inheriting from nn.Module registers the layers, tracks their parameters (model.parameters()) and lets you move the model to a device (model.to('cuda')).",
     hints: [
           "In PyTorch, custom architectures are classes that INHERIT from nn.Module.",
           "Define layers inside __init__ and data flow in forward(self, x). Here, just define the class skeleton.",
-          "class MinhaRede(nn.Module): pass\nprint('Módulo criado.')"
+          "class MyNetwork(nn.Module): pass\nprint('Module created.')"
     ],
     successStory: "You declared a subclass of the test module.",
   },
   "ds-dl-27": {
     title: "Autograd",
-    description: "Create t = torch.tensor(2.0, requires_grad=True) and print 'Gradiente ativado.'.",
+    description: "Create t = torch.tensor(2.0, requires_grad=True) and print 'Gradient enabled.'.",
     narrative: "requires_grad turns on automatic differentiation.",
     concept: "Autograd (Automatic Differentiation)",
     conceptExplanation: "Autograd is what lets networks learn in PyTorch: it records every operation on tensors created with requires_grad=True, building a computation graph as the code runs. When you call loss.backward(), PyTorch goes through that graph backward, from the loss to the inputs (backpropagation), and computes the gradient for every tensor with requires_grad=True. The gradients are stored in tensor.grad, where the optimizer reads them to update the weights. The parameters of an nn.Module already have requires_grad=True by default.",
     hints: [
           "Pass requires_grad=True when creating the tensor: PyTorch will track all downstream operations.",
           "Subsequently calling .backward() computes gradients with respect to this tensor.",
-          "t = torch.tensor(2.0, requires_grad=True)\nprint('Gradiente ativado.')"
+          "t = torch.tensor(2.0, requires_grad=True)\nprint('Gradient enabled.')"
     ],
     successStory: "You passed requires_grad=True to the test function.",
   },
   "ds-dl-28": {
     title: "Adam Optimizer",
-    description: "Create optim.Adam(parametros, lr=0.001) and print 'Optim Adam criado.'.",
+    description: "Create optim.Adam(parameters, lr=0.001) and print 'Optim Adam created.'.",
     narrative: "The optimizer is what actually updates the weights at each step.",
     concept: "PyTorch Optimizers",
     conceptExplanation: "torch.optim contains PyTorch's optimizers: Adam, SGD, RMSprop, AdamW. An optimizer needs the model's parameters (model.parameters()) and a learning rate (lr). In PyTorch you write the training step yourself, which makes it more explicit than Keras' fit: (1) optimizer.zero_grad(): clears the gradients from the previous step; (2) forward pass: outputs = model(inputs); (3) loss = criterion(outputs, targets); (4) loss.backward(): computes the gradients with autograd; (5) optimizer.step(): updates the weights using those gradients.",
     hints: [
           "optim.Adam takes model parameters (model.parameters()) and the target learning rate.",
           "Standard training loop: optimizer.zero_grad(), then loss.backward(), followed by optimizer.step().",
-          "opt = optim.Adam(parametros, lr=0.001)\nprint('Optim Adam criado.')"
+          "opt = optim.Adam(parameters, lr=0.001)\nprint('Optim Adam created.')"
     ],
     successStory: "You practiced calling the Adam constructor.",
   },
