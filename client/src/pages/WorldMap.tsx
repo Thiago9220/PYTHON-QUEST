@@ -13,6 +13,7 @@ import { getDocksSignal } from "@/lib/docksRelay";
 import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
 import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
+import { DataScienceReadinessDialog } from "@/components/DataScienceReadinessDialog";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
@@ -41,6 +42,8 @@ const SECTOR_THUMBNAILS: Partial<Record<string, string>> = {
 
 const SURFACE_SECTORS = WORLDS.filter((world) => !DS_WORLD_IDS.has(world.id));
 const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
+const RECOMMENDED_PYTHON_CHALLENGES = 20;
+const LOCKED_SECTOR_TOAST_ID = "campaign-map-locked-sector";
 
 const DISTRICT_PANEL = "relative isolate overflow-hidden rounded-2xl border border-slate-700/80 bg-[#101924] p-4 sm:p-6";
 const DISTRICT_BACKGROUND = "pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-25";
@@ -84,6 +87,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showTour, setShowTour] = useState(false);
+  const [pendingDataScienceSector, setPendingDataScienceSector] = useState<World | null>(null);
 
   useEffect(() => {
     if (hasHydrated && !state.hasSeenTutorial) {
@@ -184,12 +188,19 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
           </div>
         </div>
       ),
-      { duration: 3500 }
+      { id: LOCKED_SECTOR_TOAST_ID, duration: 3500 }
     );
   };
 
   const relayId = isChallengeCompleted("py-02") ? "py-02" : "py-01";
   const relay = isChallengeCompleted(relayId) ? getDocksSignal(relayId, lang) : undefined;
+  const pythonCompleted = SURFACE_SECTORS.reduce((count, sector) =>
+    count + sector.challenges.filter(({ id }) => isChallengeCompleted(id)).length, 0);
+
+  const enterSector = (worldId: string) => {
+    setPendingDataScienceSector(null);
+    onSelectWorld(worldId);
+  };
 
   const renderSector = (rawWorld: World, index: number, route: World[]) => {
     const world = getLocalizedWorld(rawWorld, lang);
@@ -203,9 +214,16 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const titleId = "map-sector-" + world.id;
 
     const openSector = () => {
-      if (unlocked) onSelectWorld(world.id);
-      else if (demoLocked && onDemoLocked) onDemoLocked();
-      else showLockedToast(world.unlockRequirement);
+      if (!unlocked) {
+        if (demoLocked && onDemoLocked) onDemoLocked();
+        else showLockedToast(world.unlockRequirement);
+        return;
+      }
+      if (DS_WORLD_IDS.has(world.id) && pythonCompleted < RECOMMENDED_PYTHON_CHALLENGES) {
+        setPendingDataScienceSector(rawWorld);
+        return;
+      }
+      onSelectWorld(world.id);
     };
 
     return (
@@ -392,21 +410,21 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         </header>
         <section id="tutorial-worlds" aria-labelledby="surface-route" className={DISTRICT_PANEL}>
           <img src="/assets/images/docks-city.webp" alt="" className={DISTRICT_BACKGROUND} />
-            <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 id="surface-route" className="text-lg font-semibold text-slate-100">{lang === "en" ? "Surface sectors" : "Setores da superfície"}</h2>
-              <div aria-label={lang === "en" ? "Docks radio" : "Rádio das Docas"} role="status" className="flex items-center gap-2.5 rounded-lg border border-slate-600/80 bg-[#0b1521] px-2.5 py-1.5">
-                <img src={LIA_PORTRAIT} alt="" className="size-9 rounded object-cover" />
-                <div>
-                  <p className="text-xs font-medium text-slate-200">{lang === "en" ? "Docks radio" : "Rádio das Docas"}</p>
-                  <p className={relay ? "text-xs font-semibold text-emerald-300" : "text-xs text-amber-200"}>
-                    {relay?.title ?? (lang === "en" ? "Awaiting a signal" : "Aguardando sinal")}
-                  </p>
-                </div>
+          <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="surface-route" className="text-lg font-semibold text-slate-100">{lang === "en" ? "Surface sectors" : "Setores da superfície"}</h2>
+            <div aria-label={lang === "en" ? "Docks radio" : "Rádio das Docas"} role="status" className="flex items-center gap-2.5 rounded-lg border border-slate-600/80 bg-[#0b1521] px-2.5 py-1.5">
+              <img src={LIA_PORTRAIT} alt="" className="size-9 rounded object-cover" />
+              <div>
+                <p className="text-xs font-medium text-slate-200">{lang === "en" ? "Docks radio" : "Rádio das Docas"}</p>
+                <p className={relay ? "text-xs font-semibold text-emerald-300" : "text-xs text-amber-200"}>
+                  {relay?.title ?? (lang === "en" ? "Awaiting a signal" : "Aguardando sinal")}
+                </p>
               </div>
-            </header>
-            <ol className="campaign-route" aria-label={lang === "en" ? "Surface route" : "Rota da superfície"}>
-              {SURFACE_SECTORS.map(renderSector)}
-            </ol>
+            </div>
+          </header>
+          <ol className="campaign-route" aria-label={lang === "en" ? "Surface route" : "Rota da superfície"}>
+            {SURFACE_SECTORS.map(renderSector)}
+          </ol>
         </section>
 
         <section
@@ -430,6 +448,16 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
       </main>      <Codex isOpen={isCodexOpen} onClose={() => setIsCodexOpen(false)} />
       <AchievementsModal isOpen={isAchievementsOpen} onClose={() => setIsAchievementsOpen(false)} />
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
+      <DataScienceReadinessDialog
+        sectorTitle={pendingDataScienceSector ? getLocalizedWorld(pendingDataScienceSector, lang).title : null}
+        completed={pythonCompleted}
+        recommended={RECOMMENDED_PYTHON_CHALLENGES}
+        onClose={() => setPendingDataScienceSector(null)}
+        onPractice={() => enterSector(SURFACE_SECTORS[0].id)}
+        onContinue={() => {
+          if (pendingDataScienceSector) enterSector(pendingDataScienceSector.id);
+        }}
+      />
       <TutorialTour steps={TOUR_STEPS} isOpen={showTour} onClose={handleFinishTour} />
     </div>
   );

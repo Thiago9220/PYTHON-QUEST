@@ -61,16 +61,79 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "New unit deployed! The class inherited the baseline architecture without redundant code."
   },
   "py-oop-06": {
-    "title": "Multiple Independent Instances",
-    "description": "Create class 'Drone' with __init__ taking 'id'. Instantiate 'd1 = Drone(1)' and 'd2 = Drone(2)'. Print d1.id and d2.id (each on its own line).",
-    "narrative": "Every drone must broadcast its own unique identifier. Verify that instances do not bleed memory into one another.",
-    "concept": "Instance Identity",
-    "conceptExplanation": "Every time you invoke the class constructor (Drone()), Python instantiates an entirely new object in memory. Mutating an attribute on one instance never alters the other: each maintains its own isolated state.",
+    "title": "The Floodgate Tests",
+    "description": "Write test functions (names starting with test_) that check the rules of the Floodgate class with assert. The suite must pass on the correct floodgate and fail on each faulty version the Fortress will install on purpose.",
+    "narrative": "The Fortress is about to swap the floodgate firmware and wants a safety net first. The Systems Architect prepared versions with known bugs: if your tests can't tell the difference, the same bug could reach the real floodgates without anyone noticing.",
+    "concept": "Unit Tests with assert",
+    "conceptExplanation": "A unit test is a function that sets up a small scenario, runs the code and checks the result with assert. If the assert condition is false, the test fails.\n\ndef test_low_level_does_not_open():\n    floodgate = Floodgate('C-1', 3)\n    assert not floodgate.can_open(2)\n\nPytest, the most widely used testing tool in Python, follows this exact format: it finds the functions whose names start with test_ and runs each one.\n\nGood tests cover boundary cases (the exact minimum), invalid cases (below the minimum) and state (one object must not interfere with another). Every instance created with Floodgate(...) must have its own attributes: if two floodgates share the same list, locking one locks the other.\n\nTo know whether tests are good, we inject bugs on purpose (mutants). A good suite fails when the code is wrong.",
     "hints": [
-      "Each call to Drone(...) creates a NEW object with its own memory allocation.",
-      "class Drone:\n    def __init__(self, id):\n        self.id = id"
+      "A good test checks a single rule, with the smallest possible example. Write at least one test per rule in the spec, and think about what each faulty version would do differently.",
+      "The most common bugs live at the boundaries and in the state. Test the level exactly equal to the minimum, one level below, a locked floodgate with a high level, and two different floodgates where only one was locked.",
+      "def test_level_equal_to_minimum_opens():\n    assert Floodgate('C-1', 3).can_open(3)\n\ndef test_lock_does_not_affect_other_floodgate():\n    a = Floodgate('A', 1)\n    b = Floodgate('B', 1)\n    a.lock('maintenance')\n    assert not a.can_open(9)\n    assert b.can_open(9)"
     ],
-    "successStory": "Squadron registered. Each drone operates with its own isolated identifier."
+    "successStory": "Every faulty version was caught by your suite. The new firmware only goes in if it passes your tests.",
+    "brief": {
+      "learningObjectives": [
+        "Write unit tests with assert, one behavior per test",
+        "Turn business rules into test cases",
+        "Cover boundary values, invalid cases and state across instances",
+        "Assess a suite's quality with injected bugs"
+      ],
+      "prerequisites": [
+        "py-oop-02",
+        "py-oop-04"
+      ],
+      "evidence": [
+        {
+          "kind": "report",
+          "id": "spec",
+          "title": "Floodgate spec",
+          "author": "Systems Architect",
+          "text": "R1. A level equal to or above the minimum opens the floodgate.\nR2. A level below the minimum doesn't open it.\nR3. A floodgate with any lock doesn't open, not even for a high level.\nR4. Locking one floodgate doesn't affect any other.\nYour suite will run against the correct version and against four faulty versions."
+        },
+        {
+          "kind": "source",
+          "id": "class",
+          "title": "Class under test"
+        }
+      ],
+      "checks": {
+        "suite-has-tests": {
+          "label": "The suite has test_ functions",
+          "hint": "Tests are found by name: start each function with test_."
+        },
+        "suite-passes-reference": {
+          "label": "Every test passes on the correct floodgate",
+          "hint": "A test that fails on the correct version is testing the wrong rule. Check the named test against the spec.",
+          "review": "assert and business rules"
+        },
+        "mutant-boundary": {
+          "label": "Catches: level equal to the minimum is refused",
+          "hint": "This version uses > instead of >=. Which level reveals the difference? (R1)",
+          "review": "boundary values"
+        },
+        "mutant-ignores-level": {
+          "label": "Catches: any level opens",
+          "hint": "This version ignores the level. Test someone below the minimum. (R2)",
+          "review": "invalid cases"
+        },
+        "mutant-ignores-lock": {
+          "label": "Catches: lock ignored",
+          "hint": "This version opens even when locked. Lock a floodgate and check it with a high level. (R3)",
+          "review": "object state"
+        },
+        "mutant-shared-state": {
+          "label": "Catches: floodgates share locks",
+          "hint": "In this version, every floodgate uses the same list. Create two, lock only one and check the other. (R4)",
+          "review": "instance attributes"
+        }
+      },
+      "consequence": {
+        "title": "Firmware under watch",
+        "message": "[FORTRESS] Floodgate suite approved · 4 of 4 bugs caught before installation"
+      },
+      "debrief": "Tests don't prove code is right: they show it behaves like the spec in the chosen cases. That's why choosing the cases is the main job. The four bugs stand for very common mistakes: swapping >= for > (boundary), forgetting a condition (level ignored), forgetting state (lock ignored) and sharing a mutable object across instances (one list for every floodgate). Each test in the solution has a descriptive name, sets up its own scenario and checks one rule. When a test fails, its name already says which rule broke. Creating new floodgates inside each test keeps tests from depending on each other. Injecting bugs to measure a suite is called mutation testing. In real projects, these same test_ functions run with the pytest command on every code change, as regression tests: a bug that has shown up once never comes back unnoticed."
+    }
   },
   "py-oop-07": {
     "title": "Class Attribute (Shared)",
@@ -466,15 +529,171 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "Namespace aliased. Code density increased without compromising readability."
   },
   "py-exc-20": {
-    "title": "Runtime Inspection (sys)",
-    "description": "Import the 'sys' module. Print type(sys.version): it should output '<class \\'str\\'>' (since sys.version is a string representing interpreter version metadata).",
-    "narrative": "Production systems must query their host runtime environment. The `sys` module exposes internal interpreter parameters and execution flags.",
-    "concept": "The sys Module",
-    "conceptExplanation": "The `sys` module provides access to variables and functions that interact directly with the Python runtime: `sys.version`, `sys.argv` (CLI arguments), `sys.exit()` (termination), and `sys.path` (module search paths). Useful for scripts that adapt to the machine they run on.",
+    "title": "The Relay That Lost the Insulin",
+    "description": "The relay says it processed every order, but the insulin never arrived. Analyze relay.log, write lost_orders(lines) and answer the analysis about the cause of the failures.",
+    "narrative": "At 06:00 the dispatch relay processed the morning queue and shut down without an alarm. Lia still has no insulin at the Docks. The Resilience Master pulled the relay log and needs two things: the exact list of lost orders, to resend by hand, and the cause, so it doesn't happen again tomorrow.",
+    "concept": "Log and Traceback Analysis",
+    "conceptExplanation": "A log records what a system did, one line per event: time, level (DEBUG, INFO, WARN, ERROR) and message. When an exception happens, the log usually includes the traceback: the call path down to the line that failed, ending with the error type.\n\nWhen analyzing a log:\n- Filter by level and by identifier (here, the order id).\n- Separate transient errors (TimeoutError: the network may come back) from permanent errors (KeyError: the data doesn't exist and won't show up on its own).\n- Don't trust line order: systems with several tasks can write events out of clock order.\n- Decide by each item's final state, looking at the whole log.\n\nSets help: set difference answers 'who failed and wasn't delivered' in one line: failed - delivered.",
     "hints": [
-      "sys.version is a string containing full Python version details.",
-      "import sys\nprint(type(sys.version))"
+      "Use the viewer's filters: look at the ERROR lines only, then search for each order. An order can fail and be delivered later, and the lines aren't always in clock order.",
+      "Order lines look like 'HH:MM:SS LEVEL order R-XXX event'. With line.split(), the word 'order' is at position 2 and the id at 3. Collect the ids that failed in one set and the delivered ones in another, reading the whole log before deciding.",
+      "def lost_orders(lines):\n    failed = set()\n    delivered = set()\n    for line in lines:\n        parts = line.split()\n        if len(parts) < 5 or parts[2] != 'order':\n            continue\n        if parts[4] == 'failed:':\n            failed.add(parts[3])\n        elif parts[4] == 'delivered':\n            delivered.add(parts[3])\n    return sorted(failed - delivered)"
     ],
-    "successStory": "Runtime diagnosis concluded. The system logged its execution environment specs."
+    "successStory": "R-302 and R-304 were resent by hand. The insulin went out to the Docks, and the relay now rejects orders without a batch at the door.",
+    "brief": {
+      "learningObjectives": [
+        "Filter and correlate log events by level and identifier",
+        "Read a traceback down to the failing line and error type",
+        "Tell transient failures from permanent failures",
+        "Handle events logged out of order"
+      ],
+      "prerequisites": [
+        "py-exc-11",
+        "li-22",
+        "py-dict-07"
+      ],
+      "evidence": [
+        {
+          "kind": "logs",
+          "id": "relay-log",
+          "title": "relay.log",
+          "file": "relay.log"
+        },
+        {
+          "kind": "report",
+          "id": "lia",
+          "title": "Docks radio",
+          "author": "Lia",
+          "text": "I placed two insulin orders from the Docks terminal before 06:00. The relay panel says 'queue empty' and nothing arrived."
+        },
+        {
+          "kind": "report",
+          "id": "resilience",
+          "title": "Relay rule",
+          "author": "Resilience Master",
+          "text": "When an order fails, the relay retries up to 2 times and moves on to the next one. An order is lost if it failed and has no 'delivered' line anywhere in the log. I need the ids, without repeats, to resend them."
+        }
+      ],
+      "questions": [
+        {
+          "id": "root-cause",
+          "kind": "choice",
+          "prompt": "What is the root cause of the lost orders?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The link to the turbine and the pumps is slow (TimeoutError).",
+              "feedback": "The orders with TimeoutError recovered on retry: R-305 and R-306 were delivered."
+            },
+            {
+              "id": "b",
+              "label": "Docks orders arrive without the 'batch' field, and the relay crashes with KeyError when reading it."
+            },
+            {
+              "id": "c",
+              "label": "The relay gives up too early: 2 retries are too few.",
+              "feedback": "Retrying doesn't create missing data: all three attempts for R-302 failed with the same KeyError."
+            },
+            {
+              "id": "d",
+              "label": "The 06:00:00 healthcheck brought the relay down.",
+              "feedback": "The relay kept processing after the warning and delivered other orders."
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "kind": "choice",
+          "prompt": "Would more retries fix R-302 and R-304?",
+          "options": [
+            {
+              "id": "a",
+              "label": "No: the error comes from missing data and repeats the same way on every attempt."
+            },
+            {
+              "id": "b",
+              "label": "Yes: with more retries the order eventually goes through.",
+              "feedback": "Retrying helps when the failure is transient. A field that doesn't exist keeps not existing."
+            },
+            {
+              "id": "c",
+              "label": "Yes, if the interval between retries is longer.",
+              "feedback": "Waiting longer helps with timeouts, not with KeyError."
+            }
+          ]
+        },
+        {
+          "id": "timeline",
+          "kind": "choice",
+          "prompt": "The line 'R-306 delivered' (06:00:15) appears before R-306's failure (06:00:14). What does that tell you?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The order was delivered twice.",
+              "feedback": "There is only one 'delivered' line for R-306."
+            },
+            {
+              "id": "b",
+              "label": "The relay delivered an order that had failed for good.",
+              "feedback": "The failure was at 06:00:14 and the delivery at 06:00:15: the delivery came after the retry."
+            },
+            {
+              "id": "c",
+              "label": "The lines were written out of clock order: you have to look at the whole log and the timestamps before concluding."
+            }
+          ]
+        }
+      ],
+      "answerKey": {
+        "root-cause": "b",
+        "retry": "a",
+        "timeline": "c"
+      },
+      "checks": {
+        "sample": {
+          "label": "Lost orders in today's relay.log",
+          "hint": "An order is only lost if it failed and never shows up as delivered, on any line of the log.",
+          "review": "sets and set difference"
+        },
+        "out-of-order": {
+          "label": "Hidden case: delivery logged before the failure",
+          "hint": "Don't decide line by line. Read the whole log and only then compare who failed with who was delivered.",
+          "review": "final state of each item"
+        },
+        "repeated-failures": {
+          "label": "Hidden case: the same order fails several times",
+          "hint": "Each id must appear only once in the result.",
+          "review": "set"
+        },
+        "other-lines": {
+          "label": "Hidden case: lines that aren't about orders",
+          "hint": "The healthcheck line also says 'failed'. Check that the line really is about an order before taking the id.",
+          "review": "split() and positions"
+        },
+        "empty": {
+          "label": "Hidden case: empty log"
+        },
+        "all-delivered": {
+          "label": "Hidden case: no lost orders"
+        },
+        "root-cause": {
+          "label": "Root cause",
+          "review": "reading a traceback"
+        },
+        "retry": {
+          "label": "Effect of more retries",
+          "review": "transient vs permanent errors"
+        },
+        "timeline": {
+          "label": "Out-of-order lines",
+          "review": "event order in logs"
+        }
+      },
+      "consequence": {
+        "title": "Relay validates at the door",
+        "message": "[RELAY] R-302 and R-304 resent · orders without 'batch' are now rejected on arrival, with a notice to the sender"
+      },
+      "debrief": "The traceback told the story: line 88 of relay.py reads order['batch'], and the orders coming from DOCKS didn't carry that field. That's a permanent error: every new attempt, the same KeyError. The TimeoutErrors of R-305 and R-306, on the other hand, were transient and cleared on retry. Mixing the two cases is the relay's design flaw: it treats everything with 'retry and move on', and invalid data turns into a silent loss. The professional fix has two parts. (1) Validate on arrival: check that 'batch' exists when the order is accepted, and reject it with a clear message to the sender. (2) Handle exceptions by type: retry only transient errors, like TimeoutError; for KeyError, log it and route the order to a manual review queue instead of quietly giving up. In the analysis, two habits avoided wrong conclusions: deciding by each order's final state, looking at the whole log, and not trusting line order, as R-306 showed. Your function also ignores lines that aren't about orders, like the healthcheck, which contains the word failed but isn't an order failure."
+    }
   }
 };

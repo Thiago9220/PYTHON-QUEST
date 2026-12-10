@@ -67,16 +67,220 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "successStory": "IP blocked. Defense systems updated."
   },
   "li-06": {
-    "title": "Log Scrubbing",
-    "description": "Given the list 'logs', remove the last element using pop() and print the updated list.",
-    "narrative": "The last entry in the log contains your digital footprint. Purge it before the audit system detects it.",
+    "title": "The Order That Never Leaves the Queue",
+    "description": "Find out why the Docks insulin order never leaves the queue. Read the evidence, answer the analysis and fix the dispatcher so orders leave in the order they arrived.",
+    "narrative": "Central dispatches one order every five minutes. The other sectors are being served, but the insulin order Lia placed before 06:00 is still stuck. AI-7 pulled the cycle code and the history of the latest dispatches.",
     "concept": "pop() Method",
-    "conceptExplanation": "pop() pops the last item off the list. If you do not pass an index, it removes and returns the last item by default.",
+    "conceptExplanation": "pop() removes an item from the list and returns that item. With no argument, it takes the last one: items.pop(). With an index, it takes the item at that position: items.pop(0) removes the first one.\n\nThis changes how a queue behaves:\n- append() + pop() makes a stack: the last one in is the first one out.\n- append() + pop(0) makes a queue: the first one in is the first one out.\n\nWhen investigating a problem, separate three things: the symptom (what you observe), the cause (why it happens) and the consequence (what the problem leads to).",
     "hints": [
-      "The items.pop() method removes and returns the last item.",
-      "logs.pop()\nprint(logs)"
+      "Compare the 'Arrived' column with the 'Dispatched' column in the history. Which order leaves each cycle: the oldest or the newest?",
+      "The problem is on the pop() line. With no argument, pop() removes the last item of the list, and the last one is the order that just came in with append().",
+      "Pass the index of the first item: dispatched = queue.pop(0). That way the order that has waited longest always leaves first."
     ],
-    "successStory": "Evidence erased. Your presence on this thread is now a ghost."
+    "successStory": "Arrival order restored. The Docks insulin order left on the next cycle.",
+    "brief": {
+      "learningObjectives": [
+        "Compare expected and actual behavior in a run history",
+        "Tell symptom, cause and consequence apart",
+        "Pick the hypothesis that explains all the evidence",
+        "Use pop(0) to serve a queue in arrival order"
+      ],
+      "prerequisites": [
+        "li-02",
+        "li-05"
+      ],
+      "evidence": [
+        {
+          "kind": "report",
+          "id": "lia",
+          "title": "Docks ticket",
+          "author": "Lia",
+          "text": "I ordered insulin at 05:58. Three dispatch cycles have gone by and nothing has arrived. The Power crew said their order went out right away."
+        },
+        {
+          "kind": "report",
+          "id": "ai7",
+          "title": "Technical note",
+          "author": "AI-7",
+          "text": "Each cycle the dispatcher does two things: it puts the order that arrived at the end of the queue and dispatches one order. Central's rule is to serve by arrival order."
+        },
+        {
+          "kind": "runs",
+          "id": "history",
+          "title": "Dispatcher history",
+          "columns": [
+            "Cycle",
+            "Arrived",
+            "Expected",
+            "Dispatched",
+            "Queue after"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "06:00",
+                "Power-turbine",
+                "Docks-insulin",
+                "Power-turbine",
+                "['Docks-insulin']"
+              ],
+              "ok": false
+            },
+            {
+              "cells": [
+                "06:05",
+                "Transit-line4",
+                "Docks-insulin",
+                "Transit-line4",
+                "['Docks-insulin']"
+              ],
+              "ok": false
+            },
+            {
+              "cells": [
+                "06:10",
+                "Water-pump2",
+                "Docks-insulin",
+                "Water-pump2",
+                "['Docks-insulin']"
+              ],
+              "ok": false
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hypothesis",
+          "kind": "choice",
+          "prompt": "Which hypothesis explains all the evidence?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The queue has a size limit and drops old orders.",
+              "feedback": "If old orders were dropped, the Docks order would vanish from the queue. It is still there every cycle."
+            },
+            {
+              "id": "b",
+              "label": "pop() with no index removes the last item, which is exactly the order that just arrived."
+            },
+            {
+              "id": "c",
+              "label": "append() puts the new order at the start of the list.",
+              "feedback": "append() always adds at the end. The new order leaves right away because pop() also takes from the end."
+            },
+            {
+              "id": "d",
+              "label": "The Docks order has low priority.",
+              "feedback": "The cycle code doesn't use priority: it only adds and removes list items."
+            }
+          ]
+        },
+        {
+          "id": "class-queue",
+          "kind": "choice",
+          "group": "classify",
+          "prompt": "The Docks order has been in the queue since before 06:00.",
+          "options": [
+            {
+              "id": "symptom",
+              "label": "Symptom"
+            },
+            {
+              "id": "cause",
+              "label": "Cause"
+            },
+            {
+              "id": "consequence",
+              "label": "Consequence"
+            }
+          ]
+        },
+        {
+          "id": "class-pop",
+          "kind": "choice",
+          "group": "classify",
+          "prompt": "queue.pop() removes the most recent order.",
+          "options": [
+            {
+              "id": "symptom",
+              "label": "Symptom"
+            },
+            {
+              "id": "cause",
+              "label": "Cause"
+            },
+            {
+              "id": "consequence",
+              "label": "Consequence"
+            }
+          ]
+        },
+        {
+          "id": "class-insulin",
+          "kind": "choice",
+          "group": "classify",
+          "prompt": "The insulin didn't reach the Docks.",
+          "options": [
+            {
+              "id": "symptom",
+              "label": "Symptom"
+            },
+            {
+              "id": "cause",
+              "label": "Cause"
+            },
+            {
+              "id": "consequence",
+              "label": "Consequence"
+            }
+          ]
+        }
+      ],
+      "answerKey": {
+        "hypothesis": "b",
+        "class-queue": "symptom",
+        "class-pop": "cause",
+        "class-insulin": "consequence"
+      },
+      "checks": {
+        "first-cycle": {
+          "label": "06:00 cycle: the Docks order leaves",
+          "hint": "The order that has waited longest is at position 0 of the list.",
+          "review": "pop() with an index"
+        },
+        "arrival-order": {
+          "label": "Hidden cases: three cycles in a row, in arrival order",
+          "hint": "Each cycle must dispatch the oldest item, not the one that just came in.",
+          "review": "queues: first in, first out"
+        },
+        "single-item": {
+          "label": "Hidden case: empty queue before the cycle",
+          "hint": "With an empty queue, the order that just arrived is the only one and must leave."
+        },
+        "hypothesis": {
+          "label": "Cause hypothesis",
+          "review": "pop() with no argument"
+        },
+        "class-queue": {
+          "label": "Classification: order stuck in the queue",
+          "hint": "It's what you can observe in the history."
+        },
+        "class-pop": {
+          "label": "Classification: pop() removes the most recent",
+          "hint": "It's the reason, in the code, why the order never leaves."
+        },
+        "class-insulin": {
+          "label": "Classification: insulin not delivered",
+          "hint": "It's the effect of the problem outside the system."
+        }
+      },
+      "consequence": {
+        "title": "Central queue back to normal",
+        "message": "[CENTRAL] Dispatched: Docks-insulin · orders leave in arrival order again"
+      },
+      "debrief": "A list becomes a stack or a queue depending on which end you take from. append() + pop() takes from the same end it adds to (stack: the last in leaves first). append() + pop(0) takes from the opposite end (queue: the first in leaves first). The history showed exactly that: the incoming order left in the same cycle, and the oldest one never did. This bug is tricky because the system looks like it works: some order leaves every cycle. That's why the investigation compares the behavior with the rule (arrival order), not just with 'something left'. Separating the symptom (order stuck), the cause (pop() with no index) and the consequence (late insulin) avoids fixing only the effect, for example by dispatching the Docks order by hand. In real systems with many messages, pop(0) gets slow on large lists, because every item shifts one position. In those cases you use collections.deque, which has a fast popleft(). For a queue of a few orders, pop(0) does the job."
+    }
   },
   "li-07": {
     "title": "Port Sorting",
@@ -588,16 +792,118 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "successStory": "Scan completed with zero hits. System logged the failure for administrative escalation."
   },
   "py-loop-19": {
-    "title": "while-else Execution",
-    "description": "Initialize n=0. Use 'while n < 3: print(n) and n+=1'. Add else: print('done'). Expected output: 0 / 1 / 2 / done.",
-    "narrative": "Once the retransmission loop completes without interruption, mark the protocol completed using the else clause.",
+    "title": "The Sweep That Skips Gates",
+    "description": "Read the sweep routine without running it and answer: how many times the loop runs, whether the else runs, and why the D-04 fault went undetected. The output only shows up once your analysis is right.",
+    "narrative": "Every night a routine walks through the Docks gates looking for faults. If it finds none, it renews the automatic locks. Tonight it ended with 'clean sweep', but D-04 is on the fault list. Iter-8 wants to know what the routine actually did before anyone touches it.",
     "concept": "while/else",
-    "conceptExplanation": "while loops also support an else block. It executes when the condition evaluates to False naturally without encountering a break. Ideal for retry schemes: if attempts expire, trigger else to log a timeout.",
+    "conceptExplanation": "while also accepts else. The else block runs when the loop ends because the condition became false. If the loop is stopped by break, the else is skipped.\n\nCommon pattern:\nwhile searching:\n    if found:\n        break\nelse:\n    print('not found')\n\nTo read a loop without running it, track the variables one pass at a time: write down the value of each one before testing the condition. This technique, called a desk check, shows exactly which items the loop visits.",
     "hints": [
-      "Just like for/else: the while-else block executes only if the loop terminates via its condition, not a break.",
-      "n = 0\nwhile n < 3:\n    print(n)\n    n += 1\nelse:\n    print('done')"
+      "Make a table with columns i, gates[i] and cycles, and fill one row per pass of the loop until the while condition becomes false.",
+      "Look at the line that changes i. Which indexes does the loop actually visit? At which index is D-04?",
+      "i takes the values 0, 2 and 4: the loop runs 3 times and never reaches index 3 (D-04). With no break, the while's else runs."
     ],
-    "successStory": "Protocol completed without interruption. The system recorded a complete cycle in the audit log."
+    "successStory": "Reading confirmed. Stepping by 2 skipped D-04, and the sweep renewed locks without checking every gate.",
+    "brief": {
+      "learningObjectives": [
+        "Predict the output of a loop without running it",
+        "Track variable values on every pass (desk check)",
+        "Explain when a while's else runs",
+        "Spot items a loop fails to visit"
+      ],
+      "prerequisites": [
+        "py-loop-04",
+        "py-loop-05",
+        "py-loop-18"
+      ],
+      "evidence": [
+        {
+          "kind": "report",
+          "id": "iter8",
+          "title": "Review request",
+          "author": "Iter-8, Cycle Automaton",
+          "text": "The routine below ran at 03:00 and logged 'clean sweep'. Maintenance confirms D-04 has been faulty since yesterday. Don't run the routine again: it renews the locks every time it runs. Read the code and tell me what happened."
+        }
+      ],
+      "questions": [
+        {
+          "id": "cycles",
+          "kind": "text",
+          "prompt": "How many times does the while body run? (the value of cycles at the end)"
+        },
+        {
+          "id": "else-runs",
+          "kind": "choice",
+          "prompt": "Is the line 'Clean sweep: locks renewed' printed?",
+          "options": [
+            {
+              "id": "a",
+              "label": "No: a while's else only runs after a break.",
+              "feedback": "It's the other way around: break skips the else."
+            },
+            {
+              "id": "b",
+              "label": "Yes: the loop ends because the condition became false, with no break."
+            },
+            {
+              "id": "c",
+              "label": "No: that else belongs to the if inside the loop.",
+              "feedback": "Look at the indentation: the else lines up with the while, not with the if."
+            }
+          ]
+        },
+        {
+          "id": "skipped",
+          "kind": "choice",
+          "prompt": "D-04 is in faulty. Why didn't the sweep report the fault?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The in operator can't find strings inside lists.",
+              "feedback": "'D-04' in ['D-04'] is True. The comparison would work if the loop got to D-04."
+            },
+            {
+              "id": "b",
+              "label": "break stopped the loop before D-04.",
+              "feedback": "If there had been a break, 'Fault at' would have been printed and the else skipped."
+            },
+            {
+              "id": "c",
+              "label": "i goes up by 2: only indexes 0, 2 and 4 are visited, and D-04 is at index 3."
+            },
+            {
+              "id": "d",
+              "label": "len(gates) is 4, so the last gate is left out.",
+              "feedback": "The list has 5 items: len(gates) is 5."
+            }
+          ]
+        }
+      ],
+      "answerKey": {
+        "cycles": "3",
+        "else-runs": "b",
+        "skipped": "c"
+      },
+      "checks": {
+        "cycles": {
+          "label": "Number of loop passes",
+          "hint": "Write down i and cycles on every pass. The loop stops when i is no longer less than 5.",
+          "review": "desk check"
+        },
+        "else-runs": {
+          "label": "Running the while's else",
+          "review": "while/else and break"
+        },
+        "skipped": {
+          "label": "Why the fault went undetected",
+          "review": "counter increments in loops"
+        }
+      },
+      "consequence": {
+        "title": "Sweep suspended for review",
+        "message": "[ITER-8] Automatic renewal suspended · D-04 flagged for manual inspection"
+      },
+      "debrief": "Reading code carefully is a separate skill from writing it. Here, three details decided the result. (1) The increment i += 2 makes the loop visit only indexes 0, 2 and 4: D-01, D-03 and D-05. (2) Since none of those is faulty, break never happens. (3) With no break, the while's else runs and the routine declares 'clean sweep'. The real bug is a logic bug: the routine should check every gate, so the right step is i += 1. Better yet, drop the manual index, which is where the bug came from: for gate in gates: ... else: .... for/else has the same semantics and leaves no room to skip items by mistake. Notice the design risk too: the routine renews locks when it finds no faults. When the absence of an alert triggers an action, a bug that hides alerts becomes a security bug. That's why this review was done by reading the code, without running it again."
+    }
   },
   "py-loop-20": {
     "title": "Dictionary Key Sweep",

@@ -434,6 +434,20 @@
     },
     "ds-llm-25": {
       "cache:32": "cache:29"
+    },
+    "py-func-06": {
+      "Devolve a ação do portão para a ocupação medida, em %.": "Returns the gate action for the measured occupancy, in %."
+    },
+    "py-dict-20": {
+      "Conta quantas vezes cada crachá aparece no registro do Cofre.": "Counts how many times each badge appears in the Vault log."
+    },
+    "py-oop-06": {
+      "Comporta da Fortaleza: abre para quem tem nível suficiente, se não estiver bloqueada.": "Fortress floodgate: opens for anyone with enough level, unless it is locked."
+    },
+    "py-loop-19": {
+      "Falha em": "Fault at",
+      "Varredura limpa: bloqueios renovados": "Clean sweep: locks renewed",
+      "Ciclos:": "Cycles:"
     }
   },
   "source": {},

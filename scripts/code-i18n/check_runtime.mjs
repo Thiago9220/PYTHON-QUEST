@@ -41,7 +41,12 @@ try {
     }
     const loc = m.getLocalizedWorld(world, "en");
     for (const c of loc.challenges) {
-      if (c.solution) cases.push({ id: c.id, kind: "challenge", setup: c.setupCode, code: c.solution, test: c.testCode });
+      if (c.solution) {
+        cases.push({
+          id: c.id, kind: "challenge", setup: c.setupCode, code: c.solution, test: c.testCode,
+          answers: c.brief?.answerKey ?? {}, starter: c.starterCode ?? "",
+        });
+      }
     }
     if (loc.boss) {
       const refs = en.bosses[loc.boss.id]._refs;

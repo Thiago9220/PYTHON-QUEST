@@ -276,17 +276,126 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
     "successStory": "Logs unified into a single coherent stream."
   },
   "ds-pandas-22": {
-    "title": "Merge (JOIN)",
-    "description": "Merge users and purchases on id, save to report, and print the sum of column value.",
-    "narrative": "The Docks counter stored orders separately from the customer register. Match the two tables using each person’s ID.",
+    "title": "Dispatches vs Deliveries",
+    "description": "The stockroom logged medicine dispatches that the wards say they never received. Cross dispatches.csv with deliveries.csv in audit(dispatches, deliveries) and return the batches with a gap, following the audit rules.",
+    "narrative": "The Medicine Center closed the month with numbers that don't add up: the stockroom says the insulin went out, and the Docks ward says it never arrived. The Data Engineer exported both tables. Before blaming anyone, you need to know where the gap is and whether it's real or just dirty data.",
     "concept": "Merge (Relational JOIN)",
-    "conceptExplanation": "pd.merge() does SQL-style joins: it combines the rows of two DataFrames that share a key. The how parameter sets the type of join: 'inner' (default, only keys found in both), 'left' (every key from the left table), 'right' (every key from the right table), 'outer' (all keys, with NaN where there is no match). on names the key column; left_on and right_on handle keys with different names. concat stacks tables; merge matches rows. You will use it whenever data is split across tables: orders and customers, users and events.",
+    "conceptExplanation": "pd.merge() crosses two tables on a shared column, like SQL's JOIN. The how parameter decides what happens to rows without a match:\n- 'inner' (default): only keys present in both tables remain.\n- 'left': every row of the left table remains; where there's no match, NaN appears.\n\nIn an audit, the choice of how changes the conclusion. With 'inner', a batch that left the stockroom and was never delivered simply disappears from the result, and that's exactly the batch that matters.\n\nClean the data before crossing it:\n- drop_duplicates(subset='column') removes rows repeated on the key.\n- groupby('batch')['quantity'].sum() adds up per batch and ignores NaN.\n- fillna(0) replaces NaN with 0 after the merge.\n\nThis first investigation, looking at duplicates, nulls and unmatched keys before calculating, is exploratory data analysis (EDA).",
     "hints": [
-      "pd.merge(users, purchases, on='id') cross-references user accounts and purchases.",
-      "Then sum report['value'].",
-      "report = pd.merge(users, purchases, on='id')\nprint(report['value'].sum())"
+      "Explore before calculating: look for repeated confirmations, empty quantities and batches that appear in one table but not the other. Each finding matches one of the audit rules.",
+      "Three steps: drop the repeated confirmations (drop_duplicates), add up the delivered quantity per batch (groupby) and join with the dispatches keeping every stockroom batch (merge with how='left'). A batch with no delivery ends up with NaN: replace it with 0.",
+      "confirmed = deliveries.drop_duplicates(subset='confirmation')\ndelivered = confirmed.groupby('batch', as_index=False)['quantity'].sum()\ndelivered = delivered.rename(columns={'quantity': 'delivered'})\ntable = pd.merge(dispatches, delivered, on='batch', how='left')\ntable['delivered'] = table['delivered'].fillna(0).astype(int)\ntable['gap'] = table['recorded_out'] - table['delivered']"
     ],
-    "successStory": "Both orders were matched to the register. Their combined value is 300."
+    "successStory": "Audit closed. Insulin batch L-105 left the stockroom with no confirmed delivery, and L-104 has 12 units of antibiotic with no destination. The rest was dirty data.",
+    "brief": {
+      "learningObjectives": [
+        "Explore data before calculating: duplicates, nulls and unmatched keys",
+        "Aggregate with groupby and cross tables with merge",
+        "Pick the join type that doesn't hide records",
+        "Turn business rules into cleaning steps"
+      ],
+      "prerequisites": [
+        "ds-pandas-06",
+        "ds-pandas-12",
+        "ds-pandas-15"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "id": "out",
+          "title": "dispatches.csv",
+          "file": "dispatches.csv"
+        },
+        {
+          "kind": "table",
+          "id": "deliveries",
+          "title": "deliveries.csv",
+          "file": "deliveries.csv"
+        },
+        {
+          "kind": "report",
+          "id": "rules",
+          "title": "Audit rules",
+          "author": "Data Engineer",
+          "text": "1. Each confirmation counts only once: the ward reader sometimes writes the same confirmation twice.\n2. A delivery with no quantity wasn't confirmed: it counts as 0.\n3. A batch with no deliveries has delivered = 0.\n4. gap = recorded_out - delivered.\n5. Return only the batches with a gap other than 0, sorted by batch, with the columns batch, recorded_out, delivered and gap."
+        }
+      ],
+      "questions": [
+        {
+          "id": "insulin-lot",
+          "kind": "text",
+          "prompt": "Which insulin batch left the stockroom and has no delivery recorded at all?"
+        },
+        {
+          "id": "duplicate-rule",
+          "kind": "choice",
+          "prompt": "Confirmation C-03 appears twice. How does it count?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Adding both rows: each row is a delivery.",
+              "feedback": "Same confirmation, same batch, same quantity: it's the repeated write described in rule 1."
+            },
+            {
+              "id": "b",
+              "label": "Only once: it's the same confirmation written twice."
+            },
+            {
+              "id": "c",
+              "label": "The whole L-102 batch leaves the audit for having dirty data.",
+              "feedback": "Dropping the batch would hide a possible gap. The rule says how to clean the data."
+            }
+          ]
+        }
+      ],
+      "answerKey": {
+        "insulin-lot": "L-105",
+        "duplicate-rule": "b"
+      },
+      "checks": {
+        "sample": {
+          "label": "Gaps in this month's files",
+          "hint": "Check the columns, the batch order and whether the batch with no deliveries shows up in the result.",
+          "review": "merge with how='left'"
+        },
+        "duplicates": {
+          "label": "Hidden case: repeated confirmations",
+          "hint": "A repeated confirmation can't be added twice (rule 1).",
+          "review": "drop_duplicates(subset=...)"
+        },
+        "nulls": {
+          "label": "Hidden case: empty quantity",
+          "hint": "An empty quantity counts as 0 (rule 2).",
+          "review": "NaN in sums"
+        },
+        "missing-lot": {
+          "label": "Hidden case: batch with no deliveries",
+          "hint": "A stockroom batch with no deliveries must show up with delivered = 0. Which merge keeps every dispatch row?",
+          "review": "merge how='left' and fillna"
+        },
+        "clean": {
+          "label": "Hidden case: no batch with a gap",
+          "hint": "With no gaps, return an empty table with the same columns."
+        },
+        "sorted": {
+          "label": "Hidden case: result sorted by batch",
+          "review": "sort_values"
+        },
+        "insulin-lot": {
+          "label": "Insulin batch with no delivery",
+          "review": "exploratory analysis"
+        },
+        "duplicate-rule": {
+          "label": "Handling the repeated confirmation",
+          "review": "data quality"
+        }
+      },
+      "consequence": {
+        "title": "Medicine Center audit",
+        "message": "[CENTRAL] L-105 (insulin, 20 units) never delivered · L-104 (antibiotic) has 12 units with no destination · investigation opened"
+      },
+      "debrief": "Of the five apparent gaps, only two were real. The repeated C-03 confirmation would make L-102 look like it received 35 out of 25: that was dirt from the reader, fixed with drop_duplicates. The C-05 delivery with no quantity, if treated as missing data and dropped without a rule, could hide a record; the audit rule defined that it counts as 0. The decisive point was the join type. An 'inner' merge between dispatches and deliveries would drop L-105, because it has no row at all in deliveries, and the lost insulin would vanish from the report. With how='left', every batch that left the stockroom stays in the table, and the missing delivery shows up as NaN, turned into 0. That's the pattern of any reconciliation: start from the side that should have everything (the stockroom) and bring in the other side. Other solutions pass too, like using map() with the per-batch sum or concatenating the tables. The check verifies the result of the rules on several datasets, not the path."
+    }
   },
   "ds-pandas-23": {
     "title": "Pivot Table",

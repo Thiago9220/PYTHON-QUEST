@@ -513,17 +513,151 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "successStory": "Maximum privileges granted. You have penetrated the inner sanctum of the Central System."
 },
   "py-cond-13": {
-    "title": "Composite Traffic Filter",
-    "description": "Combine 'and' and 'or'. If ('admin' is True OR 'vip' is True) AND 'banned' is False, print 'Traffic Allowed'.",
-    "narrative": "The ingress gateway admits traffic from admins or VIP accounts, but any banned node must be dropped regardless of clearance. Code this policy.",
-    "concept": "Combining Logical Operators",
-    "conceptExplanation": "You can blend `and`, `or`, and `not` within a single expression. Use parentheses to eliminate precedence ambiguity: expressions enclosed within parentheses evaluate first, mirroring mathematical order of operations.\n\nExample: `(a or b) and not c` ensures either a or b is True while c must be False.",
+    "title": "The Barrier That Stops Lia",
+    "description": "Gate D-04's rule denies people who should pass and lets through people who should be stopped. Fix the conditions without changing the output: GRANTED or DENIED.",
+    "narrative": "Lia reached Gate D-04 with the insulin. The reader accepted her badge and the barrier stayed down. Minutes earlier, an unregistered badge went through the same barrier. Proxy-01 pulled the rule that runs at the gate.",
+    "concept": "Debugging Conditions",
+    "conceptExplanation": "Debugging means finding out why a program does something other than what was expected. The professional path has four steps: (1) reproduce the failure with a known input, (2) compare the actual behavior with the expected one, (3) isolate the responsible line, (4) fix it and test again with several inputs. Condition bugs tend to live at the boundaries: `>` and `>=` only give different results when both sides are equal. Watch out for `not` as well: it only flips the value right after it. When a rule mixes `and` and `or`, use parentheses, because `and` is evaluated before `or`.",
     "hints": [
-        "Use parentheses to group the 'or' clause before evaluating the 'and'.",
-        "if (admin or vip) and not banned:"
+      "Compare each row of the reading history with the official rule. A condition with and is only true when both parts are; not flips the value that comes right after it.",
+      "Both bugs are in the if and elif conditions. Work through Lia's case (level 3) in the first condition and the unregistered badge in the second one.",
+      "Level 3 must pass: change > to >=. Medical cargo only counts with a valid badge: remove the not from the elif. Or put everything in a single condition:\nif badge_valid and (level >= 3 or medical_cargo):"
     ],
-    "successStory": "VIP packet authenticated with zero blacklist flags. Traffic forwarded."
-},
+    "successStory": "Rule fixed. The D-04 barrier opened for Lia, and the unregistered badge is blocked again.",
+    "brief": {
+      "learningObjectives": [
+        "Reproduce a failure from the reading history",
+        "Compare expected behavior with actual behavior",
+        "Fix a boundary value (> vs >=) and an inverted negation",
+        "Validate the fix with many input combinations"
+      ],
+      "prerequisites": [
+        "py-cond-04",
+        "py-cond-05",
+        "py-cond-06"
+      ],
+      "evidence": [
+        {
+          "kind": "report",
+          "id": "rule",
+          "title": "Official D-04 rule",
+          "author": "Proxy-01, Packet Validator",
+          "text": "1. An invalid badge never passes.\n2. With a valid badge, level 3 or higher passes.\n3. With a valid badge, medical cargo passes at any level."
+        },
+        {
+          "kind": "runs",
+          "id": "readings",
+          "title": "Latest D-04 readings",
+          "columns": [
+            "Person",
+            "Badge",
+            "Level",
+            "Medical cargo",
+            "Expected",
+            "Actual"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Lia",
+                "valid",
+                "3",
+                "yes",
+                "GRANTED",
+                "DENIED"
+              ],
+              "ok": false
+            },
+            {
+              "cells": [
+                "Benedito",
+                "valid",
+                "5",
+                "no",
+                "GRANTED",
+                "GRANTED"
+              ],
+              "ok": true
+            },
+            {
+              "cells": [
+                "Vicente",
+                "valid",
+                "2",
+                "no",
+                "DENIED",
+                "DENIED"
+              ],
+              "ok": true
+            },
+            {
+              "cells": [
+                "Unregistered",
+                "invalid",
+                "0",
+                "yes",
+                "DENIED",
+                "GRANTED"
+              ],
+              "ok": false
+            }
+          ]
+        },
+        {
+          "kind": "report",
+          "id": "lia",
+          "title": "Docks radio",
+          "author": "Lia",
+          "text": "The reader lit green on my badge and the barrier didn't open. On the other side, a cart with no ID went through. The insulin can't stay out of the cooler for long."
+        }
+      ],
+      "checks": {
+        "reader-vars": {
+          "label": "Reader values preserved",
+          "hint": "Don't assign badge_valid, level or medical_cargo: they come from the reader on every pass."
+        },
+        "lia": {
+          "label": "Lia: valid badge, level 3, medical cargo",
+          "hint": "Level 3 sits on the rule's boundary. Check whether the comparison includes 3 itself.",
+          "review": "comparison operators (> and >=)"
+        },
+        "benedito": {
+          "label": "Benedito: valid badge, level 5"
+        },
+        "vicente": {
+          "label": "Vicente: valid badge, level 2, no medical cargo"
+        },
+        "intruder": {
+          "label": "Unregistered badge with medical cargo",
+          "hint": "Medical cargo only counts with a valid badge. Look at what the not is flipping.",
+          "review": "the not operator"
+        },
+        "invalid-badge": {
+          "label": "Hidden cases: invalid badges",
+          "hint": "No invalid badge may pass, with or without medical cargo.",
+          "review": "the and operator"
+        },
+        "level-boundary": {
+          "label": "Hidden cases: level exactly 3",
+          "hint": "The boundary value must be granted too.",
+          "review": "comparison operators (> and >=)"
+        },
+        "medical-cargo": {
+          "label": "Hidden cases: medical cargo at a low level",
+          "hint": "A valid badge with medical cargo passes even below level 3.",
+          "review": "combining and with or"
+        },
+        "general": {
+          "label": "Hidden cases: remaining combinations"
+        }
+      },
+      "consequence": {
+        "title": "Gate D-04 fixed",
+        "message": "[D-04] GRANTED: Lia, medical cargo · unregistered badges are blocked again"
+      },
+      "debrief": "There were two bugs. The first was a boundary bug: `level > 3` leaves level 3 out, and the rule says 'level 3 or higher'. Bugs like this show up exactly at the boundary value, which is why professional tests always include the boundary and its neighbors (2, 3 and 4). The second one inverted security: `not badge_valid` granted medical cargo precisely to invalid badges. One way to avoid both is to write the rule as one expression that mirrors the official text: `badge_valid and (level >= 3 or medical_cargo)`. The parentheses matter: without them, `and` is evaluated before `or`, and medical cargo would open the barrier for any badge again. Security code also often uses a guard clause: first `if not badge_valid:` prints DENIED, and only then come the other rules. Rejecting early makes the dangerous path explicit. Finally, the check ran your code with 24 different readings, not just Lia's: a fix is only done when it doesn't break the other cases."
+    }
+  },
   "py-cond-14": {
     "title": "Compact Routing",
     "description": "Use the ternary conditional operator. Assign to the variable 'status' the value 'Online' if 'ping' is less than 100, otherwise 'Offline'. Then, print 'status'.",

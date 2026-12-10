@@ -268,6 +268,11 @@ def check_collisions(scope: str, used: dict, sources: list[str]):
             report.append(f"LITERAL-MERGE {scope}: {sorted(pts)} -> {en!r}")
 
 
+def answer_key(ch: dict) -> dict:
+    """Answers of the analysis tab (non-coding challenges); the same ids in both languages."""
+    return (ch.get("brief") or {}).get("answerKey") or {}
+
+
 PT_HINT = re.compile(
     r"[ãõçáéíóúâêô]|\b(?:de|do|da|dos|das|em|com|para|sem|nao|não|foi|os|um|uma|"
     r"setor|registro|senha|nivel|acesso|pacote|porta|erro|sistema|ativo|pronto|pronta|"
@@ -317,7 +322,8 @@ def main():
                 if PT_HINT.search(body):
                     leftovers.setdefault(new, set()).add(cid)
             if ch.get("solution"):
-                cases.append({"id": cid, "kind": "challenge", "setup": code["setupCode"], "code": code["solution"], "test": code["testCode"]})
+                cases.append({"id": cid, "kind": "challenge", "setup": code["setupCode"], "code": code["solution"], "test": code["testCode"],
+                              "answers": answer_key(ch), "starter": code["starterCode"]})
 
     for bid, boss in content["bosses"].items():
         used = {"names": {}, "literals": {}}
@@ -363,7 +369,8 @@ def main():
     (WORK / "en.json").write_text(json.dumps({"challenges": en_ch, "bosses": en_boss}, ensure_ascii=False, indent=1), encoding="utf-8")
     (WORK / "cases_en.json").write_text(json.dumps(cases, ensure_ascii=False), encoding="utf-8")
     cases_pt = [
-        {"id": ch["id"], "kind": "challenge", "setup": ch.get("setupCode") or "", "code": ch["solution"], "test": ch["testCode"]}
+        {"id": ch["id"], "kind": "challenge", "setup": ch.get("setupCode") or "", "code": ch["solution"], "test": ch["testCode"],
+         "answers": answer_key(ch), "starter": ch.get("starterCode") or ""}
         for world in content["worlds"]
         for ch in world["challenges"]
         if ch.get("solution")

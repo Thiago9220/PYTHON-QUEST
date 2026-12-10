@@ -125,6 +125,7 @@ export function getLocalizedChallenge(challenge: Challenge, lang: AppLanguage): 
     ...(challenge.successStory !== undefined
       ? { successStory: tr.successStory ?? challenge.successStory }
       : {}),
+    ...(challenge.brief !== undefined ? { brief: tr.brief ?? challenge.brief } : {}),
   };
 }
 

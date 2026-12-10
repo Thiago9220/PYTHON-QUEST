@@ -66,16 +66,110 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     successStory: "Layered extraction complete. Redundancy analysis verified the integrity of the duplicated payload.",
   },
   "py-func-06": {
-    title: "Documenting a Function",
-    description: "Define a function with a docstring as the first statement in the body. Make the function print 'OK', then call it.",
-    narrative: "Leave a short description so the next shift can tell what the function does.",
-    concept: "Docstrings (Documentation)",
-    conceptExplanation: "Docstrings serve as embedded technical specifications for your subroutines. They are an essential standard for team collaboration and maintainable codebases.",
-    hints: [
-      "Docstrings are triple-quoted strings: `\"\"\" description \"\"\"`",
-      "They must be placed on the very first line inside the function body.",
+    "title": "The Rule Copied Three Times",
+    "description": "Refactor the occupancy panel without changing what it prints. Extract the decision into a function with a docstring, call that function for each gate and get rid of the repeated blocks.",
+    "narrative": "The Docks panel decides, for each gate, whether it's time to BLOCK, ALERT or RELEASE. The same rule was pasted three times. Gate D-15 arrives tomorrow, and the SysAdmin doesn't want a fourth copy: last time, someone changed the threshold in one copy and forgot the others.",
+    "concept": "Docstrings (Documentation)",
+    "conceptExplanation": "Refactoring means changing the structure of code without changing what it does. The most common refactoring is extracting a function: the repeated piece becomes the function body, and what varies between copies becomes a parameter.\n\nA docstring is the text in triple quotes on the first line of the function body. It explains what the function does and shows up in help(function):\n\ndef gate_status(occupancy):\n    \"\"\"Returns the gate action for the measured occupancy.\"\"\"\n\nHow do you know the refactoring changed nothing? Run the old code and the new code with the same inputs and compare the outputs, including boundary values like 50 and 80.",
+    "hints": [
+      "The three blocks only differ in two places: the gate name and the reading. What changes becomes a parameter, and what repeats becomes the body of a function.",
+      "Create a function that receives the occupancy and returns 'BLOCK', 'ALERT' or 'RELEASE' with return. The first line of the body is the docstring. Then print each gate's name with the result.",
+      "def gate_status(occupancy):\n    \"\"\"Returns the gate action for the measured occupancy, in %.\"\"\"\n    if occupancy > 80:\n        return 'BLOCK'\n    if occupancy > 50:\n        return 'ALERT'\n    return 'RELEASE'\n\nfor gate, occupancy in zip(['D-04', 'D-07', 'D-12'], readings):\n    print(f'{gate}: {gate_status(occupancy)}')"
     ],
-    successStory: "The function has a docstring and was called. The terminal displayed OK.",
+    "successStory": "Panel refactored. The occupancy rule now lives in one place, and D-15 goes in with one line.",
+    "brief": {
+      "learningObjectives": [
+        "Spot duplicated code and what varies between the copies",
+        "Extract a function with a parameter, a return value and a docstring",
+        "Separate deciding (function) from displaying (print)",
+        "Confirm the refactoring kept the behavior"
+      ],
+      "prerequisites": [
+        "py-func-01",
+        "py-func-03",
+        "py-cond-03"
+      ],
+      "evidence": [
+        {
+          "kind": "report",
+          "id": "sysadmin",
+          "title": "Maintenance request",
+          "author": "SysAdmin, Network Monitoring",
+          "text": "Current rule: above 80% occupancy, BLOCK; above 50%, ALERT; otherwise, RELEASE. I don't want any change in behavior: the panel must print exactly what it prints today. I just want the rule in one place, and documented."
+        },
+        {
+          "kind": "runs",
+          "id": "incident",
+          "title": "Last week's incident",
+          "columns": [
+            "Gate",
+            "Occupancy",
+            "Rule in the copy",
+            "Output"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "D-04",
+                "85",
+                "> 80",
+                "BLOCK"
+              ],
+              "ok": true
+            },
+            {
+              "cells": [
+                "D-07",
+                "85",
+                "> 90 (edited by mistake)",
+                "ALERT"
+              ],
+              "ok": false
+            },
+            {
+              "cells": [
+                "D-12",
+                "85",
+                "> 80",
+                "BLOCK"
+              ],
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "behavior-current": {
+          "label": "Same output as the current panel for today's readings",
+          "hint": "Compare your output with the original code's, line by line, including the 'D-04: ALERT' format.",
+          "review": "refactoring keeps behavior"
+        },
+        "behavior-limits": {
+          "label": "Hidden cases: same output on boundary readings (50, 80, 81...)",
+          "hint": "The thresholds are 'greater than 80' and 'greater than 50'. Exactly 80 is ALERT and exactly 50 is RELEASE.",
+          "review": "comparison operators"
+        },
+        "function": {
+          "label": "A function defined and called",
+          "hint": "Define the function with def and call it for each gate.",
+          "review": "def and function calls"
+        },
+        "docstring": {
+          "label": "Function documented with a docstring",
+          "hint": "The docstring is the first line of the function body, in triple quotes.",
+          "review": "docstrings"
+        },
+        "no-duplication": {
+          "label": "No repeated if/elif/else blocks",
+          "hint": "The rule must appear only once. For the three gates, use the same function (with a loop or with three calls)."
+        }
+      },
+      "consequence": {
+        "title": "Occupancy rule centralized",
+        "message": "[PANEL] gate_status() documented · D-15 added with one line"
+      },
+      "debrief": "Duplication was the real risk: with three copies, a change made in one of them and forgotten in the others had already caused the D-07 incident. The refactoring followed three steps. (1) Find what varies (gate name and reading) and what repeats (the rule). (2) Extract the rule into a small function that receives a value and returns a decision, without printing anything. Separating deciding from displaying makes the function easy to test and reuse, for example in an audible alarm. (3) Compare the new output with the old one, including boundary values, as a characterization test does. Other solutions are valid too: three calls print('D-04:', gate_status(readings[0])), a dictionary of gates, or an if/elif/else inside the function. What matters is identical behavior and the rule in a single place. The docstring documents the unit of measure (%), which before only existed in the head of whoever wrote the code."
+    }
   },
   "py-func-07": {
     title: "Variable Packet Aggregation",
@@ -471,15 +565,109 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     successStory: "Rogue endpoints isolated. The 2 unlisted IP addresses have been quarantined for forensic inspection.",
   },
   "py-dict-20": {
-    title: "Frequency Counter Pattern",
-    description: "Given the list `events`, create a dictionary `countdown` where each key is an event string and each value is the number of times it occurs. Use a loop. Print the dictionary.",
-    narrative: "The event log contains repetitive intrusion alerts. Construct a frequency histogram to pinpoint which incident category triggers with the highest severity.",
-    concept: "Manual Counter Pattern",
-    conceptExplanation: "Frequency counting is a foundational dictionary pattern. Using `.get(key, 0)` gives you a default: if the key does not yet exist, it defaults to 0, allowing an immediate `+ 1` increment.",
-    hints: [
-      "For each event in the collection: `countdown[event] = countdown.get(event, 0) + 1`",
-      "for event in events:\n    countdown[event] = countdown.get(event, 0) + 1\nprint(countdown)",
+    "title": "The Count That Freezes the Vault",
+    "description": "count_accesses() returns the right count, but it gets far too slow with a full shift's log. Rewrite the function keeping its name, parameter and result, and stay within the operation budget.",
+    "narrative": "The Vault counts how many times each badge went through its doors. With five records the count is instant. With a full shift, the terminal freezes for minutes, and the night audit doesn't finish before the shift change. The Crypt Guardian measured it: the function compares each record with almost every other one.",
+    "concept": "Manual Counter Pattern",
+    "conceptExplanation": "Counting frequencies is the classic use of dictionaries. The trick is dict.get(key, 0): if the key doesn't exist yet, it starts at 0; otherwise, it takes the current value. Then you just add 1.\n\nThe performance difference comes from how each structure looks up an item:\n- x in a_list compares x with the items one by one. The bigger the list, the more comparisons.\n- key in a_dict uses the key's hash and goes straight to the right place. The time barely grows with the size.\n\nA function that, for each record, walks through all the records again does about n × n operations. With 800 records, that's hundreds of thousands. Going through once with a dictionary, it's a few thousand.\n\nThe collections module has Counter, which does this count for you: Counter(records).",
+    "hints": [
+      "Count how many operations the function does per record. 'badge not in seen' walks a list, and records.count() walks the whole log again. Which structure answers 'have I seen this key?' without walking anything?",
+      "You can solve it with a single pass over the log: for each badge, add 1 to its value in the dictionary. The dictionary itself takes the role of the seen list.",
+      "def count_accesses(records):\n    \"\"\"Counts how many times each badge appears in the Vault log.\"\"\"\n    accesses = {}\n    for badge in records:\n        accesses[badge] = accesses.get(badge, 0) + 1\n    return accesses"
     ],
-    successStory: "Frequency table compiled. The 'login' event leads with 3 occurrences: audit prioritization established.",
+    "successStory": "Shift audit done in seconds. The Vault counts accesses in real time again.",
+    "brief": {
+      "learningObjectives": [
+        "Estimate how many operations an algorithm does as its input grows",
+        "Replace list lookups with dictionary lookups",
+        "Count frequencies in a single pass over the data",
+        "Optimize without changing the function's result"
+      ],
+      "prerequisites": [
+        "py-dict-03",
+        "py-dict-11",
+        "py-func-03"
+      ],
+      "evidence": [
+        {
+          "kind": "report",
+          "id": "guardian",
+          "title": "Guardian's measurement",
+          "author": "Crypt Guardian",
+          "text": "I measured the function with logs of different sizes, counting comparisons between badges. The result is always right; the problem is the time. Audit budget: at most 20 operations per record. Keep the name count_accesses, the parameter and the returned dictionary."
+        },
+        {
+          "kind": "runs",
+          "id": "measurements",
+          "title": "Measured operations (current version)",
+          "columns": [
+            "Records",
+            "Distinct badges",
+            "Operations",
+            "Budget"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "5",
+                "3",
+                "41",
+                "100"
+              ],
+              "ok": true
+            },
+            {
+              "cells": [
+                "100",
+                "25",
+                "4,029",
+                "2,000"
+              ],
+              "ok": false
+            },
+            {
+              "cells": [
+                "800",
+                "200",
+                "242,204",
+                "16,000"
+              ],
+              "ok": false
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "function-kept": {
+          "label": "count_accesses still exists",
+          "hint": "Keep the function's name and parameter: other Vault systems call count_accesses(records)."
+        },
+        "sample": {
+          "label": "Sample: count of the five records",
+          "hint": "The function must return a {badge: count} dictionary.",
+          "review": "dict.get(key, 0)"
+        },
+        "empty": {
+          "label": "Hidden case: empty log",
+          "hint": "With no records, the result is an empty dictionary."
+        },
+        "single": {
+          "label": "Hidden case: a single record"
+        },
+        "cost": {
+          "label": "Cost with 800 records within budget",
+          "hint": "Avoid walking lists inside the loop (in on a list, count, index). One pass with a dictionary is enough.",
+          "review": "list lookup vs dictionary lookup"
+        },
+        "full-shift": {
+          "label": "Hidden case: correct count for the full shift"
+        }
+      },
+      "consequence": {
+        "title": "Vault audit in real time",
+        "message": "[VAULT] Shift audited: 800 records counted in 1 pass"
+      },
+      "debrief": "The original version was correct and slow. For each record, 'badge not in seen' walked the list of badges already seen, and records.count(badge) walked the whole log for each new badge. With n records and d distinct badges, that's about n × d comparisons: with 800 records and 200 badges, over 200 thousand. The dictionary version goes over the data once. Each accesses.get(badge, 0) uses the badge's hash and goes straight to the right slot, so the total stays proportional to n. In the notation the field uses, that's going from O(n × d), almost O(n²), to O(n). In production code, collections.Counter(records) does exactly this and states the intent in one line. Two lessons apply to any optimization: measure first (the Guardian showed where the cost grew) and keep the result (the same tests passed before and after). Micro-optimizations, like renaming variables or merging lines, don't change the order of magnitude and are rarely worth the readability cost."
+    }
   },
 };

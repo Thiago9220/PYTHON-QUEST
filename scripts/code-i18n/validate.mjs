@@ -1,8 +1,10 @@
 // Runs challenge solutions and boss reference code through the game's Pyodide
 // runtime, following the same steps as the worker in client/src/lib/pythonEngine.ts.
 // Usage: node scripts/code-i18n/validate.mjs <cases.json> <results.json>
-// cases: [{ id, kind: "challenge", setup, code, test }
+// cases: [{ id, kind: "challenge", setup, code, test, answers?, starter? }
 //         | { id, kind: "boss", setup, code, checks: [string] }]
+// answers and starter feed the _quest harness of non-coding challenges
+// (analysis answers and the original code that refactoring checks compare against).
 import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -35,8 +37,18 @@ const stripMocked = (code, hasSetup) =>
 // pyodide.js is a UMD bundle: under Node it registers loadPyodide on globalThis.
 createRequire(import.meta.url)(path.join(pyodideDir, "pyodide.js"));
 const { loadPyodide } = globalThis;
+// The _quest harness (client/src/lib/python/qaHarness.ts), installed as the worker does.
+const harnessFile = readFileSync(path.join(root, "client/src/lib/python/qaHarness.ts"), "utf8");
+const harnessStart = harnessFile.indexOf("String.raw`") + "String.raw`".length;
+const harnessEnd = harnessFile.lastIndexOf("`;");
+if (harnessStart < "String.raw`".length || harnessEnd < harnessStart) throw new Error("QA harness not found in qaHarness.ts");
+const harness = harnessFile.slice(harnessStart, harnessEnd);
+
 const py = await loadPyodide({ indexURL: pyodideDir, stdout: () => {}, stderr: () => {} });
 await py.runPythonAsync(prelude);
+const installQuest = py.globals.get("_install_quest");
+installQuest(harness);
+installQuest.destroy();
 
 const lastLine = (e) => String(e?.message ?? e).trim().split("\n").pop();
 
@@ -57,6 +69,9 @@ async function runChallenge(c) {
   py.globals.set("output", output);
   py.globals.set("code", c.code);
   await py.runPythonAsync("code = _strip_comments(code)");
+  const beginChecks = py.globals.get("_begin_checks");
+  beginChecks(JSON.stringify({ answers: c.answers ?? {}, starter: c.starter ?? "" }));
+  beginChecks.destroy();
   try {
     await py.runPythonAsync(c.test);
     return { ok: true, output };

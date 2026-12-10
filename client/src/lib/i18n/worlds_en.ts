@@ -1,4 +1,5 @@
 import { AURORA_MINIBOSSES_EN } from "../bosses/aurora_minibosses";
+import type { ChallengeBrief } from "../types";
 
 export type LocalizedChallengeFields = {
   title: string;
@@ -10,6 +11,8 @@ export type LocalizedChallengeFields = {
   starterCode?: string;
   introStory?: string;
   successStory?: string;
+  /** English version of the brief (evidence, questions, checks, debrief) of non-coding modalities. */
+  brief?: ChallengeBrief;
 };
 
 export const WORLD_TAGS_EN: Record<string, string> = {
