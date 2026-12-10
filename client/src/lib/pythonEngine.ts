@@ -1,11 +1,18 @@
 import { getSavedLanguage, type AppLanguage } from "@/contexts/LanguageContext";
 import type { Challenge } from "@/lib/types";
+import { QA_HARNESS_PY } from "@/lib/python/qaHarness";
+import { parseQaReport, summarizeReport, type QaReport } from "@/lib/modalities/report";
 
 /**
  * PYTHON-QUEST — Motor Python (Web Worker + Fallback)
  * Executa Python real no navegador via Pyodide em um Web Worker dedicado,
  * protegendo contra loops infinitos (timeout de 6s) e isolando variáveis globais
  * entre execuções.
+ *
+ * Isolamento do código do jogador: worker sem acesso ao DOM, sistema de
+ * arquivos virtual do Pyodide (pasta de trabalho apagada a cada execução),
+ * imports de js/pyodide bloqueados durante a execução (sandbox do módulo
+ * _quest), limite de tempo com reinício do worker e saída exibida limitada.
  */
 
 export type PythonResult = {
@@ -15,15 +22,20 @@ export type PythonResult = {
   executionTime?: number;
 };
 
-type ChallengeValidation = {
+export type ChallengeValidation = {
   correct: boolean;
   feedback: string;
   output: string;
   expectedOutput?: string;
   executionFailed?: boolean;
+  /** Relatório das verificações do harness `_qa`, quando o testCode o usa. */
+  report?: QaReport;
 };
 
-type WorkerChallengeValidation = ChallengeValidation & { failedCheck?: string };
+type WorkerChallengeValidation = Omit<ChallengeValidation, "report"> & { failedCheck?: string; report?: string };
+
+/** Respostas da aba Análise (perguntas de leitura e investigação), por ID da pergunta. */
+export type ValidationExtras = { answers?: Record<string, string> };
 
 export type BossObjectiveResult = {
   index: number;
@@ -44,6 +56,16 @@ const EXECUTION_TIMEOUT_MS = 6000;
 const WORKER_SCRIPT = `
 let pyodide = null;
 let initPromise = null;
+const QA_HARNESS_SOURCE = ${JSON.stringify(QA_HARNESS_PY)};
+// Saída devolvida à interface; os testes recebem a saída completa.
+const MAX_OUTPUT_CHARS = 100000;
+
+function capOutput(text) {
+  const value = String(text ?? "");
+  return value.length > MAX_OUTPUT_CHARS
+    ? value.slice(0, MAX_OUTPUT_CHARS) + "\\n[...]"
+    : value;
+}
 
 async function ensurePyodide(localBaseUrl) {
   if (pyodide) return pyodide;
@@ -142,9 +164,15 @@ def _activate_mock_bridge():
     global _MOCK_GLOBALS, _MOCK_ACTIVE
     _MOCK_GLOBALS = {
         k: v for k, v in globals().items()
-        if k not in _INITIAL_GLOBALS and not k.startswith("__")
+        if k not in _INITIAL_GLOBALS and not k.startswith("__") and k != "_qa"
     }
     _MOCK_ACTIVE = bool(_MOCK_GLOBALS)
+
+def _install_quest(source):
+    module = types.ModuleType("_quest")
+    module.__file__ = "_quest.py"
+    exec(compile(source, "_quest.py", "exec"), module.__dict__)
+    sys.modules["_quest"] = module
 
 def _reset_globals():
     global _MOCK_GLOBALS, _MOCK_ACTIVE
@@ -157,6 +185,29 @@ def _reset_globals():
         if k not in _INITIAL_GLOBALS and not k.startswith("__"):
             del globals()[k]
     sys.stdout = io.StringIO()
+    _quest = sys.modules.get("_quest")
+    if _quest is not None:
+        _quest.sandbox.exit()
+        _quest.qa.start_run()
+        globals()["_qa"] = _quest.qa
+
+def _sandbox_enter(lang):
+    _quest = sys.modules.get("_quest")
+    if _quest is not None:
+        _quest.sandbox.enter(lang)
+
+def _sandbox_exit():
+    _quest = sys.modules.get("_quest")
+    if _quest is not None:
+        _quest.sandbox.exit()
+
+def _begin_checks(context_json):
+    import json as _json
+    context = _json.loads(context_json)
+    _quest = sys.modules["_quest"]
+    _quest.qa.begin_checks(context.get("answers") or {})
+    globals()["_qa"] = _quest.qa
+    globals()["starter_code"] = context.get("starter") or ""
 
 def _strip_comments(src):
     # Remove comentarios (#) do codigo exposto aos testes: checagens do tipo
@@ -175,6 +226,9 @@ def _strip_comments(src):
 
 _INITIAL_GLOBALS = set(globals().keys()) | {"_INITIAL_GLOBALS"}
 \`);
+      const installQuest = pyodide.globals.get("_install_quest");
+      installQuest(QA_HARNESS_SOURCE);
+      installQuest.destroy();
       return pyodide;
     })();
   }
@@ -216,6 +270,26 @@ function formatPythonError(err, lang = "pt") {
     return \`\${lastLoc}: \${lastLine}\`;
   }
   return lastLine;
+}
+
+async function enterSandbox(py, lang) {
+  await py.runPythonAsync(lang === "en" ? '_sandbox_enter("en")' : '_sandbox_enter("pt")');
+}
+
+async function exitSandbox(py) {
+  try {
+    await py.runPythonAsync("_sandbox_exit()");
+  } catch (_err) {
+    // O próximo _reset_globals também fecha a sandbox.
+  }
+}
+
+async function readReport(py) {
+  try {
+    return await py.runPythonAsync("_qa.report_json() if '_qa' in globals() else ''");
+  } catch (_err) {
+    return "";
+  }
 }
 
 self.onmessage = async (event) => {
@@ -263,17 +337,20 @@ self.onmessage = async (event) => {
           await py.runPythonAsync(setupCode);
           await py.runPythonAsync("_activate_mock_bridge()");
         }
+        await enterSandbox(py, lang);
         await py.runPythonAsync(code);
         const output = await py.runPythonAsync("sys.stdout.getvalue()");
+        await exitSandbox(py);
         self.postMessage({
           id,
           result: {
             success: true,
-            output,
+            output: capOutput(output),
             executionTime: performance.now() - start,
           },
         });
       } catch (err) {
+        await exitSandbox(py);
         self.postMessage({
           id,
           result: {
@@ -288,7 +365,7 @@ self.onmessage = async (event) => {
     }
 
     if (type === "VALIDATE_CHALLENGE") {
-      const { userCode, challenge } = payload;
+      const { userCode, challenge, answers = {}, starterCode = "" } = payload;
       const setupCode = challenge.setupCode || "";
       let userOutput = "";
 
@@ -301,9 +378,11 @@ self.onmessage = async (event) => {
           await py.runPythonAsync(setupCode);
           await py.runPythonAsync("_activate_mock_bridge()");
         }
+        await enterSandbox(py, lang);
         await py.runPythonAsync(userCode);
         userOutput = await py.runPythonAsync("sys.stdout.getvalue()");
       } catch (err) {
+        await exitSandbox(py);
         const formattedErr = formatPythonError(err, lang);
         self.postMessage({
           id,
@@ -323,7 +402,11 @@ self.onmessage = async (event) => {
         py.globals.set("output", userOutput);
         py.globals.set("code", userCode);
         await py.runPythonAsync("code = _strip_comments(code)");
+        const beginChecks = py.globals.get("_begin_checks");
+        beginChecks(JSON.stringify({ answers, starter: starterCode }));
+        beginChecks.destroy();
         await py.runPythonAsync(challenge.testCode);
+        const report = await readReport(py);
         self.postMessage({
           id,
           result: {
@@ -331,10 +414,12 @@ self.onmessage = async (event) => {
             feedback: lang === "en"
               ? "Your code passed the checks for this mission."
               : "Seu código passou nas verificações da missão.",
-            output: userOutput,
+            output: capOutput(userOutput),
+            report,
           },
         });
       } catch (err) {
+        const report = await readReport(py);
         const msg = formatPythonError(err, lang);
         const customDetail =
           msg.includes("AssertionError:") && msg.split("AssertionError:")[1]?.trim()
@@ -349,10 +434,13 @@ self.onmessage = async (event) => {
               : (lang === "en"
                   ? "Check the output and make sure your code meets the mission requirements."
                   : "Confira a saída e verifique se o código atende aos requisitos da missão."),
-            output: userOutput,
+            output: capOutput(userOutput),
             failedCheck: customDetail || undefined,
+            report,
           },
         });
+      } finally {
+        await exitSandbox(py);
       }
       return;
     }
@@ -363,6 +451,7 @@ self.onmessage = async (event) => {
         await py.runPythonAsync("_reset_globals()");
         const fullCode = \`\${accumulatedSetup}\\n\${userCode}\`;
         await py.loadPackagesFromImports(fullCode);
+        await enterSandbox(py, lang);
         await py.runPythonAsync(fullCode);
         const output = await py.runPythonAsync("sys.stdout.getvalue()");
 
@@ -390,11 +479,13 @@ self.onmessage = async (event) => {
           }
         }
 
+        await exitSandbox(py);
         self.postMessage({
           id,
-          result: { success: true, output, results },
+          result: { success: true, output: capOutput(output), results },
         });
       } catch (err) {
+        await exitSandbox(py);
         self.postMessage({
           id,
           result: {
@@ -568,23 +659,36 @@ function describeOutputDifference(output: string, expected: string, lang: AppLan
 
 export async function validatePythonChallenge(
   userCode: string,
-  challenge: Pick<Challenge, "setupCode" | "testCode" | "expectedOutput" | "checkFeedback">,
-  lang: AppLanguage = getSavedLanguage()
+  challenge: Pick<Challenge, "setupCode" | "testCode" | "expectedOutput" | "checkFeedback" | "starterCode" | "brief">,
+  lang: AppLanguage = getSavedLanguage(),
+  extras: ValidationExtras = {}
 ): Promise<ChallengeValidation> {
   try {
     const setupCode = challenge.setupCode || "";
     await preloadPackages(userCode, setupCode, setupCode.trim() !== "");
-    const { failedCheck, ...result } = await callWorker<WorkerChallengeValidation>(
+    const { failedCheck, report: rawReport, ...result } = await callWorker<WorkerChallengeValidation>(
       "VALIDATE_CHALLENGE",
       {
         userCode,
         lang,
+        answers: extras.answers ?? {},
+        starterCode: challenge.starterCode ?? "",
         challenge: {
           setupCode: challenge.setupCode,
           testCode: challenge.testCode,
         },
       }
     );
+
+    // Desafios que usam o harness _qa: o resumo vem das verificações, com os textos do brief.
+    const report = parseQaReport(rawReport);
+    if (report) {
+      return {
+        ...result,
+        report,
+        feedback: result.correct ? result.feedback : summarizeReport(report, challenge.brief, lang),
+      };
+    }
 
     const explanation = failedCheck && challenge.checkFeedback?.[failedCheck];
     if (explanation === "compare-output") {

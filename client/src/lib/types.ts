@@ -5,6 +5,75 @@ export type Hint = {
   cost: number;
 };
 
+/**
+ * Modalidade do desafio. Sem o campo, o desafio é "coding": escrever o código
+ * a partir do enunciado. As outras modalidades trazem um `brief`.
+ */
+export type ChallengeType =
+  | "coding"
+  | "debugging"
+  | "log-analysis"
+  | "troubleshooting"
+  | "data-analysis"
+  | "refactoring"
+  | "code-reading"
+  | "testing"
+  | "performance";
+
+/**
+ * Evidência mostrada na aba Evidências. Arquivos (`logs`, `table`) e o código
+ * sob teste (`source`) são lidos do setupCode já traduzido, então o jogador vê
+ * exatamente os dados que o código dele recebe.
+ */
+export type ChallengeEvidence =
+  | { kind: "report"; id: string; title: string; author: string; text: string }
+  | {
+      kind: "runs";
+      id: string;
+      title: string;
+      columns: string[];
+      rows: { cells: string[]; ok: boolean }[];
+    }
+  | { kind: "logs"; id: string; title: string; file: string }
+  | { kind: "table"; id: string; title: string; file: string }
+  | { kind: "source"; id: string; title: string };
+
+export type ChallengeQuestion = {
+  id: string;
+  prompt: string;
+  /** "choice": uma opção; "text": resposta curta digitada. */
+  kind: "choice" | "text";
+  /** `feedback` explica por que a opção está errada quando o jogador a escolhe. */
+  options?: { id: string; label: string; feedback?: string }[];
+  /** Reúne perguntas na mesma caixa (ex.: classificar sintoma, causa e consequência). */
+  group?: string;
+};
+
+/** Texto de uma verificação do testCode (`_qa.case`, `_qa.check`...), pela chave. */
+export type ChallengeCheck = {
+  label: string;
+  /** Mostrado quando a verificação falha. */
+  hint?: string;
+  /** Conceito a revisar quando a verificação falha. */
+  review?: string;
+};
+
+/** Conteúdo próprio das modalidades além de "coding". */
+export type ChallengeBrief = {
+  learningObjectives: string[];
+  /** IDs dos desafios que ensinam o que este desafio exige. */
+  prerequisites: string[];
+  evidence?: ChallengeEvidence[];
+  questions?: ChallengeQuestion[];
+  /** Respostas certas, por pergunta: usadas no Modo Estudo e na suíte de testes. */
+  answerKey?: Record<string, string>;
+  checks: Record<string, ChallengeCheck>;
+  /** O que muda no mundo do jogo quando o desafio é resolvido. */
+  consequence: { title: string; message: string };
+  /** Explicação técnica liberada depois da conclusão: boas práticas e alternativas. */
+  debrief: string;
+};
+
 export type Challenge = {
   id: string;
   worldId: string;
@@ -31,6 +100,8 @@ export type Challenge = {
   introNpc?: string;
   introAvatar?: string;
   solution?: string;
+  challengeType?: ChallengeType;
+  brief?: ChallengeBrief;
 };
 
 export type BossObjective = {

@@ -42,6 +42,9 @@ const SECTOR_THUMBNAILS: Partial<Record<string, string>> = {
 const SURFACE_SECTORS = WORLDS.filter((world) => !DS_WORLD_IDS.has(world.id));
 const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
 
+const DISTRICT_PANEL = "relative isolate overflow-hidden rounded-2xl border border-slate-700/80 bg-[#101924] p-4 sm:p-6";
+const DISTRICT_BACKGROUND = "pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-25";
+
 type Props = {
   onSelectWorld: (worldId: string) => void;
   onOpenProfile: () => void;
@@ -387,9 +390,8 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             {getCompletedCount()} {t("of")} {getTotalChallenges()} {t("mapChallengesCompleted")}
           </p>
         </header>
-        <section id="tutorial-worlds" aria-labelledby="surface-route" className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-[#101924] p-4 sm:p-6">
-          <img src="/assets/images/docks-city.webp" alt="" className="pointer-events-none absolute inset-0 size-full object-cover opacity-25" />
-          <div className="relative">
+        <section id="tutorial-worlds" aria-labelledby="surface-route" className={DISTRICT_PANEL}>
+          <img src="/assets/images/docks-city.webp" alt="" className={DISTRICT_BACKGROUND} />
             <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 id="surface-route" className="text-lg font-semibold text-slate-100">{lang === "en" ? "Surface sectors" : "Setores da superfície"}</h2>
               <div aria-label={lang === "en" ? "Docks radio" : "Rádio das Docas"} role="status" className="flex items-center gap-2.5 rounded-lg border border-slate-600/80 bg-[#0b1521] px-2.5 py-1.5">
@@ -405,14 +407,14 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             <ol className="campaign-route" aria-label={lang === "en" ? "Surface route" : "Rota da superfície"}>
               {SURFACE_SECTORS.map(renderSector)}
             </ol>
-          </div>
         </section>
 
         <section
           id="tutorial-ds"
           aria-labelledby="data-science-title"
-          className="mt-14 scroll-mt-28 border-t border-slate-800 pt-7 sm:mt-16 sm:pt-9"
+          className={`${DISTRICT_PANEL} mt-14 scroll-mt-28 sm:mt-16`}
         >
+          <img src="/assets/images/mainframe.webp" alt="" loading="lazy" className={DISTRICT_BACKGROUND} />
           <header className="mb-6">
             <h2 id="data-science-title" className="text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">
               {t("dsTitle")}
