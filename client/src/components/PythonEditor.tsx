@@ -36,7 +36,7 @@ function escapeHtml(str: string): string {
 const CODE_TEXT_CLASS = "code-text font-mono";
 
 function highlightPythonLine(line: string): string {
-  if (!line) return "\n";
+  if (!line) return "";
 
   // Tokenize a line into strings, comments, numbers, identifiers, operators, or whitespace
   const tokenRegex =

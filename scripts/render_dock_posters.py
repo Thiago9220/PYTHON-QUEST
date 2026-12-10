@@ -174,15 +174,8 @@ def background():
 
 if __name__ == "__main__":
     gate_poster(2560,1440,False).save("capsules/docks_master_2560x1440.png")
-    for path,w,h in [
-        ("capsules/main_capsule_1232x706.png",1232,706),
-        ("capsules/header_capsule_920x430.png",920,430),
-        ("capsules/small_capsule_462x174.png",462,174),
-        ("capsules/vertical_capsule_748x896.png",748,896),
-        ("library/library_capsule_600x900.png",600,900),
-    ]:
-        gate_poster(w,h).save(path)
-    panorama().save("library/library_hero_3840x1240.png")
+    from render_campaign_capsules import render
+    render()
     backdrop = background()
     backdrop.save("store/page_background_1438x810.png")
     backdrop.image.convert("RGB").save(KIT / "store/page_background_1438x810.jpg",
