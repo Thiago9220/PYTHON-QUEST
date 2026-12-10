@@ -1,10 +1,10 @@
 /**
- * No modo inglês, os comentários do código inicial (desafios e atos de chefe)
- * aparecem em inglês; o código, os nomes de variáveis e as strings não mudam.
+ * O código inicial tem versões em inglês. Para conteúdo sem uma versão gerada,
+ * a tradução de comentários mantém o código executável intacto.
  */
 import { describe, expect, it } from "vitest";
 import { WORLDS } from "../../client/src/lib/challenges";
-import { getLocalizedWorld } from "../../client/src/lib/i18n/localize";
+import { getLocalizedWorld, localizeStarterComments } from "../../client/src/lib/i18n/localize";
 import { STARTER_COMMENTS_EN } from "../../client/src/lib/i18n/starter_comments_en";
 
 /** Pares [PT, EN] de todo código inicial: desafios e atos dos chefes. */
@@ -41,12 +41,12 @@ function codePart(line: string): string {
 }
 
 describe("comentários do código inicial em inglês", () => {
-  it("traduz o comentário da Refinaria mostrado no editor", () => {
+  it("traduz o código e o comentário da Refinaria mostrados no editor", () => {
     const refinaria = WORLDS.find((w) => w.id === "refinaria-dados")!;
     const first = getLocalizedWorld(refinaria, "en").challenges[0];
     expect(first.starterCode).toBe(
       "import pandas as pd\n" +
-        "dados = {'Nome': ['Lia', 'Vicente', 'Benedito'], 'Nivel': [5, 7, 9]}\n" +
+        "data = {'Name': ['Lia', 'Vicente', 'Benedito'], 'Level': [5, 7, 9]}\n" +
         "# Create the DataFrame 'df' and print it with print(df)\n"
     );
   });
@@ -58,16 +58,27 @@ describe("comentários do código inicial em inglês", () => {
     );
   });
 
-  it("não altera nada fora dos comentários", () => {
-    for (const [id, pt, en] of starterPairs()) {
-      if (id === "py-01") continue; // tem starterCode próprio em inglês
+  it("o fallback altera apenas os comentários", () => {
+    for (const [id, pt] of starterPairs()) {
       const ptLines = pt.split("\n");
-      const enLines = en.split("\n");
+      const enLines = localizeStarterComments(pt).split("\n");
       expect(enLines.length, id).toBe(ptLines.length);
       ptLines.forEach((line, i) => {
         expect(codePart(enLines[i]), `${id} linha ${i + 1}`).toBe(codePart(line));
       });
     }
+  });
+
+  it("usa o código, a saída e a resposta da Lia no idioma da missão", () => {
+    const alpha = WORLDS.find((world) => world.id === "vila-variaveis")!;
+    const [ptCall, ptGate] = getLocalizedWorld(alpha, "pt").challenges;
+    const [enCall, enGate] = getLocalizedWorld(alpha, "en").challenges;
+    expect(ptCall.solution).toBe("print('Docas, na escuta?')");
+    expect(enCall.solution).toBe("print('Docks, do you copy?')");
+    expect(enCall.testCode).toContain(enCall.expectedOutput);
+    expect(ptGate.solution).toBe("nome = 'D-04'\nprint(nome)");
+    expect(enGate.solution).toBe("name = 'D-04'\nprint(name)");
+    expect([ptCall, ptGate, enCall, enGate].every((mission) => mission.successNpc === "Lia")).toBe(true);
   });
 
   it("toda tradução corresponde a um comentário que existe", () => {

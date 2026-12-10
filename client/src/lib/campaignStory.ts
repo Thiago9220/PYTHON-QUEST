@@ -9,9 +9,10 @@ type TransmissionLine = {
 
 export const AI7_PORTRAIT = "/avatars/ai7_guide.webp";
 export const AURORA_PORTRAIT = "/avatars/aurora.webp";
-export const LIA_PORTRAIT = "/avatars/lia.webp";
+export const LIA_PORTRAIT = "/avatars/lia-illustrated.webp";
 
 const SPEAKER_PORTRAITS: Partial<Record<string, string>> = {
+  Lia: LIA_PORTRAIT,
   "AI-7": AI7_PORTRAIT,
   "AI-7, Módulo Guia": AI7_PORTRAIT,
   "Proxy-01, Validador de Pacotes": "/avatars/proxy-01.webp",

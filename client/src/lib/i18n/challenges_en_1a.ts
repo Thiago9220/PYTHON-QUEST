@@ -2,32 +2,31 @@ import type { LocalizedChallengeFields } from './worlds_en';
 
 export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-01": {
-    "title": "Reconnaissance Ping",
-    "description": "Use print() to send the string 'Hello, Python!' to the terminal.",
-    "narrative": "Lia is waiting for news from the Docks. Before looking for the gate log, check that Terminal Alpha can display a message.",
+    "title": "Calling the Docks",
+    "description": "Use print() to transmit 'Docks, do you copy?' from Terminal Alpha.",
+    "narrative": "The Docks radio went quiet when the gate locked. Send a test call to find out if Lia can still hear you.",
     "starterCode": "# Write your first message\n",
     "concept": "Output Command (print)",
     "conceptExplanation": "Think of print() as a megaphone or a projection screen. Whatever you place inside the parentheses of print() will be displayed on the screen (the Console) for you or other operators to read.\n\nFor example:\nprint('Access Granted!')\n\nWill cause that phrase to appear on the terminal screen.",
     "hints": [
         "The print() statement displays data on the standard terminal output.",
         "Strings (text) must be enclosed in single or double quotes.",
-        "Try: print('Hello, Python!')"
+        "Try: print('Docks, do you copy?')"
     ],
-    "introStory": "Listening, Operator. I'm AI-7. Lia called from the Docks. The scanner accepted her badge, but the insulin delivery stayed on the other side of the gate. I got Terminal Alpha open. Send a ping so we know we can still get a reply.",
-    "successStory": "Ping received. The gateway has registered your presence on the network. Local terminal access granted."
+    "successStory": "Finally. I thought nobody was listening. The scanner accepted my badge, but the gate's still shut. The plate says D-04. Write that down."
 },
   "py-02": {
-    "title": "Memory Allocation",
-    "description": "Declare a variable named name with the value 'Python' and print it to the console.",
-    "narrative": "The console reuses the system identifier throughout the session. Store that value in a variable and read it back.",
+    "title": "The Number on the Plate",
+    "description": "Store the string 'D-04' in a variable named name and print the variable's value.",
+    "narrative": "Lia read out the number on the plate. Record the ID so you can find the right gate in the diagnostics.",
     "concept": "Data Addressing (Variables)",
     "conceptExplanation": "Think of a variable as a labeled 'box' where you store information for later use. To create one, simply name the label and use the '=' sign to store the value inside.\n\nFor example:\nage = 25\n\nThis creates a box named 'age' holding the number 25. Later, you can reference that name in your code and the computer will remember what's inside!",
     "hints": [
         "Variables are memory allocations: name = value.",
         "To display the data, pass the variable name to print() without quotes.",
-        "name = 'Python'\nprint(name)"
+        "name = 'D-04'\nprint(name)"
     ],
-    "successStory": "Memory block allocated successfully. The system now recognizes the identifier 'Python' in your local scope."
+    "successStory": "D-04, that's it. I want to know who ordered that gate shut. The infirmary is counting on this delivery."
 },
   "py-03": {
     "title": "Thread Synchronization",

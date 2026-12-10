@@ -8,6 +8,7 @@ interface Props {
   challenge: Challenge;
   activeTab: "mission" | "concept";
   setActiveTab: (tab: "mission" | "concept") => void;
+  briefing?: { speaker: string; portrait: string; channel: string };
   themeColor?: string;
   hintsUsed?: number;
 }
@@ -16,6 +17,7 @@ export function MissionPanel({
   challenge, 
   activeTab, 
   setActiveTab, 
+  briefing,
   themeColor = "#0ea5e9", 
   hintsUsed = 0,
 }: Props) {
@@ -50,7 +52,18 @@ export function MissionPanel({
       <div className="overflow-y-auto max-h-[40vh] bg-slate-950/20 px-5 py-4 lg:max-h-[400px]">
         {activeTab === "mission" ? (
           <div className="space-y-4">
-            <p className="text-sm leading-relaxed text-slate-300">{challenge.narrative}</p>
+            {briefing ? (
+              <div className="flex items-start gap-3 sm:gap-4">
+                <img src={briefing.portrait} alt="" className="size-14 shrink-0 rounded-lg object-cover sm:size-16" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-100">{briefing.speaker}</p>
+                  <p className="mb-1 text-xs text-amber-200/80">{briefing.channel}</p>
+                  <p className="text-sm leading-relaxed text-slate-300">{challenge.narrative}</p>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm leading-relaxed text-slate-300">{challenge.narrative}</p>
+            )}
             <div className="border-t border-slate-800 pt-3">
               <h3 className="mb-1 text-sm font-semibold text-slate-100">{t("operatorDirectiveLabel")}</h3>
               <p className="text-sm leading-relaxed text-slate-100">{challenge.description}</p>

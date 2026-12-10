@@ -18,7 +18,8 @@ import { useGame } from "@/contexts/GameContext";
 import { useLanguage, isScreenShakeEnabled } from "@/contexts/LanguageContext";
 import { getLocalizedChallenge, getLocalizedWorld } from "@/lib/i18n/localize";
 import { getChallengeById, getWorldById } from "@/lib/challenges";
-import { getSpeakerAvatar, localizeSpeaker } from "@/lib/campaignStory";
+import { getSpeakerAvatar, LIA_PORTRAIT, localizeSpeaker } from "@/lib/campaignStory";
+import { getDocksSignal } from "@/lib/docksRelay";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
 import { AnswerRevealModal } from "@/components/AnswerRevealModal";
 import { WorldCompletionModal } from "@/components/WorldCompletionModal";
@@ -157,6 +158,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
   const themeColor = world.color || "#0ea5e9";
   const successSpeaker = challenge.successNpc ?? "AI-7";
   const introSpeaker = challenge.introNpc ?? "AI-7";
+  const docksSignal = getDocksSignal(challenge.id, lang);
   const answerCode = challenge.solution ?? challenge.hints[challenge.hints.length - 1]?.text ?? challenge.expectedOutput;
 
   // Trigger completion modal on correct answer if it's the last challenge
@@ -253,6 +255,11 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 challenge={challenge}
                 activeTab={activeTab}
                 setActiveTab={setActiveTab}
+                briefing={docksSignal ? {
+                  speaker: lang === "en" ? "Lia · Docks" : "Lia · Docas",
+                  channel: lang === "en" ? "Docks radio" : "Rádio das Docas",
+                  portrait: LIA_PORTRAIT,
+                } : undefined}
                 themeColor={world?.color}
                 hintsUsed={engine.hintsUsed}
               />
@@ -264,7 +271,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden flex flex-col backdrop-blur-xl"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-white/5 bg-slate-900/80">
-                  <h2 className="text-sm font-semibold text-slate-100">{t("codeChamber")}</h2>
+                  <h2 className="text-sm font-semibold text-slate-100">{docksSignal ? world.title : t("codeChamber")}</h2>
                   <div id="arena-actions" className="flex flex-wrap items-center gap-2">
                     <Button
                       type="button"
@@ -364,6 +371,12 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             feedback={engine.feedback}
             expectedOutput={engine.expectedOutput}
             executionFailed={engine.executionFailed}
+            signal={docksSignal && challenge.successStory ? {
+              ...docksSignal,
+              npc: successSpeaker,
+              portrait: LIA_PORTRAIT,
+              reply: challenge.successStory,
+            } : undefined}
             successNote={challenge.successDisplay === "note" ? challenge.successStory : undefined}
             attempts={engine.attempts}
             hintsUsed={engine.hintsUsed}

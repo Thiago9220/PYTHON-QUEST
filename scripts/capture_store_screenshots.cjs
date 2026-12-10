@@ -148,12 +148,12 @@ async function run() {
       await js(selector + ".focus();" + selector + ".select()");
       await cdp("Input.insertText", { text: code });
     }
-    async function solve(code, result) {
+    async function solve(code, result, status = "Tests passed") {
       await has(matches("Python ready"), "Python startup");
       await replaceCode(editor, code);
       await click(toolbarButton("Run"));
       await has("document.querySelector('#arena-terminal pre')?.textContent.includes(" + JSON.stringify(result) + ")", "Missing output " + result);
-      await has(matches("Tests passed"), "Mission did not pass");
+      await has(matches(status), "Mission did not pass");
       // Check the rendered highlight, including empty rows, against the actual buffer.
       await has("document.querySelector('#arena-editor pre').textContent === " + editor + ".value", "Code and highlight differ");
       await sleep(6000);
@@ -180,7 +180,7 @@ async function run() {
     }
     if (want("03")) {
       await view({name: "arena", worldId: "vila-variaveis", challengeId: "py-01"});
-      await solve("print('Hello, Python!')", "Hello, Python!");
+      await solve("print('Docks, do you copy?')", "Docks, do you copy?", "Communications restored");
       await still("03-python-terminal");
     }
     if (want("04")) {

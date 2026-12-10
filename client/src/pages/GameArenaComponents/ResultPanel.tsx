@@ -12,6 +12,7 @@ interface Props {
   expectedOutput?: string;
   executionFailed?: boolean;
   successNote?: string;
+  signal?: { title: string; message: string; npc: string; portrait: string; reply: string };
   output: string;
   attempts: number;
   hintsUsed: number;
@@ -31,6 +32,7 @@ export function ResultPanel({
   expectedOutput,
   executionFailed,
   successNote,
+  signal,
   output,
   attempts,
   hintsUsed,
@@ -70,6 +72,9 @@ export function ResultPanel({
             <div className="text-slate-400">{t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput")}</div>
           )}
         </div>
+        {isCorrect && signal && (
+          <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{signal.message}</p>
+        )}
         {expectedOutput !== undefined && (
           <div className="mt-4 border-t border-slate-700 pt-3">
             <p className="mb-1 text-sm font-medium text-slate-300">{t("expectedOutputLabel")}</p>
@@ -85,12 +90,22 @@ export function ResultPanel({
             <div className={"mb-4 border-l-2 py-1 pl-3 " + (isCorrect ? "border-emerald-400 text-emerald-300" : "border-red-400 text-red-300")}>
               <div className="flex items-center gap-2 text-sm font-semibold">
                 {isCorrect ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
-                <span>{t(isCorrect ? "missionTestsPassed" : executionFailed ? "missionExecutionFailed" : "missionCheckFailed")}</span>
+                <span>{isCorrect && signal ? signal.title : t(isCorrect ? "missionTestsPassed" : executionFailed ? "missionExecutionFailed" : "missionCheckFailed")}</span>
               </div>
               {detail && expectedOutput === undefined && <p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p>}
             </div>
           )}
         </div>
+
+        {isCorrect && signal && (
+          <div role="status" className="mb-4 flex items-start gap-3 rounded-lg border border-slate-700/70 bg-slate-950/55 p-3">
+            <img src={signal.portrait} alt="" className="size-10 shrink-0 rounded-md object-cover" />
+            <div>
+              <p className="mb-0.5 text-sm font-semibold text-slate-100">{signal.npc}</p>
+              <p className="text-sm leading-relaxed text-slate-300">{signal.reply}</p>
+            </div>
+          </div>
+        )}
 
         <dl className="mb-4 flex items-center justify-between gap-3 text-sm">
           <div className="flex items-baseline gap-1.5">

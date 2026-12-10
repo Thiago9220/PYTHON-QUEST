@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { formatNumber } from "@/lib/i18n/formatNumber";
+import { LIA_PORTRAIT } from "@/lib/campaignStory";
+import { getDocksSignal } from "@/lib/docksRelay";
 import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
 import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
@@ -18,6 +20,7 @@ import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { WORLD_TAGS } from "@/lib/worldTags";
 import { SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
+import "./CampaignMap.css";
 
 
 const DS_WORLD_IDS = new Set([
@@ -35,6 +38,9 @@ const SECTOR_THUMBNAILS: Partial<Record<string, string>> = {
   "ninho-listas": "/assets/images/worlds/list_nest_map.webp",
   "floresta-funcoes": "/assets/images/worlds/function_repo_map.webp",
 };
+
+const SURFACE_SECTORS = WORLDS.filter((world) => !DS_WORLD_IDS.has(world.id));
+const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
 
 type Props = {
   onSelectWorld: (worldId: string) => void;
@@ -179,13 +185,18 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     );
   };
 
-  const renderSector = (rawWorld: World) => {
+  const relayId = isChallengeCompleted("py-02") ? "py-02" : "py-01";
+  const relay = isChallengeCompleted(relayId) ? getDocksSignal(relayId, lang) : undefined;
+
+  const renderSector = (rawWorld: World, index: number, route: World[]) => {
     const world = getLocalizedWorld(rawWorld, lang);
     const thumbnail = SECTOR_THUMBNAILS[world.id] ?? world.bgImage;
     const unlocked = isWorldUnlocked(world.id);
     const demoLocked = isDemoLocked(world.id);
     const total = world.challenges.length;
     const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
+    const next = route[index + 1];
+    const connected = unlocked && !!next && isWorldUnlocked(next.id);
     const titleId = "map-sector-" + world.id;
 
     const openSector = () => {
@@ -195,26 +206,28 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     };
 
     return (
-      <article key={world.id} className="relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-slate-700/80 bg-slate-900">
-        <div className="aspect-video overflow-hidden bg-slate-800">
-          {thumbnail && (
-            <img src={thumbnail} alt="" loading="lazy" className={unlocked ? "size-full object-cover" : "size-full object-cover opacity-65"} />
-          )}
-        </div>
-        <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
-          <p className="mb-1 text-xs text-slate-400">
-            {getLocalizedWorldTag(world.id, WORLD_TAGS[world.id] || "Python", lang)}
-          </p>
-          <h3 id={titleId} className="text-lg font-semibold leading-snug text-slate-100">{world.title}</h3>
-          <p className="mb-4 mt-2 text-sm leading-relaxed text-slate-300">{SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}</p>
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-slate-700/70 pt-3 text-xs">
-            <span className="tabular-nums text-slate-400">{completed}/{total} {t("mapChallengesCompleted")}</span>
-            <button
-              type="button"
-              aria-describedby={titleId}
-              onClick={openSector}
-              className="inline-flex items-center gap-1.5 font-medium text-[#f5e5c5] after:absolute after:inset-0 after:rounded-lg hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[#f5e5c5]"
-            >
+      <li key={world.id} className="relative min-w-0" data-connected={connected}>
+        <article className={`relative z-10 flex h-full min-w-0 overflow-hidden rounded-xl border bg-[#0b1521] md:flex-col ${unlocked ? "border-teal-600/65" : "border-slate-600/75"}`}>
+          <div className="relative w-[24%] shrink-0 overflow-hidden bg-slate-950 md:h-24 md:w-full lg:h-28">
+            {thumbnail && (
+              <img src={thumbnail} alt="" loading="lazy" className={`size-full object-cover ${unlocked ? "opacity-90" : "opacity-50"}`} />
+            )}
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-l from-[#0b1521] via-[#0b1521]/10 to-transparent md:bg-gradient-to-t" />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col px-3.5 pb-3.5 pt-3 md:pt-0">
+            <p className="mb-1 text-xs text-slate-400">
+              {getLocalizedWorldTag(world.id, WORLD_TAGS[world.id] || "Python", lang)}
+            </p>
+            <h3 id={titleId} className="text-base font-semibold leading-snug text-slate-100">{world.title}</h3>
+            <p className="mb-3 mt-1.5 text-sm leading-relaxed text-slate-300">{SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}</p>
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-xs">
+              <span className="tabular-nums text-slate-400">{completed}/{total} {t("mapChallengesCompleted")}</span>
+              <button
+                type="button"
+                aria-describedby={titleId}
+                onClick={openSector}
+                className="inline-flex items-center gap-1.5 font-medium text-[#f5e5c5] after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[#f5e5c5]"
+              >
               {unlocked ? (
                 <>
                   {completed === total ? t("revisit") : completed > 0 ? t("continueJourney") : t("openSector")}
@@ -226,10 +239,11 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                   {lockedLabel(world.id, world.unlockRequirement)}
                 </>
               )}
-            </button>
+              </button>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </li>
     );
   };
 
@@ -367,15 +381,32 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
       </header>
 
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
-        <header id="tutorial-intro" className="mb-6">
+        <header id="tutorial-intro" className="mb-5">
           <h1 className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl">{t("mapTitle")}</h1>
           <p className="mt-2 text-sm tabular-nums text-slate-300">
             {getCompletedCount()} {t("of")} {getTotalChallenges()} {t("mapChallengesCompleted")}
           </p>
         </header>
-        <div id="tutorial-worlds" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {WORLDS.filter((world) => !DS_WORLD_IDS.has(world.id)).map(renderSector)}
-        </div>
+        <section id="tutorial-worlds" aria-labelledby="surface-route" className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-[#101924] p-4 sm:p-6">
+          <img src="/assets/images/docks-city.webp" alt="" className="pointer-events-none absolute inset-0 size-full object-cover opacity-25" />
+          <div className="relative">
+            <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2 id="surface-route" className="text-lg font-semibold text-slate-100">{lang === "en" ? "Surface sectors" : "Setores da superfície"}</h2>
+              <div aria-label={lang === "en" ? "Docks radio" : "Rádio das Docas"} role="status" className="flex items-center gap-2.5 rounded-lg border border-slate-600/80 bg-[#0b1521] px-2.5 py-1.5">
+                <img src={LIA_PORTRAIT} alt="" className="size-9 rounded object-cover" />
+                <div>
+                  <p className="text-xs font-medium text-slate-200">{lang === "en" ? "Docks radio" : "Rádio das Docas"}</p>
+                  <p className={relay ? "text-xs font-semibold text-emerald-300" : "text-xs text-amber-200"}>
+                    {relay?.title ?? (lang === "en" ? "Awaiting a signal" : "Aguardando sinal")}
+                  </p>
+                </div>
+              </div>
+            </header>
+            <ol className="campaign-route" aria-label={lang === "en" ? "Surface route" : "Rota da superfície"}>
+              {SURFACE_SECTORS.map(renderSector)}
+            </ol>
+          </div>
+        </section>
 
         <section
           id="tutorial-ds"
@@ -390,9 +421,9 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               {dataScienceIntro}
             </p>
           </header>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {WORLDS.filter((world) => DS_WORLD_IDS.has(world.id)).map(renderSector)}
-          </div>
+          <ol className="campaign-route" aria-label={lang === "en" ? "Core route" : "Rota do Core"}>
+            {CORE_SECTORS.map(renderSector)}
+          </ol>
         </section>
       </main>      <Codex isOpen={isCodexOpen} onClose={() => setIsCodexOpen(false)} />
       <AchievementsModal isOpen={isAchievementsOpen} onClose={() => setIsAchievementsOpen(false)} />

@@ -438,12 +438,12 @@ const sessions = [
         await s.shot("first", async ({ mark }) => {
           await s.wait(600);
           mark("type");
-          await s.type(editor, "print('Hello, Python!')", 13);
+          await s.type(editor, "print('Docks, do you copy?')", 13);
           mark("typed");
           await s.wait(500);
           await s.click(`[...document.getElementById('arena-actions').querySelectorAll('button')].find(b => b.textContent.trim().startsWith('Run'))`, "run");
           mark("run");
-          await s.until(s.has("Tests passed"), "tests passed");
+          await s.until(s.has("Communications restored"), "Docks radio restored");
           mark("passed");
           await s.wait(2600);
         });
