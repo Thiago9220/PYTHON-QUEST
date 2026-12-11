@@ -101,6 +101,9 @@ Nenhum final é o "certo": os dois respondem ao mesmo problema (uma IA sem freio
 
 - AI-7 chama o jogador de "Operador". AURORA também, com distância.
 - Frases curtas. Termos técnicos reais (if, DataFrame, RAG), sem inventar jargão.
+- Cada fala traz um fato concreto, a consequência para alguém e o próximo passo.
+  No máximo um nome novo (setor, personagem, sistema) por fala. Contexto de
+  mundo que o jogador não precisa para agir vai no `lore` do setor.
 - Pistas da reviravolta são sutis: AI-7 nunca diz que é parte de AURORA antes
   do ato 1 do chefe final.
 - Todo texto novo precisa da versão em inglês no arquivo de tradução correspondente.

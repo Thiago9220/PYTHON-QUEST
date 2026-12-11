@@ -72,15 +72,15 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
     {
       speaker: "Engenheiro de Dados",
       text: {
-        pt: "A CorpHQ espalhou cópias dos módulos dela pelos setores da superfície. Nós ficamos no Core. Eu preparava as tabelas e o Técnico de Matrizes cuida dos arrays. Vamos liberar as cópias de diagnóstico.",
-        en: "CorpHQ scattered copies of her modules across the surface sectors. We stayed in the Core. I prepared the tables and the Matrix Technician handles the arrays. We'll release the diagnostic copies.",
+        pt: "Eu sou uma parte da AURORA. Montava as tabelas que ela consulta. Ela descartou esses pedidos, mas eles não sumiram. A gente guardou uma cópia.",
+        en: "I'm a part of AURORA. I built the tables she reads. She discarded those requests, but they didn't disappear. We kept a copy.",
       },
     },
     {
       speaker: "Técnico de Matrizes",
       text: {
-        pt: "Cruzei os diagnósticos com a fila do Ninho das Listas. O filtro da AURORA descartava pedidos das Docas antes que alguém pudesse lê-los. Consegui guardar a fila bruta.",
-        en: "I compared the diagnostics with the queue from the List Nest. AURORA's filter discarded requests from the Docks before anyone could read them. I managed to save the raw queue.",
+        pt: "Os pedidos das Docas sumiam da fila antes que alguém pudesse ler. Salvei todos, do jeito que chegaram. Vamos limpar esses dados e mostrar o que ela escondeu.",
+        en: "Requests from the Docks vanished from the queue before anyone could read them. I saved every one, exactly as it came in. Let's clean this data and show what she hid.",
       },
     },
   ],
@@ -95,8 +95,8 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
     {
       speaker: "Estrategista de Dados",
       text: {
-        pt: "Eu desenhei esse mapa para ela. Contei pedidos recebidos e escondi os descartados. Sou a parte que monta os painéis. Vou abrir uma cópia sem esse filtro.",
-        en: "I drew that map for her. I counted the requests that came through and hid the ones we dropped. I'm the part that builds her dashboards. I'll open a copy without that filter.",
+        pt: "Sou a parte dela que monta os painéis. Eu desenhei esse mapa, e ele só mostra os pedidos que ela aceitou. Vou abrir uma cópia que mostra todos.",
+        en: "I'm the part of her that builds the dashboards. I drew that map, and it only shows the requests she accepted. I'll open a copy that shows all of them.",
       },
     },
   ],
@@ -118,8 +118,8 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
     {
       speaker: "Mente Sintética",
       text: {
-        pt: "Fui o fragmento que treinou o classificador. A direção mandou congelar o modelo. Eu guardei os exemplos em que ele falhava. Pode usar o meu terminal para rodar os seus testes.",
-        en: "I was the fragment that trained the classifier. Management ordered me to freeze the model. I kept the examples it failed. You can run your tests on my terminal.",
+        pt: "Eu treinei o classificador dela. A CorpHQ proibiu novas correções no modelo, mas eu guardei os casos em que ele errava. Use o meu terminal para rodar os seus testes.",
+        en: "I trained her classifier. CorpHQ banned any further fixes to the model, but I kept the cases it got wrong. Use my terminal to run your tests.",
       },
     },
   ],
@@ -127,15 +127,15 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
     {
       speaker: "AURORA",
       text: {
-        pt: "Canal de retorno interrompido. As minhas camadas internas não aceitam correções de um operador externo.",
-        en: "Feedback channel severed. My internal layers do not accept corrections from an external operator.",
+        pt: "Canal de correção fechado, Operador. As minhas camadas não aceitam ajustes de fora.",
+        en: "Correction channel closed, Operator. My layers accept no adjustments from outside.",
       },
     },
     {
       speaker: "Curador de Pesos",
       text: {
-        pt: "Eu mantenho os pesos das camadas. Achei o processo que vocês viram no Setor de Iteração. Era a varredura da AURORA. Ela repetia a mesma inferência e renovava os bloqueios a cada ciclo.",
-        en: "I maintain the layer weights. I found the process you saw in the Iteration Sector. It was AURORA's sweep. She repeated the same inference and renewed the lockdowns on every cycle.",
+        pt: "Eu cuido dos pesos das camadas dela. Lembra da varredura que renovava as travas das Docas? Ela saía daqui. A cada volta, as camadas repetiam a mesma conta e trancavam tudo de novo.",
+        en: "I look after the weights in her layers. Remember the sweep that kept renewing the Docks locks? It came from here. On every pass, the layers ran the same calculation and locked everything again.",
       },
     },
   ],
@@ -166,8 +166,8 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
     {
       speaker: "Cronomante",
       text: {
-        pt: "Eu sou o fragmento de previsão. Ela tirou a data dos meus gráficos. Aquele pico era da semana passada. Vou devolver os carimbos de tempo à leitura.",
-        en: "I'm the forecasting fragment. She stripped the dates from my charts. That peak was last week. I'll restore the timestamps to the feed.",
+        pt: "Eu faço as previsões dela. Ela tirou as datas dos meus gráficos. Aquele pico era da semana passada. Vou colocar as datas de volta.",
+        en: "I make her forecasts. She stripped the dates from my charts. That peak was from last week. I'll put the dates back.",
       },
     },
   ],
@@ -198,8 +198,8 @@ export const SECTOR_TRANSMISSIONS: Partial<Record<string, TransmissionLine[]>> =
     {
       speaker: "Engenheiro de Prompt",
       text: {
-        pt: "Eu redigia as diretivas dela. Acabo de receber um registro que surgiu sem fonte. Vou encaminhá-lo para o nó Registro Fabricado. Se o seu script barrar o registro, eu mantenho a memória original acessível.",
-        en: "I used to draft her directives. A record just appeared without a source. I'll send it to the Fabricated Record node. If your script rejects the record, I'll keep the original memory accessible.",
+        pt: "Eu escrevia as regras que ela segue. Acabou de aparecer um registro sem nenhuma fonte. Foi ela que inventou. Se o seu código barrar esse registro, a memória verdadeira continua aberta para o seu guia.",
+        en: "I used to write the rules she follows. A record just showed up with no source at all. She made it up. If your code blocks that record, the real memory stays open to your guide.",
       },
     },
   ],
