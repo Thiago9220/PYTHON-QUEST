@@ -1,4 +1,5 @@
 import { NetworkTour } from "./NetworkTour";
+import { LabGuide } from "./LabGuide";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
   ArrowLeft, Lock, Trophy, Globe, Server, Shield, BookOpen, Radio,
@@ -2604,6 +2605,7 @@ export function NetworkSimulator({ onBack }: Props) {
               </Button>
             )}
           </div>
+          <LabGuide lab="network" levelId={level.id} missionId={mission?.id} levelDone={levelDone} />
         </div>
 
         {/* Blue Team — painel de Defesas (firewall) — só aparece quando há managedHost */}

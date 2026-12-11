@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FirstLesson } from "./cyber-lab/FirstLesson";
+import { LabGuide } from "./LabGuide";
 import { NetworkCodex } from "./NetworkCodex";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage, type AppLanguage } from "@/contexts/LanguageContext";
@@ -2352,6 +2353,7 @@ function MissionPanel({
           <p className="text-xs leading-5 text-slate-500">{mission?.defense}</p>
         </div>
       )}
+      <LabGuide lab="cybersec" levelId={level.id} missionId={mission?.id} levelDone={levelDone} />
     </div>
   );
 }

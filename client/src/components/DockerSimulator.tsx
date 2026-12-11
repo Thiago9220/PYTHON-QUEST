@@ -1,5 +1,6 @@
 import { SimulatorTour, TourGlossary, TourLevels, TourPoints, TOUR_HEADING, TOUR_KEY, TOUR_LIST, TOUR_TEXT } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
+import { LabGuide } from "./LabGuide";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -1924,6 +1925,7 @@ export function DockerSimulator({ onBack }: Props) {
               </Button>
             )}
           </div>
+          <LabGuide lab="docker" levelId={level.id} missionId={mission?.id} levelDone={levelDone} />
         </div>
 
         {/* Estado do Docker (registry + locais + containers) — acima do terminal para visibilidade imediata do feedback */}

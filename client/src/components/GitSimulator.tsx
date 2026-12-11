@@ -1,5 +1,6 @@
 import { SimulatorTour, TourGlossary, TourLevels, TourPoints, TOUR_HEADING, TOUR_KEY, TOUR_LIST, TOUR_TEXT } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
+import { LabGuide } from "./LabGuide";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -1576,6 +1577,7 @@ export function GitSimulator({ onBack }: Props) {
               </Button>
             )}
           </div>
+          <LabGuide lab="git" levelId={level.id} missionId={mission?.id} levelDone={levelDone} />
         </div>
 
         {/* Conflict banner */}
