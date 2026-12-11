@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Maximize2, Power, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Maximize2, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AchievementsModal } from "@/components/AchievementsModal";
+import { QuitGameDialog } from "@/components/QuitGameDialog";
 import { SettingsModal } from "@/components/SettingsModal";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   isSteamMode,
-  quitDesktopGame,
   STEAM_DEFAULT_PLAYER_NAME,
   toggleDesktopFullscreen,
 } from "@/lib/platform";
@@ -341,43 +340,7 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
         </div>
       </dialog>
 
-      {/* Confirm Quit Modal */}
-      <AnimatePresence>
-        {confirmQuit && (
-          <div className="fixed inset-0 z-[9996] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              className="w-full max-w-sm rounded-2xl border border-rose-500/35 bg-slate-900 p-6 shadow-2xl"
-            >
-              <div className="mb-3 flex items-center gap-3">
-                <Power className="h-5 w-5 text-rose-400" />
-                <h2 className="text-base font-black text-white">
-                  {isEn ? "Quit to Desktop?" : "Sair do Jogo?"}
-                </h2>
-              </div>
-              <p className="mb-5 text-xs text-slate-400">
-                {isEn
-                  ? "Your progress is safely stored on disk."
-                  : "Seu progresso já está salvo com segurança no disco."}
-              </p>
-              <div className="flex justify-end gap-2">
-                <Button variant="outline" size="sm" onClick={() => setConfirmQuit(false)}>
-                  {isEn ? "Cancel" : "Cancelar"}
-                </Button>
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={() => void quitDesktopGame()}
-                >
-                  {isEn ? "Quit" : "Sair"}
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      <QuitGameDialog isOpen={confirmQuit} onClose={() => setConfirmQuit(false)} />
     </div>
   );
 }

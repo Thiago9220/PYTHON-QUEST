@@ -514,7 +514,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
 },
   "py-cond-13": {
     "title": "The Barrier That Stops Lia",
-    "description": "Gate D-04's rule denies people who should pass and lets through people who should be stopped. Fix the conditions without changing the output: GRANTED or DENIED.",
+    "description": "Gate D-04's rule denies people who should pass and lets through people who should be stopped. Fix the conditions without changing the output: UNLOCKED or DENIED.",
     "narrative": "Lia reached Gate D-04 with the insulin. The reader accepted her badge and the barrier stayed down. Minutes earlier, an unregistered badge went through the same barrier. Proxy-01 pulled the rule that runs at the gate.",
     "concept": "Debugging Conditions",
     "conceptExplanation": "Debugging means finding out why a program does something other than what was expected. The professional path has four steps: (1) reproduce the failure with a known input, (2) compare the actual behavior with the expected one, (3) isolate the responsible line, (4) fix it and test again with several inputs. Condition bugs tend to live at the boundaries: `>` and `>=` only give different results when both sides are equal. Watch out for `not` as well: it only flips the value right after it. When a rule mixes `and` and `or`, use parentheses, because `and` is evaluated before `or`.",
@@ -563,7 +563,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
                 "valid",
                 "3",
                 "yes",
-                "GRANTED",
+                "UNLOCKED",
                 "DENIED"
               ],
               "ok": false
@@ -574,8 +574,8 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
                 "valid",
                 "5",
                 "no",
-                "GRANTED",
-                "GRANTED"
+                "UNLOCKED",
+                "UNLOCKED"
               ],
               "ok": true
             },
@@ -597,7 +597,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
                 "0",
                 "yes",
                 "DENIED",
-                "GRANTED"
+                "UNLOCKED"
               ],
               "ok": false
             }
@@ -639,7 +639,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         },
         "level-boundary": {
           "label": "Hidden cases: level exactly 3",
-          "hint": "The boundary value must be granted too.",
+          "hint": "The boundary value must pass too.",
           "review": "comparison operators (> and >=)"
         },
         "medical-cargo": {
@@ -653,9 +653,9 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
       },
       "consequence": {
         "title": "Gate D-04 fixed",
-        "message": "[D-04] GRANTED: Lia, medical cargo · unregistered badges are blocked again"
+        "message": "[D-04] UNLOCKED: Lia, medical cargo · unregistered badges are blocked again"
       },
-      "debrief": "There were two bugs. The first was a boundary bug: `level > 3` leaves level 3 out, and the rule says 'level 3 or higher'. Bugs like this show up exactly at the boundary value, which is why professional tests always include the boundary and its neighbors (2, 3 and 4). The second one inverted security: `not badge_valid` granted medical cargo precisely to invalid badges. One way to avoid both is to write the rule as one expression that mirrors the official text: `badge_valid and (level >= 3 or medical_cargo)`. The parentheses matter: without them, `and` is evaluated before `or`, and medical cargo would open the barrier for any badge again. Security code also often uses a guard clause: first `if not badge_valid:` prints DENIED, and only then come the other rules. Rejecting early makes the dangerous path explicit. Finally, the check ran your code with 24 different readings, not just Lia's: a fix is only done when it doesn't break the other cases."
+      "debrief": "There were two bugs. The first was a boundary bug: `level > 3` leaves level 3 out, and the rule says 'level 3 or higher'. Bugs like this show up exactly at the boundary value, which is why professional tests always include the boundary and its neighbors (2, 3 and 4). The second one inverted security: `not badge_valid` unlocked medical cargo precisely to invalid badges. One way to avoid both is to write the rule as one expression that mirrors the official text: `badge_valid and (level >= 3 or medical_cargo)`. The parentheses matter: without them, `and` is evaluated before `or`, and medical cargo would open the barrier for any badge again. Security code also often uses a guard clause: first `if not badge_valid:` prints DENIED, and only then come the other rules. Rejecting early makes the dangerous path explicit. Finally, the check ran your code with 24 different readings, not just Lia's: a fix is only done when it doesn't break the other cases."
     }
   },
   "py-cond-14": {

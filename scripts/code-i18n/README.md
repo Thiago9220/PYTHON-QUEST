@@ -36,6 +36,12 @@ node scripts/code-i18n/validate.mjs dist/code-i18n/runtime_cases.json dist/code-
 results to decide the English expected output: when the Portuguese `expectedOutput`
 matches what the solution prints, the English one is what the English solution prints.
 
+`validate.mjs` installs the `_qa` harness from `client/src/lib/python/qaHarness.ts`
+before each case, as the game does. Each case carries the challenge's
+`brief.answerKey` (`answers`) and `starterCode` (`starter`), so modality challenges
+(see `docs/modalidades.md`) validate with the right answers and can compare against
+the original code. On Windows, `build_ts.py` writes files with CRLF line endings.
+
 ## Term maps
 
 - `names_en.json`: identifiers. `global` applies everywhere and `overrides` applies to

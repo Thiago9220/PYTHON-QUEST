@@ -333,9 +333,7 @@
       "grupo": "group",
       "oculto": "is_hidden",
       "esperado": "expected",
-      "leitura": "reading",
-      "LIBERADO": "GRANTED",
-      "NEGADO": "DENIED"
+      "leitura": "reading"
     },
     "li-06": {
       "novo_pedido": "new_order",

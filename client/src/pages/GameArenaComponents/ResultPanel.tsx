@@ -1,7 +1,11 @@
-import { CheckCircle2, XCircle, Terminal, Maximize2, Minimize2, ArrowRight } from "lucide-react";
+import { CheckCircle2, XCircle, Terminal, Maximize2, Minimize2, ArrowRight, GraduationCap } from "lucide-react";
 import type { Ref } from "react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { QaReport } from "@/lib/modalities/report";
+import { modalityStrings } from "@/lib/modalities/strings";
+import type { ChallengeBrief } from "@/lib/types";
+import { ChecksPanel } from "./modalities/ChecksPanel";
 
 interface Props {
   resultRef: Ref<HTMLDivElement>;
@@ -21,6 +25,12 @@ interface Props {
   onBack: () => void;
   hasNextChallenge: boolean;
   wasAlreadyCompleted?: boolean;
+  /** Verificações da última execução (desafios que usam o harness _qa). */
+  report?: QaReport;
+  brief?: ChallengeBrief;
+  /** Leitura de código: a saída só aparece depois da análise certa. */
+  outputLocked?: boolean;
+  onShowDebrief?: () => void;
 }
 
 export function ResultPanel({
@@ -41,10 +51,17 @@ export function ResultPanel({
   onBack,
   hasNextChallenge,
   wasAlreadyCompleted = false,
+  report,
+  brief,
+  outputLocked = false,
+  onShowDebrief,
 }: Props) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const s = modalityStrings(lang);
   const showNextButton = isCorrect || wasAlreadyCompleted;
   const detail = feedback || (isCorrect ? successNote : undefined);
+  const hideOutput = outputLocked && !isCorrect;
+  const consequence = isCorrect && !signal ? brief?.consequence : undefined;
 
   return (
     <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500 focus-visible:outline-2 focus-visible:outline-sky-400`}>
@@ -66,7 +83,9 @@ export function ResultPanel({
       <div className="min-h-[200px] flex-1 overflow-y-auto bg-slate-950/80 p-5 text-slate-100 scrollbar-thin scrollbar-thumb-white/10">
         {expectedOutput !== undefined && <p className="mb-1 text-sm font-medium text-slate-300">{t("actualOutputLabel")}</p>}
         <div className="code-text font-mono">
-          {output ? (
+          {hideOutput ? (
+            <div className="text-slate-400">{s.outputLocked}</div>
+          ) : output ? (
             <pre className="whitespace-pre-wrap [overflow-wrap:anywhere]">{output}</pre>
           ) : (
             <div className="text-slate-400">{t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput")}</div>
@@ -74,6 +93,14 @@ export function ResultPanel({
         </div>
         {isCorrect && signal && (
           <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{signal.message}</p>
+        )}
+        {consequence && (
+          <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{consequence.message}</p>
+        )}
+        {report && (
+          <div className="mt-4 border-t border-slate-700 pt-3">
+            <ChecksPanel report={report} brief={brief} />
+          </div>
         )}
         {expectedOutput !== undefined && (
           <div className="mt-4 border-t border-slate-700 pt-3">
@@ -90,12 +117,24 @@ export function ResultPanel({
             <div className={"mb-4 border-l-2 py-1 pl-3 " + (isCorrect ? "border-emerald-400 text-emerald-300" : "border-red-400 text-red-300")}>
               <div className="flex items-center gap-2 text-sm font-semibold">
                 {isCorrect ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
-                <span>{isCorrect && signal ? signal.title : t(isCorrect ? "missionTestsPassed" : executionFailed ? "missionExecutionFailed" : "missionCheckFailed")}</span>
+                <span>{isCorrect && signal ? signal.title : isCorrect && consequence ? consequence.title : t(isCorrect ? "missionTestsPassed" : executionFailed ? "missionExecutionFailed" : "missionCheckFailed")}</span>
               </div>
               {detail && expectedOutput === undefined && <p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p>}
             </div>
           )}
         </div>
+
+        {(isCorrect || wasAlreadyCompleted) && brief?.debrief && onShowDebrief && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onShowDebrief}
+            className="mb-4 h-10 w-full rounded-lg border-slate-700 text-slate-200 hover:bg-white/5 hover:text-white"
+          >
+            <GraduationCap aria-hidden="true" />
+            {s.debriefButton}
+          </Button>
+        )}
 
         {isCorrect && signal && (
           <div role="status" className="mb-4 flex items-start gap-3 rounded-lg border border-slate-700/70 bg-slate-950/55 p-3">

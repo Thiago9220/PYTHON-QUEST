@@ -90,7 +90,7 @@ export function hasQuestions(challenge: Pick<Challenge, "brief">): boolean {
  * Texto do Modo Estudo: a solução e, se houver perguntas, as respostas certas
  * em comentários.
  */
-export function buildStudyAnswer(challenge: Challenge, lang: AppLanguage): string | undefined {
+export function buildStudyAnswer(challenge: Challenge, lang: AppLanguage): string {
   const base = challenge.solution ?? challenge.hints[challenge.hints.length - 1]?.text ?? challenge.expectedOutput;
   const { questions = [], answerKey = {} } = challenge.brief ?? {};
   if (questions.length === 0) return base;
@@ -100,5 +100,5 @@ export function buildStudyAnswer(challenge: Challenge, lang: AppLanguage): strin
     return `# ${q.prompt}\n#   → ${label}`;
   });
   const header = lang === "en" ? "# Answers" : "# Respostas";
-  return `${header}\n${lines.join("\n")}\n\n${base ?? ""}`.trimEnd();
+  return `${header}\n${lines.join("\n")}\n\n${base}`.trimEnd();
 }

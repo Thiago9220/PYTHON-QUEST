@@ -571,7 +571,7 @@ export const REFINARIA_DADOS_WORLD: World = {
         "",
         "",
         "def auditar(saidas, entregas):",
-        "    # Devolva lote, saida_registrada, entregue e divergencia dos lotes com diferença",
+        "    # Devolva as colunas pedidas nas regras, só para os lotes com diferença",
         "    resultado = saidas.copy()",
         "    return resultado",
         "",

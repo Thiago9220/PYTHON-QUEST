@@ -4,6 +4,8 @@ import { initPython, validatePythonChallenge } from "@/lib/pythonEngine";
 import { getSavedLanguage } from "@/contexts/LanguageContext";
 import { soundManager } from "@/lib/sounds";
 import { Challenge } from "@/lib/types";
+import { getModality } from "@/lib/modalities/registry";
+import type { QaReport } from "@/lib/modalities/report";
 
 type EngineState = {
   pythonReady: boolean;
@@ -22,6 +24,10 @@ type EngineState = {
   isRunning: boolean;
   wasAlreadyCompleted: boolean;
   usedStudyAnswer: boolean;
+  /** Respostas da aba Análise (desafios de investigação, leitura e logs), por id da pergunta. */
+  answers: Record<string, string>;
+  /** Verificações da última execução, quando o desafio usa o harness _qa. */
+  report?: QaReport;
 };
 
 const hasSeenIntro = (challengeId: string) => {
@@ -52,6 +58,7 @@ export function useChallengeEngine(
     isRunning: false,
     wasAlreadyCompleted: challenge ? isChallengeCompleted(challenge.id) : false,
     usedStudyAnswer: false,
+    answers: {},
   });
 
   const lastChallengeIdRef = useRef<string | null>(null);
@@ -76,6 +83,8 @@ export function useChallengeEngine(
         showIntroCutscene: !!challenge?.introStory && !isChallengeCompleted(challenge.id) && !hasSeenIntro(challenge.id),
         wasAlreadyCompleted: isChallengeCompleted(challenge.id),
         usedStudyAnswer: false,
+        answers: {},
+        report: undefined,
       }));
     }
   }, [challenge?.id, isChallengeCompleted, challenge?.starterCode]);
@@ -98,7 +107,9 @@ export function useChallengeEngine(
     setState((prev) => ({ ...prev, isRunning: true, isCorrect: null, expectedOutput: undefined, executionFailed: false }));
 
     try {
-      const validation = await validatePythonChallenge(state.code, challenge);
+      const validation = await validatePythonChallenge(state.code, challenge, getSavedLanguage(), {
+        answers: state.answers,
+      });
       if (lastChallengeIdRef.current !== challenge.id) return;
 
       const firstCompletion = validation.correct && !isChallengeCompleted(challenge.id);
@@ -111,6 +122,7 @@ export function useChallengeEngine(
         feedback: validation.correct ? "" : validation.feedback,
         expectedOutput: validation.expectedOutput,
         executionFailed: validation.executionFailed,
+        report: validation.report,
         showCutscene: firstCompletion && challenge.successDisplay === "transmission",
         attempts: prev.attempts + 1,
       }));
@@ -141,10 +153,11 @@ export function useChallengeEngine(
         isCorrect: false,
         output: "",
         executionFailed: true,
+        report: undefined,
         feedback: getSavedLanguage() === "en" ? "Error executing code." : "Erro ao executar o código.",
       }));
     }
-  }, [challenge, state.code, state.isRunning, state.hintsUsed, state.attempts, state.usedStudyAnswer, isChallengeCompleted, dispatch]);
+  }, [challenge, state.code, state.answers, state.isRunning, state.hintsUsed, state.attempts, state.usedStudyAnswer, isChallengeCompleted, dispatch]);
 
   const handleHint = useCallback(() => {
     if (!challenge) return;
@@ -159,9 +172,17 @@ export function useChallengeEngine(
     });
   }, [challenge]);
 
+  const readOnly = challenge ? getModality(challenge).editor === "read" : false;
+
   return {
     ...state,
-    setCode: (code: string) => setState((prev) => ({ ...prev, code })),
+    readOnly,
+    // No modo leitura o código é a evidência: nada o substitui, nem o Codex.
+    setCode: (code: string) => {
+      if (!readOnly) setState((prev) => ({ ...prev, code }));
+    },
+    setAnswer: (questionId: string, value: string) =>
+      setState((prev) => ({ ...prev, answers: { ...prev.answers, [questionId]: value } })),
     handleRun,
     handleReset: () =>
       setState((prev) => ({
@@ -176,6 +197,8 @@ export function useChallengeEngine(
         currentHintIdx: 0,
         hintsUsed: 0,
         usedStudyAnswer: false,
+        answers: {},
+        report: undefined,
       })),
     handleHint,
     setUsedStudyAnswer: (used: boolean) => setState((prev) => ({ ...prev, usedStudyAnswer: used })),

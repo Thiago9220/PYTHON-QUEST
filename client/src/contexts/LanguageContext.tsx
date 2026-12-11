@@ -14,8 +14,9 @@ export function getSavedLanguage(): AppLanguage {
 const TRANSLATIONS = {
   pt: {
     quitTitle: "Encerrar sessão?",
-    quitDesc: "Seu progresso já foi salvo automaticamente no disco local da Steam.",
+    quitDesc: "Seu progresso é salvo automaticamente neste computador.",
     cancel: "Cancelar",
+    quitResume: "Continuar jogando",
     quitConfirm: "Sair do jogo",
     loadingModule: "Carregando módulo...",
     runCode: "Executar",
@@ -335,8 +336,9 @@ const TRANSLATIONS = {
   },
   en: {
     quitTitle: "Quit to desktop?",
-    quitDesc: "Your progress has been automatically saved to your local Steam drive.",
+    quitDesc: "Your progress is saved automatically on this computer.",
     cancel: "Cancel",
+    quitResume: "Keep playing",
     quitConfirm: "Quit game",
     loadingModule: "Loading module...",
     runCode: "Run code",

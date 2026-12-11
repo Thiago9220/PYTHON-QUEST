@@ -28,8 +28,10 @@ import { soundManager } from "@/lib/sounds";
 import { toast } from "sonner";
 import { useChallengeEngine } from "@/hooks/useChallengeEngine";
 import { useAuth } from "@/contexts/AuthContext";
-import { MissionPanel } from "./GameArenaComponents/MissionPanel";
+import { MissionPanel, getArenaTabs, type ArenaTab } from "./GameArenaComponents/MissionPanel";
 import { ResultPanel } from "./GameArenaComponents/ResultPanel";
+import { buildStudyAnswer, getModality, hasQuestions } from "@/lib/modalities/registry";
+import { modalityStrings } from "@/lib/modalities/strings";
 
 const DIFFICULTY_LABELS = {
   iniciante: { pt: "Iniciante", en: "Beginner", color: "text-emerald-300" },
@@ -69,7 +71,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
     prevAttemptsRef.current = engine.attempts;
   }, [engine.attempts, engine.isCorrect]);
 
-  const [activeTab, setActiveTab] = useState<"mission" | "concept">("mission");
+  const [activeTab, setActiveTab] = useState<ArenaTab>("mission");
   const [isExpanded, setIsExpanded] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -92,16 +94,31 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
     window.scrollBy({ top: result.getBoundingClientRect().top - (headerRef.current?.offsetHeight ?? 0) - 12 });
   };
 
+  // Desafios com perguntas de análise só rodam com todas respondidas.
+  const runChallenge = () => {
+    if (challenge && hasQuestions(challenge)) {
+      const pending = challenge.brief!.questions!.some((q) => !(engine.answers[q.id] ?? "").trim());
+      if (pending) {
+        toast(modalityStrings(lang).answerPending);
+        setActiveTab("analysis");
+        return;
+      }
+    }
+    engine.handleRun();
+  };
+  const runChallengeRef = useRef(runChallenge);
+  runChallengeRef.current = runChallenge;
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
         e.preventDefault();
-        engine.handleRun();
+        runChallengeRef.current();
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [engine.handleRun]);
+  }, []);
 
   // Arena Tour Trigger
   useEffect(() => {
@@ -159,7 +176,10 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
   const successSpeaker = challenge.successNpc ?? "AI-7";
   const introSpeaker = challenge.introNpc ?? "AI-7";
   const docksSignal = getDocksSignal(challenge.id, lang);
-  const answerCode = challenge.solution ?? challenge.hints[challenge.hints.length - 1]?.text ?? challenge.expectedOutput;
+  const answerCode = buildStudyAnswer(challenge, lang);
+  const modality = getModality(challenge);
+  const solved = engine.isCorrect === true || engine.wasAlreadyCompleted;
+  const arenaTab = getArenaTabs(challenge, solved).includes(activeTab) ? activeTab : "mission";
 
   // Trigger completion modal on correct answer if it's the last challenge
   useEffect(() => {
@@ -253,8 +273,14 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             <div className="flex-1 flex flex-col gap-4 min-w-0">
               <MissionPanel
                 challenge={challenge}
-                activeTab={activeTab}
+                activeTab={arenaTab}
                 setActiveTab={setActiveTab}
+                code={engine.code}
+                answers={engine.answers}
+                onAnswer={engine.setAnswer}
+                report={engine.report}
+                solved={solved}
+                answersDisabled={engine.isRunning}
                 briefing={docksSignal ? {
                   speaker: lang === "en" ? "Lia · Docks" : "Lia · Docas",
                   channel: lang === "en" ? "Docks radio" : "Rádio das Docas",
@@ -336,12 +362,12 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                     <Button
                       type="button"
                       size="sm"
-                      onClick={engine.handleRun}
+                      onClick={runChallenge}
                       disabled={engine.isRunning || !engine.pythonReady || !engine.code.trim() || engine.isCorrect === true}
                       className="h-9 bg-sky-600 font-semibold hover:bg-sky-500 disabled:bg-white/5 disabled:text-slate-400"
                     >
                       <Play aria-hidden="true" />
-                      {engine.isRunning ? t("runningCode") : t("runCode")}
+                      {engine.isRunning ? t("runningCode") : modality.runLabel?.[lang] ?? t("runCode")}
                     </Button>
                     {!engine.isRunning && engine.isCorrect !== null && (
                       <Button type="button" variant="outline" size="sm" aria-controls="arena-terminal" onClick={showOutput} className="h-9 border-slate-700 text-slate-200 lg:hidden">
@@ -354,9 +380,10 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 <PythonEditor
                   code={engine.code}
                   onChange={engine.setCode}
-                  onRun={engine.handleRun}
+                  onRun={runChallenge}
                   isRunning={engine.isRunning}
                   pythonReady={engine.pythonReady}
+                  readOnly={engine.readOnly}
                 />
               </motion.div>
             </div>
@@ -385,6 +412,13 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             onBack={onBack}
             hasNextChallenge={challengeIndex >= 0 && challengeIndex < world.challenges.length - 1}
             wasAlreadyCompleted={engine.wasAlreadyCompleted}
+            report={engine.report}
+            brief={challenge.brief}
+            outputLocked={!modality.showOutputBeforeSuccess}
+            onShowDebrief={() => {
+              setIsExpanded(false);
+              setActiveTab("debrief");
+            }}
           />
         </div>
 

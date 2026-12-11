@@ -192,7 +192,7 @@ export const STARTER_COMMENTS_EN: Record<string, string> = {
   "Dense(64) com input_shape (784,)": "Dense(64) with input_shape (784,)",
   "Depois imprima o resultado para True, True": "Then print the result for True, True",
   "Descubra o resto de 17 dividido por 3": "Find the remainder of 17 divided by 3",
-  "Devolva lote, saida_registrada, entregue e divergencia dos lotes com diferença": "Return lote, saida_registrada, entregue and divergencia for the batches with a gap",
+  "Devolva as colunas pedidas nas regras, só para os lotes com diferença": "Return the columns listed in the rules, only for the batches with a gap",
   "Devolva os pedidos que falharam e nunca foram entregues": "Return the orders that failed and were never delivered",
   "Dica: volte no editor ou redefina a classe Sentinela com o método recarregar(self, carga)": "Hint: go back in the editor or redefine the Sentinela class with the method recarregar(self, carga)",
   "Diferencie a série e a impressão acontece dentro do mock": "Difference the series; the printing happens inside the mock",

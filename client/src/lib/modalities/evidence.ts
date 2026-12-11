@@ -14,9 +14,18 @@ export function extractSetupFiles(setupCode: string): Record<string, string> {
   return files;
 }
 
-/** Código do setup sem as escritas de arquivo: é o "código sob teste" mostrado ao jogador. */
+/**
+ * Código do setup sem as escritas de arquivo nem as chamadas ao harness
+ * (`_qa.keep(...)`): é o "código sob teste" mostrado ao jogador.
+ */
 export function setupSourceWithoutFiles(setupCode: string): string {
-  return setupCode.replace(WRITE_FILE, "").replace(/\n{3,}/g, "\n\n").trim();
+  return setupCode
+    .replace(WRITE_FILE, "")
+    .split("\n")
+    .filter((line) => !line.trimStart().startsWith("_qa."))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 /** Monta a linha de setup que grava um arquivo; o conteúdo não pode ter ''' nem barra invertida. */

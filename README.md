@@ -116,7 +116,10 @@ com o Pyodide offline de `client/public/pyodide` e confere que:
   nenhuma resposta errada no Modo Estudo);
 - as tentativas de [`tests/challenges/attempts.json`](tests/challenges/attempts.json)
   dão o resultado esperado (respostas erradas falham, alternativas corretas passam);
-- nos mundos de Ciência de Dados, saída a mais é rejeitada;
+- nos mundos de Ciência de Dados, saída a mais é rejeitada (desafios de programação);
+- os desafios das outras modalidades (depuração, logs, investigação, dados,
+  refatoração, leitura, testes e desempenho) passam com a solução e o gabarito,
+  em português e em inglês, e o código inicial falha no defeito que o desafio ensina;
 - todo ato de todo chefe pode ser vencido com a solução de referência de
   [`tests/challenges/boss-solutions.ts`](tests/challenges/boss-solutions.ts). Ao criar
   ou mudar um chefe, atualize esse arquivo.
@@ -132,7 +135,12 @@ Ao escrever um `testCode`:
 - Para exigir um recurso específico, prefira `ast` (`import ast as _ast`) a buscar texto.
 - Calcule o valor esperado no próprio teste quando ele depender de pandas/numpy:
   o Pyodide é wasm32 (ex.: `astype(int)` vira `int32`).
-- Adicione ao `attempts.json` pelo menos uma resposta errada que deve falhar.
+- Adicione ao `attempts.json` pelo menos uma resposta errada que deve falhar. Em
+  desafios com aba Análise, a tentativa pode trazer `answers`; sem isso, usa o gabarito.
+
+Desafios das modalidades novas usam o harness `_qa` (casos visíveis e ocultos,
+limite de passos, testes de mutação, métrica de desempenho) e o campo `brief`.
+Veja como escrever um em [`docs/modalidades.md`](docs/modalidades.md).
 
 ## 🎵 Trilha sonora
 

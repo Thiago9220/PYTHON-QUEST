@@ -102,30 +102,6 @@
     "code": "print(rede_a | rede_b)"
   },
   {
-    "id": "py-func-06",
-    "label": "solução correta",
-    "expect": "pass",
-    "code": "def meu_protocolo():\n    \"\"\"Este script faz tal coisa\"\"\"\n    print('OK')\n\nmeu_protocolo()"
-  },
-  {
-    "id": "py-func-06",
-    "label": "aspas simples triplas",
-    "expect": "pass",
-    "code": "def scan():\n    '''Varre a rede.'''\n    print('OK')\n\nscan()"
-  },
-  {
-    "id": "py-func-06",
-    "label": "\"\"\" solto fora de função + print",
-    "expect": "fail",
-    "code": "\"\"\"docstring de mentira\"\"\"\nprint('OK')"
-  },
-  {
-    "id": "py-func-06",
-    "label": "docstring mas função nunca chamada",
-    "expect": "fail",
-    "code": "def f():\n    \"\"\"Doc.\"\"\"\n    print('OK')\n\nprint('OK')"
-  },
-  {
     "id": "py-loop-06",
     "label": "solução correta",
     "expect": "pass",
@@ -480,12 +456,6 @@
     "code": "usuario = {'nome': 'Lia', 'nivel': 5}"
   },
   {
-    "id": "py-dict-20",
-    "label": "loop com get",
-    "expect": "pass",
-    "code": "contagem = {}\nfor e in eventos:\n    contagem[e] = contagem.get(e, 0) + 1\nprint(contagem)"
-  },
-  {
     "id": "ds-llm-12",
     "label": "outros 3 passos",
     "expect": "pass",
@@ -628,5 +598,278 @@
     "label": "lista do turno imprime um nome por linha na ordem do cadastro",
     "expect": "pass",
     "code": "for nome in usuarios:\n    print(nome)"
+  },
+  {
+    "id": "py-cond-13",
+    "label": "cláusula de guarda",
+    "expect": "pass",
+    "code": "if not cracha_valido:\n    print('NEGADO')\nelif nivel >= 3 or carga_medica:\n    print('LIBERADO')\nelse:\n    print('NEGADO')"
+  },
+  {
+    "id": "py-cond-13",
+    "label": "corrigiu só o limite (not continua invertido)",
+    "expect": "fail",
+    "code": "if cracha_valido and nivel >= 3:\n    print('LIBERADO')\nelif carga_medica and not cracha_valido:\n    print('LIBERADO')\nelse:\n    print('NEGADO')"
+  },
+  {
+    "id": "py-cond-13",
+    "label": "sem parênteses: carga médica abre para crachá inválido",
+    "expect": "fail",
+    "code": "if cracha_valido and nivel >= 3 or carga_medica:\n    print('LIBERADO')\nelse:\n    print('NEGADO')"
+  },
+  {
+    "id": "py-cond-13",
+    "label": "valores do leitor fixados no código",
+    "expect": "fail",
+    "code": "cracha_valido = True\nnivel = 3\ncarga_medica = True\nif cracha_valido and (nivel >= 3 or carga_medica):\n    print('LIBERADO')\nelse:\n    print('NEGADO')"
+  },
+  {
+    "id": "li-06",
+    "label": "remove o primeiro com del",
+    "expect": "pass",
+    "answers": {
+      "hypothesis": "b",
+      "class-queue": "symptom",
+      "class-pop": "cause",
+      "class-insulin": "consequence"
+    },
+    "code": "fila.append(novo_pedido)\ndespachado = fila[0]\ndel fila[0]\nprint('Despachado:', despachado)\nprint('Na fila:', fila)"
+  },
+  {
+    "id": "li-06",
+    "label": "pop(0) antes do append quebra com fila vazia",
+    "expect": "fail",
+    "answers": {
+      "hypothesis": "b",
+      "class-queue": "symptom",
+      "class-pop": "cause",
+      "class-insulin": "consequence"
+    },
+    "code": "despachado = fila.pop(0)\nfila.append(novo_pedido)\nprint('Despachado:', despachado)\nprint('Na fila:', fila)"
+  },
+  {
+    "id": "li-06",
+    "label": "imprime a resposta do primeiro ciclo",
+    "expect": "fail",
+    "answers": {
+      "hypothesis": "b",
+      "class-queue": "symptom",
+      "class-pop": "cause",
+      "class-insulin": "consequence"
+    },
+    "code": "print('Despachado: Docas-insulina')\nprint(\"Na fila: ['Energia-turbina']\")"
+  },
+  {
+    "id": "li-06",
+    "label": "código certo, hipótese errada",
+    "expect": "fail",
+    "answers": {
+      "hypothesis": "c",
+      "class-queue": "symptom",
+      "class-pop": "cause",
+      "class-insulin": "consequence"
+    },
+    "code": "fila.append(novo_pedido)\ndespachado = fila.pop(0)\nprint('Despachado:', despachado)\nprint('Na fila:', fila)\n"
+  },
+  {
+    "id": "li-06",
+    "label": "código certo, sintoma e causa trocados",
+    "expect": "fail",
+    "answers": {
+      "hypothesis": "b",
+      "class-queue": "cause",
+      "class-pop": "symptom",
+      "class-insulin": "consequence"
+    },
+    "code": "fila.append(novo_pedido)\ndespachado = fila.pop(0)\nprint('Despachado:', despachado)\nprint('Na fila:', fila)\n"
+  },
+  {
+    "id": "py-loop-19",
+    "label": "resposta numérica com espaços",
+    "expect": "pass",
+    "answers": {
+      "cycles": " 3 ",
+      "else-runs": "b",
+      "skipped": "c"
+    },
+    "code": "portoes = ['D-01', 'D-02', 'D-03', 'D-04', 'D-05']\ncom_falha = ['D-04']\ni = 0\nciclos = 0\nwhile i < len(portoes):\n    ciclos += 1\n    if portoes[i] in com_falha:\n        print('Falha em', portoes[i])\n        break\n    i += 2\nelse:\n    print('Varredura limpa: bloqueios renovados')\nprint('Ciclos:', ciclos)\n"
+  },
+  {
+    "id": "py-loop-19",
+    "label": "contou os 5 portões",
+    "expect": "fail",
+    "answers": {
+      "cycles": "5",
+      "else-runs": "b",
+      "skipped": "c"
+    },
+    "code": "portoes = ['D-01', 'D-02', 'D-03', 'D-04', 'D-05']\ncom_falha = ['D-04']\ni = 0\nciclos = 0\nwhile i < len(portoes):\n    ciclos += 1\n    if portoes[i] in com_falha:\n        print('Falha em', portoes[i])\n        break\n    i += 2\nelse:\n    print('Varredura limpa: bloqueios renovados')\nprint('Ciclos:', ciclos)\n"
+  },
+  {
+    "id": "py-loop-19",
+    "label": "achou que o else só roda com break",
+    "expect": "fail",
+    "answers": {
+      "cycles": "3",
+      "else-runs": "a",
+      "skipped": "c"
+    },
+    "code": "portoes = ['D-01', 'D-02', 'D-03', 'D-04', 'D-05']\ncom_falha = ['D-04']\ni = 0\nciclos = 0\nwhile i < len(portoes):\n    ciclos += 1\n    if portoes[i] in com_falha:\n        print('Falha em', portoes[i])\n        break\n    i += 2\nelse:\n    print('Varredura limpa: bloqueios renovados')\nprint('Ciclos:', ciclos)\n"
+  },
+  {
+    "id": "py-func-06",
+    "label": "função com if/elif/else e três chamadas",
+    "expect": "pass",
+    "code": "def status_portao(ocupacao):\n    '''Decide a ação do portão pela ocupação, em %.'''\n    if ocupacao > 80:\n        return 'BLOQUEAR'\n    elif ocupacao > 50:\n        return 'ALERTA'\n    else:\n        return 'LIBERAR'\n\nprint('D-04:', status_portao(leituras[0]))\nprint('D-07:', status_portao(leituras[1]))\nprint('D-12:', status_portao(leituras[2]))"
+  },
+  {
+    "id": "py-func-06",
+    "label": "função sem docstring",
+    "expect": "fail",
+    "code": "def status_portao(ocupacao):\n    if ocupacao > 80:\n        return 'BLOQUEAR'\n    if ocupacao > 50:\n        return 'ALERTA'\n    return 'LIBERAR'\n\nfor portao, ocupacao in zip(['D-04', 'D-07', 'D-12'], leituras):\n    print(f'{portao}: {status_portao(ocupacao)}')"
+  },
+  {
+    "id": "py-func-06",
+    "label": "mudou o limite para >= 80",
+    "expect": "fail",
+    "code": "def status_portao(ocupacao):\n    \"\"\"Ação do portão.\"\"\"\n    if ocupacao >= 80:\n        return 'BLOQUEAR'\n    if ocupacao > 50:\n        return 'ALERTA'\n    return 'LIBERAR'\n\nfor portao, ocupacao in zip(['D-04', 'D-07', 'D-12'], leituras):\n    print(f'{portao}: {status_portao(ocupacao)}')"
+  },
+  {
+    "id": "py-func-06",
+    "label": "imprime as respostas de hoje sem regra",
+    "expect": "fail",
+    "code": "def painel():\n    \"\"\"Painel.\"\"\"\n    print('D-04: ALERTA')\n    print('D-07: LIBERAR')\n    print('D-12: BLOQUEAR')\n\npainel()"
+  },
+  {
+    "id": "py-dict-20",
+    "label": "collections.Counter",
+    "expect": "pass",
+    "code": "from collections import Counter\n\ndef contar_acessos(registros):\n    return dict(Counter(registros))\n\nprint(contar_acessos(['L-0314', 'V-0007', 'L-0314']))"
+  },
+  {
+    "id": "py-dict-20",
+    "label": "if chave in dicionário",
+    "expect": "pass",
+    "code": "def contar_acessos(registros):\n    acessos = {}\n    for cracha in registros:\n        if cracha in acessos:\n            acessos[cracha] += 1\n        else:\n            acessos[cracha] = 1\n    return acessos"
+  },
+  {
+    "id": "py-dict-20",
+    "label": "set + count continua quadrático",
+    "expect": "fail",
+    "code": "def contar_acessos(registros):\n    return {c: registros.count(c) for c in set(registros)}"
+  },
+  {
+    "id": "py-dict-20",
+    "label": "renomeou a função",
+    "expect": "fail",
+    "code": "def contar(registros):\n    acessos = {}\n    for cracha in registros:\n        acessos[cracha] = acessos.get(cracha, 0) + 1\n    return acessos"
+  },
+  {
+    "id": "py-oop-06",
+    "label": "um teste com várias regras",
+    "expect": "pass",
+    "code": "def test_regras_da_comporta():\n    c = Comporta('C', 3)\n    assert c.pode_abrir(3)\n    assert not c.pode_abrir(2)\n    outra = Comporta('D', 3)\n    c.bloquear('vazamento')\n    assert not c.pode_abrir(9)\n    assert outra.pode_abrir(9)"
+  },
+  {
+    "id": "py-oop-06",
+    "label": "testa só nível alto",
+    "expect": "fail",
+    "code": "def test_abre():\n    assert Comporta('C', 3).pode_abrir(5)\n\ndef test_abre_mais():\n    assert Comporta('C', 1).pode_abrir(9)"
+  },
+  {
+    "id": "py-oop-06",
+    "label": "teste errado reprova a versão correta",
+    "expect": "fail",
+    "code": "def test_limite():\n    assert not Comporta('C', 3).pode_abrir(3)\n\ndef test_baixo():\n    assert not Comporta('C', 3).pode_abrir(2)\n\ndef test_bloqueio():\n    c = Comporta('C', 1)\n    c.bloquear('x')\n    assert not c.pode_abrir(9)\n\ndef test_isolamento():\n    a = Comporta('A', 1)\n    b = Comporta('B', 1)\n    a.bloquear('x')\n    assert b.pode_abrir(9)"
+  },
+  {
+    "id": "py-oop-06",
+    "label": "sem funções test_",
+    "expect": "fail",
+    "code": "c = Comporta('C', 3)\nassert c.pode_abrir(3)"
+  },
+  {
+    "id": "py-exc-20",
+    "label": "expressão regular, resultado fora de ordem",
+    "expect": "pass",
+    "answers": {
+      "root-cause": "b",
+      "retry": "a",
+      "timeline": "c"
+    },
+    "code": "import re\n\ndef pedidos_perdidos(linhas):\n    falhas, entregas = set(), set()\n    for linha in linhas:\n        m = re.search(r'order (R-\\d+) (failed|delivered)', linha)\n        if m:\n            (falhas if m.group(2) == 'failed' else entregas).add(m.group(1))\n    return list(falhas - entregas)"
+  },
+  {
+    "id": "py-exc-20",
+    "label": "decide linha a linha (entrega antes da falha)",
+    "expect": "fail",
+    "answers": {
+      "root-cause": "b",
+      "retry": "a",
+      "timeline": "c"
+    },
+    "code": "def pedidos_perdidos(linhas):\n    perdidos = []\n    for linha in linhas:\n        partes = linha.split()\n        if len(partes) > 4 and partes[2] == 'order':\n            if partes[4] == 'failed:' and partes[3] not in perdidos:\n                perdidos.append(partes[3])\n            elif partes[4] == 'delivered' and partes[3] in perdidos:\n                perdidos.remove(partes[3])\n    return perdidos"
+  },
+  {
+    "id": "py-exc-20",
+    "label": "conta o healthcheck como pedido",
+    "expect": "fail",
+    "answers": {
+      "root-cause": "b",
+      "retry": "a",
+      "timeline": "c"
+    },
+    "code": "def pedidos_perdidos(linhas):\n    falharam = {l.split()[3] for l in linhas if 'failed' in l}\n    entregues = {l.split()[3] for l in linhas if 'delivered' in l}\n    return sorted(falharam - entregues)"
+  },
+  {
+    "id": "py-exc-20",
+    "label": "código certo, culpa o timeout",
+    "expect": "fail",
+    "answers": {
+      "root-cause": "a",
+      "retry": "a",
+      "timeline": "c"
+    },
+    "code": "def pedidos_perdidos(linhas):\n    falharam = set()\n    entregues = set()\n    for linha in linhas:\n        partes = linha.split()\n        if len(partes) < 5 or partes[2] != 'order':\n            continue\n        if partes[4] == 'failed:':\n            falharam.add(partes[3])\n        elif partes[4] == 'delivered':\n            entregues.add(partes[3])\n    return sorted(falharam - entregues)\n"
+  },
+  {
+    "id": "ds-pandas-22",
+    "label": "map com soma por lote",
+    "expect": "pass",
+    "answers": {
+      "insulin-lot": "L-105",
+      "duplicate-rule": "b"
+    },
+    "code": "import pandas as pd\n\nsaidas = pd.read_csv('saidas.csv')\nentregas = pd.read_csv('entregas.csv')\n\ndef auditar(saidas, entregas):\n    unicas = entregas.drop_duplicates(subset='confirmacao')\n    soma = unicas.groupby('lote')['quantidade'].sum()\n    tabela = saidas[['lote', 'saida_registrada']].copy()\n    tabela['entregue'] = tabela['lote'].map(soma).fillna(0)\n    tabela['divergencia'] = tabela['saida_registrada'] - tabela['entregue']\n    return tabela[tabela['divergencia'] != 0].sort_values('lote')\n\nprint(auditar(saidas, entregas))"
+  },
+  {
+    "id": "ds-pandas-22",
+    "label": "merge inner esconde o lote sem entrega",
+    "expect": "fail",
+    "answers": {
+      "insulin-lot": "L-105",
+      "duplicate-rule": "b"
+    },
+    "code": "import pandas as pd\n\nsaidas = pd.read_csv('saidas.csv')\nentregas = pd.read_csv('entregas.csv')\n\ndef auditar(saidas, entregas):\n    unicas = entregas.drop_duplicates(subset='confirmacao')\n    soma = unicas.groupby('lote', as_index=False)['quantidade'].sum().rename(columns={'quantidade': 'entregue'})\n    tabela = pd.merge(saidas, soma, on='lote')\n    tabela['divergencia'] = tabela['saida_registrada'] - tabela['entregue']\n    tabela = tabela[tabela['divergencia'] != 0]\n    return tabela[['lote', 'saida_registrada', 'entregue', 'divergencia']].sort_values('lote')"
+  },
+  {
+    "id": "ds-pandas-22",
+    "label": "soma a confirmação repetida",
+    "expect": "fail",
+    "answers": {
+      "insulin-lot": "L-105",
+      "duplicate-rule": "b"
+    },
+    "code": "import pandas as pd\n\nsaidas = pd.read_csv('saidas.csv')\nentregas = pd.read_csv('entregas.csv')\n\ndef auditar(saidas, entregas):\n    soma = entregas.groupby('lote', as_index=False)['quantidade'].sum().rename(columns={'quantidade': 'entregue'})\n    tabela = pd.merge(saidas, soma, on='lote', how='left')\n    tabela['entregue'] = tabela['entregue'].fillna(0)\n    tabela['divergencia'] = tabela['saida_registrada'] - tabela['entregue']\n    tabela = tabela[tabela['divergencia'] != 0]\n    return tabela[['lote', 'saida_registrada', 'entregue', 'divergencia']].sort_values('lote')"
+  },
+  {
+    "id": "ds-pandas-22",
+    "label": "lote de insulina errado na análise",
+    "expect": "fail",
+    "answers": {
+      "insulin-lot": "L-101",
+      "duplicate-rule": "b"
+    },
+    "code": "import pandas as pd\n\nsaidas = pd.read_csv('saidas.csv')\nentregas = pd.read_csv('entregas.csv')\n\ndef auditar(saidas, entregas):\n    confirmadas = entregas.drop_duplicates(subset='confirmacao')\n    entregue = confirmadas.groupby('lote', as_index=False)['quantidade'].sum()\n    entregue = entregue.rename(columns={'quantidade': 'entregue'})\n    tabela = pd.merge(saidas, entregue, on='lote', how='left')\n    tabela['entregue'] = tabela['entregue'].fillna(0).astype(int)\n    tabela['divergencia'] = tabela['saida_registrada'] - tabela['entregue']\n    tabela = tabela[tabela['divergencia'] != 0]\n    return tabela[['lote', 'saida_registrada', 'entregue', 'divergencia']].sort_values('lote').reset_index(drop=True)"
   }
 ]

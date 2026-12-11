@@ -15,6 +15,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { formatNumber } from "@/lib/i18n/formatNumber";
 import { getLocalizedLevelTitle, getLocalizedWorld } from "@/lib/i18n/localize";
 import { getWorldById } from "@/lib/challenges";
+import { getChallengeType, MODALITIES } from "@/lib/modalities/registry";
 import { SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -226,6 +227,11 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                       {!isLocked && (
                         <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
                           <span className={tone}>{label[lang]}</span>
+                          {getChallengeType(challenge) !== "coding" && (
+                            <span className="rounded border border-slate-700 px-1.5 text-slate-300">
+                              {MODALITIES[getChallengeType(challenge)].label[lang]}
+                            </span>
+                          )}
                           <span>{challenge.concept}</span>
                           <span>{challenge.xpReward} XP</span>
                           {attempts > 0 && (

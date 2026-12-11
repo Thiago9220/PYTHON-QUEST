@@ -1,5 +1,6 @@
 import { useRef, useState, useMemo } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { modalityStrings } from "@/lib/modalities/strings";
 
 interface Props {
   code: string;
@@ -8,6 +9,8 @@ interface Props {
   isRunning: boolean;
   pythonReady: boolean;
   placeholder?: string;
+  /** Código só para leitura (desafios de leitura de código): mostra, mas não edita. */
+  readOnly?: boolean;
 }
 
 const PYTHON_KEYWORDS = new Set([
@@ -35,7 +38,7 @@ function escapeHtml(str: string): string {
 
 const CODE_TEXT_CLASS = "code-text font-mono";
 
-function highlightPythonLine(line: string): string {
+export function highlightPythonLine(line: string): string {
   if (!line) return "";
 
   // Tokenize a line into strings, comments, numbers, identifiers, operators, or whitespace
@@ -92,8 +95,9 @@ export default function PythonEditor({
   isRunning,
   pythonReady,
   placeholder,
+  readOnly = false,
 }: Props) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const effectivePlaceholder = placeholder ?? t("editorPlaceholder");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const preRef = useRef<HTMLPreElement>(null);
@@ -146,6 +150,8 @@ export default function PythonEditor({
       onRun();
       return;
     }
+
+    if (readOnly) return;
 
     // Tab / Shift+Tab indentation
     if (e.key === "Tab") {
@@ -237,7 +243,7 @@ export default function PythonEditor({
             }`}
           />
           <span className="text-xs text-slate-300" role="status">
-            {pythonReady ? t("editorReady") : t("editorLoading")}
+            {pythonReady ? (readOnly ? modalityStrings(lang).editorReadOnly : t("editorReady")) : t("editorLoading")}
           </span>
         </div>
         <div className="flex items-center gap-3">
@@ -279,9 +285,12 @@ export default function PythonEditor({
             ref={textareaRef}
             value={code}
             onChange={(e) => {
+              if (readOnly) return;
               onChange(e.target.value);
               updateActiveLine(e.target);
             }}
+            readOnly={readOnly}
+            aria-readonly={readOnly || undefined}
             onClick={(e) => updateActiveLine(e.currentTarget)}
             onKeyUp={(e) => updateActiveLine(e.currentTarget)}
             onKeyDown={handleKeyDown}
