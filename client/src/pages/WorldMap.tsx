@@ -387,12 +387,12 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               aria-label={lang === "en" ? "Open profile" : "Abrir perfil"}
               className="inline-flex items-center gap-2 rounded-md px-1 py-0.5 text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-400 sm:px-2"
             >
-              <span className="hidden text-right text-xs sm:block">
+              {showXp && <span className="hidden text-right text-xs sm:block">
                 <span className="block font-semibold">{localizedTitle}</span>
                 <span className="block whitespace-nowrap text-slate-400 tabular-nums">
                   {lang === "en" ? "Level" : "Nível"} {level} · {formatNumber(state.totalXP, lang)} XP
                 </span>
-              </span>
+              </span>}
               <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-slate-600 bg-slate-800 text-xs font-semibold">
                 {user?.avatarUrl
                   ? <img src={user.avatarUrl} alt="" className="size-full object-cover" />

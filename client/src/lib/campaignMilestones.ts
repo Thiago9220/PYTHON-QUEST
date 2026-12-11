@@ -850,12 +850,16 @@ export function getCampaignMilestone(worldId: string, challengeId: string) {
   return CAMPAIGN_MILESTONES[worldId]?.find((milestone) => milestone.challengeId === challengeId);
 }
 
-export function getSectorStory(worldId: string, isCompleted: (id: string) => boolean) {
+export function getSectorStory(
+  worldId: string,
+  isCompleted: (id: string) => boolean,
+  isPlanned: (id: string) => boolean = () => true,
+) {
   const milestones = CAMPAIGN_MILESTONES[worldId] ?? [];
   const completed = milestones.filter(({ challengeId }) => isCompleted(challengeId));
   return {
     completed,
     latest: completed.at(-1),
-    next: milestones.find(({ challengeId }) => !isCompleted(challengeId)),
+    next: milestones.find(({ challengeId }) => !isCompleted(challengeId) && isPlanned(challengeId)),
   };
 }

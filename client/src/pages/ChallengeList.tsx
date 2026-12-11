@@ -19,6 +19,9 @@ import { getWorldById } from "@/lib/challenges";
 import { getChallengeType, MODALITIES } from "@/lib/modalities/registry";
 import { SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
 import { getCampaignMilestone, getSectorStory } from "@/lib/campaignMilestones";
+import { usePlayMode, useShowXp } from "@/lib/progression/preferences";
+import { getSectorPlan } from "@/lib/progression/plans";
+import { getMainProgress, getMissionStatus, getMissionType, getNextMission, isSectorClassified } from "@/lib/progression/rules";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -43,25 +46,36 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
   const { isChallengeCompleted, isBossDefeated, isBossUnlocked, state, getPlayerLevel, dispatch } = useGame();
   const { user } = useAuth();
   const { t, lang } = useLanguage();
+  const playMode = usePlayMode();
+  const showXp = useShowXp();
   const rawWorld = getWorldById(worldId);
   const world = rawWorld ? getLocalizedWorld(rawWorld, lang) : rawWorld;
 
   if (!world) return null;
 
-  const missions = world.challenges.map((challenge, index) => ({
-    challenge,
-    index,
-    completed: isChallengeCompleted(challenge.id),
-    isLocked: index > 0 && !isChallengeCompleted(world.challenges[index - 1].id),
-  }));
+  const options = { mode: playMode, devMode: state.isDevMode };
+  const missions = world.challenges.map((challenge, index) => {
+    const status = getMissionStatus(challenge, world, state, options);
+    return {
+      challenge,
+      index,
+      type: getMissionType(challenge.id),
+      completed: status === "completed",
+      waived: status === "waived",
+      isLocked: status === "locked",
+    };
+  });
   const completedCount = missions.filter(({ completed }) => completed).length;
   const completionPct = missions.length > 0 ? Math.round((completedCount / missions.length) * 100) : 0;
-  const nextMission = missions.find(({ completed }) => !completed)?.challenge;
-  const story = getSectorStory(world.id, isChallengeCompleted);
-  const lockedMissions = missions.filter(({ isLocked }) => isLocked);
-  const firstLockedMission = lockedMissions[0];
-  const visibleMissions = missions.filter((mission) => !mission.isLocked || mission === firstLockedMission);
-  const remainingLocked = lockedMissions.length - 1;
+  const nextMission = getNextMission(world, state, options);
+  const story = getSectorStory(world.id, isChallengeCompleted, (id) =>
+    missions.some((mission) => mission.challenge.id === id && mission.type === "main" && !mission.waived)
+  );
+  const mainProgress = getMainProgress(world, state);
+  const classified = isSectorClassified(world.id);
+  const optionalMissions = playMode === "story" ? missions.filter(({ type }) => type !== "main") : [];
+  const visibleMissions = playMode === "story" ? missions.filter(({ type }) => type === "main") : missions;
+  const milestone = mainProgress.done === mainProgress.total ? getSectorPlan(world.id)?.milestone : undefined;
   const { level, title } = getPlayerLevel();
   const localizedTitle = getLocalizedLevelTitle(title, lang);
 
@@ -69,6 +83,58 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
   const playerId = user?.id ?? "guest";
   const miniBoss = world.boss?.isMini ? world.boss : undefined;
   const canPlayMiniBoss = !!miniBoss && (isBossUnlocked(world.id) || isBossDefeated(miniBoss.id));
+
+  const renderMission = ({ challenge, index, completed, waived, isLocked }: typeof missions[number]) => {
+    const { label, tone } = DIFFICULTIES[challenge.difficulty];
+    const attempts = state.challengeProgress[challenge.id]?.attempts ?? 0;
+    const StatusIcon = completed || waived ? CheckCircle2 : isLocked ? Lock : Circle;
+
+    return (
+      <li key={challenge.id}>
+        <button
+          type="button"
+          disabled={isLocked}
+          onClick={() => onSelectChallenge(challenge.id)}
+          className={`flex w-full items-center gap-3 rounded-xl border px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 sm:gap-4 sm:px-5 ${
+            isLocked
+              ? "cursor-not-allowed border-slate-800/70 bg-slate-900/25"
+              : "border-slate-800 bg-slate-900/55 hover:border-slate-600 hover:bg-slate-900"
+          }`}
+        >
+          <StatusIcon className={`size-5 shrink-0 ${completed ? "text-emerald-300" : "text-slate-500"}`} aria-hidden="true" />
+          <span className="min-w-0 flex-1">
+            <span className={`block font-semibold ${isLocked ? "text-slate-400" : "text-slate-100"}`}>
+              {index + 1}. {isLocked ? t("lockedMission") : challenge.title}
+              {completed && <span className="sr-only"> · {t("missionCompleted")}</span>}
+              {waived && <span className="ml-2 text-xs text-slate-400">{t("missionWaived")}</span>}
+            </span>
+            <span className="mt-1 block text-sm leading-relaxed text-slate-400">
+              {isLocked ? t("lockedChallengeDesc") : challenge.description}
+            </span>
+            {!isLocked && (
+              <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                <span className={tone}>{label[lang]}</span>
+                {getCampaignMilestone(worldId, challenge.id) && (
+                  <span className="text-sky-200">{t("storyMission")}</span>
+                )}
+                {getChallengeType(challenge) !== "coding" && (
+                  <span className="rounded border border-slate-700 px-1.5 text-slate-300">
+                    {MODALITIES[getChallengeType(challenge)].label[lang]}
+                  </span>
+                )}
+                <span>{challenge.concept}</span>
+                {showXp && <span>{challenge.xpReward} XP</span>}
+                {attempts > 0 && (
+                  <span>{attempts} {t(attempts === 1 ? "attemptLabel" : "attemptsLabel")}</span>
+                )}
+              </span>
+            )}
+          </span>
+          {!isLocked && <ChevronRight className="size-5 shrink-0 text-slate-400" aria-hidden="true" />}
+        </button>
+      </li>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-sky-500/30 overflow-x-hidden">
@@ -102,12 +168,12 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               aria-label={lang === "en" ? "Open profile" : "Abrir perfil"}
               className="inline-flex items-center gap-2 rounded-md px-1 py-0.5 text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-400 sm:px-2"
             >
-              <span className="hidden text-right text-xs md:block">
+              {showXp && <span className="hidden text-right text-xs md:block">
                 <span className="block font-semibold">{localizedTitle}</span>
                 <span className="block whitespace-nowrap text-slate-400 tabular-nums">
                   {t("profLevel")} {level} · {formatNumber(state.totalXP, lang)} XP
                 </span>
-              </span>
+              </span>}
               <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-slate-600 bg-slate-800 text-xs font-semibold">
                 {user?.avatarUrl
                   ? <img src={user.avatarUrl} alt="" className="size-full object-cover" />
@@ -156,15 +222,17 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                 <h2 id="sector-missions" className="text-lg font-semibold text-white">{t("sectorMissions")}</h2>
                 <p className="text-sm tabular-nums text-slate-300">
-                  {completedCount}/{world.challenges.length} {t("missionsComplete")}
+                  {classified
+                    ? `${mainProgress.done}/${mainProgress.total} ${t("mainMissionsComplete")}`
+                    : `${completedCount}/${world.challenges.length} ${t("missionsComplete")}`}
                 </p>
               </div>
               <progress
                 aria-label={t("sectorProgress")}
                 className="block h-1.5 w-full overflow-hidden rounded-full bg-slate-800 [&::-moz-progress-bar]:bg-current [&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-current"
                 style={{ color: themeColor }}
-                max={Math.max(world.challenges.length, 1)}
-                value={completedCount}
+                max={Math.max(classified ? mainProgress.total : world.challenges.length, 1)}
+                value={classified ? mainProgress.done : completedCount}
               />
               {story.next && (
                 <div className="mt-3">
@@ -184,11 +252,17 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
             )}
           </div>
 
-          {story.latest && (
+          {(story.latest || milestone) && (
             <details className="mb-6 rounded-lg border border-slate-800 px-4">
               <summary className="cursor-pointer py-3 text-sm font-medium text-slate-200">
-                {t("storyLog")} <span className="ml-1 text-slate-400">· {story.latest.text[lang].title}</span>
+                {t("storyLog")} <span className="ml-1 text-slate-400">· {milestone?.title[lang] ?? story.latest?.text[lang].title}</span>
               </summary>
+              {milestone && (
+                <div className="border-b border-slate-700/70 pb-3">
+                  <p className="text-sm font-medium text-slate-100">{milestone.reward.title[lang]}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-300">{milestone.reward.text[lang]}</p>
+                </div>
+              )}
               <CampaignLog entries={story.completed} />
             </details>
           )}
@@ -215,63 +289,13 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
           )}
 
           <div>
-          <ol className="space-y-3">
-            {visibleMissions.map(({ challenge, index, completed, isLocked }) => {
-              const { label, tone } = DIFFICULTIES[challenge.difficulty];
-              const attempts = state.challengeProgress[challenge.id]?.attempts ?? 0;
-              const StatusIcon = completed ? CheckCircle2 : isLocked ? Lock : Circle;
-
-              return (
-                <li key={challenge.id}>
-                  <button
-                    type="button"
-                    disabled={isLocked}
-                    onClick={() => onSelectChallenge(challenge.id)}
-                    className={`flex w-full items-center gap-3 rounded-xl border px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 sm:gap-4 sm:px-5 ${
-                      isLocked
-                        ? "cursor-not-allowed border-slate-800/70 bg-slate-900/25"
-                        : "border-slate-800 bg-slate-900/55 hover:border-slate-600 hover:bg-slate-900"
-                    }`}
-                  >
-                    <StatusIcon className={`size-5 shrink-0 ${completed ? "text-emerald-300" : "text-slate-500"}`} aria-hidden="true" />
-                    <span className="min-w-0 flex-1">
-                      <span className={`block font-semibold ${isLocked ? "text-slate-400" : "text-slate-100"}`}>
-                        {index + 1}. {isLocked ? t("lockedMission") : challenge.title}
-                        {completed && <span className="sr-only"> · {t("missionCompleted")}</span>}
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-slate-400">
-                        {isLocked ? t("lockedChallengeDesc") : challenge.description}
-                      </span>
-                      {!isLocked && (
-                        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                          <span className={tone}>{label[lang]}</span>
-                          {getCampaignMilestone(world.id, challenge.id) && (
-                            <span className="text-sky-200">{t("storyMission")}</span>
-                          )}
-                          {getChallengeType(challenge) !== "coding" && (
-                            <span className="rounded border border-slate-700 px-1.5 text-slate-300">
-                              {MODALITIES[getChallengeType(challenge)].label[lang]}
-                            </span>
-                          )}
-                          <span>{challenge.concept}</span>
-                          <span>{challenge.xpReward} XP</span>
-                          {attempts > 0 && (
-                            <span>{attempts} {t(attempts === 1 ? "attemptLabel" : "attemptsLabel")}</span>
-                          )}
-                        </span>
-                      )}
-                    </span>
-                    {!isLocked && <ChevronRight className="size-5 shrink-0 text-slate-400" aria-hidden="true" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          {remainingLocked > 0 && (
-            <p className="mt-4 pl-1 text-sm text-slate-400">
-              {lang === "en" ? remainingLocked + " more to unlock" : "Mais " + remainingLocked + " para liberar"}
-            </p>
-          )}
+            <ol className="space-y-3">{visibleMissions.map(renderMission)}</ol>
+            {optionalMissions.length > 0 && (
+              <details className="mt-6 rounded-lg border border-slate-800 px-4">
+                <summary className="cursor-pointer py-3 text-sm font-medium">{t("optionalMissions")}</summary>
+                <ol className="space-y-3 pb-4">{optionalMissions.map(renderMission)}</ol>
+              </details>
+            )}
 
             {world.boss && !miniBoss && onSelectBoss && (() => {
               const bossUnlocked = isBossUnlocked(world.id);
