@@ -358,7 +358,9 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                       {showXp && <span>+{formatNumber(world.boss.xpReward, lang)} XP</span>}
                       {!bossUnlocked && (
                         <span>
-                          {lang === "en"
+                          {classified
+                            ? `${mainProgress.done}/${mainProgress.total} ${t("mainMissionsComplete")}`
+                            : lang === "en"
                             ? `Unlocks at ${threshold}% · now ${currentPct}%`
                             : `Libera com ${threshold}% · agora ${currentPct}%`}
                         </span>
