@@ -250,6 +250,7 @@ function AppContent({
             challengeId={view.challengeId}
             onBack={() => goList(view.worldId)}
             onBackToHome={goHome}
+            onSelectSector={goList}
             onNext={(nextId) =>
               nextId ? goArena(nextId, view.worldId) : goList(view.worldId)
             }

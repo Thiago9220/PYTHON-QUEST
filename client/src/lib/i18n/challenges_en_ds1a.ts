@@ -2,7 +2,7 @@ import type { LocalizedChallengeFields } from './worlds_en';
 
 export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
   "ds-pandas-01": {
-    introStory: "Operator... the Bunker logs don't lie. The Core is AURORA, the intelligence that governs the city, and she's the one who isolated the sectors. To reach her, we need to understand how she was built. It all started here, at the Refinery, with the citizens' data.",
+    introStory: "Operator, AURORA reads this sector's tables before issuing orders. I want to find out which requests reach her. Start with the warehouse records and keep a copy for comparison.",
     "title": "The First DataFrame",
     "description": "Import pandas as pd. Create a DataFrame from the dictionary 'data' and print it.",
     "narrative": "The Refinery stored three operators’ access levels in lists. Arrange the records in a table so they can be compared.",

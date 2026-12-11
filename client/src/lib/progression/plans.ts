@@ -417,3 +417,7 @@ const PLAN_BY_WORLD = new Map(SECTOR_PLANS.map((plan) => [plan.worldId, plan]));
 export function getSectorPlan(worldId: string): SectorPlan | undefined {
   return PLAN_BY_WORLD.get(worldId);
 }
+
+export function getFollowingSectorId(worldId: string) {
+  return SECTOR_PLANS.find(({ unlock }) => unlock.kind === "milestone" && unlock.worldId === worldId)?.worldId;
+}

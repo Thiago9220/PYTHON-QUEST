@@ -56,6 +56,7 @@ const TRANSLATIONS = {
     startChallenge: "Iniciar Desafio",
     revisit: "Revisitar",
     continueJourney: "Continuar",
+    continueInSector: "Seguir para",
     sealed: "Selado",
     dsTitle: "Ciência de dados e aprendizado de máquina",
     dsStart:
@@ -397,6 +398,7 @@ const TRANSLATIONS = {
     startChallenge: "Start Challenge",
     revisit: "Revisit",
     continueJourney: "Continue",
+    continueInSector: "Continue to",
     sealed: "Sealed",
     dsTitle: "Data science and machine learning",
     dsStart:

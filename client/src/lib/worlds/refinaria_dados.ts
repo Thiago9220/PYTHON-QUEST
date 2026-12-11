@@ -13,7 +13,7 @@ export const REFINARIA_DADOS_WORLD: World = {
   challenges: [
     {
       id: "ds-pandas-01",
-      introStory: "Operador... os registros do Bunker não mentem. O Core é AURORA, a inteligência que governa a cidade, e foi ela que isolou os setores. Para chegar até ela, precisamos entender como foi construída. Tudo começou aqui, na Refinaria, com os dados dos cidadãos.",
+      introStory: "Operador, AURORA consulta as tabelas deste setor antes de emitir ordens. Quero descobrir quais pedidos chegam até ela. Comece pelos registros do depósito e guarde uma cópia para a comparação.",
       introNpc: "AI-7",
       worldId: "refinaria-dados",
       title: "O Primeiro DataFrame",

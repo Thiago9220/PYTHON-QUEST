@@ -18,7 +18,7 @@ interface Props {
   executionFailed?: boolean;
   completedInDevMode: boolean;
   successNote?: string;
-  signal?: { title: string; message?: string; npc: string; portrait: string; reply: string };
+  signal?: { title: string; message?: string; npc: string; portrait?: string; reply: string };
   output: string;
   attempts: number;
   hintsUsed: number;
@@ -26,6 +26,7 @@ interface Props {
   onNext: () => void;
   onBack: () => void;
   hasNextChallenge: boolean;
+  nextLabel?: string;
   wasAlreadyCompleted?: boolean;
   /** Verificações da última execução (desafios que usam o harness _qa). */
   report?: QaReport;
@@ -53,6 +54,7 @@ export function ResultPanel({
   onNext,
   onBack,
   hasNextChallenge,
+  nextLabel,
   wasAlreadyCompleted = false,
   report,
   brief,
@@ -152,7 +154,7 @@ export function ResultPanel({
 
         {isCorrect && signal && (
           <div role="status" className="flex items-start gap-3 rounded-lg border border-slate-700/70 bg-slate-950/55 p-3">
-            <img src={signal.portrait} alt="" className="size-10 shrink-0 rounded-md object-cover" />
+            {signal.portrait && <img src={signal.portrait} alt="" className="size-10 shrink-0 rounded-md object-cover" />}
             <div>
               <p className="mb-0.5 text-sm font-semibold text-slate-100">{signal.npc}</p>
               <p className="text-sm leading-relaxed text-slate-300">{signal.reply}</p>
@@ -182,9 +184,9 @@ export function ResultPanel({
             type="button"
             variant="outline"
             onClick={hasNextChallenge ? onNext : onBack}
-            className="h-10 w-full justify-between border-slate-600 bg-slate-800/60 px-3 text-slate-100 hover:bg-slate-700/70 hover:text-white"
+            className="h-auto min-h-10 w-full justify-between whitespace-normal border-slate-600 bg-slate-800/60 px-3 text-left text-slate-100 hover:bg-slate-700/70 hover:text-white"
           >
-            {hasNextChallenge ? t("nextMission") : t("backToListBtn")}
+            {nextLabel ?? t(hasNextChallenge ? "nextMission" : "backToListBtn")}
             <ArrowRight aria-hidden="true" />
           </Button>
         )}

@@ -126,30 +126,29 @@ describe("paridade PT/EN do brief", () => {
 });
 
 describe("compatibilidade com o progresso salvo", () => {
-  // [XP exigido, nº de desafios, XP total]: desafios foram transformados no lugar,
-  // com o mesmo id e a mesma recompensa, então nada muda para quem já jogou.
-  const SNAPSHOT: Record<string, [number, number, number]> = {
-    "vila-variaveis": [0, 30, 9330],
-    "vale-condicoes": [8500, 30, 21230],
-    "ninho-listas": [27500, 30, 11610],
-    "montanha-loops": [38000, 30, 23590],
-    "floresta-funcoes": [59000, 20, 15050],
-    "cripta-dicionarios": [72500, 20, 9540],
-    "fortaleza-oop": [81500, 20, 16800],
-    "bunker-excecoes": [96500, 20, 11900],
-    "refinaria-dados": [0, 30, 19150],
-    "sala-comando-visual": [17000, 30, 20000],
-    "laboratorio-neural": [35000, 30, 25800],
-    "nucleo-sintetico": [58500, 30, 32100],
-    "camara-probabilidades": [87500, 30, 24550],
-    "cronograma-temporal": [109500, 30, 27050],
-    "sintetizador-linguagem": [134000, 30, 26900],
-    "oraculo-generativo": [158000, 30, 30000],
+  // Conserva a quantidade de desafios e a recompensa nominal de cada setor.
+  const SNAPSHOT: Record<string, [number, number]> = {
+    "vila-variaveis": [30, 9330],
+    "vale-condicoes": [30, 21230],
+    "ninho-listas": [30, 11610],
+    "montanha-loops": [30, 23590],
+    "floresta-funcoes": [20, 15050],
+    "cripta-dicionarios": [20, 9540],
+    "fortaleza-oop": [20, 16800],
+    "bunker-excecoes": [20, 11900],
+    "refinaria-dados": [30, 19150],
+    "sala-comando-visual": [30, 20000],
+    "laboratorio-neural": [30, 25800],
+    "nucleo-sintetico": [30, 32100],
+    "camara-probabilidades": [30, 24550],
+    "cronograma-temporal": [30, 27050],
+    "sintetizador-linguagem": [30, 26900],
+    "oraculo-generativo": [30, 30000],
   };
 
-  it("mantém requisitos de desbloqueio, quantidade de desafios e XP de cada setor", () => {
+  it("mantém a quantidade de desafios e o XP de cada setor", () => {
     const current = Object.fromEntries(
-      WORLDS.map((w) => [w.id, [w.unlockRequirement, w.challenges.length, w.challenges.reduce((s, c) => s + c.xpReward, 0)]]),
+      WORLDS.map((w) => [w.id, [w.challenges.length, w.challenges.reduce((s, c) => s + c.xpReward, 0)]]),
     );
     expect(current).toEqual(SNAPSHOT);
   });

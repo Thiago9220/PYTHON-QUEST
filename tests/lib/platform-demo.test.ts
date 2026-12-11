@@ -5,6 +5,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getWorldUnlockStatus } from "../../client/src/lib/gameLogic";
 import { DEMO_WORLD_IDS, getStoreUrl, isDemoLocked } from "../../client/src/lib/platform";
+import { getSectorPlan } from "../../client/src/lib/progression/plans";
+
+const progress = {
+  bossProgress: {},
+  challengeProgress: Object.fromEntries(DEMO_WORLD_IDS.flatMap((id) =>
+    (getSectorPlan(id)?.missions?.main ?? []).map((mission) => [
+      mission, { completed: true, attempts: 1, hintsUsed: 0, bestScore: 0 },
+    ]),
+  )),
+};
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -14,15 +24,15 @@ describe("build de demo", () => {
   it("abre só os setores da demo", () => {
     vi.stubEnv("VITE_DEMO", "true");
     for (const id of DEMO_WORLD_IDS) {
-      expect(getWorldUnlockStatus(id, 999_999, false)).toBe(true);
+      expect(getWorldUnlockStatus(id, progress, false)).toBe(true);
     }
-    expect(getWorldUnlockStatus("ninho-listas", 999_999, false)).toBe(false);
-    expect(getWorldUnlockStatus("oraculo-generativo", 999_999, false)).toBe(false);
+    expect(getWorldUnlockStatus("ninho-listas", progress, false)).toBe(false);
+    expect(getWorldUnlockStatus("oraculo-generativo", progress, false)).toBe(false);
   });
 
   it("modo dev não fura a demo", () => {
     vi.stubEnv("VITE_DEMO", "true");
-    expect(getWorldUnlockStatus("refinaria-dados", 0, true)).toBe(false);
+    expect(getWorldUnlockStatus("refinaria-dados", progress, true)).toBe(false);
     expect(isDemoLocked("refinaria-dados")).toBe(true);
   });
 });
@@ -31,8 +41,8 @@ describe("jogo completo", () => {
   it("não tem trava de demo", () => {
     vi.stubEnv("VITE_DEMO", "");
     expect(isDemoLocked("refinaria-dados")).toBe(false);
-    expect(getWorldUnlockStatus("ninho-listas", 999_999, false)).toBe(true);
-    expect(getWorldUnlockStatus("refinaria-dados", 0, true)).toBe(true);
+    expect(getWorldUnlockStatus("ninho-listas", progress, false)).toBe(true);
+    expect(getWorldUnlockStatus("refinaria-dados", progress, true)).toBe(true);
   });
 });
 

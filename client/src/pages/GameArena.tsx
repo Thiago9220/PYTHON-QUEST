@@ -22,6 +22,9 @@ import { getChallengeById, getWorldById } from "@/lib/challenges";
 import { getSpeakerAvatar, localizeSpeaker } from "@/lib/campaignStory";
 import { getCampaignMilestone } from "@/lib/campaignMilestones";
 import { getDocksOutput } from "@/lib/docksRelay";
+import { usePlayMode } from "@/lib/progression/preferences";
+import { getFollowingSectorId, getSectorPlan } from "@/lib/progression/plans";
+import { getMainProgress, getMissionType, getNextMission, getWaivedMissions } from "@/lib/progression/rules";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
 import { AnswerRevealModal } from "@/components/AnswerRevealModal";
 import { WorldCompletionModal } from "@/components/WorldCompletionModal";
@@ -47,13 +50,15 @@ type Props = {
   challengeId: string;
   onBack: () => void;
   onBackToHome: () => void;
+  onSelectSector: (worldId: string) => void;
   onNext: (nextId: string | null) => void;
 };
 
-export default function GameArena({ challengeId, onBack, onBackToHome, onNext }: Props) {
+export default function GameArena({ challengeId, onBack, onBackToHome, onSelectSector, onNext }: Props) {
   const { user } = useAuth();
-  const { state: gameState, dispatch, isChallengeCompleted } = useGame();
+  const { state: gameState, dispatch, isChallengeCompleted, isWorldUnlocked } = useGame();
   const { t, lang } = useLanguage();
+  const playMode = usePlayMode();
   const rawChallenge = getChallengeById(challengeId);
   const rawWorld = rawChallenge ? getWorldById(rawChallenge.worldId) : null;
   const challenge = rawChallenge ? getLocalizedChallenge(rawChallenge, lang) : rawChallenge;
@@ -167,6 +172,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
     if (engine.attempts === 0) setHasNotifiedStruggle(false);
   }, [engine.attempts, engine.isCorrect, hasNotifiedStruggle, gameState.studyAnswerUses, gameState.lastStudyAnswerDate]);
 
+  const worldCompleted = Boolean(rawWorld?.challenges.every(({ id }) => isChallengeCompleted(id)));
+
   if (!challenge || !world) return null;
 
   const diffStyle = DIFFICULTY_LABELS[challenge.difficulty];
@@ -182,21 +189,36 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
   const storyPortrait = milestone && getSpeakerAvatar(milestone.speaker, lang);
   const storyText = milestone?.text[lang];
   const radioOutput = getDocksOutput(challenge.id, lang);
+  const { done, total } = getMainProgress(world, gameState);
+  const mainRouteComplete = total > 0 && done === total;
+  const completesMainRoute = mainRouteComplete && engine.isCorrect && !engine.wasAlreadyCompleted
+    && getMissionType(challengeId) === "main" && !getWaivedMissions(gameState).has(challengeId);
+  const sectorMilestone = completesMainRoute ? getSectorPlan(world.id)?.milestone : undefined;
+  const followingSectorId = completesMainRoute ? getFollowingSectorId(world.id) : undefined;
+  const followingSector = followingSectorId && isWorldUnlocked(followingSectorId)
+    ? getWorldById(followingSectorId)
+    : undefined;
+  const followingSectorTitle = followingSector ? getLocalizedWorld(followingSector, lang).title : undefined;
+  const sectorReward = sectorMilestone?.reward;
+  const signal = storyText && storySpeaker && storyPortrait ? {
+    title: storyText.title,
+    message: radioOutput,
+    npc: storySpeaker,
+    portrait: storyPortrait,
+    reply: storyText.reply,
+  } : sectorMilestone && sectorReward ? {
+    title: sectorMilestone.title[lang],
+    npc: sectorReward.speaker ? localizeSpeaker(sectorReward.speaker, lang) : sectorReward.title[lang],
+    portrait: sectorReward.speaker ? getSpeakerAvatar(sectorReward.speaker, lang) : undefined,
+    reply: sectorReward.text[lang],
+  } : undefined;
+  const nextMission = playMode === "story" && mainRouteComplete
+    ? undefined
+    : getNextMission(world, gameState, { mode: playMode, devMode: gameState.isDevMode });
   const answerCode = buildStudyAnswer(challenge, lang);
   const modality = getModality(challenge);
   const solved = engine.isCorrect === true || engine.wasAlreadyCompleted;
   const arenaTab = getArenaTabs(challenge, solved).includes(activeTab) ? activeTab : "mission";
-
-  // Trigger completion modal on correct answer if it's the last challenge
-  useEffect(() => {
-    if (engine.isCorrect && challengeNumber === totalChallenges) {
-      const timer = setTimeout(() => {
-        setShowCompletionModal(true);
-        soundManager.playSuccess();
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
-  }, [engine.isCorrect, challengeNumber, totalChallenges]);
 
   return (
       <motion.div
@@ -291,7 +313,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                   speaker: storySpeaker,
                   channel: radioOutput ? t("docksRadio") : undefined,
                   portrait: storyPortrait,
-                  objective: storyText.objective,
+                  objective: challenge.brief || radioOutput ? challenge.narrative : storyText.objective,
                 } : undefined}
                 themeColor={world?.color}
                 hintsUsed={engine.hintsUsed}
@@ -407,20 +429,27 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             expectedOutput={engine.expectedOutput}
             executionFailed={engine.executionFailed}
             completedInDevMode={engine.completedInDevMode}
-            signal={storyText && storySpeaker && storyPortrait ? {
-              title: storyText.title,
-              message: radioOutput,
-              npc: storySpeaker,
-              portrait: storyPortrait,
-              reply: storyText.reply,
-            } : undefined}
+            signal={signal}
             successNote={challenge.successDisplay === "note" ? challenge.successStory : undefined}
             attempts={engine.attempts}
             hintsUsed={engine.hintsUsed}
             xpEarned={xpEarned}
-            onNext={() => onNext(world.challenges[challengeIndex + 1]?.id ?? null)}
-            onBack={onBack}
-            hasNextChallenge={challengeIndex >= 0 && challengeIndex < world.challenges.length - 1}
+            onNext={() => {
+              if (followingSector && isWorldUnlocked(followingSector.id)) {
+                onSelectSector(followingSector.id);
+              } else {
+                onNext(nextMission?.id ?? null);
+              }
+            }}
+            onBack={() => {
+              if (worldCompleted && engine.isCorrect && !engine.wasAlreadyCompleted) {
+                setShowCompletionModal(true);
+              } else {
+                onBack();
+              }
+            }}
+            hasNextChallenge={Boolean(followingSector || nextMission)}
+            nextLabel={followingSectorTitle ? t("continueInSector") + " " + followingSectorTitle : undefined}
             wasAlreadyCompleted={engine.wasAlreadyCompleted}
             report={engine.report}
             brief={challenge.brief}

@@ -57,16 +57,16 @@ export const CAMPAIGN_MILESTONES: Record<string, readonly CampaignMilestone[]> =
         "Now I can compare the readings. I'll keep the original too. The last update erased values it thought were invalid.",
       ],
     ),
-    milestone("py-14", "Lia",
+    milestone("py-12", "Lia",
       [
-        "Ajuste a precisão do visor de carga para que eu possa anotar a leitura antes de trocar a bateria.",
-        "Leitura de carga registrada",
-        "Anotei a leitura no verso do recibo. Quando a bateria voltar, vamos ter como conferir se o visor começou do zero.",
+        "Confira o tamanho do registro antes que eu mande a cópia para quem está no portão.",
+        "Tamanho do registro confirmado",
+        "Anotei o total no verso do recibo. Quando a cópia chegar do outro lado, dá para conferir se ficou faltando algum trecho.",
       ],
       [
-        "Adjust the load display's precision so I can jot down the reading before I swap the battery.",
-        "Load reading recorded",
-        "I wrote the reading on the back of the receipt. When the battery's back, we'll know whether the display started at zero.",
+        "Check the length of the log before I send a copy to the crew at the gate.",
+        "Log length confirmed",
+        "I wrote the count on the back of the receipt. When the copy comes through, the crew can check for missing sections.",
       ],
     ),
     milestone("py-20", "AI-7",
@@ -81,14 +81,14 @@ export const CAMPAIGN_MILESTONES: Record<string, readonly CampaignMilestone[]> =
         "I filed the header separately. When the Routing Node answers, we'll be able to check where the message came from.",
       ],
     ),
-    milestone("py-27", "Lia",
+    milestone("py-24", "Lia",
       [
-        "Limpe a cópia do registro antes que eu mande a transcrição pelo rádio.",
+        "Separe os campos da cópia antes que eu mande a transcrição pelo rádio.",
         "Cópia do registro legível",
         "A cópia chegou inteira. Vou ficar perto do portão. Procure o Nó de Roteamento quando abrir a rota. A ordem do D-04 passou por lá.",
       ],
       [
-        "Clean up the copy of the log before I relay the transcript over the radio.",
+        "Separate the fields in the copy before I relay the transcript over the radio.",
         "Log copy readable",
         "The whole copy came through. I'll stay by the gate. Look for the Routing Node when the route opens. The D-04 order passed through it.",
       ],
@@ -859,7 +859,7 @@ export function getSectorStory(
   const completed = milestones.filter(({ challengeId }) => isCompleted(challengeId));
   return {
     completed,
-    latest: completed.at(-1),
+    latest: completed[completed.length - 1],
     next: milestones.find(({ challengeId }) => !isCompleted(challengeId) && isPlanned(challengeId)),
   };
 }

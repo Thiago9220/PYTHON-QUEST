@@ -11,7 +11,7 @@ export function DocksRadio({ entries }: { entries: readonly CampaignMilestone[] 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const label = t("docksRadio");
-  const latest = entries.at(-1);
+  const latest = entries[entries.length - 1];
   const status = latest?.text[lang].title ?? t("docksAwaitingSignal");
 
   return (
