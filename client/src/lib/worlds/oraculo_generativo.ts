@@ -22,7 +22,6 @@ export const ORACULO_GENERATIVO_WORLD: World = {
   color: "#C084FC",
   bgImage: "/assets/images/worlds/generative_oracle.webp",
   lore: "A mente generativa de AURORA, onde ela escreve as próprias diretivas. Domine prompts, memória, RAG, function calling e agentes (as mesmas ferramentas dela) antes do confronto final.",
-  unlockRequirement: 28000,
   boss: AURORA_FINAL_BOSS,
   challenges: [
     {

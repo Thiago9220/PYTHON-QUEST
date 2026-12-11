@@ -9,7 +9,6 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
   color: "#22D3EE",
   bgImage: "/assets/images/worlds/visual_command.webp",
   lore: "Desta sala, AURORA observa a cidade inteira em painéis e mapas de calor. Aprenda a transformar números em gráficos e você vai enxergar a cidade com os olhos dela, inclusive o que ela prefere não mostrar.",
-  unlockRequirement: 16000,
   boss: AURORA_MINIBOSSES["sala-comando-visual"],
   challenges: [
     {

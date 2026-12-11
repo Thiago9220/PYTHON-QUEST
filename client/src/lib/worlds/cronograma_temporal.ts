@@ -9,7 +9,6 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
   color: "#FB923C",
   bgImage: "/assets/images/worlds/temporal_chronograph.webp",
   lore: "AURORA prevê o futuro da cidade (tráfego, energia, multidões) e as previsões viram ordens. Decomponha séries, detecte sazonalidade e faça suas próprias previsões para contestar as dela.",
-  unlockRequirement: 24000,
   boss: AURORA_MINIBOSSES["cronograma-temporal"],
   challenges: [
     {

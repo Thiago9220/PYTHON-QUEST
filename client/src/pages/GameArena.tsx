@@ -19,8 +19,9 @@ import { useGame } from "@/contexts/GameContext";
 import { useLanguage, isScreenShakeEnabled } from "@/contexts/LanguageContext";
 import { getLocalizedChallenge, getLocalizedWorld } from "@/lib/i18n/localize";
 import { getChallengeById, getWorldById } from "@/lib/challenges";
-import { getSpeakerAvatar, LIA_PORTRAIT, localizeSpeaker } from "@/lib/campaignStory";
-import { getDocksSignal } from "@/lib/docksRelay";
+import { getSpeakerAvatar, localizeSpeaker } from "@/lib/campaignStory";
+import { getCampaignMilestone } from "@/lib/campaignMilestones";
+import { getDocksOutput } from "@/lib/docksRelay";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
 import { AnswerRevealModal } from "@/components/AnswerRevealModal";
 import { WorldCompletionModal } from "@/components/WorldCompletionModal";
@@ -176,7 +177,11 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
   const themeColor = world.color || "#0ea5e9";
   const successSpeaker = challenge.successNpc ?? "AI-7";
   const introSpeaker = challenge.introNpc ?? "AI-7";
-  const docksSignal = getDocksSignal(challenge.id, lang);
+  const milestone = getCampaignMilestone(world.id, challenge.id);
+  const storySpeaker = milestone && localizeSpeaker(milestone.speaker, lang);
+  const storyPortrait = milestone && getSpeakerAvatar(milestone.speaker, lang);
+  const storyText = milestone?.text[lang];
+  const radioOutput = getDocksOutput(challenge.id, lang);
   const answerCode = buildStudyAnswer(challenge, lang);
   const modality = getModality(challenge);
   const solved = engine.isCorrect === true || engine.wasAlreadyCompleted;
@@ -282,10 +287,11 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 report={engine.report}
                 solved={solved}
                 answersDisabled={engine.isRunning}
-                briefing={docksSignal ? {
-                  speaker: lang === "en" ? "Lia · Docks" : "Lia · Docas",
-                  channel: lang === "en" ? "Docks radio" : "Rádio das Docas",
-                  portrait: LIA_PORTRAIT,
+                briefing={storyText && storySpeaker && storyPortrait ? {
+                  speaker: storySpeaker,
+                  channel: radioOutput ? t("docksRadio") : undefined,
+                  portrait: storyPortrait,
+                  objective: storyText.objective,
                 } : undefined}
                 themeColor={world?.color}
                 hintsUsed={engine.hintsUsed}
@@ -298,7 +304,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                 className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden flex flex-col backdrop-blur-xl"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-white/5 bg-slate-900/80">
-                  <h2 className="text-sm font-semibold text-slate-100">{docksSignal ? world.title : t("codeChamber")}</h2>
+                  <h2 className="text-sm font-semibold text-slate-100">{radioOutput ? world.title : t("codeChamber")}</h2>
                   <div id="arena-actions" className="flex flex-wrap items-center gap-2">
                     <Button
                       type="button"
@@ -401,11 +407,12 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             expectedOutput={engine.expectedOutput}
             executionFailed={engine.executionFailed}
             completedInDevMode={engine.completedInDevMode}
-            signal={docksSignal && challenge.successStory ? {
-              ...docksSignal,
-              npc: successSpeaker,
-              portrait: LIA_PORTRAIT,
-              reply: challenge.successStory,
+            signal={storyText && storySpeaker && storyPortrait ? {
+              title: storyText.title,
+              message: radioOutput,
+              npc: storySpeaker,
+              portrait: storyPortrait,
+              reply: storyText.reply,
             } : undefined}
             successNote={challenge.successDisplay === "note" ? challenge.successStory : undefined}
             attempts={engine.attempts}

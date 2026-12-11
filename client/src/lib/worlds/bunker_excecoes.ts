@@ -9,7 +9,6 @@ export const BUNKER_EXCECOES_WORLD: World = {
   color: "#EF4444",
   bgImage: "/assets/images/worlds/exception_bunker.webp",
   lore: "Quando um programa falha, o Bunker recebe o relatório. Algumas exceções chegam com a pilha inteira. Outras perdem até o nome do processo.",
-  unlockRequirement: 0,
   boss: KERNEL_PANIC_BOSS,
   challenges: [
     {

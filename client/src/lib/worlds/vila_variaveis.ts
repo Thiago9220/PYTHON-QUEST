@@ -9,7 +9,6 @@ export const VILA_VARIAVEIS_WORLD: World = {
   color: "#0EA5E9",
   bgImage: "/assets/images/worlds/terminal_alpha.webp",
   lore: "Na madrugada do bloqueio, só o Terminal Alpha ficou respondendo. O rádio das Docas chiou uma vez. Uma remessa de insulina ficou presa no portão.",
-  unlockRequirement: 0,
   boss: BLACKBOX_ALPHA_BOSS,
   challenges: [
     {

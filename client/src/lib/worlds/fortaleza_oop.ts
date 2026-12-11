@@ -9,7 +9,6 @@ export const FORTALEZA_OOP_WORLD: World = {
   color: "#F59E0B",
   bgImage: "/assets/images/worlds/oop_fortress.webp",
   lore: "A Fortaleza fabrica os autômatos dos portões. Toda unidade recém-montada sai com a mesma classe de patrulha e memoriza uma lista diferente de bloqueios.",
-  unlockRequirement: 0,
   boss: TITAN_OOP_BOSS,
   challenges: [
     {

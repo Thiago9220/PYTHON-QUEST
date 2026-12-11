@@ -1,42 +1,35 @@
 /**
- * Python e Ciência de Dados são duas trilhas: cada uma começa aberta e o XP
- * pedido por um setor conta só os setores anteriores da mesma trilha.
+ * Python e Ciência de Dados são duas trilhas: cada uma começa aberta e cada
+ * setor abre pelo marco narrativo do setor anterior da mesma trilha. XP não abre
+ * nem fecha nada.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WORLDS } from "../../client/src/lib/challenges";
 import { getWorldUnlockStatus } from "../../client/src/lib/gameLogic";
+import { SECTOR_PLANS } from "../../client/src/lib/progression/plans";
 
-const worldXp = (id: string) =>
-  WORLDS.find((w) => w.id === id)!.challenges.reduce((sum, c) => sum + c.xpReward, 0);
+const empty = { challengeProgress: {}, bossProgress: {} };
 
 afterEach(() => {
   vi.unstubAllEnvs();
 });
 
 describe("trilhas de setores", () => {
-  it("abre o primeiro setor de cada trilha sem XP", () => {
+  it("abre o primeiro setor de cada trilha desde o início", () => {
     vi.stubEnv("VITE_DEMO", "");
-    expect(getWorldUnlockStatus("vila-variaveis", 0, false)).toBe(true);
-    expect(getWorldUnlockStatus("refinaria-dados", 0, false)).toBe(true);
-    expect(getWorldUnlockStatus("sala-comando-visual", 0, false)).toBe(false);
+    expect(getWorldUnlockStatus("vila-variaveis", empty, false)).toBe(true);
+    expect(getWorldUnlockStatus("refinaria-dados", empty, false)).toBe(true);
+    expect(getWorldUnlockStatus("sala-comando-visual", empty, false)).toBe(false);
   });
 
-  it("não soma o XP da trilha de Python na de Ciência de Dados", () => {
-    const refinaria = WORLDS.find((w) => w.id === "refinaria-dados")!;
-    const salaVisual = WORLDS.find((w) => w.id === "sala-comando-visual")!;
-    expect(refinaria.unlockRequirement).toBe(0);
-    expect(salaVisual.unlockRequirement).toBe(
-      Math.round((worldXp("refinaria-dados") * 0.9) / 500) * 500,
-    );
-  });
-
-  it("mantém a ordem dos setores e o XP crescente dentro de cada trilha", () => {
+  it("cada setor depende do anterior da mesma trilha", () => {
     const actTwo = WORLDS.findIndex((w) => w.id === "refinaria-dados");
     expect(actTwo).toBe(8);
     for (const track of [WORLDS.slice(0, actTwo), WORLDS.slice(actTwo)]) {
-      for (let i = 1; i < track.length; i++) {
-        expect(track[i].unlockRequirement).toBeGreaterThan(track[i - 1].unlockRequirement);
-      }
+      track.forEach((world, i) => {
+        const plan = SECTOR_PLANS.find((p) => p.worldId === world.id)!;
+        expect(plan.unlock).toEqual(i === 0 ? { kind: "start" } : { kind: "milestone", worldId: track[i - 1].id });
+      });
     }
   });
 });

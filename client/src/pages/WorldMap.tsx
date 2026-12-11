@@ -8,12 +8,13 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { formatNumber } from "@/lib/i18n/formatNumber";
-import { LIA_PORTRAIT } from "@/lib/campaignStory";
-import { getDocksSignal } from "@/lib/docksRelay";
+import { getSectorStory } from "@/lib/campaignMilestones";
+import { getDocksLog } from "@/lib/docksRelay";
 import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
 import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
 import { DataScienceReadinessDialog } from "@/components/DataScienceReadinessDialog";
+import { DocksRadio } from "@/components/DocksRadio";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
@@ -66,6 +67,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     getPlayerLevel,
     isWorldUnlocked,
     isChallengeCompleted,
+    isBossDefeated,
     getCompletedCount,
     getTotalChallenges,
     hasHydrated,
@@ -192,8 +194,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     );
   };
 
-  const relayId = isChallengeCompleted("py-02") ? "py-02" : "py-01";
-  const relay = isChallengeCompleted(relayId) ? getDocksSignal(relayId, lang) : undefined;
+  const docksLog = getDocksLog(isChallengeCompleted);
   const pythonCompleted = SURFACE_SECTORS.reduce((count, sector) =>
     count + sector.challenges.filter(({ id }) => isChallengeCompleted(id)).length, 0);
 
@@ -209,6 +210,8 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const demoLocked = isDemoLocked(world.id);
     const total = world.challenges.length;
     const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
+    const { latest } = getSectorStory(world.id, isChallengeCompleted);
+    const bossDefeated = Boolean(world.boss && isBossDefeated(world.boss.id));
     const next = route[index + 1];
     const connected = unlocked && !!next && isWorldUnlocked(next.id);
     const titleId = "map-sector-" + world.id;
@@ -227,7 +230,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     };
 
     return (
-      <li key={world.id} className="relative min-w-0" data-connected={connected}>
+      <li key={world.id} className="relative min-w-0" data-connected={connected} data-restored={bossDefeated}>
         <article className={`relative z-10 flex h-full min-w-0 overflow-hidden rounded-xl border bg-[#0b1521] md:flex-col ${unlocked ? "border-teal-600/65" : "border-slate-600/75"}`}>
           <div className="relative w-[24%] shrink-0 overflow-hidden bg-slate-950 md:h-24 md:w-full lg:h-28">
             {thumbnail && (
@@ -240,7 +243,12 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               {getLocalizedWorldTag(world.id, WORLD_TAGS[world.id] || "Python", lang)}
             </p>
             <h3 id={titleId} className="text-base font-semibold leading-snug text-slate-100">{world.title}</h3>
-            <p className="mb-3 mt-1.5 text-sm leading-relaxed text-slate-300">{SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}</p>
+            <p className="mb-3 mt-1.5 text-sm leading-relaxed text-slate-300">
+              {unlocked && latest ? latest.text[lang].title : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
+              {unlocked && bossDefeated && (
+                <span className="mt-1 block text-xs font-medium text-emerald-200">{t("bossDefeated")}</span>
+              )}
+            </p>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-xs">
               <span className="tabular-nums text-slate-400">{completed}/{total} {t("mapChallengesCompleted")}</span>
               <button
@@ -412,15 +420,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
           <img src="/assets/images/docks-city.webp" alt="" className={DISTRICT_BACKGROUND} />
           <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="surface-route" className="text-lg font-semibold text-slate-100">{lang === "en" ? "Surface sectors" : "Setores da superfície"}</h2>
-            <div aria-label={lang === "en" ? "Docks radio" : "Rádio das Docas"} role="status" className="flex items-center gap-2.5 rounded-lg border border-slate-600/80 bg-[#0b1521] px-2.5 py-1.5">
-              <img src={LIA_PORTRAIT} alt="" className="size-9 rounded object-cover" />
-              <div>
-                <p className="text-xs font-medium text-slate-200">{lang === "en" ? "Docks radio" : "Rádio das Docas"}</p>
-                <p className={relay ? "text-xs font-semibold text-emerald-300" : "text-xs text-amber-200"}>
-                  {relay?.title ?? (lang === "en" ? "Awaiting a signal" : "Aguardando sinal")}
-                </p>
-              </div>
-            </div>
+            <DocksRadio entries={docksLog} />
           </header>
           <ol className="campaign-route" aria-label={lang === "en" ? "Surface route" : "Rota da superfície"}>
             {SURFACE_SECTORS.map(renderSector)}

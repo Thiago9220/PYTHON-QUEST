@@ -9,7 +9,6 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
   color: "#14B8A6",
   bgImage: "/assets/images/worlds/hash_vault.webp",
   lore: "Na Cripta Hash, um identificador abre um cadastro inteiro. O de Lia tem uma etiqueta de risco e um campo de justificativa vazio.",
-  unlockRequirement: 0,
   boss: VAULT_DICIONARIOS_BOSS,
   challenges: [
     {

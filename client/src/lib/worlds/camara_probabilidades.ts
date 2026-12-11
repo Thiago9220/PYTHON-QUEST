@@ -9,7 +9,6 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
   color: "#34D399",
   bgImage: "/assets/images/worlds/probability_chamber.webp",
   lore: "AURORA nunca tem certeza: ela calcula probabilidades. O perigo é quando 'provável' vira 'culpado'. Domine distribuições, testes de hipótese e inferência para provar quando ela está errada.",
-  unlockRequirement: 22000,
   boss: AURORA_MINIBOSSES["camara-probabilidades"],
   challenges: [
     {

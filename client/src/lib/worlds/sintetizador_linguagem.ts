@@ -9,7 +9,6 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
   color: "#818CF8",
   bgImage: "/assets/images/worlds/language_synth.webp",
   lore: "Tudo o que a cidade escreve passa por este módulo: mensagens, denúncias, código. É aqui que AURORA transforma palavras em números. Aprenda tokenização, embeddings e Transformers para ler a cidade como ela lê.",
-  unlockRequirement: 26000,
   boss: AURORA_MINIBOSSES["sintetizador-linguagem"],
   challenges: [
     {

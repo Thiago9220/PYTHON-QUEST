@@ -49,7 +49,7 @@ interface Props {
   challenge: Challenge;
   activeTab: ArenaTab;
   setActiveTab: (tab: ArenaTab) => void;
-  briefing?: { speaker: string; portrait: string; channel: string };
+  briefing?: { speaker: string; portrait: string; objective: string; channel?: string };
   themeColor?: string;
   hintsUsed?: number;
   /** Código atual do editor, para a aba Comparar. */
@@ -133,8 +133,8 @@ export function MissionPanel({
                 <img src={briefing.portrait} alt="" className="size-14 shrink-0 rounded-lg object-cover sm:size-16" />
                 <div>
                   <p className="text-sm font-semibold text-slate-100">{briefing.speaker}</p>
-                  <p className="mb-1 text-xs text-amber-200/80">{briefing.channel}</p>
-                  <p className="text-sm leading-relaxed text-slate-300">{challenge.narrative}</p>
+                  {briefing.channel && <p className="text-xs text-amber-200/80">{briefing.channel}</p>}
+                  <p className="mt-1 text-sm leading-relaxed text-slate-300">{briefing.objective}</p>
                 </div>
               </div>
             ) : (

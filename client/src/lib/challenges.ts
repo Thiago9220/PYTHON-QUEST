@@ -18,33 +18,6 @@ import { CRONOGRAMA_TEMPORAL_WORLD } from "./worlds/cronograma_temporal";
 import { SINTETIZADOR_LINGUAGEM_WORLD } from "./worlds/sintetizador_linguagem";
 import { ORACULO_GENERATIVO_WORLD } from "./worlds/oraculo_generativo";
 
-const UNLOCK_REQUIREMENT_RATIO = 0.9;
-const UNLOCK_REQUIREMENT_ROUND_TO = 500;
-
-const getWorldChallengeXp = (world: World) =>
-  world.challenges.reduce((total, challenge) => total + challenge.xpReward, 0);
-
-const roundUnlockRequirement = (xp: number) =>
-  Math.round(xp / UNLOCK_REQUIREMENT_ROUND_TO) * UNLOCK_REQUIREMENT_ROUND_TO;
-
-const applyProgressiveUnlockRequirements = (worlds: World[]): World[] => {
-  let previousChallengeXp = 0;
-
-  return worlds.map((world, index) => {
-    const unlockRequirement =
-      index === 0
-        ? 0
-        : roundUnlockRequirement(previousChallengeXp * UNLOCK_REQUIREMENT_RATIO);
-
-    previousChallengeXp += getWorldChallengeXp(world);
-
-    return {
-      ...world,
-      unlockRequirement,
-    };
-  });
-};
-
 const PYTHON_TRACK: World[] = [
   VILA_VARIAVEIS_WORLD,
   VALE_CONDICOES_WORLD,
@@ -56,8 +29,8 @@ const PYTHON_TRACK: World[] = [
   BUNKER_EXCECOES_WORLD,
 ];
 
-// Trilha avançada: começa aberta como a de Python, e o XP de cada setor conta
-// só a partir do primeiro setor desta trilha.
+// Trilha avançada: começa aberta como a de Python. Dentro de cada trilha, um
+// setor abre pelo marco narrativo do anterior (lib/progression/plans.ts).
 const DATA_SCIENCE_TRACK: World[] = [
   REFINARIA_DADOS_WORLD,
   SALA_COMANDO_VISUAL_WORLD,
@@ -69,10 +42,7 @@ const DATA_SCIENCE_TRACK: World[] = [
   ORACULO_GENERATIVO_WORLD,
 ];
 
-export const WORLDS: World[] = [
-  ...applyProgressiveUnlockRequirements(PYTHON_TRACK),
-  ...applyProgressiveUnlockRequirements(DATA_SCIENCE_TRACK),
-];
+export const WORLDS: World[] = [...PYTHON_TRACK, ...DATA_SCIENCE_TRACK];
 
 export function getAllChallenges(): Challenge[] {
   return WORLDS.flatMap((w) => w.challenges);

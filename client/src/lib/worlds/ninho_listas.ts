@@ -9,7 +9,6 @@ export const NINHO_LISTAS_WORLD: World = {
   color: "#A855F7",
   bgImage: "/assets/images/worlds/list_nest.webp",
   lore: "As filas do Ninho guardam pedidos de trânsito, energia e remédios. Sempre que um pacote das Docas chega ao início da fila, o próximo assume o lugar dele.",
-  unlockRequirement: 0,
   boss: HYDRA_LISTAS_BOSS,
   challenges: [
     {

@@ -17,7 +17,7 @@ interface Props {
   executionFailed?: boolean;
   completedInDevMode: boolean;
   successNote?: string;
-  signal?: { title: string; message: string; npc: string; portrait: string; reply: string };
+  signal?: { title: string; message?: string; npc: string; portrait: string; reply: string };
   output: string;
   attempts: number;
   hintsUsed: number;
@@ -61,9 +61,10 @@ export function ResultPanel({
   const { t, lang } = useLanguage();
   const s = modalityStrings(lang);
   const showNextButton = isCorrect || wasAlreadyCompleted;
-  const detail = feedback || (isCorrect && !completedInDevMode ? successNote : undefined);
+  const detail = feedback || (isCorrect && !completedInDevMode && !signal ? successNote : undefined);
   const hideOutput = outputLocked && !isCorrect;
-  const consequence = isCorrect && !signal ? brief?.consequence : undefined;
+  const consequence = isCorrect ? brief?.consequence : undefined;
+  const worldFeedback = isCorrect ? signal?.message ?? consequence?.message : undefined;
   const successStatus = completedInDevMode
     ? t("devMissionCleared")
     : signal?.title ?? consequence?.title ?? t("missionRunCompleted");
@@ -101,11 +102,8 @@ export function ResultPanel({
             </div>
           )}
         </div>
-        {isCorrect && signal && (
-          <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{signal.message}</p>
-        )}
-        {consequence && (
-          <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{consequence.message}</p>
+        {worldFeedback && (
+          <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{worldFeedback}</p>
         )}
         {report && (
           <div className="mt-4 border-t border-slate-700 pt-3">

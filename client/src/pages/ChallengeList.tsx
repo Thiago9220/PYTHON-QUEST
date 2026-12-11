@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { SectorTransmission } from "@/components/SectorTransmission";
+import { CampaignLog } from "@/components/CampaignLog";
 import { useGame } from "@/contexts/GameContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -17,6 +18,7 @@ import { getLocalizedLevelTitle, getLocalizedWorld } from "@/lib/i18n/localize";
 import { getWorldById } from "@/lib/challenges";
 import { getChallengeType, MODALITIES } from "@/lib/modalities/registry";
 import { SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
+import { getCampaignMilestone, getSectorStory } from "@/lib/campaignMilestones";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -55,6 +57,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
   const completedCount = missions.filter(({ completed }) => completed).length;
   const completionPct = missions.length > 0 ? Math.round((completedCount / missions.length) * 100) : 0;
   const nextMission = missions.find(({ completed }) => !completed)?.challenge;
+  const story = getSectorStory(world.id, isChallengeCompleted);
   const lockedMissions = missions.filter(({ isLocked }) => isLocked);
   const firstLockedMission = lockedMissions[0];
   const visibleMissions = missions.filter((mission) => !mission.isLocked || mission === firstLockedMission);
@@ -163,6 +166,12 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                 max={Math.max(world.challenges.length, 1)}
                 value={completedCount}
               />
+              {story.next && (
+                <div className="mt-3">
+                  <p className="text-xs font-medium text-slate-400">{t("storyObjective")}</p>
+                  <p className="mt-1 text-sm text-slate-200">{story.next.text[lang].objective}</p>
+                </div>
+              )}
             </div>
             {nextMission && (
               <Button
@@ -174,6 +183,15 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               </Button>
             )}
           </div>
+
+          {story.latest && (
+            <details className="mb-6 rounded-lg border border-slate-800 px-4">
+              <summary className="cursor-pointer py-3 text-sm font-medium text-slate-200">
+                {t("storyLog")} <span className="ml-1 text-slate-400">· {story.latest.text[lang].title}</span>
+              </summary>
+              <CampaignLog entries={story.completed} />
+            </details>
+          )}
 
           {miniBoss && onSelectBoss && (
             <Button
@@ -227,6 +245,9 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                       {!isLocked && (
                         <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
                           <span className={tone}>{label[lang]}</span>
+                          {getCampaignMilestone(world.id, challenge.id) && (
+                            <span className="text-sky-200">{t("storyMission")}</span>
+                          )}
                           {getChallengeType(challenge) !== "coding" && (
                             <span className="rounded border border-slate-700 px-1.5 text-slate-300">
                               {MODALITIES[getChallengeType(challenge)].label[lang]}

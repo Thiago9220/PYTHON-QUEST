@@ -9,7 +9,6 @@ export const FLORESTA_FUNCOES_WORLD: World = {
   color: "#8B5CF6",
   bgImage: "/assets/images/worlds/function_repo.webp",
   lore: "No Repositório, a CorpHQ guardava rotinas compartilhadas por toda a cidade. O SysAdmin encontrou a mesma ordem de bloqueio nas chamadas de dois setores.",
-  unlockRequirement: 0,
   boss: ORACULO_FUNCOES_BOSS,
   challenges: [
     {

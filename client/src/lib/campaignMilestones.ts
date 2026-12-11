@@ -846,6 +846,10 @@ export const CAMPAIGN_MILESTONES: Record<string, readonly CampaignMilestone[]> =
   ],
 };
 
+export function getCampaignMilestone(worldId: string, challengeId: string) {
+  return CAMPAIGN_MILESTONES[worldId]?.find((milestone) => milestone.challengeId === challengeId);
+}
+
 export function getSectorStory(worldId: string, isCompleted: (id: string) => boolean) {
   const milestones = CAMPAIGN_MILESTONES[worldId] ?? [];
   const completed = milestones.filter(({ challengeId }) => isCompleted(challengeId));

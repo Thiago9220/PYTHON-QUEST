@@ -20,6 +20,10 @@
   border-style: solid;
 }
 
+.campaign-route > li[data-restored="true"][data-connected="true"]::after {
+  --route-line: #86d6ad;
+}
+
 .campaign-route > li:last-child::after {
   content: none;
 }

@@ -143,6 +143,5 @@ export type World = {
   bgImage?: string;
   lore?: string;
   challenges: Challenge[];
-  unlockRequirement: number;
   boss?: BossChallenge;
 };

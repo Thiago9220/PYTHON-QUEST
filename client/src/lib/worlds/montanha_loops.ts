@@ -9,7 +9,6 @@ export const MONTANHA_LOOPS_WORLD: World = {
   color: "#F97316",
   bgImage: "/assets/images/worlds/iteration_sector.webp",
   lore: "A mesma varredura cruza a rede em intervalos regulares. Antes de cada passagem, Iter-8 conta os ciclos restantes.",
-  unlockRequirement: 0,
   boss: CHRONOS_LOOPS_BOSS,
   challenges: [
     {

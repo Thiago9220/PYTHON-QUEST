@@ -9,7 +9,6 @@ export const VALE_CONDICOES_WORLD: World = {
   color: "#22C55E",
   bgImage: "/assets/images/worlds/routing_node.webp",
   lore: "Cada pedido da cidade encontra a mesma bifurcação no Nó de Roteamento. Os aceitos seguem. Os outros somem do rádio.",
-  unlockRequirement: 1500,
   boss: SENTINEL_CONDICOES_BOSS,
   challenges: [
     {

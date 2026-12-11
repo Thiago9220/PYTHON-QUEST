@@ -31,6 +31,9 @@ import {
   resyncSteamAchievements,
 } from "@/lib/platform";
 import { clearLocalProgress } from "@/lib/localProgress";
+import { INITIAL_PROGRESSION, mergeProgression } from "@/lib/progression/migration";
+import { isBossUnlocked as isBossUnlockedByRules } from "@/lib/progression/rules";
+import { usePlayMode } from "@/lib/progression/preferences";
 import { getSavedLanguage } from "./LanguageContext";
 import { getLocalizedAchievement } from "@/lib/i18n/localize";
 
@@ -125,6 +128,7 @@ export function GameProvider({
   const [hasHydrated, setHasHydrated] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [purchasedWorlds, setPurchasedWorlds] = useState<string[]>([]);
+  const playMode = usePlayMode();
   const loadingRef = useRef(false);
   const latestLoadRef = useRef(0);
 
@@ -142,6 +146,8 @@ export function GameProvider({
           state: {
             ...INITIAL_STATE,
             ...steamSnapshot.state,
+            // Save anterior à progressão narrativa: sem o campo, LOAD_STATE migra.
+            progression: steamSnapshot.state.progression,
             isDevMode: localStorage.getItem("python_quest_dev_mode") === "true",
           },
         });
@@ -311,6 +317,12 @@ export function GameProvider({
             profile?.boss_progress,
             readPersistedSnapshot(userId)?.state?.bossProgress
           ),
+          // Coluna progression (supabase/add_progression.sql) + cache local.
+          // Sem nenhuma das duas, o save é anterior à progressão e LOAD_STATE migra.
+          progression: mergeProgression(
+            profile?.progression,
+            readPersistedSnapshot(userId)?.state?.progression
+          ),
           isDevMode: localStorage.getItem("python_quest_dev_mode") === "true",
         };
 
@@ -399,6 +411,7 @@ export function GameProvider({
       equipped_title: state.equippedTitle,
       is_muted: state.isMuted,
       boss_progress: state.bossProgress ?? {},
+      progression: state.progression ?? INITIAL_PROGRESSION,
       last_played_at: state.lastPlayedAt
         ? new Date(state.lastPlayedAt).toISOString()
         : new Date().toISOString(),
@@ -410,6 +423,7 @@ export function GameProvider({
       has_seen_arena_tour: "supabase/add_has_seen_arena_tour.sql",
       has_seen_cybersec_intro: "supabase/add_has_seen_arena_tour.sql",
       boss_progress: "supabase/add_boss_progress.sql",
+      progression: "supabase/add_progression.sql",
     };
 
     void (async () => {
@@ -444,6 +458,7 @@ export function GameProvider({
     state.totalXP,
     state.streak,
     state.bossProgress,
+    state.progression,
     state.equippedTitle,
     state.hasSeenTutorial,
     state.hasSeenWorldTour,
@@ -627,6 +642,8 @@ export function GameProvider({
 
       // Coluna opcional (supabase/add_boss_progress.sql): sem ela, o update só falha e é ignorado.
       await supabase.from("profiles").update({ boss_progress: {} }).eq("id", userId);
+      // Idem para supabase/add_progression.sql.
+      await supabase.from("profiles").update({ progression: INITIAL_PROGRESSION }).eq("id", userId);
 
       // Avisos de setor, introduções e tours já vistos ficam no localStorage, fora do save.
       clearLocalProgress(localStorage);
@@ -730,21 +747,14 @@ export function GameProvider({
   // Helper Methods
   const getPlayerLevel = () => calculatePlayerLevel(state.totalXP);
   const isWorldUnlocked = (id: string) =>
-    getWorldUnlockStatus(id, state.totalXP, state.isDevMode, purchasedWorlds);
+    getWorldUnlockStatus(id, state, state.isDevMode, playMode);
   const isChallengeCompleted = (id: string) =>
     state.challengeProgress[id]?.completed ?? false;
   const isBossDefeated = (bossId: string) =>
     state.bossProgress?.[bossId]?.defeated ?? false;
   const isBossUnlocked = (worldId: string) => {
-    if (state.isDevMode) return true;
     const world = WORLDS.find((w) => w.id === worldId);
-    if (!world?.boss) return false;
-    const total = world.challenges.length;
-    if (total === 0) return false;
-    const completed = world.challenges.filter((c) =>
-      isChallengeCompleted(c.id)
-    ).length;
-    return completed / total >= world.boss.unlockThreshold;
+    return world ? isBossUnlockedByRules(world, state, { devMode: state.isDevMode, mode: playMode }) : false;
   };
   const getCompletedCount = () =>
     Object.values(state.challengeProgress).filter(p => p.completed).length;
@@ -761,9 +771,9 @@ export function GameProvider({
       void persistSteamSaveSnapshot({ state, purchasedWorlds });
       return;
     }
-    if (!userId) {
-      persistSnapshot(undefined, { state, purchasedWorlds });
-    }
+    // Com conta, o cache local é a cópia de segurança (avaliações e setores
+    // abertos continuam valendo se a coluna progression ainda não existir).
+    persistSnapshot(userId, { state, purchasedWorlds });
   }, [state, purchasedWorlds, userId, hasHydrated]);
 
   return (

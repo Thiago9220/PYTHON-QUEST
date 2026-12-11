@@ -52,7 +52,6 @@ export const LABORATORIO_NEURAL_WORLD: World = {
   color: "#F472B6",
   bgImage: "/assets/images/worlds/neural_lab.webp",
   lore: "Foi aqui que AURORA aprendeu a decidir. Cada setor isolado nasceu de um modelo treinado neste laboratório. Treine regressões, classificadores e clusters, e preste atenção nos erros que eles cometem.",
-  unlockRequirement: 18000,
   boss: AURORA_MINIBOSSES["laboratorio-neural"],
   challenges: [
     {
