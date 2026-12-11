@@ -24,8 +24,8 @@ resposta certa, aba Comparar, texto do botão) está em
 [`client/src/lib/modalities/registry.ts`](../client/src/lib/modalities/registry.ts).
 
 Os pilotos transformaram desafios existentes no lugar: mesmo `id`, mesmo
-`xpReward` e mesma posição. O progresso salvo e os requisitos de desbloqueio
-não mudam (há um teste que congela esses números).
+`xpReward` e mesma posição. O progresso salvo não muda. Os setores abrem por
+marcos narrativos, não por XP (ver [`progressao.md`](progressao.md)).
 
 ## Estrutura de um desafio
 

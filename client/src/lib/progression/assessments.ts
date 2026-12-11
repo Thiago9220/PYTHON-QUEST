@@ -46,6 +46,7 @@ const VILA_PT: Challenge = {
     "    ('   b-07:vacina:100', True),",
     "    ('c-02:gaze:0   ', True),",
     "    ('D-09:oxigenio:39', True),",
+    "    ('e-05:plasma:40', True),",
     "]",
     "for _linha, _oculto in _casos:",
     "    _run = _qa.run_script(code, env={'leitura': _linha})",
@@ -167,6 +168,7 @@ const VILA_EN: Challenge = {
     "    ('   b-07:vaccine:100', True),",
     "    ('c-02:gauze:0   ', True),",
     "    ('D-09:oxygen:39', True),",
+    "    ('e-05:plasma:40', True),",
     "]",
     "for _line, _hidden in _cases:",
     "    _run = _qa.run_script(code, env={'reading': _line})",
@@ -562,4 +564,8 @@ const ASSESSMENT_BY_ID = new Map(ASSESSMENTS.map((assessment) => [assessment.id,
 
 export function getAssessment(id: string): ProficiencyAssessment | undefined {
   return ASSESSMENT_BY_ID.get(id);
+}
+
+export function getSectorAssessment(worldId: string): ProficiencyAssessment | undefined {
+  return ASSESSMENTS.find((assessment) => assessment.worldId === worldId);
 }

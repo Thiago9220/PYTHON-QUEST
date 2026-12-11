@@ -4,7 +4,7 @@ import { AchievementIcon } from "@/components/AchievementIcon";
 import { Button } from "@/components/ui/button";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import type { AchievementGroup } from "@/lib/achievements";
+import { isAchievementListed, type AchievementGroup } from "@/lib/achievements";
 import { getLocalizedAchievement, getLocalizedTitleReward } from "@/lib/i18n/localize";
 
 type Props = {
@@ -42,7 +42,8 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
   const { lang, t } = useLanguage();
   const id = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const unlockedCount = state.achievements.filter((achievement) => achievement.unlocked).length;
+  const listed = state.achievements.filter(isAchievementListed);
+  const unlockedCount = listed.filter((achievement) => achievement.unlocked).length;
   const equippedTitle = getLocalizedTitleReward(state.equippedTitle, lang);
 
   useEffect(() => {
@@ -77,7 +78,7 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
               {t("achTitle")}
             </h2>
             <p className="mt-1 text-sm tabular-nums text-slate-300">
-              {unlockedCount} {t("of")} {state.achievements.length} {t("achActiveRecords")}
+              {unlockedCount} {t("of")} {listed.length} {t("achActiveRecords")}
             </p>
           </div>
           <Button type="button" variant="ghost" size="icon" aria-label={t("close")} onClick={onClose}>
@@ -87,7 +88,7 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 [scrollbar-color:#64748b_#0f172a] sm:px-7">
           {groups.map((group) => {
-            const rows = state.achievements.filter((achievement) => achievement.group === group.id);
+            const rows = listed.filter((achievement) => achievement.group === group.id);
             if (rows.length === 0) return null;
             return (
               <section key={group.id} className="border-b border-slate-700 py-4 last:border-0" aria-labelledby={`${id}-${group.id}`}>

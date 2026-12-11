@@ -24,6 +24,7 @@ import { WORLDS } from "./lib/challenges";
 const ChallengeList = lazy(() => import("./pages/ChallengeList"));
 const GameArena = lazy(() => import("./pages/GameArena"));
 const BossArena = lazy(() => import("./pages/BossArena"));
+const AssessmentArena = lazy(() => import("./pages/AssessmentArena"));
 const Profile = lazy(() => import("./pages/Profile"));
 const GitSimulator = lazy(() =>
   import("./components/GitSimulator").then((m) => ({ default: m.GitSimulator }))
@@ -50,6 +51,7 @@ type View =
   | { name: "list"; worldId: string }
   | { name: "arena"; challengeId: string; worldId: string }
   | { name: "boss"; worldId: string }
+  | { name: "assessment"; assessmentId: string; worldId: string }
   | { name: "profile" }
   | { name: "git-simulator" }
   | { name: "docker-simulator" }
@@ -65,7 +67,7 @@ function musicFor(view: View): MusicContext {
     const world = WORLDS.find((w) => w.id === view.worldId);
     return world?.boss?.isFinal ? "final" : "chefe";
   }
-  if (view.name === "list" || view.name === "arena") {
+  if (view.name === "list" || view.name === "arena" || view.name === "assessment") {
     const index = WORLDS.findIndex((w) => w.id === view.worldId);
     return ACT_TWO_START >= 0 && index >= ACT_TWO_START ? "ato2" : "ato1";
   }
@@ -228,6 +230,9 @@ function AppContent({
             worldId={view.worldId}
             onSelectChallenge={(id) => goArena(id, view.worldId)}
             onSelectBoss={() => goBoss(view.worldId)}
+            onOpenAssessment={(assessmentId) =>
+              navigate({ name: "assessment", assessmentId, worldId: view.worldId })
+            }
             onBack={goMap}
             onBackToHome={goHome}
             onOpenProfile={goProfile}
@@ -254,6 +259,13 @@ function AppContent({
             onNext={(nextId) =>
               nextId ? goArena(nextId, view.worldId) : goList(view.worldId)
             }
+          />
+        )}
+
+        {view.name === "assessment" && (
+          <AssessmentArena
+            assessmentId={view.assessmentId}
+            onBack={() => goList(view.worldId)}
           />
         )}
 

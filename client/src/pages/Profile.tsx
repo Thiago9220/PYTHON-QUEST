@@ -19,15 +19,25 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { isAchievementListed } from "@/lib/achievements";
+import { WORLDS } from "@/lib/challenges";
 import { getLocalizedLevelTitle, getLocalizedTitleReward } from "@/lib/i18n/localize";
 import { isSteamMode } from "@/lib/platform";
 import { PROFILE_AVATARS } from "@/lib/profileAvatar";
+import { useShowXp } from "@/lib/progression/preferences";
+import { getRecoveredRewards } from "@/lib/progression/rules";
+import { computeSkills, SKILLS, SKILL_LEVEL_LABELS } from "@/lib/progression/skills";
+import { progressionStrings } from "@/lib/progression/strings";
+import type { SkillLevel } from "@/lib/progression/types";
 
 type Props = {
   onBack: () => void;
 };
 
 const isImagePath = (v?: string | null) => !!v && (v.startsWith("/") || v.startsWith("http"));
+
+/** Quantos dos quatro segmentos do medidor de domínio ficam acesos. */
+const SKILL_STEPS: Record<SkillLevel, number> = { unexplored: 0, learning: 1, practiced: 2, demonstrated: 3 };
 
 export default function Profile({ onBack }: Props) {
   const { state, dispatch, getPlayerLevel, getCompletedCount, getTotalChallenges } = useGame();
@@ -36,16 +46,22 @@ export default function Profile({ onBack }: Props) {
   const { level, title: rawTitle, progress, nextLevelXP, isMaxLevel } = getPlayerLevel();
   const title = getLocalizedLevelTitle(rawTitle, lang);
   const localizedEquippedTitle = getLocalizedTitleReward(state.equippedTitle, lang);
+  const showXp = useShowXp();
+  const ps = progressionStrings(lang);
+  const skills = computeSkills(state);
+  const archives = getRecoveredRewards(state);
 
   const completedCount = getCompletedCount();
   const totalCount = getTotalChallenges();
-  const unlockedAchievements = state.achievements.filter((a) => a.unlocked);
+  const listedAchievements = state.achievements.filter(isAchievementListed);
+  const unlockedAchievements = listedAchievements.filter((a) => a.unlocked);
   const requiredForCertificate = Math.ceil(totalCount * 0.8);
   const certificateProgress = Math.min(completedCount, requiredForCertificate);
   const isCertificateReady = requiredForCertificate > 0 && completedCount >= requiredForCertificate;
   const countFormat = new Intl.NumberFormat(lang === "en" ? "en-US" : "pt-BR");
   const certificateCount = `${countFormat.format(certificateProgress)} ${t("of")} ${countFormat.format(requiredForCertificate)}`;
-  const displayTitle = localizedEquippedTitle ? `${title} · ${localizedEquippedTitle}` : title;
+  const levelLine = showXp ? `${t("profLevel")} ${level} · ${title}` : "";
+  const displayTitle = [levelLine, localizedEquippedTitle].filter(Boolean).join(" · ");
 
   const [showAchievements, setShowAchievements] = useState(false);
   const [showCodex, setShowCodex] = useState(false);
@@ -147,9 +163,7 @@ export default function Profile({ onBack }: Props) {
               <h1 id="player-name" className="break-words text-3xl font-semibold tracking-tight sm:text-4xl">
                 {displayName || t("profOperator")}
               </h1>
-              <p className="mt-1 break-words text-sm text-slate-300">
-                {t("profLevel")} {level} · {displayTitle}
-              </p>
+              {displayTitle && <p className="mt-1 break-words text-sm text-slate-300">{displayTitle}</p>}
               {!isSteamMode() && user?.email && <p className="mt-1 break-words text-sm text-slate-400">{user.email}</p>}
               {state.lastPlayedAt && (
                 <p className="mt-1 text-xs text-slate-400">
@@ -162,7 +176,7 @@ export default function Profile({ onBack }: Props) {
             </div>
           </div>
 
-          <div className="mt-6 max-w-xl">
+          {showXp && <div className="mt-6 max-w-xl">
             <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <span className="font-semibold tabular-nums">{state.totalXP.toLocaleString(lang === "en" ? "en-US" : "pt-BR")} XP</span>
               <span className="text-sm text-slate-400">
@@ -177,7 +191,7 @@ export default function Profile({ onBack }: Props) {
               value={progress}
               className="block h-1.5 w-full rounded-full bg-slate-800 [&::-moz-progress-bar]:bg-[#f5e5c5] [&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-[#f5e5c5]"
             />
-          </div>
+          </div>}
         </section>
 
         <dl className="grid gap-y-4 py-6 sm:grid-cols-3 sm:divide-x sm:divide-slate-800">
@@ -191,13 +205,62 @@ export default function Profile({ onBack }: Props) {
                 {t("profOpenAchievements")}
               </button>
             </dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums">{unlockedAchievements.length} {t("of")} {state.achievements.length}</dd>
+            <dd className="mt-1 text-2xl font-semibold tabular-nums">{unlockedAchievements.length} {t("of")} {listedAchievements.length}</dd>
           </div>
           <div className="sm:pl-5">
-            <dt className="text-sm text-slate-400">{t("profConsecutiveDays")}</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums">{state.streak}</dd>
+            <dt className="text-sm text-slate-400">{ps.sectorsRestored}</dt>
+            <dd className="mt-1 text-2xl font-semibold tabular-nums">{archives.length} {t("of")} {WORLDS.length}</dd>
           </div>
         </dl>
+
+        <section aria-labelledby="skills-heading" className="border-t border-slate-800 py-6">
+          <h2 id="skills-heading" className="text-lg font-semibold">{ps.skillsTitle}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-slate-300">{ps.skillsIntro}</p>
+          <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {skills.map((skill) => {
+              const label = SKILLS.find(({ id }) => id === skill.id)!.label[lang];
+              const levelLabel = SKILL_LEVEL_LABELS[skill.level][lang];
+              return (
+                <li key={skill.id} className="min-w-0">
+                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="truncate font-medium text-slate-100">{label}</span>
+                    <span className={skill.level === "demonstrated" ? "shrink-0 text-teal-300" : "shrink-0 text-slate-400"}>
+                      {levelLabel}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 grid grid-cols-3 gap-1" aria-hidden="true">
+                    {[1, 2, 3].map((step) => (
+                      <span
+                        key={step}
+                        className={`h-1 rounded-full ${step <= SKILL_STEPS[skill.level] ? "bg-[#f5e5c5]" : "bg-slate-800"}`}
+                      />
+                    ))}
+                  </div>
+                  {skill.completed > 0 && <p className="mt-1 text-xs text-slate-500">{ps.skillsSolved(skill.completed)}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section aria-labelledby="archives-heading" className="border-t border-slate-800 py-6">
+          <h2 id="archives-heading" className="text-lg font-semibold">{ps.archivesTitle}</h2>
+          {archives.length === 0 ? (
+            <p className="mt-1 text-sm text-slate-400">{ps.archivesEmpty}</p>
+          ) : (
+            <ol className="mt-3 space-y-4">
+              {archives.map(({ worldId, milestone }) => (
+                <li key={worldId} className="max-w-2xl border-l-2 border-slate-700 pl-4">
+                  <h3 className="text-sm font-semibold text-slate-100">{milestone.reward.title[lang]}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                    {milestone.reward.speaker && <span className="font-medium text-slate-100">{milestone.reward.speaker}: </span>}
+                    {milestone.reward.text[lang]}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
 
         <section aria-labelledby="certificate-heading" className="border-t border-slate-800 pt-6">
           <div className="flex flex-wrap items-start justify-between gap-4">

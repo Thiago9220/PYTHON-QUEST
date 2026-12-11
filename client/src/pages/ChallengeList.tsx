@@ -21,7 +21,9 @@ import { SECTOR_TRANSMISSIONS } from "@/lib/campaignStory";
 import { getCampaignMilestone, getSectorStory } from "@/lib/campaignMilestones";
 import { usePlayMode, useShowXp } from "@/lib/progression/preferences";
 import { getSectorPlan } from "@/lib/progression/plans";
-import { getMainProgress, getMissionStatus, getMissionType, getNextMission, isSectorClassified } from "@/lib/progression/rules";
+import { getMainProgress, getMissionStatus, getMissionType, getNextMission, isAssessmentPassed, isSectorClassified } from "@/lib/progression/rules";
+import { getSectorAssessment } from "@/lib/progression/assessments";
+import { progressionStrings } from "@/lib/progression/strings";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -37,12 +39,13 @@ type Props = {
   worldId: string;
   onSelectChallenge: (challengeId: string) => void;
   onSelectBoss?: () => void;
+  onOpenAssessment?: (assessmentId: string) => void;
   onBack: () => void;
   onBackToHome: () => void;
   onOpenProfile: () => void;
 };
 
-export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss, onBack, onBackToHome, onOpenProfile }: Props) {
+export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss, onOpenAssessment, onBack, onBackToHome, onOpenProfile }: Props) {
   const { isChallengeCompleted, isBossDefeated, isBossUnlocked, state, getPlayerLevel, dispatch } = useGame();
   const { user } = useAuth();
   const { t, lang } = useLanguage();
@@ -76,6 +79,14 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
   const optionalMissions = playMode === "story" ? missions.filter(({ type }) => type !== "main") : [];
   const visibleMissions = playMode === "story" ? missions.filter(({ type }) => type === "main") : missions;
   const milestone = mainProgress.done === mainProgress.total ? getSectorPlan(world.id)?.milestone : undefined;
+  const ps = progressionStrings(lang);
+  const assessment = getSectorAssessment(world.id);
+  const assessmentPassed = assessment ? isAssessmentPassed(state, assessment.id) : false;
+  // A avaliação só aparece enquanto ainda dispensa alguma coisa, ou depois de aprovada.
+  const showAssessment = Boolean(
+    assessment && onOpenAssessment &&
+      (assessmentPassed || assessment.waives.some((id) => !isChallengeCompleted(id)))
+  );
   const { level, title } = getPlayerLevel();
   const localizedTitle = getLocalizedLevelTitle(title, lang);
 
@@ -251,6 +262,36 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
               </Button>
             )}
           </div>
+
+          {showAssessment && assessment && (
+            <section aria-labelledby="sector-assessment" className="mb-6 rounded-xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h2 id="sector-assessment" className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                    {assessmentPassed && <CheckCircle2 className="size-4 text-emerald-300" aria-hidden="true" />}
+                    {ps.assessmentTitle}
+                  </h2>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                    {assessmentPassed ? ps.assessmentPassed(assessment.waives.length) : ps.assessmentPitch(assessment.waives.length)}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => onOpenAssessment?.(assessment.id)}
+                  className="shrink-0 border-slate-700 bg-transparent text-slate-100 hover:bg-white/5"
+                >
+                  {assessmentPassed ? ps.assessmentRetake : ps.assessmentStart}
+                </Button>
+              </div>
+              {assessmentPassed && (
+                <details className="mt-3 rounded-lg border border-slate-800 px-3">
+                  <summary className="cursor-pointer py-2.5 text-sm font-medium text-slate-200">{ps.assessmentSkipped}</summary>
+                  <p className="pb-3 text-sm leading-relaxed text-slate-300">{assessment.summary[lang]}</p>
+                </details>
+              )}
+            </section>
+          )}
 
           {(story.latest || milestone) && (
             <details className="mb-6 rounded-lg border border-slate-800 px-4">

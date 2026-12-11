@@ -674,6 +674,13 @@ export const ACHIEVEMENTS_EN: Record<
   boss_kernel_panic: { title: "End of Act 1", description: "Defeat Kernel Panic in the Exception Bunker", titleReward: "Bunker Breaker" },
   boss_aurora: { title: "Directive Rewritten", description: "Defeat AURORA at the Generative Oracle", titleReward: "Legendary Operator" },
   boss_aurora_minibosses: { title: "Countermeasures Disabled", description: "Defeat all seven Act 2 mini-bosses", titleReward: "Core Operator" },
+  first_transmission: { title: "First Transmission", description: "Restore Terminal Alpha and receive Lia's first transmission", titleReward: "Dock Listener" },
+  system_restorer: { title: "System Restorer", description: "Restore every Act 1 sector", titleReward: "System Restorer" },
+  scriptweaver: { title: "Scriptweaver", description: "Restore every sector in the campaign", titleReward: "Scriptweaver" },
+  bug_hunter: { title: "Bug Hunter", description: "Solve missions of two kinds of failure investigation: debugging, troubleshooting or log analysis", titleReward: "Bug Hunter" },
+  root_cause: { title: "Root Cause", description: "Solve a troubleshooting mission by finding where the failure starts", titleReward: "Root Cause Analyst" },
+  clean_code: { title: "Clean Code", description: "Solve a refactoring mission without changing what the code does", titleReward: "Refactorer" },
+  data_detective: { title: "Data Detective", description: "Solve a data analysis mission", titleReward: "Data Detective" },
 };
 
 export const LEVEL_TITLES_EN: Record<string, string> = {

@@ -10,8 +10,11 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { formatNumber } from "@/lib/i18n/formatNumber";
 import { getSectorStory } from "@/lib/campaignMilestones";
 import { getDocksLog } from "@/lib/docksRelay";
+import { isAchievementListed } from "@/lib/achievements";
 import { getSectorPlan } from "@/lib/progression/plans";
-import { getSectorStatus } from "@/lib/progression/rules";
+import { getMainProgress, getMissionGroups, getSectorStatus } from "@/lib/progression/rules";
+import { progressionStrings } from "@/lib/progression/strings";
+import type { SectorStatus } from "@/lib/progression/types";
 import { usePlayMode, useShowXp } from "@/lib/progression/preferences";
 import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
 import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
@@ -49,6 +52,14 @@ const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
 const RECOMMENDED_PYTHON_CHALLENGES = 20;
 const LOCKED_SECTOR_TOAST_ID = "campaign-map-locked-sector";
 
+/** Cor do indicador de estado no card do setor. */
+const STATUS_TONE: Record<SectorStatus, string> = {
+  locked: "text-amber-200/90",
+  available: "text-sky-300",
+  "in-progress": "text-sky-300",
+  restored: "text-teal-300",
+};
+
 const DISTRICT_PANEL = "relative isolate overflow-hidden rounded-2xl border border-slate-700/80 bg-[#101924] p-4 sm:p-6";
 const DISTRICT_BACKGROUND = "pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-25";
 
@@ -79,9 +90,11 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const { t, lang } = useLanguage();
   const playMode = usePlayMode();
   const showXp = useShowXp();
+  const ps = progressionStrings(lang);
   const { level, title } = getPlayerLevel();
   const localizedTitle = getLocalizedLevelTitle(title, lang);
-  const unlockedAchievements = state.achievements.filter((a) => a.unlocked);
+  const listedAchievements = state.achievements.filter(isAchievementListed);
+  const unlockedAchievements = listedAchievements.filter((a) => a.unlocked);
   const fullGameLabel = lang === "en" ? "Full game" : "Jogo completo";
   const dataScienceIntro = t(isDemoLocked("refinaria-dados") ? "dsDemoNotice" : "dsStart");
   const showCyberSec = hasCyberSecLab();
@@ -211,6 +224,8 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const plan = getSectorPlan(world.id);
     const status = unlocked ? getSectorStatus(world.id, state, { mode: playMode, devMode: state.isDevMode }) : "locked";
     const restored = status === "restored";
+    const mainProgress = getMainProgress(rawWorld, state);
+    const groups = getMissionGroups(rawWorld);
     const bossDefeated = Boolean(world.boss && isBossDefeated(world.boss.id));
     const next = route[index + 1];
     const connected = unlocked && !!next && isWorldUnlocked(next.id);
@@ -243,16 +258,36 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               {getLocalizedWorldTag(world.id, WORLD_TAGS[world.id] || "Python", lang)}
             </p>
             <h3 id={titleId} className="text-base font-semibold leading-snug text-slate-100">{world.title}</h3>
-            <p className="mb-3 mt-1.5 text-sm leading-relaxed text-slate-300">
-              {restored ? plan?.states.restored[lang]
-                : unlocked && latest ? latest.text[lang].title
-                : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
+            <p className={`mt-1 flex items-center gap-1.5 text-xs ${STATUS_TONE[status]}`}>
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
+              {demoLocked ? fullGameLabel : plan?.states[status][lang]}
+            </p>
+            {unlocked && (
+              <div className="mt-2.5">
+                <p className="text-xs tabular-nums text-slate-300">
+                  {ps.mainMissions}: {mainProgress.done}/{mainProgress.total}
+                </p>
+                <progress
+                  aria-label={ps.mainMissions}
+                  max={Math.max(mainProgress.total, 1)}
+                  value={mainProgress.done}
+                  className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-slate-800 text-teal-400 [&::-moz-progress-bar]:bg-current [&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-current"
+                />
+                {(groups.side.length > 0 || groups.practice.length > 0) && (
+                  <p className="mt-1.5 text-xs text-slate-400">
+                    {ps.sideMissions(groups.side.length)} · {ps.practiceMissions(groups.practice.length)}
+                  </p>
+                )}
+              </div>
+            )}
+            <p className="mb-3 mt-2.5 text-sm leading-relaxed text-slate-300">
+              {unlocked && latest && !restored ? latest.text[lang].title : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
               {unlocked && bossDefeated && (
                 <span className="mt-1 block text-xs font-medium text-emerald-200">{t("bossDefeated")}</span>
               )}
             </p>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-xs">
-              <span className="tabular-nums text-slate-400">{completed}/{total} {t("mapChallengesCompleted")}</span>
+              {unlocked && <span className="tabular-nums text-slate-400">{completed}/{total} {t("mapChallengesCompleted")}</span>}
               <button
                 type="button"
                 aria-describedby={titleId}
@@ -265,10 +300,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                   <ChevronRight className="size-3.5" aria-hidden="true" />
                 </>
               ) : (
-                <>
-                  <Lock className="size-3.5" aria-hidden="true" />
-                  {demoLocked ? fullGameLabel : plan?.states.locked[lang] ?? t("sealed")}
-                </>
+                <span className="inline-flex items-start gap-1.5 text-left font-normal text-slate-200">
+                  <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                  {demoLocked ? fullGameLabel : plan?.requirement[lang] ?? t("sealed")}
+                </span>
               )}
               </button>
             </div>
@@ -313,7 +348,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl transition-all border border-white/10 shadow-sm group backdrop-blur-md"
             >
               <AchievementIcon className="size-4 text-amber-400" />
-              <span className="text-xs font-semibold text-white">{unlockedAchievements.length}/{state.achievements.length}</span>
+              <span className="text-xs font-semibold text-white">{unlockedAchievements.length}/{listedAchievements.length}</span>
             </button>
 
             <div id="tutorial-simulators" className="flex items-center gap-2">

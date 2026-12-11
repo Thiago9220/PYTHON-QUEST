@@ -18,7 +18,7 @@ import { CRONOGRAMA_TEMPORAL_WORLD } from "./worlds/cronograma_temporal";
 import { SINTETIZADOR_LINGUAGEM_WORLD } from "./worlds/sintetizador_linguagem";
 import { ORACULO_GENERATIVO_WORLD } from "./worlds/oraculo_generativo";
 
-const PYTHON_TRACK: World[] = [
+export const PYTHON_TRACK: World[] = [
   VILA_VARIAVEIS_WORLD,
   VALE_CONDICOES_WORLD,
   NINHO_LISTAS_WORLD,

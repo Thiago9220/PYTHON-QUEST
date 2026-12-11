@@ -31,6 +31,7 @@ create table if not exists public.profiles (
   has_seen_arena_tour boolean not null default false,
   has_seen_cybersec_intro boolean not null default false,
   boss_progress jsonb not null default '{}'::jsonb check (jsonb_typeof(boss_progress) = 'object'),
+  progression jsonb not null default '{"version":1,"legacySectors":[],"assessments":{}}'::jsonb check (jsonb_typeof(progression) = 'object'),
   last_played_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

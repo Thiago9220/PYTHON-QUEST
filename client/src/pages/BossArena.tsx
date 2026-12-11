@@ -355,7 +355,7 @@ export default function BossArena({ worldId, onBack, onDemoComplete }: Props) {
                     className="h-10 rounded-lg border-slate-700 bg-transparent font-medium text-slate-200 hover:bg-white/10 hover:text-white"
                   >
                     <Lightbulb className="w-4 h-4 mr-1.5 text-amber-300" aria-hidden="true" />
-                    {lang === "en" ? "Hint" : "Dica"} <span className="ml-1 text-xs text-slate-400">−{currentAct.hints[engine.currentHintIdx].cost} XP</span>
+                    {lang === "en" ? "Hint" : "Dica"}
                   </Button>
                 )}
                 <Button

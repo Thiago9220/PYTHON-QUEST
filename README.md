@@ -16,7 +16,7 @@ O projeto segue a arquitetura robusta do SQL-QUEST:
 
 -   **Frontend**: React + TypeScript + TailwindCSS.
 -   **Motor de Execução**: Integração com Pyodide (Python via WebAssembly) para rodar código Python diretamente no navegador.
--   **Gamificação**: Sistema de XP, conquistas, diálogos com NPCs e trilha sonora imersiva.
+-   **Progressão narrativa**: setores abrem por marcos da história, não por XP. Missões principais, secundárias e de prática; avaliações de proficiência opcionais; domínio de habilidades por evidência; conquistas, diálogos com NPCs e trilha sonora imersiva. O XP fica como indicador e pode ser escondido nas configurações. Regras em [`docs/progressao.md`](docs/progressao.md).
 
 ## 🚀 Como começar
 
@@ -69,6 +69,9 @@ avisa no console quando falta alguma):
   flags dos tutoriais guiados.
 - [`supabase/add_boss_progress.sql`](supabase/add_boss_progress.sql): chefes
   vencidos. Sem ela, o progresso dos chefes fica só no cache do navegador.
+- [`supabase/add_progression.sql`](supabase/add_progression.sql): progressão
+  narrativa (avaliações aprovadas e setores que já estavam abertos). Sem ela, a
+  progressão fica só no cache do navegador.
 
 ### 3. (Opcional) Habilite provedores de autenticação
 
@@ -122,9 +125,12 @@ com o Pyodide offline de `client/public/pyodide` e confere que:
   em português e em inglês, e o código inicial falha no defeito que o desafio ensina;
 - todo ato de todo chefe pode ser vencido com a solução de referência de
   [`tests/challenges/boss-solutions.ts`](tests/challenges/boss-solutions.ts). Ao criar
-  ou mudar um chefe, atualize esse arquivo.
+  ou mudar um chefe, atualize esse arquivo;
+- as avaliações de proficiência aceitam a solução de referência e outra solução
+  correta, e reprovam saída fixa, os defeitos que medem e resposta errada na análise.
 
-`npm test` roda essa suíte e os testes rápidos: modo demo, conquistas, progresso
+`npm test` roda essa suíte e os testes rápidos: modo demo, conquistas, progressão
+narrativa (desbloqueios, avaliações, migração de saves, softlocks), progresso
 de chefes, trilha sonora, telas de final/demo e existência de todo asset citado
 no código.
 
