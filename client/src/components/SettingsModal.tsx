@@ -11,6 +11,8 @@ import {
 import { soundManager } from "@/lib/sounds";
 import { toggleDesktopFullscreen } from "@/lib/platform";
 import { applyCodeFontSize, CODE_FONT_SIZE_KEY, CODE_FONT_SIZES, getCodeFontSize } from "@/lib/codeFontSize";
+import { PLAY_MODES, setPlayMode, setShowXp, usePlayMode, useShowXp } from "@/lib/progression/preferences";
+import type { PlayMode } from "@/lib/progression/types";
 
 interface Props {
   isOpen: boolean;
@@ -20,6 +22,13 @@ interface Props {
 export function SettingsModal({ isOpen, onClose }: Props) {
   const { state, dispatch } = useGame();
   const { lang, setLang, t } = useLanguage();
+  const playMode = usePlayMode();
+  const showXp = useShowXp();
+  const modeLabels = {
+    story: t("campaignModeStory"),
+    learning: t("campaignModeLearning"),
+    explore: t("campaignModeExplore"),
+  };
   const id = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [volume, setVolume] = useState(() => Math.round(soundManager.volume * 100));
@@ -115,6 +124,23 @@ export function SettingsModal({ isOpen, onClose }: Props) {
                 English
               </Button>
             </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 py-4">
+            <label htmlFor={id + "-campaign-mode"} className="font-medium">{t("campaignMode")}</label>
+            <select
+              id={id + "-campaign-mode"}
+              value={playMode}
+              onChange={(event) => setPlayMode(event.currentTarget.value as PlayMode)}
+              className="rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus-visible:outline-2 focus-visible:outline-sky-400"
+            >
+              {PLAY_MODES.map((mode) => <option key={mode} value={mode}>{modeLabels[mode]}</option>)}
+            </select>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 py-4">
+            <label htmlFor={id + "-campaign-xp"} className="font-medium">{t("campaignShowXp")}</label>
+            <Switch id={id + "-campaign-xp"} checked={showXp} onCheckedChange={setShowXp} />
           </div>
 
           <div className="flex items-center justify-between gap-4 py-4">

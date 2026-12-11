@@ -308,11 +308,13 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                   onClick={() => {
                     if (!bossUnlocked) {
                       toast.error(
-                        lang === "en"
+                        classified ? t("mainMissionsForBoss") : lang === "en"
                           ? `Complete ${threshold}% of the missions to unlock the boss.`
                           : `Complete ${threshold}% das missões para liberar o chefe.`,
                         {
-                          description: `${lang === "en" ? "Current progress" : "Progresso atual"}: ${currentPct}%`,
+                          description: classified
+                            ? `${mainProgress.done}/${mainProgress.total} ${t("mainMissionsComplete")}`
+                            : `${lang === "en" ? "Current progress" : "Progresso atual"}: ${currentPct}%`,
                         }
                       );
                       return;
@@ -353,7 +355,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
                     <span className="mt-0.5 block text-sm text-slate-400">{world.boss.codename}</span>
                     <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
                       <span>{world.boss.acts.length} {t("bossActs")}</span>
-                      <span>+{formatNumber(world.boss.xpReward, lang)} XP</span>
+                      {showXp && <span>+{formatNumber(world.boss.xpReward, lang)} XP</span>}
                       {!bossUnlocked && (
                         <span>
                           {lang === "en"

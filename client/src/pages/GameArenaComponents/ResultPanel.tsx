@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { QaReport } from "@/lib/modalities/report";
 import { modalityStrings } from "@/lib/modalities/strings";
+import { useShowXp } from "@/lib/progression/preferences";
 import type { ChallengeBrief } from "@/lib/types";
 import { ChecksPanel } from "./modalities/ChecksPanel";
 
@@ -59,6 +60,7 @@ export function ResultPanel({
   onShowDebrief,
 }: Props) {
   const { t, lang } = useLanguage();
+  const showXp = useShowXp();
   const s = modalityStrings(lang);
   const showNextButton = isCorrect || wasAlreadyCompleted;
   const detail = feedback || (isCorrect && !completedInDevMode && !signal ? successNote : undefined);
@@ -167,10 +169,12 @@ export function ResultPanel({
             <dt className="text-slate-400">{t("hintsCount")}</dt>
             <dd className="font-semibold tabular-nums text-slate-100">{hintsUsed}</dd>
           </div>
-          <div className="flex items-baseline gap-1.5">
-            <dt className="text-slate-400">{t("rewardCount")}</dt>
-            <dd className="font-semibold tabular-nums text-slate-100">{xpEarned} XP</dd>
-          </div>
+          {showXp && (
+            <div className="flex items-baseline gap-1.5">
+              <dt className="text-slate-400">{t("rewardCount")}</dt>
+              <dd className="font-semibold tabular-nums text-slate-100">{xpEarned} XP</dd>
+            </div>
+          )}
         </dl>
 
         {showNextButton && (
