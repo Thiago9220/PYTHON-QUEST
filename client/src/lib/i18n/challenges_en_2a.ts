@@ -7,7 +7,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Define a function named `greet` that receives `name` and prints 'Hello, [name]!'. Call the subroutine passing the name 'Admin'.",
     narrative: "The primary mainframe must respond to incoming packets dynamically. Encapsulate the greeting command into a reusable subroutine.",
     concept: "Function Declaration (def)",
-    conceptExplanation: "A function (declared with the `def` keyword) is like teaching the system a new protocol. Instead of duplicating the same code block, you encapsulate it under a dedicated identifier.\n\nFor example:\ndef good_morning():\n    print('Good morning, Operator!')\n\nNow, whenever you call `good_morning()`, the system executes that exact routine!",
+    conceptExplanation: "def gives a block of code a name. The block runs when you call the function.\n\n```python\ndef signal():\n    print(\"ready\")\n\nsignal()\n```\n\n```text\nready\n```",
     hints: [
       "Functions begin with `def name(parameter):`.",
       "Use an f-string to format the output string: f'Hello, {name}!'",
@@ -20,7 +20,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a function `signal` that receives `base` and `gain` and prints their product. Call it with 10 and 5.",
     narrative: "To reach servers in remote sectors, you must calculate the required broadcast power by combining the base signal with the gain multiplier.",
     concept: "Multiple Parameters",
-    conceptExplanation: "Functions can accept multiple pieces of data simultaneously. Simply list parameter names inside the parentheses separated by commas. This lets you build much more flexible utilities.",
+    conceptExplanation: "Each parameter receives an argument from the call. Pass values in signature order or use their names.\n\n```python\ndef label(sector, port):\n    print(sector, port)\n\nlabel(\"east\", 3)\n```\n\n```text\neast 3\n```",
     hints: [
       "Functions can receive multiple parameters separated by commas.",
       "def signal(base, gain):",
@@ -33,7 +33,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a function `generate_key` that receives `code_num` and RETURNS `code_num` multiplied by 100. Print the result of calling it with 7.",
     narrative: "The mainframe demands an algorithmically generated access key. The function must process the seed code and return the computed token for the access log.",
     concept: "Returning Values (return)",
-    conceptExplanation: "Often you need a function to compute a value and return it to the caller rather than just displaying it on the screen. That is what `return` does: it hands the computed output back for further operations.",
+    conceptExplanation: "return ends the call and sends a value back to the caller.\n\n```python\ndef remaining(total, used):\n    return total - used\n\nleft = remaining(8, 3)\nprint(left)\n```\n\n```text\n5\n```",
     hints: [
       "The `return` statement hands a value back to whoever invoked the function.",
       "Example: return x * 100",
@@ -46,7 +46,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a function `connect` that receives `ip` and `port`. Give `port` a default value of 80. The function must print 'Connecting to [ip]:[port]'. Call it passing only the IP '192.168.1.1'.",
     narrative: "Most target hosts listen on port 80 by default. Build a routine that defaults to this port unless explicitly overridden by the operator.",
     concept: "Default Arguments",
-    conceptExplanation: "Default arguments let you establish fallback values for parameters. If the caller does not supply that argument, Python automatically falls back to your predefined value.",
+    conceptExplanation: "A default value is used when the caller omits the corresponding argument.\n\n```python\ndef connect(channel=\"radio\"):\n    return channel\n\nprint(connect(), connect(\"cable\"))\n```\n\n```text\nradio cable\n```",
     hints: [
       "You can define a default parameter value: `def func(a, b=10):`",
       "print(f'Connecting to {ip}:{port}')",
@@ -58,7 +58,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a function `analyze` that receives a number and returns that number along with its double (two values). Print the result of calling it with 50.",
     narrative: "Advanced forensic scanners extract multiple telemetry streams simultaneously. Your routine must yield both the raw baseline and the processed payload.",
     concept: "Multiple Return Values",
-    conceptExplanation: "Unlike many languages, Python allows a function to return multiple values at once! Simply separate them with commas in the `return` statement, and Python packs them into a tuple.",
+    conceptExplanation: "Returning comma-separated values creates a tuple. The caller can unpack it into variables.\n\n```python\ndef limits():\n    return 3, 8\n\nlow, high = limits()\nprint(low, high)\n```\n\n```text\n3 8\n```",
     hints: [
       "To return multiple values, use `return val1, val2`.",
       "When printed, Python displays the returned values grouped inside parentheses as a tuple.",
@@ -70,7 +70,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     "description": "Refactor the occupancy panel without changing what it prints. Extract the decision into a function with a docstring, call that function for each gate and get rid of the repeated blocks.",
     "narrative": "The Docks panel decides, for each gate, whether it's time to BLOCK, ALERT or RELEASE. The same rule was pasted three times. Gate D-15 arrives tomorrow, and the SysAdmin doesn't want a fourth copy: last time, someone changed the threshold in one copy and forgot the others.",
     "concept": "Docstrings (Documentation)",
-    "conceptExplanation": "Refactoring means changing the structure of code without changing what it does. The most common refactoring is extracting a function: the repeated piece becomes the function body, and what varies between copies becomes a parameter.\n\nA docstring is the text in triple quotes on the first line of the function body. It explains what the function does and shows up in help(function):\n\ndef gate_status(occupancy):\n    \"\"\"Returns the gate action for the measured occupancy.\"\"\"\n\nHow do you know the refactoring changed nothing? Run the old code and the new code with the same inputs and compare the outputs, including boundary values like 50 and 80.",
+    "conceptExplanation": "A string at the start of a function body becomes its docstring. Python exposes it through __doc__.\n\n```python\ndef volts():\n    \"\"\"Read the supply voltage.\"\"\"\n    return 12\n\nprint(volts.__doc__)\n```\n\n```text\nRead the supply voltage.\n```",
     "hints": [
       "The three blocks only differ in two places: the gate name and the reading. What changes becomes a parameter, and what repeats becomes the body of a function.",
       "Create a function that receives the occupancy and returns 'BLOCK', 'ALERT' or 'RELEASE' with return. The first line of the body is the docstring. Then print each gate's name with the result.",
@@ -176,7 +176,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a function `add_packets` that accepts an arbitrary number of arguments using `*args` and returns their total sum. Call it with the values 10, 20, 30, 40 and print the result.",
     narrative: "The network sniffer intercepts an unpredictable number of packets on every burst. Your subroutine must accept any argument count without rewriting its signature.",
     concept: "Variable Positional Arguments (*args)",
-    conceptExplanation: "When you cannot predict how many arguments a function will receive, use `*args`. Python automatically bundles all extra positional arguments into a tuple, allowing you to iterate or sum them easily.",
+    conceptExplanation: "The *args parameter collects extra positional arguments into a tuple.\n\n```python\ndef total(*values):\n    return sum(values)\n\nprint(total(2, 4, 7))\n```\n\n```text\n13\n```",
     hints: [
       "`*args` collects all positional arguments into a tuple.",
       "def add_packets(*args): return sum(args)",
@@ -189,7 +189,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a function `config` that accepts keyword arguments (`**kwargs`) and prints each pair in the format 'key=value', one line per pair. Call it with `host='10.0.0.1', port=22`.",
     narrative: "Every remote operation employs a differing set of parameters and flags. Your handler must accept any keyword combination without runtime exceptions.",
     concept: "Variable Keyword Arguments (**kwargs)",
-    conceptExplanation: "`**kwargs` is the keyword counterpart to `*args`. Instead of a tuple, it packages all named arguments into a dictionary of keys and values, forming the cornerstone of flexible APIs.",
+    conceptExplanation: "The **kwargs parameter collects extra keyword arguments into a dictionary.\n\n```python\ndef configure(**options):\n    return options.get(\"channel\", 1)\n\nprint(configure(channel=4))\n```\n\n```text\n4\n```",
     hints: [
       "`**kwargs` gathers arbitrary keyword arguments into a dictionary.",
       "for key, value in kwargs.items(): print(f'{key}={value}')",
@@ -201,7 +201,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a lambda function named `double` that takes a number and returns its double. Print the result of `double(21)`.",
     narrative: "For ephemeral micro-operations, declaring a full `def` routine is overhead. Deploy an anonymous function to encapsulate single-line logic cleanly.",
     concept: "Lambda Functions (Anonymous)",
-    conceptExplanation: "Lambdas are single-expression anonymous functions. They are ideal for compact transformations that you use on the fly, especially when passing functional callbacks into `map()` or `filter()`.",
+    conceptExplanation: "A lambda creates a short function from one expression. It returns the result of that expression.\n\n```python\nnames = [\"radio\", \"air\", \"dock\"]\nprint(sorted(names, key=lambda name: len(name)))\n```\n\n```text\n['air', 'dock', 'radio']\n```",
     hints: [
       "Syntax: `lambda parameter: expression`",
       "double = lambda x: x * 2",
@@ -213,7 +213,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Define a function `process` that creates a local variable `secret = 42` and prints it. Outside the function, attempt to print `secret` inside a `try/except` block: print 'out_of_scope' if `NameError` occurs. Expected output: 42 on the first line, 'out_of_scope' on the second.",
     narrative: "Variables declared inside a function reside in an isolated memory enclave. They do not leak into global namespace: a core security boundary, not an anomaly.",
     concept: "Local Scope",
-    conceptExplanation: "Each subroutine possesses its own isolated variable namespace. Identifiers allocated inside cannot be reached from outside, preventing accidental side effects between decoupled systems.",
+    conceptExplanation: "A variable assigned inside a function is normally local to that call.\n\n```python\nstatus = \"offline\"\ndef check():\n    status = \"ready\"\n    return status\n\nprint(check(), status)\n```\n\n```text\nready offline\n```",
     hints: [
       "Variables initialized inside a function are local: they do not exist in outer scope.",
       "Accessing an out-of-scope local variable raises `NameError`.",
@@ -225,7 +225,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "There is a global variable `counter = 0`. Create a function `increment` that uses the `global` keyword to add 1 to `counter`. Call it 3 times and print the final value.",
     narrative: "In controlled telemetry scenarios, distinct routines must mutate a synchronized incident counter. Use the `global` directive cautiously to gain write access across scopes.",
     concept: "The global Keyword",
-    conceptExplanation: "Assigning to an identifier inside a function normally allocates a new local variable. To mutate an outer namespace variable directly, declare `global variable_name` at the top of the function body.",
+    conceptExplanation: "Use global when a function needs to assign to a module-level name. Reading the name needs no declaration.\n\n```python\nattempts = 0\ndef mark_attempt():\n    global attempts\n    attempts += 1\n\nmark_attempt()\nprint(attempts)\n```\n\n```text\n1\n```",
     hints: [
       "Without `global`, Python simply binds a new local variable with that name.",
       "def increment():\n    global counter\n    counter += 1",
@@ -237,7 +237,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Implement `factorial(n)` using recursion (the function calls itself). For n=0 or n=1, return 1. Otherwise, return `n * factorial(n - 1)`. Print `factorial(5)`.",
     narrative: "Cryptographic routines frequently break down into self-similar sub-problems. Recursion is the surgical instrument for this architecture: the subroutine invokes itself until reaching the ground state.",
     concept: "Recursion",
-    conceptExplanation: "Recursion occurs when a function calls itself. It requires two components: the base case (termination condition) and the recursive step (calling itself with reduced state). Missing base cases cause stack overflows (`RecursionError`).",
+    conceptExplanation: "A recursive function solves part of a problem by calling itself. The base case stops the calls.\n\n```python\ndef total(n):\n    if n == 0:\n        return 0\n    return n + total(n - 1)\n\nprint(total(3))\n```\n\n```text\n6\n```",
     hints: [
       "Every recursive algorithm requires a base case to halt execution.",
       "if n <= 1: return 1\nreturn n * factorial(n - 1)",
@@ -249,7 +249,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create `countdown(n)` that prints `n`, then calls `countdown(n - 1)`, down to 1. When `n` reaches 0, print 'LIFTOFF'. Call it with `countdown(3)`.",
     narrative: "A remote ignition sequencer must tick downward through synchronous recursive frames. Each stack depth logs an elapsed second.",
     concept: "Recursion with Side Effects",
-    conceptExplanation: "Recursive routines do not strictly have to return values: they can trigger side effects (such as printing or signal emitting) at each frame. The architecture remains the same: base case + reduced recursive call.",
+    conceptExplanation: "A recursive function can print on each call. The order depends on whether print comes before or after the recursive call.\n\n```python\ndef countdown(n):\n    if n > 0:\n        print(n)\n        countdown(n - 1)\n\ncountdown(2)\n```\n\n```text\n2\n1\n```",
     hints: [
       "Base case: `if n == 0: print('LIFTOFF'); return`",
       "Print the current value of `n` before initiating the recursive call.",
@@ -261,7 +261,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create `outer()` which defines an inner function `inner()` that prints 'secondary-routine'. The outer `outer` must print 'main-routine' and then invoke `inner()`. Call `outer()`.",
     narrative: "Mission-critical routines rely on private helper routines that only have context within their host algorithm. Nest functions to conceal internal complexity from outside interfaces.",
     concept: "Nested Functions",
-    conceptExplanation: "You can define functions inside other functions. The nested function exists solely within the lexical scope of the parent function: external callers cannot invoke it directly. Excellent for private helper routines.",
+    conceptExplanation: "An inner function can read names from the enclosing function and be called inside it.\n\n```python\ndef announce(sector):\n    def message():\n        return \"RADIO \" + sector\n    return message()\n\nprint(announce(\"B\"))\n```\n\n```text\nRADIO B\n```",
     hints: [
       "The inner function exists only during the outer function's execution lifecycle.",
       "def outer():\n    def inner():\n        ...\n    inner()",
@@ -273,7 +273,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create `make_counter()` which initializes `n = 0` and returns an inner function that increments `n` and returns it. Instantiate a counter, call it 3 times sequentially, and print each value (1, 2, 3).",
     narrative: "A persistent telemetry ticker must remember its internal state across calls without polluting global memory. Closures encapsulate state inside the returned subroutine.",
     concept: "Closures",
-    conceptExplanation: "A closure is a function that retains access to variables from its enclosing lexical scope even after that parent scope has finished executing. Use `nonlocal` to mutate outer enclosing variables.",
+    conceptExplanation: "A closure is a function that still has access to variables from the function that created it.\n\n```python\ndef prefixer(prefix):\n    def label(value):\n        return prefix + value\n    return label\n\nprint(prefixer(\"RX-\")(\"3\"))\n```\n\n```text\nRX-3\n```",
     hints: [
       "Use `nonlocal n` inside the inner function to rebind the outer function's variable.",
       "def make_counter():\n    n = 0\n    def increment():\n        nonlocal n\n        n += 1\n        return n\n    return increment",
@@ -285,7 +285,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create `run(function, value)` which simply returns the result of calling `function(value)`. Define a function `square(x)` that returns `x * x`. Print the result of `run(square, 8)`.",
     narrative: "Modular systems accept pluggable strategies: you pass which function to run as if it were a normal argument.",
     concept: "First-Class Functions",
-    conceptExplanation: "In Python, functions are first-class citizens: they can be passed as arguments, returned from other functions, and bound to variables. This underpins callbacks, decorators, and functional programming.",
+    conceptExplanation: "Functions are values. Pass a function by name and let the receiver decide when to call it.\n\n```python\ndef transform(value, operation):\n    return operation(value)\n\nprint(transform(\"off\", str.upper))\n```\n\n```text\nOFF\n```",
     hints: [
       "In Python, functions are first-class objects that can be passed like any other variable.",
       "def run(function, value):\n    return function(value)",
@@ -297,7 +297,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the list `nums = [1, 2, 3, 4]`, use `map()` with a lambda to produce a list where each element is squared. Print the resulting list.",
     narrative: "To apply an identical transformation across thousands of raw telemetry records, avoid manual iteration. `map()` streams the batch through a transformation pipe.",
     concept: "The map() Built-in",
-    conceptExplanation: "`map(function, iterable)` applies the function across each item in the collection, returning an iterator. In Python 3, wrap it with `list()` to evaluate and materialize the output.",
+    conceptExplanation: "map applies a function to each item and yields results on demand. Use list to collect them.\n\n```python\nprint(list(map(int, [\"3\", \"8\", \"12\"])))\n```\n\n```text\n[3, 8, 12]\n```",
     hints: [
       "`map(function, iterable)` applies the function to each element. Wrap with `list()` to view the output.",
       "print(list(map(lambda x: x ** 2, nums)))",
@@ -309,7 +309,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the list `ports = [22, 80, 443, 3306, 8080]`, use `filter()` with a lambda to retain only ports greater than 100. Print the resulting list.",
     narrative: "Not all traffic packets warrant investigation. Employ `filter()` to discard baseline noise and isolate only high-priority candidate ports for penetration testing.",
     concept: "The filter() Built-in",
-    conceptExplanation: "`filter(predicate, iterable)` operates as the selection partner to `map()`. The predicate function must evaluate to `True` or `False` for each element; only truthy items survive the filter.",
+    conceptExplanation: "filter keeps items for which the function returns a truthy value.\n\n```python\nprint(list(filter(lambda n: n > 0, [-2, 4, 0, 7])))\n```\n\n```text\n[4, 7]\n```",
     hints: [
       "`filter(function, iterable)` retains items where the predicate evaluates to `True`.",
       "print(list(filter(lambda p: p > 100, ports)))",
@@ -321,7 +321,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a decorator `log` that prints 'before' before invoking the function and 'after' afterwards. Decorate a function `task()` that prints 'running' using `@log`. Call `task()`. Expected output: before / running / after.",
     narrative: "For forensic auditing, mission-critical routines must be instrumented: logging execution entry and exit hooks. Decorators wrap target routines without modifying internal code.",
     concept: "Decorators (@)",
-    conceptExplanation: "A decorator is a callable that receives another function and returns a wrapped proxy version. The `@decorator_name` syntax above a definition is syntactic sugar for `target = decorator(target)`. Essential for logging, auth, and caching.",
+    conceptExplanation: "A decorator receives the defined function and replaces it with its return value, usually another function.\n\n```python\ndef logged(fn):\n    def wrapper():\n        print(\"calling\")\n        return fn()\n    return wrapper\n\n@logged\ndef ping():\n    return \"OK\"\n\nprint(ping())\n```\n\n```text\ncalling\nOK\n```",
     hints: [
       "A decorator is a function that takes a function and returns an enhanced wrapper function.",
       "def log(func):\n    def wrapper():\n        print('before')\n        func()\n        print('after')\n    return wrapper",
@@ -334,7 +334,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a function `add(a: int, b: int) -> int` that returns the sum of `a` and `b`. Print `add(7, 3)`. The code must include type hints on both parameters and the return value.",
     narrative: "Production code explicitly declares what datatypes it ingests and emits. Type hints do not enforce runtime casting, but provide essential contract transparency for static analysis tools.",
     concept: "Type Hints (PEP 484)",
-    conceptExplanation: "Type hints specify the expected types of parameters and return values. While Python does not enforce types at runtime, linters and static analyzers (like mypy) use them to catch bugs before deployment.",
+    conceptExplanation: "Type hints describe inputs and output for readers and analysis tools. Python does not enforce them on a call.\n\n```python\ndef active(port: int) -> bool:\n    return port > 0\n\nprint(active(3))\n```\n\n```text\nTrue\n```",
     hints: [
       "Syntax: `def name(param: type) -> return_type:`",
       "def add(a: int, b: int) -> int:\n    return a + b",
@@ -347,7 +347,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Create a dictionary named `user` with the keys 'name' (value 'Lia') and 'level' (value 5). Print the dictionary.",
     narrative: "The Docks register has a name and an access level. Use a dictionary to store both fields in Lia’s record.",
     concept: "Dictionaries (dict)",
-    conceptExplanation: "A dictionary is a data structure storing key-value pairs. Instead of using numeric indices (like lists), you look up items using unique associative keys.",
+    conceptExplanation: "A dictionary maps each unique key to a value. Think of a sector code and the status stored under it.\n\n```python\nsector = {\"id\": \"E4\", \"status\": \"ready\"}\nprint(sector)\n```\n\n```text\n{'id': 'E4', 'status': 'ready'}\n```",
     hints: [
       "Dictionaries use curly braces `{}`. Syntax: `{'key': 'value'}`.",
       "user = {'name': 'Lia', 'level': 5}",
@@ -359,7 +359,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the dictionary `config`, access the value of key 'port' and print it.",
     narrative: "An encrypted configuration packet has been intercepted. Extract the designated port number so network scanning can commence.",
     concept: "Key Access",
-    conceptExplanation: "Access dictionary entries using bracket notation: `dict_name['key']`. If the key does not exist, Python raises a `KeyError`.",
+    conceptExplanation: "Use brackets with a key to look up its value. An absent key raises KeyError.\n\n```python\nstock = {\"cable\": 3, \"fuse\": 8}\nprint(stock[\"fuse\"])\n```\n\n```text\n8\n```",
     hints: [
       "To retrieve a value, use brackets with the key name: `dictionary['key']`.",
       "print(config['port'])",
@@ -371,7 +371,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Use the `.get()` method to look up the key 'token' in dictionary `auth`. If the key does not exist, return 'Not Found' and print the result.",
     narrative: "Not all network payloads contain expected header fields. Employ safe lookup patterns to prevent system exceptions when optional keys are absent.",
     concept: "The .get() Method",
-    conceptExplanation: "The `.get('key', default)` method provides fault-tolerant dictionary access. It circumvents fatal `KeyError` crashes by returning a fallback default (`None` if omitted).",
+    conceptExplanation: "get returns a default when the key is absent. With no second argument, the default is None.\n\n```python\nstock = {\"fuse\": 8}\nprint(stock.get(\"cable\", 0))\n```\n\n```text\n0\n```",
     hints: [
       "`dict.get('key', default_val)` queries the key; if absent, it returns the specified default value.",
       "print(auth.get('token', 'Not Found'))",
@@ -383,7 +383,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Add the key 'role' with value 'admin' to the dictionary `profile` and print the entire dictionary.",
     narrative: "The copied record for Vicente is missing its role field. Complete the sample record before printing it.",
     concept: "Inserting and Updating Entries",
-    conceptExplanation: "Dictionaries are mutable structures. Assigning to an existing key updates its value; assigning to a nonexistent key inserts it immediately.",
+    conceptExplanation: "Assigning to a key adds an entry if it is absent or replaces the value if it exists.\n\n```python\nstock = {\"fuse\": 8}\nstock[\"fuse\"] = 7\nstock[\"cable\"] = 2\nprint(stock)\n```\n\n```text\n{'fuse': 7, 'cable': 2}\n```",
     hints: [
       "Add or update keys directly using assignment: `dictionary['new_key'] = value`.",
     ],
@@ -394,7 +394,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the dictionary `data`, use `.keys()` to extract all keys, convert them to a list, and print it.",
     narrative: "We need to map the packet schema without processing raw payload values yet. Extract the field keys for structural profiling.",
     concept: "The .keys() Method",
-    conceptExplanation: "The `.keys()` method yields a dynamic view of all dictionary keys. Casting this view with `list()` converts it into a standard indexable sequence.",
+    conceptExplanation: "`keys()` returns a view of the keys. Convert it to a list when you need to print or index a copy.\n\n```python\nstock = {\"fuse\": 8, \"cable\": 2}\nprint(list(stock.keys()))\n```\n\n```text\n['fuse', 'cable']\n```",
     hints: [
       "Use `list(data.keys())` to convert the dictionary keys view into a regular list.",
     ],
@@ -405,7 +405,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Use a `for` loop together with the `.items()` method to print 'Key: [c] -> Value: [v]' for each item in the dictionary `system`.",
     narrative: "For the audit log, format each system parameter and its associated metric into standardized human-readable telemetry lines.",
     concept: "The .items() Method",
-    conceptExplanation: "`.items()` is the idiomatic Python mechanism for iterating over dictionaries. It yields `(key, value)` tuples on each iteration, eliminating repetitive lookups.",
+    conceptExplanation: "`items()` yields key-value pairs. A for loop can unpack each pair into two names.\n\n```python\nfor tag, status in {\"E4\": \"ready\", \"B1\": \"offline\"}.items():\n    print(tag, status)\n```\n\n```text\nE4 ready\nB1 offline\n```",
     hints: [
       "The `.items()` method yields `(key, value)` tuples.",
       "for key, value in system.items():",
@@ -417,7 +417,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "The list `ips` contains duplicate addresses. Convert it into a set (`set`) to purge duplicates and print the size of the set using `len()`.",
     narrative: "Connection logs captured redundant IP probes from duplicate sources. Filter out noise using Python sets to determine the exact count of unique endpoints.",
     concept: "Sets (set)",
-    conceptExplanation: "A `set` represents an unordered collection of distinct elements. By definition, sets cannot contain duplicates, making `set(iterable)` the fastest way to deduplicate collections.",
+    conceptExplanation: "A set stores distinct values. Use sorted when you need to display them in a predictable order.\n\n```python\ntags = set([\"RX\", \"TX\", \"RX\"])\nprint(sorted(tags))\n```\n\n```text\n['RX', 'TX']\n```",
     hints: [
       "Passing a list to `set(items)` strips duplicates instantly.",
       "unique_values = set(ips)\nprint(len(unique_values))",
@@ -429,7 +429,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given sets `network_a` and `network_b`, use the intersection operator `&` to find which IPs are present in BOTH subnets. Print the result.",
     narrative: "To locate the bridge host bridging two subnet enclaves, cross-reference known routing tables and identify common node IP addresses.",
     concept: "Set Operations",
-    conceptExplanation: "Sets support blazing fast mathematical set operations:\n`&` (Intersection): Elements common to both sets.\n`|` (Union): All elements combined.\n`-` (Difference): Elements in the first but not the second.",
+    conceptExplanation: "The intersection of two sets contains only values present in both.\n\n```python\nnorth = {\"radio\", \"gate\"}\nsouth = {\"radio\", \"lift\"}\nprint(sorted(north & south))\n```\n\n```text\n['radio']\n```",
     hints: [
       "The `&` operator (or `.intersection()` method) extracts elements shared across both sets.",
     ],
@@ -440,7 +440,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the dictionary `stock`, use `.values()` to retrieve all values, convert them into a list, and print it.",
     narrative: "Server hardware capacity needs tallying: we need raw quantities, ignoring component labels. Extract the numeric values for processing.",
     concept: "The .values() Method",
-    conceptExplanation: "While `.keys()` extracts labels, `.values()` retrieves the associated values. Useful when you aggregate metrics with built-ins like `sum()`, `max()` or `min()`.",
+    conceptExplanation: "Use `values()` to iterate over the values when you do not need the keys.\n\n```python\nstock = {\"cable\": 3, \"fuse\": 8}\nprint(sum(stock.values()))\n```\n\n```text\n11\n```",
     hints: [
       "The `.values()` method provides a dynamic view of all values in the dictionary.",
       "print(list(stock.values()))",
@@ -452,7 +452,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Use the `.pop()` method to remove the key 'password' from dictionary `credentials` and print the remaining dictionary.",
     narrative: "Prior to committing incident telemetry to persistent storage, purge confidential authentication tokens. Use `.pop()` to excise sensitive fields.",
     concept: "The .pop() Method",
-    conceptExplanation: "`.pop('key')` removes the target entry and returns its value in one operation: ideal when you need to capture and sanitize data simultaneously, unlike `del` which produces no return value.",
+    conceptExplanation: "Dictionary pop removes a key and returns its value. A second argument avoids KeyError if the key is absent.\n\n```python\nstock = {\"cable\": 3, \"fuse\": 8}\nprint(stock.pop(\"fuse\"), stock)\n```\n\n```text\n8 {'cable': 3}\n```",
     hints: [
       "`credentials.pop('password')` excises the key and returns its bound value.",
     ],
@@ -463,7 +463,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Check if the key 'admin' exists in dictionary `perms`. Print 'authorized' if present, otherwise print 'denied'. (The key does NOT exist in this test scenario).",
     narrative: "Before granting root execution rights, confirm that the identity token is registered in the access control list. Use `in` to prevent runtime faults on unmapped entries.",
     concept: "The in Operator",
-    conceptExplanation: "`'key' in dict` offers an O(1) check for key existence without throwing `KeyError`. By default, it inspects dictionary keys, serving as standard pre-flight validation.",
+    conceptExplanation: "For a dictionary, in checks whether the key exists. To look for a value, use `values()`.\n\n```python\nstatus = {\"east\": \"ready\"}\nprint(\"east\" in status, \"ready\" in status)\n```\n\n```text\nTrue False\n```",
     hints: [
       "The `in` operator evaluates to `True` or `False` when checking for key membership.",
       "if 'admin' in perms: print('authorized')\nelse: print('denied')",
@@ -475,7 +475,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Use the `.update()` method to merge the dictionary `extra` into `base`. Print the final result.",
     narrative: "Two deployment configuration profiles must be merged before pushing to server daemons. Use `.update()` to overwrite conflicts and append new parameters in a single instruction.",
     concept: "The .update() Method",
-    conceptExplanation: "`.update(other_dict)` merges entries in-place: new keys are inserted and matching existing keys are overwritten. It directly mutates the target dictionary.",
+    conceptExplanation: "update mutates the dictionary, adding new keys and replacing matching ones.\n\n```python\nstock = {\"cable\": 3}\nstock.update({\"cable\": 5, \"fuse\": 2})\nprint(stock)\n```\n\n```text\n{'cable': 5, 'fuse': 2}\n```",
     hints: [
       "`base.update(extra)` modifies `base` in-place with key-value pairs from `extra`.",
     ],
@@ -486,7 +486,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given `network` containing nested server definitions, access and print the IP address of the 'web' server (`network['web']['ip']`).",
     narrative: "Real-world infrastructure configurations are hierarchical: dictionaries nested inside dictionaries. Chain key lookups to traverse deep data paths.",
     concept: "Nested Dictionaries",
-    conceptExplanation: "Dictionaries can store other dictionaries as values. To access deeply nested values, chain subscript brackets together. This mirrors hierarchical formats like JSON.",
+    conceptExplanation: "In a nested dictionary, each pair of brackets moves down one level of the structure.\n\n```python\nmap_data = {\"east\": {\"signal\": 7}}\nprint(map_data[\"east\"][\"signal\"])\n```\n\n```text\n7\n```",
     hints: [
       "Chain square brackets: `dict['level1']['level2']`.",
       "print(network['web']['ip'])",
@@ -498,7 +498,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given the list `nums = [1, 2, 3, 4]`, use a dict comprehension to create a dictionary where each number is the key and its square is the value. Print the result.",
     narrative: "Building hash lookups manually is inefficient. Use a dictionary comprehension to build the key-value pairs in one line.",
     concept: "Dictionary Comprehensions",
-    conceptExplanation: "Mirroring list comprehensions, dict comprehensions produce associative structures: `{key: value for item in iterable}`. It is the idiomatic standard for transforming iterables into lookup tables.",
+    conceptExplanation: "A dictionary comprehension computes each entry's key and value from an iterable.\n\n```python\nprint({n: n * 10 for n in [2, 4]})\n```\n\n```text\n{2: 20, 4: 40}\n```",
     hints: [
       "Dict comprehension syntax: `{n: n**2 for n in nums}`",
       "print({n: n**2 for n in nums})",
@@ -510,7 +510,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Use the `len()` function to determine how many keys the dictionary `users` contains and print that count.",
     narrative: "The Vault kept a copy of the shift roster. Use len() to count its records.",
     concept: "len() on Dictionaries",
-    conceptExplanation: "`len()` calculates collection magnitude across lists, sets, and mappings. On dictionaries, it returns the number of key-value pairs in constant O(1) time.",
+    conceptExplanation: "len counts a dictionary's keys. Replacing a value leaves the count unchanged.\n\n```python\nstock = {\"cable\": 3, \"fuse\": 8}\nstock[\"fuse\"] = 7\nprint(len(stock))\n```\n\n```text\n2\n```",
     hints: [
       "`len(dictionary)` returns the total count of key-value pairs.",
     ],
@@ -521,7 +521,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given `ranking`, use `sorted()` on its keys to print a list of the keys in alphabetical order.",
     narrative: "The compliance report must present registered operatives in lexicographical order. Sort dictionary keys prior to generating audit output.",
     concept: "sorted() on Dictionaries",
-    conceptExplanation: "`sorted(mapping)` inspects a dictionary's keys and returns them as a sorted list. It does not alter the original dictionary structure.",
+    conceptExplanation: "sorted applied to a dictionary returns a sorted list of its keys.\n\n```python\nstock = {\"fuse\": 8, \"cable\": 3}\nprint(sorted(stock))\n```\n\n```text\n['cable', 'fuse']\n```",
     hints: [
       "`sorted(dictionary)` automatically sorts and returns the keys.",
       "print(sorted(ranking))",
@@ -533,7 +533,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given `traffic`, use `max()` with the `key` argument to find WHICH key holds the highest value. Print that key.",
     narrative: "Which node is enduring the heaviest DDoS bombardment? Identify the record with the peak bandwidth load to target emergency mitigation.",
     concept: "max() with a Key Function",
-    conceptExplanation: "`max()` and `min()` accept a `key` parameter specifying the comparison evaluator. Passing `dicionario.get` compares entries by their values and returns the key associated with the peak.",
+    conceptExplanation: "The key argument to max controls how items are compared. The result is the original winning item.\n\n```python\nreadings = {\"east\": 3, \"west\": 8}\nprint(max(readings, key=readings.get))\n```\n\n```text\nwest\n```",
     hints: [
       "`max(dictionary, key=dictionary.get)` returns the key with the highest value.",
       "print(max(traffic, key=traffic.get))",
@@ -545,7 +545,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given `targets_a` and `targets_b`, use the union operator `|` to create a union (all targets from both sets, deduplicated). Print the size of the resulting set.",
     narrative: "Two reconnaissance cells cataloged target vectors independently. Merge both sets into a unified registry, automatically purging overlaps.",
     concept: "Set Union (|)",
-    conceptExplanation: "The union of two sets incorporates every element from both sets with zero duplication. The `|` operator matches the `.union()` method and runs in optimized C-level speed.",
+    conceptExplanation: "The union combines values from two sets. Repeated values appear once.\n\n```python\nprint(sorted({\"radio\", \"gate\"} | {\"gate\", \"lift\"}))\n```\n\n```text\n['gate', 'lift', 'radio']\n```",
     hints: [
       "The `|` operator (or `.union()` method) fuses two sets while eliminating duplicates.",
       "print(len(targets_a | targets_b))",
@@ -557,7 +557,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     description: "Given `all_ips` and `safe_ips`, use the `-` operator to isolate IPs that are in `all_ips` but NOT in `safe_ips`. Print the resulting set in sorted order using `sorted()` to ensure consistency.",
     narrative: "You possess raw network connection records and a vetted whitelist of verified nodes. Computing the set difference isolates untrusted rogue anomalies for immediate investigation.",
     concept: "Set Difference (-)",
-    conceptExplanation: "Set difference `A - B` yields elements belonging to `A` that are absent in `B`. It is ideal for identifying anomalies, unauthorized access, and whitelist violations.",
+    conceptExplanation: "The difference A - B contains values in A that are absent from B. The order of the sets matters.\n\n```python\nprint(sorted({\"radio\", \"gate\"} - {\"gate\", \"lift\"}))\n```\n\n```text\n['radio']\n```",
     hints: [
       "The `-` operator returns elements from the first set that do NOT exist in the second.",
       "Use `sorted()` to produce a deterministic output: `print(sorted(all_ips - safe_ips))`",
@@ -569,7 +569,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     "description": "count_accesses() returns the right count, but it gets far too slow with a full shift's log. Rewrite the function keeping its name, parameter and result, and stay within the operation budget.",
     "narrative": "The Vault counts how many times each badge went through its doors. With five records the count is instant. With a full shift, the terminal freezes for minutes, and the night audit doesn't finish before the shift change. The Crypt Guardian measured it: the function compares each record with almost every other one.",
     "concept": "Manual Counter Pattern",
-    "conceptExplanation": "Counting frequencies is the classic use of dictionaries. The trick is dict.get(key, 0): if the key doesn't exist yet, it starts at 0; otherwise, it takes the current value. Then you just add 1.\n\nThe performance difference comes from how each structure looks up an item:\n- x in a_list compares x with the items one by one. The bigger the list, the more comparisons.\n- key in a_dict uses the key's hash and goes straight to the right place. The time barely grows with the size.\n\nA function that, for each record, walks through all the records again does about n × n operations. With 800 records, that's hundreds of thousands. Going through once with a dictionary, it's a few thousand.\n\nThe collections module has Counter, which does this count for you: Counter(records).",
+    "conceptExplanation": "To count occurrences in a dictionary, default to zero and add one for each item.\n\n```python\ncounts = {}\nfor tag in [\"RX\", \"TX\", \"RX\"]:\n    counts[tag] = counts.get(tag, 0) + 1\nprint(counts)\n```\n\n```text\n{'RX': 2, 'TX': 1}\n```",
     "hints": [
       "Count how many operations the function does per record. 'badge not in seen' walks a list, and records.count() walks the whole log again. Which structure answers 'have I seen this key?' without walking anything?",
       "You can solve it with a single pass over the log: for each badge, add 1 to its value in the dictionary. The dictionary itself takes the role of the seen list.",

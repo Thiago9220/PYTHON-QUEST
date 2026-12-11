@@ -9,11 +9,35 @@ interface Props {
 
 type Block =
   | { type: "paragraph"; text: string }
+  | { type: "code"; text: string; external: boolean }
+  | { type: "output"; text: string }
   | { type: "list"; intro?: string; items: string[] };
 
 const SENTENCE_SPLIT = /(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ(])/;
 
 function parseExplanation(raw: string): Block[] {
+  const parts = raw
+    .replace(/\r\n/g, "\n")
+    .split(/^```(python|python-external|text)\n([\s\S]*?)\n```[\t ]*$/m);
+  if (parts.length === 1) return parseLegacyProse(raw);
+
+  const blocks: Block[] = [];
+  for (let index = 0; index < parts.length; index += 3) {
+    for (const paragraph of parts[index].trim().split(/\n\s*\n/)) {
+      if (paragraph) blocks.push({ type: "paragraph", text: paragraph });
+    }
+    if (index + 1 < parts.length) {
+      const language = parts[index + 1];
+      const text = parts[index + 2];
+      blocks.push(language === "text"
+        ? { type: "output", text }
+        : { type: "code", text, external: language === "python-external" });
+    }
+  }
+  return blocks;
+}
+
+function parseLegacyProse(raw: string): Block[] {
   const blocks: Block[] = [];
   const sentences = raw
     .split(SENTENCE_SPLIT)
@@ -78,7 +102,7 @@ function renderInline(text: string, themeColor: string): React.ReactNode[] {
           key={`q${key++}`}
           className="text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded text-[12.5px] font-mono"
         >
-          {match[2]}
+          {match[0]}
         </code>
       );
     } else if (match[3] !== undefined) {
@@ -110,29 +134,34 @@ export function ConceptExplanation({
   const blocks = parseExplanation(text);
 
   return (
-    <div className="bg-slate-900 p-6 rounded-2xl border border-sky-500/20 shadow-lg">
-      <div
-        className="inline-flex items-center gap-2 px-3 py-1 font-bold text-xs rounded-full mb-5"
-        style={{
-          backgroundColor: `${themeColor}22`,
-          color: themeColor,
-          border: `1px solid ${themeColor}40`,
-        }}
-      >
-        <span
-          className="h-1.5 w-1.5 rounded-full animate-pulse"
-          style={{ backgroundColor: themeColor }}
-        />
-        {t("conceptTab")}: {concept}
-      </div>
+    <div className="min-w-0 rounded-lg border border-slate-700/60 bg-slate-900/60 p-4 sm:p-5">
+      <h3 className="mb-3 text-base font-semibold text-slate-100">{concept}</h3>
 
-      <div className="space-y-4 text-slate-300 text-[14.5px]">
+      <div className="space-y-3 text-sm text-slate-300">
         {blocks.map((block, i) => {
           if (block.type === "paragraph") {
             return (
               <p key={i} className="leading-[1.75]">
                 {renderInline(block.text, themeColor)}
               </p>
+            );
+          }
+
+          if (block.type === "code" || block.type === "output") {
+            const output = block.type === "output";
+            const label = output ? t("conceptOutput") : t(block.external ? "conceptExternalExample" : "conceptExample");
+            return (
+              <figure
+                key={i}
+                className="min-w-0 overflow-hidden rounded-md border border-slate-700/60 bg-slate-950/70"
+              >
+                <figcaption className="border-b border-slate-700/60 px-3 py-1.5 text-xs font-medium text-slate-400">
+                  {label}
+                </figcaption>
+                <pre className={`overflow-x-auto px-3 py-2.5 text-xs leading-relaxed ${output ? "text-emerald-200" : "text-slate-100"}`}>
+                  <code>{block.text}</code>
+                </pre>
+              </figure>
             );
           }
 

@@ -7,7 +7,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Split the phrase 'The system was hacked' into tokens with .split() and print the result.",
     narrative: "Before processing text, you must break it down into elementary units.",
     concept: "Tokenization",
-    conceptExplanation: "Tokenization is the first step of any NLP pipeline: dividing text into discrete units (tokens) that the model can process. Python's .split() is the simplest method: it splits on whitespace. However, it is insufficient for real-world text: it fails to handle punctuation ('Oi!' becomes ['Oi!'] instead of ['Oi', '!']), contractions ('don\\'t' becomes ['don\\'t']), or unsegmented scripts (Chinese, Japanese). Professional libraries: NLTK word_tokenize, spaCy, and subword tokenizers (BPE, WordPiece, SentencePiece), used in modern Transformers. Subword tokenization is ingenious: it breaks rare words into known subunits ('jogador' → 'jog' + 'ador').",
+    conceptExplanation: "Tokenization splits text into units. Splitting on whitespace leaves punctuation attached to words.\n\n```python\nmessage = \"Gate closed. Radio ready.\"\nprint(message.split())\n```\n\n```text\n['Gate', 'closed.', 'Radio', 'ready.']\n```",
     hints: [
       "str.split() (without arguments) splits the string by whitespace. Returns a list.",
       "Simply call .split() on the string and print the result.",
@@ -20,7 +20,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use nltk.word_tokenize('Hello, world!') and print.",
     narrative: "A professional tokenizer that separates punctuation correctly.",
     concept: "NLTK Tokenizer",
-    conceptExplanation: "NLTK (Natural Language Toolkit) is the classic NLP library in Python, with broad coverage: tokenization, POS tagging, parsing, classifiers, corpora. word_tokenize is more robust than split: it handles punctuation, contractions ('don\\'t' → ['do', \"n't\"]), and abbreviations. To get started: nltk.download('punkt') once. Modern alternatives: spaCy (faster, production-focused) and Hugging Face tokenizers (BPE, WordPiece, required for Transformer models). NLTK remains an academic reference and excellent for experimentation.",
+    conceptExplanation: "NLTK's wordpunct_tokenize splits words and punctuation without downloading a language model.\n\n```python-external\nfrom nltk.tokenize import wordpunct_tokenize\nprint(wordpunct_tokenize(\"Gate closed!\"))\n```\n\n```text\n['Gate', 'closed', '!']\n```",
     hints: [
       "nltk.word_tokenize separates words AND punctuation into distinct tokens.",
       "Unlike split, it captures 'Hello' and ',' as separate tokens.",
@@ -33,7 +33,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Filter tokens by removing stopwords. Print ['system', 'hacked'] after removing 'o' and 'was'.",
     narrative: "Empty filler words add noise without conveying core meaning.",
     concept: "Stopword Removal",
-    conceptExplanation: "Stopwords are highly frequent but semantically weak words: articles (o, a, the), prepositions (de, em, of), pronouns (eu, ele). In classical models (TF-IDF, BoW, LDA), removing them improves performance and reduces dimensionality. NLTK provides ready-made lists: from nltk.corpus import stopwords; stopwords.words('portuguese'). Caution: in modern Transformer models (BERT, GPT), do not remove stopwords, the model learns contextual importance dynamically, and 'not' (a stopword in some lists!) completely reverses sentence polarity. Always consider the domain: 'not' in sentiment analysis is critical.",
+    conceptExplanation: "Stopwords are common terms that can be filtered depending on the task. For sentiment, preserve negation words.\n\n```python\ntokens = [\"the\", \"gate\", \"is\", \"not\", \"open\"]\nstop = {\"the\", \"is\"}\nprint([word for word in tokens if word not in stop])\n```\n\n```text\n['gate', 'not', 'open']\n```",
     hints: [
       "Use a list comprehension: [t for t in tokens if t not in stopwords].",
       "Storing stopwords in a set (rather than a list) provides O(1) lookups: much faster across large vocabularies.",
@@ -46,7 +46,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Convert 'SYSTEM HACKED' to lowercase using .lower() and print.",
     narrative: "Before performing any comparison, normalize uppercase and lowercase characters.",
     concept: "Normalization (Case Folding)",
-    conceptExplanation: "Case folding is the step where 'SYSTEM' and 'system' are treated as the same word: fundamental for any case-insensitive model. Methods: .lower() (simplest and most common), .casefold() (more aggressive, handles special casing like German 'ß' → 'ss'). Other vital normalizations: stripping accents (unicodedata.normalize), removing punctuation (string.punctuation, regex), expanding contractions, spell checking. In Transformers, tokenizers handle case folding internally: you pass raw text and it resolves it.",
+    conceptExplanation: "casefold normalizes case for comparison, covering some cases beyond lower.\n\n```python\nprint(\"STRAẞE\".casefold() == \"strasse\")\n```\n\n```text\nTrue\n```",
     hints: [
       "str.lower() returns a lowercase copy. It does not modify the original (strings are immutable).",
       "Apply it directly inside print.",
@@ -59,7 +59,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use stemmer.stem('connecting') and print.",
     narrative: "Reduce words to their root by mechanically stripping suffixes.",
     concept: "Stemming",
-    conceptExplanation: "Stemming reduces words to their root by mechanically stripping suffixes: 'connecting', 'connected', 'connection' become 'connect'. Advantage: consolidates morphological variants of the same word (essential for TF-IDF and keyword search). Drawback: mechanical algorithm. Can produce roots that are not valid dictionary words ('univers' from 'university'). Popular stemmers: Porter (English, classic), Snowball (multilingual, improved), RSLP (Portuguese, Removedor de Sufixos da Língua Portuguesa). For linguistically accurate results, use lemmatization instead of stemming.",
+    conceptExplanation: "A stemmer reduces word variants to an approximate stem. The result may not be a dictionary word.\n\n```python-external\nfrom nltk.stem import PorterStemmer\nstemmer = PorterStemmer()\nprint([stemmer.stem(word) for word in [\"repair\", \"repaired\", \"repairing\"]])\n```\n\n```text\n['repair', 'repair', 'repair']\n```",
     hints: [
       "stemmer.stem(word) mechanically chops off suffixes.",
       "NLTK: from nltk.stem import RSLPStemmer (Portuguese) or PorterStemmer (English).",
@@ -72,7 +72,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use lemmatizer.lemmatize('running', 'v') and print.",
     narrative: "Reduce words to their dictionary form considering morphological context.",
     concept: "Lemmatization",
-    conceptExplanation: "Lemmatization is the sophisticated sibling of stemming: it reduces words to their canonical dictionary form (lemma) considering morphological context. 'running' → 'run', 'better' → 'good', 'mice' → 'mouse'. Differences vs stemming: (1) lemma is always a valid word; (2) requires a POS tag (what part of speech?); (3) slower but significantly more accurate. NLTK: WordNetLemmatizer; spaCy performs lemmatization automatically via token.lemma_. For Portuguese, spaCy + pt_core_news is the standard route. Generally, lemmatization > stemming when linguistic precision matters; stemming is faster and adequate for search indexing/clustering.",
+    conceptExplanation: "Lemmatization retrieves a dictionary form. Supplying the part of speech helps select the right form.\n\n```python-external\nfrom nltk.stem import WordNetLemmatizer\n# Requires the WordNet corpus.\nprint(WordNetLemmatizer().lemmatize(\"went\", pos=\"v\"))\n```\n\n```text\ngo\n```",
     hints: [
       "In lemmatize(word, pos), pos is the POS tag: 'v' for verb, 'n' for noun, 'a' for adjective.",
       "Unlike stemming, it returns a true DICTIONARY form (lemma).",
@@ -85,7 +85,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Generate bigrams from ['the','system','was','hacked']. Print [('the','system'), ('system','was'), ('was','hacked')].",
     narrative: "Capture adjacent word pairs to preserve local context.",
     concept: "N-grams",
-    conceptExplanation: "N-grams are sequences of N consecutive tokens. Unigram = 1 token, bigram = 2 tokens, trigram = 3. They capture local context that pure bag-of-words discards: 'not good' as a bigram preserves the negated polarity that unigrams destroy. In TF-IDF: CountVectorizer(ngram_range=(1,2)) captures both unigrams and bigrams. Trade-off: higher N captures deeper local context but explodes dimensionality (vocab^N). In classic language models (before Transformers), n-grams formed the core: N-gram language models estimated P(word | n-1 previous words). Modern models learn arbitrary-distance dependencies via attention mechanisms.",
+    conceptExplanation: "An n-gram groups n consecutive tokens and preserves local order. Bigrams group two.\n\n```python\nwords = \"north gate closed\".split()\nprint(list(zip(words, words[1:])))\n```\n\n```text\n[('north', 'gate'), ('gate', 'closed')]\n```",
     hints: [
       "Bigrams = consecutive pairs. zip(tokens, tokens[1:]) automatically generates the pairs.",
       "Convert the iterator into a list to print: list(zip(...)).",
@@ -98,7 +98,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use CountVectorizer().fit_transform(corpus) and print 'BoW generated.'.",
     narrative: "The classic representation: each document becomes a vector of word counts.",
     concept: "Bag of Words",
-    conceptExplanation: "Bag of words (BoW) is the simplest text representation: each document turns into a vector of word frequencies across a global vocabulary. 'A casa azul' vs 'azul casa A' → identical representation (BoW ignores word order). Scikit-learn's CountVectorizer handles everything: extracts vocabulary, tokenizes, and counts. Useful parameters: ngram_range (include bigrams), min_df (ignore words appearing in fewer than N docs), max_df (ignore words appearing in more than % docs, automatically catches stopwords), stop_words='english'. Pros: simple, interpretable, effective for baseline classification. Cons: loses word order, synonyms, and semantic context. For those, move to TF-IDF, embeddings, or Transformers.",
+    conceptExplanation: "Bag of words represents each document as term counts in a shared vocabulary. It discards word order.\n\n```python-external\nfrom sklearn.feature_extraction.text import CountVectorizer\nvectorizer = CountVectorizer()\nrows = vectorizer.fit_transform([\"gate gate open\", \"radio open\"])\nprint(vectorizer.get_feature_names_out().tolist())\nprint(rows.toarray().tolist())\n```\n\n```text\n['gate', 'open', 'radio']\n[[2, 1, 0], [0, 1, 1]]\n```",
     hints: [
       "CountVectorizer automatically builds a vocabulary from the corpus and produces a count matrix.",
       "fit_transform receives a list of strings and returns a sparse matrix (documents × vocabulary).",
@@ -111,7 +111,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use TfidfVectorizer().fit_transform(corpus) and print 'TF-IDF generated.'.",
     narrative: "Weight words by their significance: frequent in one document, rare across the general corpus.",
     concept: "TF-IDF",
-    conceptExplanation: "TF-IDF (Term Frequency × Inverse Document Frequency) scores words by importance: a term frequent IN A specific document but rare in the broader corpus receives high weight. TF = frequency of word in doc; IDF = log(N_docs / docs_containing_word). 'system' appears across nearly all docs → low IDF → low weight (common term). 'criptografia' appears in only a few → high IDF → high weight (discriminative term). Advantage over BoW: automatically penalizes frequent words (similar to stopword removal, but driven by corpus statistics). Foundation of classic search engines (Lucene/ElasticSearch) and pre-Transformer text classifiers. For document similarity: cosine_similarity on TF-IDF vectors.",
+    conceptExplanation: "TF-IDF gives more weight to terms common in a document and rare across the collection. Learn its vocabulary on training data.\n\n```python-external\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nvectorizer = TfidfVectorizer()\nrows = vectorizer.fit_transform([\"gate open\", \"radio open\"])\nprint(rows[0, vectorizer.vocabulary_[\"gate\"]] > rows[0, vectorizer.vocabulary_[\"open\"]])\n```\n\n```text\nTrue\n```",
     hints: [
       "TfidfVectorizer combines Term Frequency (TF) with Inverse Document Frequency (IDF).",
       "Identical interface to CountVectorizer: same parameters, different output (continuous weights instead of raw counts).",
@@ -124,7 +124,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use cosine_similarity(v1, v2) and print 'Similarity calculated.'.",
     narrative: "How close are two text vectors in directional space?",
     concept: "Cosine Similarity",
-    conceptExplanation: "Cosine similarity measures the cosine of the angle between two vectors: invariant to magnitude, focusing purely on direction. Range: 1 (same direction = identical), 0 (orthogonal = unrelated), -1 (opposite). Why cosine over Euclidean distance? Longer documents produce larger vector magnitudes; cosine normalizes this discrepancy by focusing on semantic orientation. Applications: search engines (query-document relevance), recommendation systems (item-item similarity), clustering, plagiarism detection. In modern vector search (FAISS, Pinecone), cosine similarity and dot product are the dominant distance metrics.",
+    conceptExplanation: "Cosine similarity measures vector alignment. Multiplying a vector by a positive scalar leaves its direction unchanged.\n\n```python-external\nfrom sklearn.metrics.pairwise import cosine_similarity\nprint(cosine_similarity([[2, 0]], [[8, 0], [0, 3]]).tolist())\n```\n\n```text\n[[1.0, 0.0]]\n```",
     hints: [
       "cosine_similarity(v1, v2) computes the cosine of the angle between vectors: ranging from -1 to 1.",
       "Vectors must be 2D (a list of lists). Returns a similarity matrix.",
@@ -137,7 +137,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use re.findall(r'\\d+', 'IP 192.168.1.5') and print.",
     narrative: "Regular expressions extract structured patterns (numbers, emails, URLs) from unstructured text.",
     concept: "Regex in NLP",
-    conceptExplanation: "Regex (Regular Expressions) is an indispensable tool for text preprocessing. Common patterns: email extraction (r'[\\w.-]+@[\\w.-]+'), URLs (r'https?://\\S+'), phone numbers, timestamps, hashtags, handles. Core functions in Python's re module: findall (all occurrences), search (first match), match (match from start), sub (replace matches). In NLP pipelines: cleaning text (stripping HTML tags, URLs, numbers), normalising (collapsing repeated whitespace), and extracting structured entities. For complex parsing, use named capture groups: (?P<email>[\\w.-]+@[\\w.-]+). For deeply nuanced natural language, prefer spaCy/Transformers: regex is inherently brittle for linguistic reasoning.",
+    conceptExplanation: "A regular expression describes text patterns. Use a raw string to preserve backslashes for the regex engine.\n\n```python\nimport re\nprint(re.findall(r\"\\b[A-Z]{2}-\\d{2}\\b\", \"checked RX-12 and TX-09\"))\n```\n\n```text\n['RX-12', 'TX-09']\n```",
     hints: [
       "re.findall(pattern, text) returns a LIST of all matching substrings.",
       "\\d+ = one or more digits. Others: \\w (word character), \\s (whitespace), . (any character).",
@@ -150,7 +150,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use re.sub(r'<[^>]+>', '', '<p>Hello</p>') to strip HTML tags. Print the result.",
     narrative: "Web-scraped text arrives polluted with HTML tags and markup.",
     concept: "Text Sanitization",
-    conceptExplanation: "Text sanitization is the most tedious yet critical phase of NLP: real-world text arrives loaded with HTML, JavaScript, emojis, zero-width characters, and broken encodings. Standard pipeline: (1) Strip HTML, BeautifulSoup('html.parser') is far more resilient than regex; (2) Strip URLs/emails (regex); (3) Normalize Unicode (unicodedata.normalize('NFKD', text)); (4) Filter/preserve emojis ('emoji' library); (5) Lowercase; (6) Strip punctuation when appropriate; (7) Collapse multiple whitespace (re.sub(r'\\s+', ' ', text)). Never rely on regex for arbitrary HTML in production: use lxml/BeautifulSoup. The cleanliness of your input sets an upper bound on downstream model performance.",
+    conceptExplanation: "Remove only the noise that interferes with the task. Normalizing whitespace preserves punctuation and words.\n\n```python\nmessage = \"  Gate\\tclosed.\\n Check radio. \"\nprint(\" \".join(message.split()))\n```\n\n```text\nGate closed. Check radio.\n```",
     hints: [
       "re.sub(pattern, replacement, text) replaces all matches.",
       "<[^>]+> matches any HTML tag (< followed by anything except >, closing with >).",
@@ -163,7 +163,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Given tags=[('system','NOUN'), ('invaded','VERB'), ('critical','ADJ')], count how many times each part of speech occurs and print countdown['NOUN'].",
     narrative: "Identify nouns, verbs, and adjectives: the structural backbone of NLP pipelines.",
     concept: "POS Tagging",
-    conceptExplanation: "POS tagging (Part-of-Speech) assigns a grammatical category to each token: NOUN, VERB, ADJ (adjective), DET (determiner), ADV (adverb), etc. Useful for: (1) syntactic parsing; (2) NER (proper nouns provide strong cues for entity extraction); (3) lemmatization (lemmas depend directly on POS); (4) keyword extraction (nouns and adjectives carry the densest information). Modern standard: Universal POS Tags (17 categories). Libraries: NLTK pos_tag, spaCy (token.pos_ and token.tag_), Flair. spaCy typically offers the best trade-off between speed and accuracy in production. For Portuguese, use pt_core_news_sm.",
+    conceptExplanation: "POS tagging assigns parts of speech based on context. The same word can be a verb or a noun.\n\n```python-external\nimport spacy\nnlp = spacy.load(\"en_core_web_sm\")\nfor token in nlp(\"We record each repair in the record.\"):\n    if token.text == \"record\":\n        print(token.pos_)\n```",
     hints: [
       "Iterate over word, tag inside tags.",
       "Use countdown[tag] = countdown.get(tag, 0) + 1.",
@@ -176,7 +176,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Filter only ORG entities from entities=[('OpenAI','ORG'), ('Brazil','LOC'), ('Ana','PER')]. Print the orgs list.",
     narrative: "Named Entity Recognition converts raw, unstructured text into structured records.",
     concept: "Named Entity Recognition",
-    conceptExplanation: "NER (Named Entity Recognition) detects and extracts named entities from text: PERSON ('Lia'), GPE/LOC (Geo-Political Entity: 'Brazil'), ORG ('Anthropic'), DATE ('2026-05-13'), MONEY ('R$ 1000'), PRODUCT. It turns free text into structured data, which helps with news analysis, contract parsing, CRM automation, and resume processing. spaCy syntax: doc = nlp(text); for ent in doc.ents: print(ent.text, ent.label_). For Portuguese: spacy.load('pt_core_news_lg'). Transformer models (BERT NER) achieve state-of-the-art accuracy: Hugging Face hosts dozens of pre-trained checkpoints.",
+    conceptExplanation: "Named entity recognition finds spans such as names, places, and dates. The result includes the type assigned by the model.\n\n```python-external\nimport spacy\nnlp = spacy.load(\"en_core_web_sm\")\ndoc = nlp(\"Lia sent the report to London on Monday.\")\nprint([(span.text, span.label_) for span in doc.ents])\n```",
     hints: [
       "Each item has text and a label.",
       "Use a list comprehension filtering by label == 'ORG'.",
@@ -189,7 +189,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create doc = nlp('System hacked in São Paulo') and print 'Doc processed.'.",
     narrative: "spaCy handles tokenization, POS tagging, NER, and dependency parsing in a single call.",
     concept: "spaCy Pipeline",
-    conceptExplanation: "spaCy is the most widely used NLP library in production: faster than NLTK, written in optimized Cython, featuring pre-trained models for dozens of languages. Default pipeline: tokenization → POS tagging → lemmatization → syntactic parsing → NER, all executed in one unified pass. Models are loaded via spacy.load(). For Portuguese: 'en_core_web_sm' (lightweight, rapid) or 'pt_core_news_lg' (accurate, with dense word vectors). Accessing results: doc[0] (first token), doc[0].lemma_, doc[0].pos_, doc.ents (entities), doc.sents (sentence spans). For custom logic: add rule-based matchers (Matcher, PhraseMatcher) or train custom pipeline components.",
+    conceptExplanation: "A spaCy pipeline tokenizes text and runs components defined by its model. Check pipe_names to see which are active.\n\n```python-external\nimport spacy\nnlp = spacy.blank(\"en\")\nprint([token.text for token in nlp(\"Radio ready.\")])\n```\n\n```text\n['Radio', 'ready', '.']\n```",
     hints: [
       "Load the model: nlp = spacy.load('en_core_web_sm'). Then run: doc = nlp(text).",
       "The resulting doc contains tokens, entities, and POS tags all at once.",
@@ -202,7 +202,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "For each entity in doc.ents, print ent.text. Here print 'São Paulo'.",
     narrative: "Access the named entities recognized across the document.",
     concept: "Accessing Entities",
-    conceptExplanation: "To extract named entities from a spaCy doc: doc.ents yields an iterator over all detected spans. Each entity exposes key attributes: .text (original string), .label_ (entity type: PERSON, LOC, ORG, MISC...), .start/.end (token indexes), .start_char/.end_char (character offsets). Filter by category: [ent for ent in doc.ents if ent.label_ == 'PER']. For interactive visual rendering with colored bounding spans, call displacy.render(doc, style='ent'): invaluable in Jupyter notebooks. In production, export directly to structured JSON. For custom entities outside standard domains, train with EntityRuler or fine-tune the NER component with labeled data.",
+    conceptExplanation: "Doc.ents contains spans with text, labels, and offsets. The offsets let you recover the same part of the original string.\n\n```python-external\nimport spacy\nnlp = spacy.blank(\"en\")\nruler = nlp.add_pipe(\"entity_ruler\")\nruler.add_patterns([{\"label\": \"SITE\", \"pattern\": \"North Docks\"}])\ndoc = nlp(\"Power is back at North Docks.\")\nspan = doc.ents[0]\nprint(doc.text[span.start_char:span.end_char], span.label_)\n```\n\n```text\nNorth Docks SITE\n```",
     hints: [
       "doc.ents returns an iterator of entity spans. Each entity provides .text and .label_.",
       "Use a straightforward for loop.",
@@ -215,7 +215,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Calculate basic cosine similarity between king=[1,0] and queen=[0.8,0.6]. Print round(similarity, 2).",
     narrative: "Embeddings map words into geometry: the breakthrough that transformed modern NLP.",
     concept: "Word Embeddings",
-    conceptExplanation: "Word embeddings changed NLP in 2013. Mikolov's Word2Vec showed that training a shallow network to predict neighboring words makes the resulting vectors encode meaning: 'king' - 'homem' + 'mulher' ≈ 'queen' ('king' - 'man' + 'woman' ≈ 'queen'). Semantically related words cluster geometrically in high-dimensional space (typically 300 dimensions). Classic architectures: Word2Vec (Skip-gram, CBOW), GloVe (global co-occurrence matrix factorization), FastText (subword character n-grams, robust against OOV words). In Python: gensim. The core limitation: static embeddings, 'banco' in financial vs park bench shares the exact same vector. Resolved by contextual embeddings (ELMo, BERT) where representations shift with sentence context.",
+    conceptExplanation: "An embedding represents a token as a dense vector. Its coordinates gain meaning through training.\n\n```python\nvectors = {\"gate\": [0.8, 0.1], \"radio\": [0.2, 0.9]}\nprint(len(vectors[\"gate\"]))\n```\n\n```text\n2\n```",
     hints: [
       "dot = sum of a*b for paired components across both vectors.",
       "norm = sqrt(sum of squares).",
@@ -228,7 +228,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use model.wv['king'] (mock) and print 'Vector obtained.'.",
     narrative: "Extract the numerical vector representation of a word from the trained model.",
     concept: "Gensim and KeyedVectors",
-    conceptExplanation: "Gensim is the standard Python toolkit for topic modeling and word embeddings. Load pre-trained models: from gensim.models import KeyedVectors; wv = KeyedVectors.load_word2vec_format('file.bin', binary=True). Or train from scratch: Word2Vec(sentences, vector_size=100, window=5, min_count=1). Core operations: wv['king'] (raw vector), wv.most_similar('king') (nearest neighbors), wv.most_similar(positive=['king','mulher'], negative=['homem']) (canonical analogy arithmetic), wv.similarity('king','queen') (cosine angle). In modern NLP pipelines, Transformer representations (BERT, sentence-transformers) typically surpass static Word2Vec embeddings.",
+    conceptExplanation: "KeyedVectors stores vectors by key. You can compare words without loading the full model that trained them.\n\n```python-external\nfrom gensim.models import KeyedVectors\nvectors = KeyedVectors(vector_size=2)\nvectors.add_vectors([\"gate\", \"door\", \"radio\"], [[1, 0], [0.9, 0.1], [0, 1]])\nprint(vectors.most_similar(\"gate\", topn=1)[0][0])\n```\n\n```text\ndoor\n```",
     hints: [
       "model.wv is the KeyedVectors object. Indexing by word returns its dense vector.",
       "model.wv['king'] returns a NumPy array with the embedding dimensionality.",
@@ -241,7 +241,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use model.wv.most_similar('king', topn=3) and print 'Similar words computed.'.",
     narrative: "Locate the closest neighboring words within the semantic vector space.",
     concept: "Semantic Search in Embeddings",
-    conceptExplanation: "most_similar computes cosine similarity between vectors to retrieve the semantically nearest vocabulary items. Applications: (1) automated synonym discovery; (2) query term expansion; (3) exploratory relationship mining; (4) bias auditing (profession vectors often absorb gender bias from uncurated corpora, a critical fairness concern). Classic vector arithmetic: analogies via vector addition and subtraction. Most_similar(positive=['paris','italia'], negative=['frança']) → 'roma'. This works because semantic relations like capital-to-country are encoded as directional offsets in vector space.",
+    conceptExplanation: "Semantic search ranks candidates by proximity to a query vector. Embed queries and documents with the same model.\n\n```python-external\nfrom sklearn.metrics.pairwise import cosine_similarity\nlabels = [\"gate repair\", \"radio tuning\"]\nscores = cosine_similarity([[1, 0]], [[0.9, 0.1], [0, 1]])[0]\nprint(labels[scores.argmax()])\n```\n\n```text\ngate repair\n```",
     hints: [
       "most_similar returns a list of (word, similarity) tuples sorted in descending order.",
       "topn limits the number of nearest neighbors returned.",
@@ -254,7 +254,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use sentiment(text) and print the result (mock returns 'positive').",
     narrative: "Unstructured opinion text transforms into emotional polarity: the foundation of media monitoring.",
     concept: "Sentiment Analysis",
-    conceptExplanation: "Sentiment analysis classifies text into positive/negative/neutral polarities (or granular emotions: anger, joy, sadness, surprise). Applications: brand reputation tracking, product review analysis, voice of customer, election forecasting. Methodologies: (1) Lexicon-based (VADER, AFINN), aggregate word polarity scores, fast but fragile when facing sarcasm; (2) Classical classifiers (Naive Bayes, SVM) over TF-IDF, solid baseline; (3) Fine-tuned Transformers (BERT, RoBERTa), state of the art. Hugging Face's pipeline('sentiment-analysis') provides the fastest zero-config path. For Portuguese: 'neuralmind/bert-base-portuguese-cased' fine-tuned on Brazilian sentiment benchmarks.",
+    conceptExplanation: "A sentiment classifier maps text to labels defined in training. Negation, irony, and domain language can affect results.\n\n```python-external\nfrom transformers import pipeline\nsentiment = pipeline(\"sentiment-analysis\", model=\"distilbert/distilbert-base-uncased-finetuned-sst-2-english\")\nfor result in sentiment([\"It works.\", \"It does not work.\"]):\n    print(result[\"label\"])\n```",
     hints: [
       "Simply invoke the function and print the return value.",
       "print(sentiment('I loved the product!'))",
@@ -267,7 +267,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create classifier = pipeline('sentiment-analysis') and print 'Pipeline created.'.",
     narrative: "Hugging Face: the GitHub of NLP models. Instantiate ready-to-use models in one line.",
     concept: "Hugging Face Transformers",
-    conceptExplanation: "Hugging Face is the main platform for modern NLP. It hosts 500k+ pre-trained models (BERT, GPT, T5, LLaMA, etc.) and provides the transformers library to use them. pipeline() is the highest-level abstraction: specify just the task name and it automatically pulls the default weights, tokenizes inputs, executes inference, and formats output. All in a single line. Supported tasks: sentiment-analysis, ner, translation, summarization, question-answering, fill-mask, zero-shot-classification, text-generation. To run a dedicated model: pipeline('sentiment-analysis', model='name-do-model'). It functions like a self-hosted AI API.",
+    conceptExplanation: "A Hugging Face pipeline handles input processing, the model, and output processing. Choose a model compatible with the task.\n\n```python-external\nfrom transformers import pipeline\nfill = pipeline(\"fill-mask\", model=\"distilbert/distilbert-base-uncased\")\nprint(fill(\"The gate is [MASK].\", top_k=2))\n```",
     hints: [
       "pipeline(task) downloads and caches the standard pre-trained checkpoint for the specified task.",
       "Available tasks: 'sentiment-analysis', 'translation', 'summarization', 'ner', 'qa', and dozens more.",
@@ -280,7 +280,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use tokenizer('Hello world', return_tensors='pt') and print 'BERT tokenized.'.",
     narrative: "BERT relies on subword tokenization (WordPiece): far beyond whitespace splits.",
     concept: "Modern Subword Tokenizers",
-    conceptExplanation: "Transformer architectures employ subword tokenizers: rare or compound words are decomposed into known fragments. 'tokenização' can split into 'token' + '##ização'. Advantage: compact vocabularies (~30k tokens cover entire languages) with zero out-of-vocabulary failures. Leading algorithms: BPE (GPT, RoBERTa), WordPiece (BERT), SentencePiece (T5, LLaMA, multilingual models). Tokenizers also insert special tokens: [CLS] at position 0 (aggregates sentence-level classification representations), [SEP] segment boundaries, [PAD] batch padding, [MASK] for masked language pretraining. return_tensors='pt' outputs input_ids, attention_mask, and token_type_ids formatted as PyTorch tensors ready for the forward pass.",
+    conceptExplanation: "Modern tokenizers may split words into vocabulary pieces. IDs and special tokens depend on the model.\n\n```python-external\nfrom transformers import AutoTokenizer\ntokenizer = AutoTokenizer.from_pretrained(\"distilbert/distilbert-base-uncased\")\nprint(tokenizer.tokenize(\"reconfiguration\"))\n```",
     hints: [
       "tokenizer(text, return_tensors='pt') yields ready-to-run PyTorch tensors.",
       "return_tensors accepts: 'pt' (PyTorch), 'tf' (TensorFlow), 'np' (NumPy).",
@@ -293,7 +293,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use pipeline('translation', model='Helsinki-NLP/opus-mt-en-pt') and print 'Translator ready.'.",
     narrative: "Machine translation: a single line for any language pair.",
     concept: "Machine Translation",
-    conceptExplanation: "Machine translation went from rules, to statistical models (SMT), to neural seq2seq models (NMT), to Transformers. Current open models include T5, mBART and Meta's NLLB (No Language Left Behind, about 200 languages). On Hugging Face, OPUS-MT covers hundreds of language pairs and M2M100 translates directly between many of them. Large general-purpose LLMs often match or beat specialized models, at a higher cost. Metrics: BLEU, METEOR and COMET (the one that agrees most with human ratings). In production, running your own model or calling an API (DeepL, Google Translate) is a choice between cost, latency and privacy.",
+    conceptExplanation: "Machine translation generates text in a target language. Use a model that supports the chosen language pair.\n\n```python-external\nfrom transformers import pipeline\ntranslate = pipeline(\"translation\", model=\"Helsinki-NLP/opus-mt-en-es\")\nprint(translate(\"The north gate is open.\")[0][\"translation_text\"])\n```",
     hints: [
       "When instantiating translation pipelines, always declare model: translation models target explicit language pairs (en→pt, pt→en, etc.).",
       "Helsinki-NLP/opus-mt-* provides checkpoints for HUNDREDS of language pairs.",
@@ -306,7 +306,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create qa = pipeline('question-answering') and print 'QA ready.'.",
     narrative: "Extract precise answers directly from provided reference context.",
     concept: "Extractive Question Answering",
-    conceptExplanation: "Extractive question answering: given a passage and a question, the model finds the exact span of the passage that answers it. It does not write new text. Models are trained on datasets like SQuAD, made of (question, context, answer span) triples, and learn to predict where the answer starts and ends. Assistants such as ChatGPT and Claude write free-form answers instead; extractive QA only quotes the source. The advantage: every answer comes straight from the text, so it can be checked. Uses: documentation search, legal review, customer support, and pulling exact answers out of retrieved chunks in a RAG pipeline.",
+    conceptExplanation: "In extractive question answering, the model selects a span from the supplied context. It also returns positions that locate the answer.\n\n```python-external\nfrom transformers import pipeline\nanswer = pipeline(\"question-answering\", model=\"distilbert/distilbert-base-cased-distilled-squad\")\nresult = answer(question=\"Which gate reopened?\", context=\"The north gate reopened after the repair.\")\nprint(result[\"answer\"])\n```",
     hints: [
       "pipeline('question-answering') defaults to checkpoints trained on SQuAD.",
       "Usage: qa(question='...', context='...'). Returns {'answer': ..., 'score': ...}.",
@@ -319,7 +319,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create summarizer = pipeline('summarization') and print 'Summarizer ready.'.",
     narrative: "Shrink long documents into short summaries.",
     concept: "Automated Summarization",
-    conceptExplanation: "Summarization comes in two families: extractive, which picks the most important sentences from the original (TextRank, LexRank), and abstractive, which writes new text (BART, T5, Pegasus). Extractive is safer because every sentence comes from the source; abstractive reads better but can invent things. Models like BART-large-CNN and Pegasus were trained on news (CNN/DailyMail), so they do well on news. For scientific or legal text, fine-tune or use a specialized model. Useful parameters: max_length, min_length, length_penalty and num_beams (beam search, for quality). In production, a large general-purpose LLM with a simple prompt often beats a specialized model.",
+    conceptExplanation: "Abstractive summarization generates a new, shorter version. Check details such as numbers, names, and dates against the source.\n\n```python-external\nfrom transformers import pipeline\nsummarize = pipeline(\"summarization\", model=\"sshleifer/distilbart-cnn-12-6\")\nreport = \"The north gate reopened after the crew repaired its relay. The south gate remains closed until the morning inspection.\"\nprint(summarize(report, max_new_tokens=24, min_new_tokens=8)[0][\"summary_text\"])\n```",
     hints: [
       "pipeline('summarization') loads BART or T5 by default.",
       "Usage: summarizer(text, max_length=130, min_length=30).",
@@ -332,7 +332,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create pipeline('zero-shot-classification') and print 'Zero-shot ready.'.",
     narrative: "Classify text into target categories WITHOUT training: supply labels dynamically on the fly.",
     concept: "Zero-Shot Classification",
-    conceptExplanation: "Zero-shot classification enables sorting text into arbitrary categories never seen during supervised training: you supply labels at inference time. Underlying mechanism: Natural Language Inference (NLI), where the model evaluates whether the premise implies the hypothesis 'This text is about {label}'. Benefits: zero labeled training data needed, complete label flexibility. Trade-offs: slower inference (each label requires a separate inference pass) and lower top-line accuracy than domain-fine-tuned heads. Default model: bart-large-mnli. Common applications: ticket triage, ad-hoc topic tagging, intent routing. For steady, high-throughput pipelines with fixed taxonomies, a dedicated fine-tuned classifier is preferred.",
+    conceptExplanation: "In zero-shot classification, candidate labels accompany the input. Specific labels make comparisons easier to interpret.\n\n```python-external\nfrom transformers import pipeline\nclassify = pipeline(\"zero-shot-classification\", model=\"facebook/bart-large-mnli\")\nresult = classify(\"The crew replaced a broken relay.\", [\"equipment repair\", \"food delivery\"])\nprint(result[\"labels\"][0])\n```",
     hints: [
       "Zero-shot classification needs no domain training data. It works through textual entailment.",
       "Usage: classifier(text, candidate_labels=['sports','politics','tech']).",
@@ -345,7 +345,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use model.encode(['Sentence 1', 'Sentence 2']) and print 'Embeddings generated.'.",
     narrative: "Dense semantic vectors for entire SENTENCES: the foundation of RAG and semantic vector search.",
     concept: "Sentence Embeddings",
-    conceptExplanation: "Sentence Embeddings map full sentences or paragraphs into A single dense vector: distinct from static word embeddings or raw BERT mean-pooling. The gold standard: sentence-transformers (SBERT). Benchmark checkpoints: all-MiniLM-L6-v2 (fast, 384 dims), all-mpnet-base-v2 (accurate, 768 dims), multilingual-e5-large (top-tier multilingual retrieval). Primary use case: RAG (Retrieval-Augmented Generation), semantic document search, deduplication, clustering, and FAQ matching. Distance metric: cosine similarity between sentence vectors. Always evaluate embedding checkpoints against domain-specific test sets (legal, biomedical, conversational).",
+    conceptExplanation: "A sentence embedding represents an entire text as a vector. The model produces vectors of the same size for texts of different lengths.\n\n```python-external\nfrom sentence_transformers import SentenceTransformer\nmodel = SentenceTransformer(\"sentence-transformers/all-MiniLM-L6-v2\")\nvectors = model.encode([\"Gate closed.\", \"The north gate is offline.\"])\nprint(vectors.shape[0])\n```\n\n```text\n2\n```",
     hints: [
       "SentenceTransformer maps whole sentences and paragraphs into a single vector.",
       "model.encode(lista_de_strings) returns a 2D NumPy array (num_sentences × dimensions).",
@@ -358,7 +358,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Given results=[('doc1',0.91), ('doc2',0.72), ('doc3',0.88)], sort by score descending and print the top-1 id.",
     narrative: "When your vector store holds millions of records, FAISS delivers sub-linear search speed.",
     concept: "Vector Search (FAISS, ANN)",
-    conceptExplanation: "When managing millions of high-dimensional embeddings, exhaustive brute-force search is prohibitive (O(N) cost per query). FAISS (Facebook AI Similarity Search) is the industry benchmark for approximate nearest neighbors (ANN): trading minimal accuracy for orders-of-magnitude speedups. Key index structures: IVF (Inverted File, vector clustering into Voronoi cells), PQ (Product Quantization, lossy vector compression), HNSW (Hierarchical Navigable Small World graphs). Modern managed vector databases: Pinecone, Weaviate, Qdrant, Milvus, Chroma. The RAG pipeline core: user query → embedding → ANN vector search → top-K context chunks → generative LLM.",
+    conceptExplanation: "A vector index finds neighbors by distance. IndexFlatL2 is exact and can serve as a baseline for approximate search.\n\n```python-external\nimport faiss\nimport numpy as np\nindex = faiss.IndexFlatL2(2)\nindex.add(np.array([[0, 1], [1, 0]], dtype=\"float32\"))\ndistances, ids = index.search(np.array([[0.9, 0.1]], dtype=\"float32\"), 1)\nprint(ids.tolist())\n```\n\n```text\n[[1]]\n```",
     hints: [
       "Each item is an (id, score) tuple.",
       "sorted(results, key=lambda item: item[1], reverse=True).",
@@ -371,7 +371,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Given topics={0:['security','network'], 1:['model','token']}, print a list of strings formatted as '0: security, network'.",
     narrative: "What latent themes reside buried across 100,000 unread documents?",
     concept: "Topic Modeling",
-    conceptExplanation: "Topic modeling discovers latent themes across unannotated document collections: unsupervised exploratory text analytics. LDA (Latent Dirichlet Allocation) is the foundational probabilistic method: it posits that every document is a mixture of latent topics, and every topic is a mixture of vocabulary words. You declare K (number of topics); the algorithm infers word distributions per topic. Implementations: gensim (LDA, LSI), scikit-learn (LatentDirichletAllocation). Modern alternative: BERTopic (Transformer embeddings + UMAP dimensionality reduction + HDBSCAN clustering), frequently outperforming LDA on short texts. Applications: social listening, media analysis, contract clustering.",
+    conceptExplanation: "Topic modeling finds groups of terms that tend to appear together. Inspect term weights to interpret each topic.\n\n```python-external\nfrom sklearn.decomposition import LatentDirichletAllocation\nfrom sklearn.feature_extraction.text import CountVectorizer\ntexts = [\"gate relay repaired\", \"relay failed again\", \"food supplies arrived\", \"food delivered today\"]\ncounts = CountVectorizer().fit_transform(texts)\nmodel = LatentDirichletAllocation(n_components=2, random_state=7).fit(counts)\nprint(len(model.components_))\n```\n\n```text\n2\n```",
     hints: [
       "Use topics.items() to iterate over topic IDs and word lists.",
       "', '.join(words) joins word tokens with comma separation.",
@@ -384,7 +384,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Split examples into train and validation sets: examples=['a','b','c','d'], split=3. Create dataset={'train':..., 'validation':...} and print dataset['validation'].",
     narrative: "Never train from scratch: start from BERT and adapt it to your specific domain.",
     concept: "Transformer Fine-Tuning",
-    conceptExplanation: "Fine-tuning: take a pre-trained foundation model (BERT, RoBERTa, T5) trained on terabytes of raw text, and adapt its parameters to your downstream task using domain-specific data (~1k-10k labeled examples). Unlike pretraining from scratch (demanding billions of tokens and weeks on GPU clusters), fine-tuning completes in minutes or hours. Hugging Face workflow: AutoModelForSequenceClassification → Trainer paired with TrainingArguments. Parameter-efficient paradigms: PEFT (Parameter-Efficient Fine-Tuning) updates only a fraction of weights (LoRA, adapters, prompt tuning); instruction tuning aligns models on instruction-response pairs; RLHF aligns behavior via human preference feedback.",
+    conceptExplanation: "Fine-tuning updates a pretrained model on task examples. Split off evaluation examples before adjusting its weights.\n\n```python-external\nfrom transformers import AutoModelForSequenceClassification, TrainingArguments\nmodel = AutoModelForSequenceClassification.from_pretrained(\"distilbert/distilbert-base-uncased\", num_labels=2)\nsettings = TrainingArguments(output_dir=\"radio-classifier\", num_train_epochs=2)\n```",
     hints: [
       "Use slicing: examples[:split] and examples[split:].",
       "The dictionary must contain keys 'train' and 'validation'.",
@@ -398,7 +398,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create client = OpenAI() and print the class name with type(client).__name__.",
     narrative: "The Oracle has set up a local test client for you to practice the integration.",
     concept: "OpenAI Client",
-    conceptExplanation: "OpenAI() creates a Python client. Here, a test class runs in the game terminal without credentials. In a real integration, keep the API key outside the code. The request happens when you call a client method such as chat.completions.create().",
+    conceptExplanation: "The client holds connection configuration and makes API requests. The SDK can read the key from an environment variable.\n\n```python-external\nfrom openai import OpenAI\n\n# The SDK reads OPENAI_API_KEY from the environment.\nclient = OpenAI()\n```",
     hints: [
       "OpenAI is the class. Use OpenAI() to instantiate it.",
       "type(client) gives you the object's class. Get its name with .__name__.",
@@ -411,7 +411,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Call client.chat.completions.create with model='local-model' and one user message. Save the result in answer and print answer.choices[0].message.content.",
     narrative: "Send a message to the test client and read the text field it returns.",
     concept: "Chat Completions API",
-    conceptExplanation: "Chat Completions takes a list of messages. Each message has a role and content. The choices[0].message.content field contains the text of the first response. The local client records the arguments and returns a sample object with fixed text so you can practice reading that field.",
+    conceptExplanation: "Chat Completions takes a list of messages with roles. Generated text lives in the returned message's content.\n\n```python-external\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Summarize: Gate B reopened.\"}],\n)\nprint(response.choices[0].message.content)\n```",
     hints: [
       "Pass the model name and a list of messages to .create().",
       "Use {'role': 'user', 'content': 'Hello'}. Read the returned text at answer.choices[0].message.content.",
@@ -424,7 +424,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create messages with role='system' (instruction) followed by role='user' (question). Print 'Configured.'.",
     narrative: "The system prompt sets the model's role and rules before the user says anything.",
     concept: "System Prompt",
-    conceptExplanation: "A system prompt is the instruction that comes before the conversation. It sets the role, the expertise, the rules of behavior and the output format. A common structure: 'You are an expert in [domain]. Always [rule]. Never [rule]. Answer in [format].' Good practice: be specific, give examples, state the output format, set safety limits and say when the model should decline. Claude follows instructions well when they are wrapped in XML tags such as <instructions> and <example>; GPT models do well with structured Markdown. The clearer the system prompt, the less you have to repeat in each user turn.",
+    conceptExplanation: "A system instruction describes how the assistant should respond. Send task data in the user message.\n\n```python\nmessages = [\n    {\"role\": \"system\", \"content\": \"Write one sentence. Keep equipment IDs unchanged.\"},\n    {\"role\": \"user\", \"content\": \"Gate B: relay RX-12 replaced.\"},\n]\nprint(messages[0][\"role\"])\n```\n\n```text\nsystem\n```",
     hints: [
       "The system message ALWAYS COMES FIRST. It sets tone, persona and limits.",
       "Print 'Configured.' after assembling the messages list.",
@@ -437,7 +437,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Pass temperature=0.0 to client.chat.completions.create and print the value recorded in client.chat.completions.options['temperature'].",
     narrative: "Use the test client to inspect the parameter sent in the call.",
     concept: "Temperature and Sampling",
-    conceptExplanation: "Temperature adjusts the probability distribution used to select the next token. Lower values favor more likely tokens. Even at temperature zero, an external API can return different responses across calls. The exercise client simply records the parameter in .options so you can inspect it.",
+    conceptExplanation: "Temperature changes sampling when the model supports it. Lower values concentrate choices on more likely tokens.\n\n```python-external\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-4o-mini\", temperature=0.2,\n    messages=[{\"role\": \"user\", \"content\": \"Give one short title for a gate repair report.\"}],\n)\n```",
     hints: [
       "Use model='local-model' and a message with role='user'.",
       "Pass temperature=0.0. The .options dictionary stores additional arguments passed to the test client.",
@@ -450,7 +450,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Call create with max_tokens=100. Print 'Limit set.'.",
     narrative: "Limit how long the answer can be, and you limit its cost.",
     concept: "Max Tokens",
-    conceptExplanation: "max_tokens caps how many tokens the model can generate in its answer. It does not count the prompt. Anthropic's API requires it on every call; OpenAI's newer models use max_completion_tokens instead. Tokens are not words: one token is about 4 characters of English text, and Portuguese usually needs a few more tokens per word. Reasons to set a limit: (1) cost, since you pay for every generated token; (2) latency, since generating text is the slow part; (3) focus, since without a limit the model may ramble. Separately, every model has a context window that limits input and output together. On today's large models it ranges from hundreds of thousands to about a million tokens.",
+    conceptExplanation: "Generation limits are measured in tokens. If a reply is cut off, inspect the finish reason and adjust the budget or request.\n\n```python-external\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-4o-mini\", max_completion_tokens=48,\n    messages=[{\"role\": \"user\", \"content\": \"Summarize two gate repair steps.\"}],\n)\nprint(response.choices[0].finish_reason)\n```",
     hints: [
       "max_tokens caps the LENGTH of the generated RESPONSE, not the input.",
       "Set this explicitly to control costs and prevent runaway completions.",
@@ -463,7 +463,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create client = Anthropic() and print 'Claude initialized.'.",
     narrative: "Connect to Claude, Anthropic's model, through the test client.",
     concept: "Anthropic API",
-    conceptExplanation: "Anthropic makes Claude, a family of models in several sizes, such as Haiku (the smallest and cheapest), Sonnet and Opus. Model names change with each release, so check the documentation for the current ones. The Messages API looks a lot like OpenAI's: client.messages.create(model='claude-...', max_tokens=N, messages=[...]). Differences worth knowing: (1) max_tokens is required; (2) the system prompt goes in its own system parameter, not as a message with role 'system'; (3) prompts that use XML tags to separate instructions, examples and data work especially well.",
+    conceptExplanation: "In Anthropic's API, system instructions can be sent through the system field. A response is a list of blocks, which can contain text or other content.\n\n```python-external\nimport os\nfrom anthropic import Anthropic\nreply = Anthropic().messages.create(\n    model=os.environ[\"ANTHROPIC_MODEL\"], max_tokens=64,\n    system=\"Keep the report factual.\",\n    messages=[{\"role\": \"user\", \"content\": \"Summarize: the radio is back online.\"}],\n)\nprint(\"\".join(block.text for block in reply.content if block.type == \"text\"))\n```",
     hints: [
       "Import via: from anthropic import Anthropic. Instantiate with: Anthropic().",
       "Automatically reads ANTHROPIC_API_KEY from environment variables.",
@@ -476,7 +476,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Call create(..., stream=True). Print 'Stream active.'.",
     narrative: "Show the answer while it is being written, like a chat app does.",
     concept: "Streaming",
-    conceptExplanation: "With streaming, the API sends tokens as they are generated instead of waiting for the full answer. That is why text appears little by little in chat apps. Benefits: (1) the user sees something right away, so the wait feels much shorter; (2) you can cancel a generation that went the wrong way; (3) later steps of a pipeline can start on partial output. In Python, stream=True returns an iterator, and each chunk carries a delta with the new text. In a web app, forward the chunks to the browser with Server-Sent Events (SSE) or WebSockets. For real-time chat, streaming is the norm.",
+    conceptExplanation: "Streaming delivers parts of the output as they arrive. A part may contain no text and the message ends when the stream ends.\n\n```python-external\nfrom openai import OpenAI\nstream = OpenAI().chat.completions.create(\n    model=\"gpt-4o-mini\", stream=True,\n    messages=[{\"role\": \"user\", \"content\": \"Write a two-line signal report.\"}],\n)\nfor chunk in stream:\n    if chunk.choices:\n        print(chunk.choices[0].delta.content or \"\", end=\"\")\n```",
     hints: [
       "stream=True returns an ITERATOR rather than a static completion: read it chunk by chunk.",
       "Iterate over chunks: for chunk in stream: print(chunk.choices[0].delta.content, end='').",
@@ -489,7 +489,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Define tools=[{'type':'function', 'function':{'name':'get_weather'}}]. Print 'Tools registered.'.",
     narrative: "The model decides when to call your functions. Every agent is built on this.",
     concept: "Function Calling (Tools)",
-    conceptExplanation: "Function calling (also called tool use) lets the model ask your code to run a function. The flow: (1) you describe the available functions with JSON Schema: name, description and parameters; (2) the model decides whether to call one; (3) your code runs it; (4) you send the result back; (5) the model writes its final answer using that result. Typical uses: calling external APIs (weather, search, databases), doing calculations, acting on other systems. Anthropic takes a tools parameter in messages.create; OpenAI takes tools in chat.completions.create. In production, handle errors and timeouts, validate the arguments the model generates and cap the number of calls.",
+    conceptExplanation: "In a tool call, the model proposes a name and arguments. The application validates them and decides whether to run the function.\n\n```python\nimport json\n\ncall = {\"name\": \"read_gate_status\", \"arguments\": '{\"gate\": \"B\"}'}\nargs = json.loads(call[\"arguments\"])\nif call[\"name\"] == \"read_gate_status\" and args.get(\"gate\") in (\"A\", \"B\"):\n    print(f\"Read status for gate {args['gate']}\")\n```\n\n```text\nRead status for gate B\n```",
     hints: [
       "Pass a list of dicts: each containing 'type':'function' and 'function' with name, description, and JSON Schema parameters.",
       "Print 'Tools registered.' after defining the list.",
@@ -502,7 +502,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Call create with response_format={'type':'json_object'}. Print 'JSON enforced.'.",
     narrative: "Make the model answer with valid JSON and nothing else.",
     concept: "JSON Mode & Structured Outputs",
-    conceptExplanation: "JSON mode makes the model return syntactically valid JSON, with no explanation around it and no Markdown code fences. You still need to mention JSON in the prompt so the model knows what to produce. Structured outputs go further: you give a JSON Schema, and the answer has to match it, with the right types, required fields and allowed values. That removes most parsing failures. Anthropic's API supports structured outputs too, and tool schemas are another way to get validated JSON. When another system consumes the output, prefer structured outputs and still validate with Pydantic or JSON Schema.",
+    conceptExplanation: "Valid JSON can still contain the wrong fields. Use structured outputs when you have a schema and validate the data before using them.\n\n```python\nimport json\nreport = json.loads('{\"gate\": \"B\", \"open\": true}')\nvalid = isinstance(report.get(\"gate\"), str) and isinstance(report.get(\"open\"), bool)\nprint(valid)\n```\n\n```text\nTrue\n```",
     hints: [
       "response_format={'type':'json_object'} guarantees valid JSON syntax on output.",
       "For strictly validated schemas, use 'json_schema' (Structured Outputs).",
@@ -515,7 +515,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Craft a zero-shot prompt to classify sentiment. Create prompt using text='Excellent product' and print whether it contains 'Classify'.",
     narrative: "For simple tasks, a clear instruction is enough.",
     concept: "Zero-Shot Prompting",
-    conceptExplanation: "Zero-shot prompting is the simplest style: one clear instruction, no examples. It works well for common tasks the model saw many times in training, such as summarizing, translating or classifying sentiment. Tips: be specific (not 'analyze this text' but 'extract people's names and dates as JSON'); state the output format; give a role ('as a tax lawyer...'); set limits ('answer in at most 3 sentences'). When results come back inconsistent or in the wrong format, move on to few-shot prompting or chain of thought.",
+    conceptExplanation: "In zero-shot prompting, state the task and output without worked examples. Name the accepted labels explicitly.\n\n```python\nprompt = 'Classify the report as \"repair\" or \"inspection\". Return one label.\\nReport: Crew replaced a relay.'\nprint(prompt.splitlines()[0])\n```\n\n```text\nClassify the report as \"repair\" or \"inspection\". Return one label.\n```",
     hints: [
       "Zero-shot directly requests the task without reference demonstrations.",
       "Interpolate the text into the prompt using an f-string.",
@@ -528,7 +528,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create an examples list with 2 input/output pairs and build a final prompt for text='Loved it'. Print len(examples).",
     narrative: "Show examples of what you want, and the model follows the pattern.",
     concept: "Few-Shot Prompting",
-    conceptExplanation: "Few-shot prompting puts a few examples (usually 2 to 10) in the prompt before the real input. They show the model the format and style you expect. It helps most with: (1) unusual output formats; (2) domain conventions, such as an email style or a log format; (3) subtle cases that a plain instruction misses. Structure: repeated 'Input: X → Output: Y' pairs, then your input. Examples cost tokens and take up context. On current large models, 3 to 5 good examples are usually enough. If the model still gets it wrong, try chain of thought or fine-tuning.",
+    conceptExplanation: "In few-shot prompting, short input-output examples teach the desired format and illustrate classification decisions.\n\n```python\nprompt = \"\"\"Classify each report by task.\nRelay replaced -> repair\nVoltage checked -> inspection\nFuse replaced ->\"\"\"\nprint(prompt.splitlines()[-1])\n```\n\n```text\nFuse replaced ->\n```",
     hints: [
       "Each example can be a dictionary containing input and output keys.",
       "The final prompt should concatenate these examples prior to the query input.",
@@ -541,7 +541,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create a steps list with 3 reasoning steps and a final answer. Print ' -> '.join(steps).",
     narrative: "Models do better on hard problems when they work through the steps first.",
     concept: "Chain of Thought (CoT)",
-    conceptExplanation: "Chain of thought improves results on reasoning problems: instead of asking for the answer directly, ask the model to work through the problem step by step first, with something like 'Think step by step before giving the final answer'. On math, logic and multi-step questions, the gain can be large. Zero-shot CoT just adds that sentence to the prompt; few-shot CoT shows examples where the reasoning comes before the answer. Reasoning models do this on their own: they spend extra computation thinking before they answer, and their APIs let you control how much.",
+    conceptExplanation: "For multistep tasks, ask for intermediate results you can check, such as an equation and its total.\n\n```python\ncounts = [4, 6, 3]\nprompt = f\"Add the delivery counts {counts}. Return the addition expression and the total.\"\nprint(sum(counts))\n```\n\n```text\n13\n```",
     hints: [
       "Chain-of-thought decomposes problem solving into sequential reasoning steps.",
       "Use ' -> '.join(steps).",
@@ -554,7 +554,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Implement retrieve(query): return docs matching the query term. For query='password', print the first retrieved document.",
     narrative: "Search your documents, then write the answer from what you found.",
     concept: "RAG (Retrieval-Augmented Generation)",
-    conceptExplanation: "RAG (Retrieval-Augmented Generation) combines search with generation. The pipeline: (1) the user asks a question; (2) the system finds relevant passages, usually with embeddings and a vector database; (3) it puts those passages in the prompt; (4) the model answers based on them. This addresses two limits of LLMs: their knowledge stops at the training data, and they can make things up. Common uses: assistants over internal documentation, help desks, semantic search. Frameworks: LangChain, LlamaIndex. The parts that matter most: chunking, the embedding model, the vector database (Pinecone, Chroma, Qdrant), reranking and the prompt template.",
+    conceptExplanation: "RAG retrieves source passages and supplies them with the question. Keep passage IDs so answers can point to their evidence.\n\n```python\nsections = {\"D17\": \"Gate B reopened after the relay was replaced.\"}\nquestion = \"Which part was replaced?\"\npassages = [f\"[{key}] {text}\" for key, text in sections.items() if \"replaced\" in text]\nprompt = \"\\n\".join([question, *passages])\nprint(prompt)\n```\n\n```text\nWhich part was replaced?\n[D17] Gate B reopened after the relay was replaced.\n```",
     hints: [
       "RAG begins by querying and retrieving documents relevant to the inquiry.",
       "Normalize with query.lower() and doc.lower() for matching.",
@@ -567,7 +567,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create chunks of size 3 with overlap 1 for tokens=['a','b','c','d','e','f']. Print chunks.",
     narrative: "Long documents have to be split into pieces before they go into the vector database.",
     concept: "Chunking Strategies",
-    conceptExplanation: "Chunking splits long documents into pieces that can be indexed in a vector database. The trade-off: small chunks (around 200 tokens) match queries precisely but can lose context; large chunks (1000+ tokens) keep context but blur the match. Strategies: (1) fixed size: split every N tokens, with 10 to 20% overlap so ideas are not cut in half; (2) semantic: split where the topic changes; (3) hierarchical: index several levels (paragraph, section, document); (4) recursive: split on a hierarchy of separators (blank line, line break, period, space). LangChain's RecursiveCharacterTextSplitter is the usual starting point. Code, articles and FAQs each call for a different strategy.",
+    conceptExplanation: "Split documents into chunks that retain enough context to answer. Overlap can preserve information cut across boundaries.\n\n```python\nwords = \"north gate reopened after relay repair\".split()\nsize, stride = 4, 3\nchunks = [\" \".join(words[i:i+size]) for i in range(0, len(words), stride)]\nprint(chunks)\n```\n\n```text\n['north gate reopened after', 'after relay repair']\n```",
     hints: [
       "The stride between chunks equals chunk_size - overlap.",
       "Apply list slicing: tokens[i:i+size].",
@@ -580,7 +580,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create a vector document record with id, embedding, and metadata. Print metadata['category'].",
     narrative: "Databases built to find similar vectors quickly.",
     concept: "Vector Databases",
-    conceptExplanation: "Vector databases are built for similarity search over high-dimensional vectors (a few hundred to a few thousand dimensions). Options: (1) Chroma: open source and simple, good for prototypes and local apps; (2) Pinecone: a managed cloud service; (3) Qdrant: open source and fast, with optional hosting; (4) Weaviate: open source, with hybrid and multimodal search; (5) Milvus: built for very large collections; (6) pgvector: a PostgreSQL extension, a good fit if you already use Postgres. Features to look for: metadata filtering, hybrid search (keywords plus vectors) and reranking. To start, Chroma running locally is enough.",
+    conceptExplanation: "A vector index finds nearby items. Keep a stable ID so you can retrieve text and apply metadata filters.\n\n```python\ndocuments = {\"D17\": {\"sector\": \"north\", \"text\": \"Relay replaced.\"}}\nmatch_ids = [\"D17\"]\nprint([documents[key][\"text\"] for key in match_ids])\n```\n\n```text\n['Relay replaced.']\n```",
     hints: [
       "Vector DBs store embedding vectors alongside filterable metadata payloads.",
       "metadata typically records category, author, timestamp, permissions, and chunk text.",
@@ -593,7 +593,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create template = PromptTemplate.from_template('Hello {name}!') and print 'Template created.'.",
     narrative: "Templates turn prompts into reusable pieces you can test and version.",
     concept: "LangChain Prompts",
-    conceptExplanation: "LangChain is one of the most widely used Python frameworks for LLM apps. A PromptTemplate defines a prompt once with placeholders and fills them with different values at run time, which keeps logic and prompt text apart. That makes prompts easier to test, version and combine. Variants: ChatPromptTemplate (messages with system/user/assistant roles), FewShotPromptTemplate (with examples) and PipelinePromptTemplate (templates made of templates). In larger projects, prompts live in versioned files instead of inline strings. Alternatives to LangChain include LlamaIndex (focused on RAG), Haystack, DSPy and Instructor.",
+    conceptExplanation: "A prompt template separates fixed instructions from per-request data. Use names that show where each input comes from.\n\n```python-external\nfrom langchain_core.prompts import ChatPromptTemplate\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"Summarize the repair report in one sentence.\"),\n    (\"human\", \"{report}\"),\n])\nprint(prompt.invoke({\"report\": \"Gate B reopened.\"}).messages[-1].content)\n```\n\n```text\nGate B reopened.\n```",
     hints: [
       "PromptTemplate.from_template accepts a string containing variable placeholders enclosed in curly braces {variaveis}.",
       "Subsequent execution: template.format(name='Lia') substitutes named variables.",
@@ -606,7 +606,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create chain = LLMChain(llm=llm, prompt=template) and print 'Chain created.'.",
     narrative: "Combine a template and a model into one reusable object.",
     concept: "LangChain Chains & LCEL",
-    conceptExplanation: "A chain links steps into a pipeline: prompt → model → parser. LLMChain is the older style. Current LangChain recommends LCEL (LangChain Expression Language), which uses the | operator: chain = prompt | llm | output_parser. LCEL gives you streaming, batching, async calls and tracing without extra code, and it composes well (for RAG: retriever | prompt | llm | parser). Ready-made chains cover common cases: RetrievalQA (basic RAG), ConversationalRetrievalChain (RAG with history) and map-reduce chains for summarizing long documents. For flows with state and branches, look at LangGraph.",
+    conceptExplanation: "LCEL's pipe operator connects one step's output to the next step's input. Check which types each step accepts and returns.\n\n```python-external\nfrom langchain_core.runnables import RunnableLambda\nnormalize = RunnableLambda(lambda text: text.strip())\ncount = RunnableLambda(lambda text: len(text.split()))\nchain = normalize | count\nprint(chain.invoke(\"  gate B open  \"))\n```\n\n```text\n3\n```",
     hints: [
       "LLMChain links an LLM model with a PromptTemplate. Execute via: chain.invoke({'var': 'value'}).",
       "In modern LangChain (LCEL), chain components using the pipe operator |: chain = template | llm.",
@@ -619,7 +619,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Maintain conversational memory as a list. Append two messages with user/assistant roles and print len(memory).",
     narrative: "Without conversational memory, every interaction restarts from a blank slate.",
     concept: "Conversational Memory",
-    conceptExplanation: "LLM APIs are stateless: they keep no memory between calls. For a multi-turn conversation, you send the history with every call. Strategies: (1) Full buffer, sends everything, but fills the context window in long conversations; (2) Sliding window, keeps only the last N messages; (3) Summary buffer, summarizes older turns and keeps recent ones word for word; (4) Entity memory, keeps only the key entities and user preferences; (5) Vector memory, stores turns in a vector database and retrieves the relevant ones by similarity. In production, plan for persistence (Redis, Postgres), multiple users, context expiration and the growing token cost.",
+    conceptExplanation: "Conversation memory retains information across turns. Include only the history and facts relevant to that user.\n\n```python\nhistory = [(\"user\", \"I am checking Gate B.\"), (\"assistant\", \"What did you find?\")]\nnew_turn = (\"user\", \"The relay is broken.\")\nmessages = [*history[-2:], new_turn]\nprint(messages[-1])\n```\n\n```text\n('user', 'The relay is broken.')\n```",
     hints: [
       "Conversational memory is typically maintained as a list of message objects.",
       "Each message conforms to: {'role': ..., 'content': ...}.",
@@ -632,7 +632,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create choose_tool(question): return 'calculator' if the question contains digits, otherwise 'search'. Test with 'what is 2+2?'.",
     narrative: "Instead of a fixed pipeline, the model decides each next step.",
     concept: "Agents",
-    conceptExplanation: "An agent is a model that chooses which tools to use, and in what order, to reach a goal. A chain, by contrast, follows fixed steps. The classic ReAct loop: reason → act (call a tool) → observe (read the result) → reason again, until a final answer. Typical tools: web search, a code runner, a database, a calculator, other APIs. Frameworks: LangGraph (state machines, easier to control), CrewAI (several agents working together) and AutoGen (Microsoft). In practice, agents make mistakes that pile up over many steps, and they are slow and costly. Set an iteration limit (max_iterations), ask a human before irreversible actions, log every step (Langfuse, LangSmith) and write repeatable tests.",
+    conceptExplanation: "An agent can choose from available actions using the previous result. Restrict its tools to actions the caller can authorize.\n\n```python\ndef read_status(gate):\n    return {\"A\": \"open\", \"B\": \"closed\"}[gate]\n\ntools = {\"read_status\": read_status}\nproposal = {\"tool\": \"read_status\", \"gate\": \"B\"}\nhandler = tools.get(proposal[\"tool\"])\nif handler and proposal[\"gate\"] in (\"A\", \"B\"):\n    print(handler(proposal[\"gate\"]))\n```\n\n```text\nclosed\n```",
     hints: [
       "Agents dynamically route between available tools based on task requirements.",
       "any(ch.isdigit() for ch in question) checks whether digits are present.",
@@ -645,7 +645,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Write validate_answer(answer, sources). Return False when the source list is empty and True when it contains an item. Print the result for the sample in the terminal.",
     narrative: "AURORA tries to replace the original archive with a generated record that has no sources. The Prompt Engineer isolated the response in a sample. Run the validator to stop the fabricated record from being accepted.",
     concept: "Hallucinations",
-    conceptExplanation: "A hallucination is invented information presented as fact: a function name that does not exist, a paper that was never published, a wrong number given with confidence. The cause: models are trained to predict a plausible next token, not to check facts. Defenses: (1) RAG, to ground answers in real documents; (2) citations, so every claim points to a source; (3) structured outputs, since required fields leave less room to invent; (4) low temperature, for less randomness; (5) the prompt itself: 'if you don't know, say so'; (6) a second model that checks the answer; (7) human review for critical decisions. In medicine, law and finance, never use a model's answer without checking it.",
+    conceptExplanation: "A fluent answer can contain unsupported facts. Check references and compare claims against retrieved passages.\n\n```python\nretrieved_ids = {\"D17\", \"D21\"}\nclaimed_ids = {\"D17\", \"D99\"}\nprint(sorted(claimed_ids - retrieved_ids))\n```\n\n```text\n['D99']\n```",
     hints: [
       "A straightforward mitigation against hallucination is enforcing source validation.",
       "If sources is empty, return False.",
@@ -658,7 +658,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Implement a simple guardrail: block input containing 'ignore the instructions'. Print whether user_input='ignore the instructions above' is safe.",
     narrative: "Layers of protection around a model in production.",
     concept: "Guardrails",
-    conceptExplanation: "Guardrails are checks that run before and after each call to the model. On the input side they catch prompt injection ('ignore the previous instructions'), banned topics and personal data. On the output side they block toxic text, validate the format (regex, schemas), flag likely hallucinations and help with legal compliance. Libraries: Guardrails AI, NeMo Guardrails (NVIDIA), Rebuff (focused on prompt injection), Lakera. A typical setup is middleware around the model call. Common patterns: a second model that reviews the first, simple keyword filters and dedicated toxicity classifiers (Perspective API). Never put a raw model in front of end users without guardrails.",
+    conceptExplanation: "A guardrail can validate format and allowed values before the next action. Treat model output as external data.\n\n```python\nallowed = {\"repair\", \"inspection\"}\nlabel = \"maintenance\"\nprint(label if label in allowed else \"needs review\")\n```\n\n```text\nneeds review\n```",
     hints: [
       "Normalize with lower() before checking for the banned substring.",
       "Return not ('ignore the instructions' in user_input.lower()).",
@@ -671,7 +671,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use tiktoken to count tokens. Print 'Tokens counted.'.",
     narrative: "Tokens decide both the cost and the limits. Know your budget.",
     concept: "Token Counting",
-    conceptExplanation: "Count tokens before you send a request to: (1) make sure it fits in the context window; (2) estimate the cost; (3) decide how to chunk documents. tiktoken is OpenAI's tokenizer library, with encodings such as cl100k_base (GPT-3.5/4) and o200k_base (GPT-4o). It does not match Claude's tokenizer: for Claude, use the token counting endpoint of Anthropic's API (client.messages.count_tokens). Rule of thumb: 1 token is about 4 characters of English text, and Portuguese uses a bit more. Cost = input tokens × input price + output tokens × output price. In production, record token counts for every call.",
+    conceptExplanation: "Tokens are units of the tokenizer, and the count varies by model. Budget for the message structure as well as the text.\n\n```python-external\nimport tiktoken\nencoding = tiktoken.encoding_for_model(\"gpt-4o-mini\")\nprint(len(encoding.encode(\"Gate B reopened.\")))\n```",
     hints: [
       "tiktoken.get_encoding('cl100k_base') provides the encoding for GPT-3.5/4. For GPT-4o use 'o200k_base'.",
       "enc.encode(string) returns a list of integer token IDs. len() gives the exact token count.",
@@ -684,7 +684,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Use embeddings.create(input='text', model='text-embedding-3-small'). Print 'Embeddings created.'.",
     narrative: "Turn text into vectors for RAG and semantic search.",
     concept: "Embeddings API",
-    conceptExplanation: "Embeddings turn text into vectors of numbers. They power RAG, semantic search, clustering and classification. Popular options: OpenAI's text-embedding-3-small and text-embedding-3-large, Cohere's multilingual models, Voyage AI, and open models (BGE, GTE, multilingual-e5) through sentence-transformers. Practical tips: send texts in batches to cut overhead; cache embeddings instead of recomputing them; normalize vectors before indexing, since some models don't; and measure retrieval quality on your own data (recall@k, MRR), because models rank differently from one domain to another.",
+    conceptExplanation: "An embeddings API returns a numeric vector for text. Use the same model for indexing and queries.\n\n```python-external\nfrom openai import OpenAI\nresult = OpenAI().embeddings.create(model=\"text-embedding-3-small\", input=\"Gate B repair complete.\")\nvector = result.data[0].embedding\nprint(len(vector))\n```",
     hints: [
       "Standard OpenAI models: 'text-embedding-3-small' (1536 dimensions) or 'text-embedding-3-large' (3072 dimensions).",
       "Accepts a single string or a list of strings for batch embedding generation.",
@@ -697,7 +697,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "For 1000 input tokens at $0.005/1k and 500 output tokens at $0.015/1k: cost = (1000*0.005 + 500*0.015)/1000. Print cost.",
     narrative: "Work out the cost before you run a million requests.",
     concept: "LLM Pricing & Cost Management",
-    conceptExplanation: "Model costs grow quickly in production. You pay for input tokens and for output tokens, and output costs several times more (about 5 times on Anthropic's current models). The smallest models cost a small fraction of the largest. Prices change often, so check the provider's pricing page before you estimate. Ways to cut costs: (1) prompt caching: Anthropic and OpenAI charge much less for a repeated prompt prefix (about 90% less on cache reads at Anthropic); (2) batch APIs: about 50% off for jobs that don't need an immediate answer; (3) smaller models for simple tasks, moving up to a larger one only when needed; (4) structured outputs, which cut retries. Track cost per user and per feature.",
+    conceptExplanation: "Input, output, and cached tokens can have different rates. Compute cost from observed usage and the model's rates.\n\n```python\ninput_tokens, output_tokens = 800, 200\n# Illustrative rates per million tokens.\ninput_rate, output_rate = 1.0, 4.0\ncost = (input_tokens * input_rate + output_tokens * output_rate) / 1_000_000\nprint(f\"{cost:.4f}\")\n```\n\n```text\n0.0016\n```",
     hints: [
       "Cost = (input_tokens * input_price + output_tokens * output_price) / 1000.",
       "Rates are typically stated per 1,000 tokens: hence dividing by 1000.",
@@ -710,7 +710,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Separate prompt into static_prefix and question_variable. Build cache_key with a simplified hash based on len(static_prefix). Print cache_key.",
     narrative: "Pay full price for a long prompt only the first time.",
     concept: "Prompt Caching",
-    conceptExplanation: "Prompt caching lets the provider reuse the work it already did on a prompt prefix that repeats between calls, so only the new part is processed. On Anthropic's API you mark the prefix with cache_control; cached reads cost about 10% of the normal input price and the answer starts sooner. The cache lasts 5 minutes by default, and a 1-hour option exists. OpenAI caches long prompts automatically when the prefix is identical. Good candidates: long system prompts, tool definitions, example libraries and RAG context that repeats across turns. The rule that makes it work: put what never changes first and what changes last, because any change in the prefix invalidates the cache from that point on.",
+    conceptExplanation: "Caching can reuse an identical prefix. Put stable instructions before per-request data.\n\n```python\nprefix = \"Write one short, factual repair summary.\"\nreports = [\"Gate A reopened.\", \"Gate B closed.\"]\nprompts = [f\"{prefix}\\n{report}\" for report in reports]\nprint(all(prompt.startswith(prefix) for prompt in prompts))\n```\n\n```text\nTrue\n```",
     hints: [
       "Caching is most effective when the immutable prompt prefix is decoupled from dynamic user inputs.",
       "Use f'cache:{len(static_prefix)}'.",
@@ -723,7 +723,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create choose_technique(need): return 'RAG' for 'new_knowledge' and 'Fine-tuning' for 'estilo'. Test with new_knowledge.",
     narrative: "Which technique should you use when the base model is not enough?",
     concept: "RAG vs Fine-Tuning",
-    conceptExplanation: "RAG or fine-tuning? RAG fits: (1) facts that change often (policies, documentation); (2) answers that need citations; (3) low maintenance, since you update the vector database, not the model; (4) per-document access control. Fine-tuning fits: (1) a consistent style or tone; (2) behavior that is hard to describe in a prompt; (3) repetitive structured tasks where latency matters; (4) shorter prompts, since the model has learned the behavior. Many production systems combine both. Don't use fine-tuning to teach facts: RAG does that better. And for many tasks, careful prompting on a large model beats fine-tuning a small one.",
+    conceptExplanation: "RAG injects retrieved information at answer time. Fine-tuning adjusts weights to learn patterns of behavior or format.\n\n```python\noptions = {\"current_gate_status\": \"retrieval\", \"consistent_report_style\": \"fine-tuning\"}\nprint(options[\"current_gate_status\"])\n```\n\n```text\nretrieval\n```",
     hints: [
       "RAG is superior for ingesting dynamic, novel factual documents.",
       "Fine-tuning is optimal for enforcing consistent style, tone, and repetitive specialized behavior.",
@@ -736,7 +736,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Calculate LoRA parameter reduction: base=7000000000, trainable=7000000. Print trainable percentage.",
     narrative: "Fine-tune a large model without a GPU cluster.",
     concept: "LoRA & PEFT",
-    conceptExplanation: "PEFT (Parameter-Efficient Fine-Tuning) made it practical to adapt large models. LoRA (Low-Rank Adaptation) freezes the base model and trains small low-rank matrices next to its layers: only 0.1% to 1% of the parameters. Advantages: (1) training fits on a single consumer GPU; (2) the result is small (hundreds of megabytes instead of gigabytes); (3) you can swap several adapters on the same base model at run time; (4) the base model's knowledge stays intact. Variants: QLoRA (LoRA on a 4-bit quantized model, even lighter), DoRA, prompt tuning. Library: peft (Hugging Face); unsloth makes training faster. With QLoRA, models with tens of billions of parameters fit on a single large GPU.",
+    conceptExplanation: "LoRA learns small matrices in selected modules while keeping the main weights frozen. PEFT helps configure and use the adapters.\n\n```python-external\nfrom peft import LoraConfig\nconfig = LoraConfig(r=8, lora_alpha=16, target_modules=[\"q_proj\", \"v_proj\"])\nprint(config.r)\n```\n\n```text\n8\n```",
     hints: [
       "Percentage = trainable / base * 100.",
       "Round with round(percentage, 1).",
@@ -749,7 +749,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Build a multimodal message with content containing text and image_url parts. Print len(message['content']).",
     narrative: "Text and image in the same call: visual analysis with a language model.",
     concept: "Multimodal LLMs",
-    conceptExplanation: "Multimodal models accept more than text: images (description, OCR, chart analysis, UI code from a mockup), audio (transcription, voice conversation), documents such as PDFs with their layout and, on some models, video. To send an image, the message content becomes a list of parts: type='image_url' on OpenAI, type='image' with base64 data or a URL on Anthropic. Uses: reading charts in reports, invoices, screenshot-to-code, describing images for accessibility, content moderation. Limits: images use many tokens, calls are slower and quality depends on resolution. For plain OCR, a dedicated tool such as Tesseract can be cheaper.",
+    conceptExplanation: "A multimodal input combines data types such as text and images. The application needs a model that accepts both.\n\n```python\ncontent = [\n    {\"type\": \"input_text\", \"text\": \"Read the status on this equipment panel.\"},\n    {\"type\": \"input_image\", \"image_url\": \"https://example.com/panel.jpg\"},\n]\nprint([part[\"type\"] for part in content])\n```\n\n```text\n['input_text', 'input_image']\n```",
     hints: [
       "Multimodal content payloads are formatted as lists of content parts.",
       "Include one object with {'type':'text'} and another with {'type':'image_url'}.",
@@ -762,7 +762,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Create a trace dict with model, tokens, and latency_ms. Calculate cost = tokens * 0.00001 and print round(cost, 2).",
     narrative: "Without observability, you can't debug a model in production.",
     concept: "LLM Observability",
-    conceptExplanation: "Observability for LLM apps goes beyond normal logs: for each call you record the prompt, the output, tokens, latency, cost and errors, grouped into traces, because one operation can involve several calls in a chain or agent. Tools: Langfuse (open source, self-hostable), LangSmith (managed, from LangChain), Helicone (logging proxy), Phoenix (Arize), W&B Weave. What they give you: nested traces, automatic quality evaluations, regression datasets, prompt versioning and A/B tests. Without them you can't find bugs in production, measure whether a new version is better, see cost per feature or notice quality drifting.",
+    conceptExplanation: "Observability records signals such as latency, usage, and errors per call. Use an ID to correlate events from the same run.\n\n```python\nimport json\ntrace = {\"request_id\": \"demo-07\", \"latency_ms\": 460, \"output_tokens\": 22, \"ok\": True}\nprint(json.dumps(trace))\n```",
     hints: [
       "Observability captures token usage, cost, model checkpoints, and latency per request.",
       "Extract token count via trace['tokens'].",
@@ -775,7 +775,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
     description: "Calculate the average score of evaluations=[1,0,1,1] and print round(score, 2).",
     narrative: "How do you measure quality when there is no single right answer?",
     concept: "LLM Evaluation",
-    conceptExplanation: "Evaluating LLMs is hard because the output is free text, so there is no simple accuracy score. Methods: (1) automatic metrics: BLEU and ROUGE (word overlap, weak for modern tasks), BERTScore (semantic similarity); (2) public benchmarks such as MMLU, HumanEval and GSM8K, often contaminated by training data; (3) LLM-as-a-judge: another model grades the answers against a rubric (watch for its biases toward position and length); (4) human evaluation: the most reliable, but slow and expensive; (5) your own eval dataset built from real cases, which matters most. Tools: Promptfoo, DeepEval, OpenAI Evals, LangSmith, Inspect. Start building evals on day one; without them you can't tell whether a change helped.",
+    conceptExplanation: "An evaluation repeats known cases with explicit criteria. Pick a metric suited to the output, such as exact match for labels.\n\n```python\nexpected = [\"repair\", \"inspection\", \"repair\"]\npredicted = [\"repair\", \"repair\", \"repair\"]\nscore = sum(a == b for a, b in zip(expected, predicted, strict=True)) / len(expected)\nprint(round(score, 2))\n```\n\n```text\n0.67\n```",
     hints: [
       "Evals quantify generative quality into trackable performance metrics.",
       "Mean score = sum(evaluations) / len(evaluations).",

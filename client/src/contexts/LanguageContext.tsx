@@ -26,6 +26,9 @@ const TRANSLATIONS = {
     codeChamber: "Editor Python",
     missionTab: "Missão",
     conceptTab: "Conceito",
+    conceptExample: "Exemplo",
+    conceptExternalExample: "Exemplo com biblioteca externa",
+    conceptOutput: "Saída",
     // WorldMap
     mapTitle: "Mapa da campanha",
     mapChallengesCompleted: "desafios concluídos",
@@ -348,6 +351,9 @@ const TRANSLATIONS = {
     codeChamber: "Python editor",
     missionTab: "Mission",
     conceptTab: "Concept",
+    conceptExample: "Example",
+    conceptExternalExample: "Example with an external library",
+    conceptOutput: "Output",
     // WorldMap
     mapTitle: "Campaign map",
     mapChallengesCompleted: "challenges completed",

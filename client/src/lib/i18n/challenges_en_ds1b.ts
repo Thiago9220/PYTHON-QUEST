@@ -7,7 +7,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create model = LinearRegression(), fit the line with model.fit(X, y), and print the first prediction from model.predict([[4]]).",
     narrative: "Find a line that relates a sensor reading to activity at the Docks.",
     concept: "Simple Linear Regression",
-    conceptExplanation: "In this Python implementation, .fit(X, y) computes the slope and intercept of the line that minimizes the sum of squared errors. .predict(X) uses those coefficients to predict new values. Each row of X contains a single feature in this exercise. The observed values are in y.",
+    conceptExplanation: "Linear regression fits a line between an input measurement and a target. X needs one row per observation.\n\n```python-external\nfrom sklearn.linear_model import LinearRegression\nmodel = LinearRegression().fit([[1], [2], [3]], [5, 8, 11])\nprint(round(model.predict([[5]])[0]))\n```\n\n```text\n17\n```",
     hints: [
           "Create an instance with model = LinearRegression().",
           "Fit the line with model.fit(X, y). .predict([[4]]) returns a list.",
@@ -20,7 +20,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Split X and y with train_test_split(X, y, test_size=0.2). Print the number of training and test samples on the same line.",
     narrative: "Set aside some readings to evaluate the model after training.",
     concept: "Train/Test Split",
-    conceptExplanation: "Split the data before training so you can evaluate the model on examples it has never seen. The local function shuffles the indices with a fixed seed and uses the same indices to split X and y, keeping each pair together. With 10 examples and test_size=0.2, 8 go to training and 2 to testing.",
+    conceptExplanation: "Split train and test data before fitting. The split keeps each row of X aligned with its target in y.\n\n```python-external\nfrom sklearn.model_selection import train_test_split\nX = [[1], [2], [3], [4], [5], [6]]\ny = [5, 8, 11, 14, 17, 20]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=1/3, random_state=7)\nprint(len(X_train), len(X_test))\n```\n\n```text\n4 2\n```",
     hints: [
           "Unpack the four return values into X_train, X_test, y_train, y_test.",
           "Count the samples with len(X_train) and len(X_test).",
@@ -33,7 +33,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use model.predict([[4]]), save to prediction, and print only the first value.",
     narrative: "The line is already fitted to the training readings. Use it to predict the activity level for a new reading.",
     concept: "Inference",
-    conceptExplanation: "Inference (or prediction) means applying the trained model to new data. .predict() expects X in 2D, with the same shape used in training, even for a single sample; forgetting this is a common mistake. Regression returns continuous values; classification returns labels. For classification, .predict_proba() returns the probability of each class, which you need when you care about confidence and not only the label.",
+    conceptExplanation: "predict uses the learned parameters. Pass one row per new case and read the corresponding prediction.\n\n```python-external\nfrom sklearn.linear_model import LinearRegression\nmodel = LinearRegression().fit([[1], [2], [3]], [1, 4, 7])\nforecasts = model.predict([[4], [6]])\nprint(round(forecasts[1]))\n```\n\n```text\n16\n```",
     hints: [
           "predict returns a list of predictions, even when passed a single sample.",
           "Store the returned array in a variable and access index zero.",
@@ -46,7 +46,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Calculate score = model.score(X_test, y_test). Print whether R² is at least 0.9.",
     narrative: "Compare the line’s predictions with two readings held out from training.",
     concept: "Coefficient of Determination (R²)",
-    conceptExplanation: "R² is 1 minus the ratio of squared prediction errors to squared deviations from the mean of y_test. An R² of 1 means exact predictions. An R² of 0 ties the mean baseline, and a negative value falls below it. The line predicts 40 and 50 for these two examples, whose observed values are 38 and 52.",
+    conceptExplanation: "An R² of 1 indicates perfect predictions. Zero matches the error of predicting the mean of the evaluated targets. A negative value means greater error.\n\n```python-external\nfrom sklearn.linear_model import LinearRegression\nmodel = LinearRegression().fit([[0], [1]], [1, 3])\nprint(model.score([[2], [3]], [5, 7]))\n```\n\n```text\n1.0\n```",
     hints: [
           "Store the return value of model.score in a variable.",
           "Comparisons such as score >= 0.9 evaluate to True or False.",
@@ -59,7 +59,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import LogisticRegression, create 'clf', and train with clf.fit(X, y).",
     narrative: "Logistic regression is the entry point to binary classification.",
     concept: "Logistic Regression",
-    conceptExplanation: "Despite the name, LogisticRegression is a classification algorithm and a common baseline, for binary problems (spam or not, fraud or legitimate) and for multiclass ones. It computes a linear combination of the features and passes it through a sigmoid function, which gives a probability between 0 and 1; a threshold (usually 0.5) then decides the class. Advantages: fast, interpretable (the coefficients show each feature's effect) and it returns probabilities, not just labels. Regularization: penalty='l2' is the default (as in Ridge); penalty='l1' (as in Lasso) needs solver='liblinear' or 'saga'. C controls the strength: a smaller C means a stronger penalty.",
+    conceptExplanation: "Logistic regression is a classifier. Use predict_proba to read probabilities in classes_ order.\n\n```python-external\nfrom sklearn.linear_model import LogisticRegression\nmodel = LogisticRegression().fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.classes_.tolist(), model.predict([[8]])[0])\n```\n\n```text\n[0, 1] 1\n```",
     hints: [
           "Despite the name 'regression', LogisticRegression is a CLASSIFIER: for binary (0/1) or multiclass problems.",
           "Same API standard: clf = LogisticRegression(); clf.fit(X, y).",
@@ -72,7 +72,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import DecisionTreeClassifier, create 'tree', and train it.",
     narrative: "Trees are easy to interpret: you can SEE the rules they learned.",
     concept: "Decision Tree",
-    conceptExplanation: "A decision tree splits the data with threshold questions ('is feature X > 5?'), choosing the splits that best separate the classes (lowest Gini impurity or entropy). Advantages: easy to interpret (export_text and plot_tree show the rules), handles non-linear relationships and needs NO feature scaling. Main drawback: it overfits easily, memorizing the training data. Limit it with max_depth (maximum depth), min_samples_split (minimum samples to split a node) and min_samples_leaf. For numeric targets, use DecisionTreeRegressor.",
+    conceptExplanation: "A tree asks questions about its inputs until it reaches a leaf. Limiting its depth caps its complexity.\n\n```python-external\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = DecisionTreeClassifier(max_depth=1).fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[3], [7]]).tolist())\n```\n\n```text\n[0, 1]\n```",
     hints: [
           "DecisionTreeClassifier comes from sklearn.tree. It follows the exact same API.",
           "Useful parameter: max_depth=N limits tree depth. Keeping overfitting under control.",
@@ -85,7 +85,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import RandomForestClassifier, create 'rf', and train it.",
     narrative: "Many trees working together make a stronger model.",
     concept: "Random Forest",
-    conceptExplanation: "Random Forest is an ensemble: it trains many decision trees, each on a random sample of the rows and features, and combines their predictions by majority vote (classification) or average (regression). This reduces the overfitting of single trees, and it usually works well on tabular data without much tuning. Main parameters: n_estimators (more trees usually means better results, but slower training), max_depth and max_features. rf.feature_importances_ shows which features mattered most.",
+    conceptExplanation: "A random forest combines trees trained with variation in their data and the features considered.\n\n```python-external\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=12, random_state=7)\nmodel.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(len(model.estimators_))\n```\n\n```text\n12\n```",
     hints: [
           "RandomForestClassifier resides in sklearn.ensemble. The n_estimators parameter sets the number of trees (default 100).",
           "It is 'random' because each tree trains on a RANDOM sample of records and features: driving ensemble robustness.",
@@ -98,7 +98,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import KNeighborsClassifier, create 'knn' with n_neighbors=3, and train it.",
     narrative: "KNN classifies by similarity: no abstract model, just neighbors.",
     concept: "K-Nearest Neighbors",
-    conceptExplanation: "KNN is one of the simplest classifiers: it builds no model and just stores the training data. To classify a new point, it finds the K closest training points (usually by Euclidean distance) and picks the majority class. Advantages: no training step, and it can follow complex boundaries. Drawbacks: prediction is slow (it measures the distance to every training point) and it works poorly with many dimensions (the 'curse of dimensionality'). Always scale the features first (for example with StandardScaler), or the features with larger values will dominate the distance.",
+    conceptExplanation: "KNN predicts a class from its nearest training neighbors. Feature scales affect those distances.\n\n```python-external\nfrom sklearn.neighbors import KNeighborsClassifier\nmodel = KNeighborsClassifier(n_neighbors=3).fit([[0], [2], [4], [16]], [0, 0, 1, 1])\nprint(model.predict([[3]])[0])\n```\n\n```text\n0\n```",
     hints: [
           "Import from sklearn.neighbors. n_neighbors configures K: the number of neighbors to query.",
           "Small K (1-3): sensitive to noise. Large K: smooths decision boundaries. An odd K avoids voting ties.",
@@ -111,7 +111,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import SVC, create 'svm', and train it.",
     narrative: "Support Vector Machine: optimized decision boundaries.",
     concept: "Support Vector Machine",
-    conceptExplanation: "An SVM looks for the boundary (hyperplane) with the widest margin between the classes. The training points closest to that boundary are the 'support vectors', and they alone define it. With kernels (linear, RBF, polynomial), an SVM can separate data that isn't linearly separable by working in a higher-dimensional space. It does well on small and medium datasets with many features. Drawbacks: it gets slow on large datasets (tens of thousands of rows or more) and is very sensitive to scale, so scale the features first.",
+    conceptExplanation: "An SVM learns a boundary that seeks a wide margin between classes. Use a linear kernel for a linear boundary in the original features.\n\n```python-external\nfrom sklearn.svm import SVC\nmodel = SVC(kernel=\"linear\").fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[2], [9]]).tolist())\n```\n\n```text\n[0, 1]\n```",
     hints: [
           "SVC (Support Vector Classifier) lives in sklearn.svm. Use SVR for regression.",
           "The kernel parameter accepts 'linear', 'rbf' (default, non-linear), or 'poly'. C governs regularization strength.",
@@ -124,7 +124,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import GaussianNB, create 'nb', and train it.",
     narrative: "A classic probabilistic algorithm for text classification.",
     concept: "Naive Bayes",
-    conceptExplanation: "Naive Bayes applies Bayes' theorem assuming that the features are independent of each other ('naive', because in real data they rarely are). Even so, it is a strong baseline for text, such as spam filters and document sorting. Variants: GaussianNB (continuous features, assumes a normal distribution); MultinomialNB (word counts, the classic choice for bag-of-words); BernoulliNB (binary features). Strengths: very fast, handles many features and works with sparse data.",
+    conceptExplanation: "Naive Bayes estimates a class from feature probabilities under a conditional independence assumption. GaussianNB models continuous features.\n\n```python-external\nfrom sklearn.naive_bayes import GaussianNB\nmodel = GaussianNB().fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[9]])[0])\n```\n\n```text\n1\n```",
     hints: [
           "GaussianNB belongs to sklearn.naive_bayes. Other variants include MultinomialNB (text) and BernoulliNB (binary).",
           "Extremely fast execution. Follows the standard pattern: nb = GaussianNB(); nb.fit(X, y).",
@@ -137,7 +137,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import Ridge, create 'ridge' with alpha=1.0, and train it.",
     narrative: "L2 regularization keeps overfitting in check in regression.",
     concept: "L2 Regularization (Ridge)",
-    conceptExplanation: "Ridge regression adds an L2 penalty to the loss: the sum of the squared weights, multiplied by alpha. This pulls the coefficients toward zero, so no single feature gets too much weight, which reduces overfitting. It helps when several features are correlated (multicollinearity). alpha sets the strength: alpha=0 is plain LinearRegression; a large alpha shrinks the weights a lot. Choose alpha with cross-validation (RidgeCV). For an L1 penalty, which can set coefficients exactly to zero, use Lasso.",
+    conceptExplanation: "Ridge penalizes squared coefficients. Increasing alpha tends to shrink them.\n\n```python-external\nfrom sklearn.linear_model import Ridge\nmodel = Ridge(alpha=2).fit([[0], [1], [2]], [0, 4, 8])\nprint(round(model.coef_[0], 2))\n```\n\n```text\n2.0\n```",
     hints: [
           "Ridge = LinearRegression + L2 penalty (sum of squared weights). alpha sets regularization intensity.",
           "alpha=0 behaves like standard linear regression. High alpha shrinks weights heavily.",
@@ -150,7 +150,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import Lasso, create 'lasso' with alpha=0.1, and train it.",
     narrative: "L1 sets the weights of irrelevant features to zero: automatic feature selection.",
     concept: "L1 Regularization (Lasso)",
-    conceptExplanation: "Lasso (Least Absolute Shrinkage and Selection Operator) uses an L1 penalty: the sum of the absolute values of the weights. The key difference from Ridge: Lasso sets the coefficients of unhelpful features exactly to zero, so it selects features automatically. Use it when you expect only a few features to matter, or when you want a simpler model that is easier to explain. To combine L1 and L2, use ElasticNet. As in Ridge, alpha controls the strength.",
+    conceptExplanation: "Lasso penalizes absolute coefficient values. The penalty can drive some coefficients exactly to zero.\n\n```python-external\nfrom sklearn.linear_model import Lasso\nmodel = Lasso(alpha=0.5).fit([[0, 3], [1, 3], [2, 3]], [0, 2, 4])\nprint(model.coef_[1] == 0)\n```\n\n```text\nTrue\n```",
     hints: [
           "Lasso applies an L1 penalty (sum of ABSOLUTE weight values). It actively ZEROES out non-informative weights.",
           "Identical API to Ridge, only the underlying penalty formula differs.",
@@ -163,7 +163,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import GradientBoostingClassifier, create 'gb', and train it.",
     narrative: "Boosting: trees correcting each other's errors. The state of the art for tabular data.",
     concept: "Gradient Boosting",
-    conceptExplanation: "Boosting builds models in sequence: each new tree focuses on the errors left by the previous ones. Random Forest trains its trees independently; boosting trains them one after another, each fixing what the others missed. That is why boosting is often the best option for tabular data and wins many competitions. Besides scikit-learn's GradientBoosting and HistGradientBoosting, there are faster dedicated libraries: XGBoost, LightGBM and CatBoost. Main parameters: n_estimators (number of trees), learning_rate (size of each step) and max_depth.",
+    conceptExplanation: "In gradient boosting, each new tree tries to reduce the loss of the ensemble built so far.\n\n```python-external\nfrom sklearn.ensemble import GradientBoostingClassifier\nmodel = GradientBoostingClassifier(n_estimators=10, random_state=7)\nmodel.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[9]])[0])\n```\n\n```text\n1\n```",
     hints: [
           "GradientBoostingClassifier is located in sklearn.ensemble.",
           "Primary hyperparameters: n_estimators, learning_rate, max_depth. For accelerated scaling, explore XGBoost and LightGBM.",
@@ -176,7 +176,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import StandardScaler, create 'scaler', and execute fit_transform(X). Print 'Scaled.'.",
     narrative: "Scale the features for algorithms that are sensitive to scale (SVM, KNN, neural networks).",
     concept: "Standardization",
-    conceptExplanation: "StandardScaler applies a z-score: (x - mean) / standard deviation, so each feature ends up with mean 0 and variance 1. It is required for scale-sensitive algorithms: SVM, KNN, neural networks and regularized regression. Without it, features with large values (salary in thousands vs age in tens) dominate. Key rule: use fit_transform only on the training data; on the test data, use transform() alone to avoid data leakage. A Pipeline handles this for you.",
+    conceptExplanation: "StandardScaler centers each feature using the training mean and divides by its standard deviation. Reuse the scaler on test data.\n\n```python-external\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler().fit([[10], [20], [30]])\nprint(scaler.transform([[20]])[0, 0])\n```\n\n```text\n0.0\n```",
     hints: [
           "StandardScaler centers data by subtracting the mean and dividing by standard deviation (z-score): mean 0, variance 1.",
           "fit_transform() combines fit() and transform() in a single call: calculating statistics and applying the shift.",
@@ -189,7 +189,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import MinMaxScaler, scale X to [0, 1] with fit_transform. Print 'Min-Max applied.'.",
     narrative: "For when you want features in the fixed range [0, 1].",
     concept: "Min-Max Normalization",
-    conceptExplanation: "MinMaxScaler maps each feature linearly into a range, [0, 1] by default: (x - min) / (max - min). Use it when an algorithm needs positive, bounded inputs (pixel values from 0 to 1 for neural networks, MultinomialNB, which rejects negative values, or chart coordinates). Unlike StandardScaler (centered on zero, with no fixed range), it keeps the shape of the distribution inside a fixed range. Careful: a single outlier can squash all the other values into a narrow band. With outliers, prefer RobustScaler.",
+    conceptExplanation: "MinMaxScaler maps the training minimum and maximum to the chosen endpoints. New points may fall outside that range.\n\n```python-external\nfrom sklearn.preprocessing import MinMaxScaler\nscaler = MinMaxScaler().fit([[10], [30]])\nprint(scaler.transform([[20]])[0, 0])\n```\n\n```text\n0.5\n```",
     hints: [
           "MinMaxScaler maps every feature linearly into the [0, 1] range: (x - min) / (max - min).",
           "Unlike StandardScaler (mean 0, std 1), it strictly preserves the original distribution profile.",
@@ -202,7 +202,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import LabelEncoder, encode labels=['cat','dog','cat'] with fit_transform. Print 'Encoded.'.",
     narrative: "Convert categorical strings into integers before training.",
     concept: "Label Encoding",
-    conceptExplanation: "LabelEncoder turns text categories into integers: 'cat' → 0, 'dog' → 1, 'fox' → 2. Key rule: use it only on the target y (the class labels, for example). Don't use it on the features X: the numbers create a fake order (is dog > cat?) that linear models and distance-based models take seriously. For features, use OneHotEncoder or pandas get_dummies. To go back from numbers to text: le.inverse_transform([0, 1, 0]) → ['cat', 'dog', 'cat'].",
+    conceptExplanation: "LabelEncoder turns target labels into integers. For categorical features, use a suitable encoding such as one-hot.\n\n```python-external\nfrom sklearn.preprocessing import LabelEncoder\nencoder = LabelEncoder()\nprint(encoder.fit_transform([\"north\", \"east\", \"north\"]).tolist())\n```\n\n```text\n[1, 0, 1]\n```",
     hints: [
           "LabelEncoder converts string categories into consecutive integers: 'cat'→0, 'dog'→1, etc.",
           "Use ONLY on the target variable y: for input features in X, use OneHotEncoder.",
@@ -215,7 +215,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import OneHotEncoder, create 'ohe', and run fit_transform([['A'],['B'],['A']]). Print 'OneHot.'.",
     narrative: "Categorical features become binary columns.",
     concept: "One-Hot Encoding",
-    conceptExplanation: "One-hot encoding turns each category into its own 0/1 column: a 'color' feature with [red, blue, green] becomes 3 columns, each marking whether that color is present. This avoids the fake order that LabelEncoder would create. Use it for categories with no natural order (colors, regions, protocols). For ordered categories (low/medium/high), use OrdinalEncoder. In pandas, pd.get_dummies(df) does the same. Watch out for columns with hundreds of categories: they create hundreds of new columns.",
+    conceptExplanation: "One-hot encoding creates an indicator column per category, avoiding an artificial numeric order.\n\n```python-external\nfrom sklearn.preprocessing import OneHotEncoder\nencoder = OneHotEncoder(sparse_output=False)\nprint(encoder.fit_transform([[\"east\"], [\"west\"], [\"east\"]]))\n```",
     hints: [
           "OneHotEncoder maps every category to a binary COLUMN: 'A'→[1,0], 'B'→[0,1], 'C'→[0,0,1].",
           "Designed for input features in X, not for the target y. Use this instead of LabelEncoder for feature columns.",
@@ -228,7 +228,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import SimpleImputer with strategy='mean'. Run fit_transform on X. Print 'Imputed.'.",
     narrative: "Fill missing values with the mean before the model sees them.",
     concept: "Missing Value Imputation",
-    conceptExplanation: "SimpleImputer is scikit-learn's standard way to fill missing values (NaN). pandas has fillna, but SimpleImputer fits into a Pipeline. Strategies: 'mean' (numeric only), 'median' (less affected by outliers), 'most_frequent' (works for text and numbers) and 'constant' (a fixed value given in fill_value). Put the imputer inside a Pipeline: the mean or median must be computed on the training data only and then applied to the test data, or information leaks from the test set. For more advanced imputation: KNNImputer or IterativeImputer.",
+    conceptExplanation: "An imputer learns a fill value for each column. Fit it on training data and reuse that value on new data.\n\n```python-external\nimport numpy as np\nfrom sklearn.impute import SimpleImputer\nimputer = SimpleImputer(strategy=\"median\").fit([[11], [12], [21]])\nprint(imputer.transform([[np.nan]])[0, 0])\n```\n\n```text\n12.0\n```",
     hints: [
           "SimpleImputer is available in sklearn.impute. strategy defines the imputation logic: 'mean', 'median', 'most_frequent', or 'constant'.",
           "For constant replacement: SimpleImputer(strategy='constant', fill_value=0). Commonly chained in pipelines.",
@@ -241,7 +241,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use accuracy_score(y_actual, y_pred) and print the result.",
     narrative: "The classic metric for balanced classification.",
     concept: "Accuracy",
-    conceptExplanation: "accuracy_score is the share of correct predictions: correct predictions / total. It is the most intuitive classification metric, but it can mislead badly when the classes are imbalanced. Example: 95% of the messages are spam and 5% are legitimate. A model that always says 'spam' gets 95% accuracy and is useless. With imbalanced classes, use precision, recall, F1 or ROC-AUC. With balanced classes (around 50/50), accuracy is a fair measure.",
+    conceptExplanation: "Accuracy divides correct predictions by the total. If one class dominates the data, check per-class metrics too.\n\n```python-external\nfrom sklearn.metrics import accuracy_score\nprint(accuracy_score([0, 1, 1, 0], [0, 0, 1, 0]))\n```\n\n```text\n0.75\n```",
     hints: [
           "accuracy_score(y_actual, y_pred) computes the proportion of correct predictions. The order of the arguments doesn't matter here.",
           "Returns a float between 0.0 and 1.0. Multiply by 100 to get percentage.",
@@ -254,7 +254,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use confusion_matrix(y_actual, y_pred) and print the result.",
     narrative: "See where the model goes wrong: false positives vs false negatives.",
     concept: "Confusion Matrix",
-    conceptExplanation: "A confusion matrix is an N × N table (N = number of classes) that compares the predictions with the true labels. For two classes: TN (true negatives), FP (false positives, false alarms), FN (false negatives, missed cases) and TP (true positives). It shows which kind of error the model makes: in security or medicine, an FN (a missed intrusion or illness) is far worse than an FP. To plot it: sns.heatmap(cm, annot=True). Other metrics come from it: precision = TP/(TP+FP), recall = TP/(TP+FN).",
+    conceptExplanation: "In scikit-learn's confusion matrix, rows represent actual labels and columns represent predictions.\n\n```python-external\nfrom sklearn.metrics import confusion_matrix\nprint(confusion_matrix([0, 1, 1, 0], [0, 0, 1, 0]))\n```\n\n```text\n[[2 0]\n [1 1]]\n```",
     hints: [
           "confusion_matrix(y_actual, y_pred) returns a 2D array: rows = true classes, columns = predicted classes.",
           "In binary setups: [[TN, FP], [FN, TP]]. TN/TP represent hits; FP/FN represent classification faults.",
@@ -267,7 +267,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use classification_report(y_actual, y_pred) and print the result.",
     narrative: "A full report: precision, recall and F1 for each class.",
     concept: "Classification Report",
-    conceptExplanation: "classification_report prints precision, recall, F1-score and support (number of samples) for each class in one call, which gives you a quick overview of the model. It also shows two averages: 'macro avg' (simple average, every class counts the same) and 'weighted avg' (weighted by support, so large classes count more). With imbalanced data, macro avg is the stricter measure. To show names instead of numbers: classification_report(y, y_pred, target_names=['benign', 'threat']).",
+    conceptExplanation: "The report lists precision, recall, F1, and support by class. Support counts actual occurrences of a class.\n\n```python-external\nfrom sklearn.metrics import classification_report\nprint(classification_report([0, 1, 1, 0], [0, 0, 1, 0]))\n```",
     hints: [
           "classification_report returns a formatted string containing precision, recall, F1, and support for EACH class.",
           "The fastest way to gain full visibility into model performance. Pipe it straight into print().",
@@ -280,7 +280,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use precision_score(y_actual, y_pred) and print the result.",
     narrative: "With imbalanced data, precision and recall tell you more.",
     concept: "Precision, Recall, F1",
-    conceptExplanation: "Precision = TP/(TP+FP): of everything predicted positive, how much really was positive. Recall = TP/(TP+FN): of all the real positives, how many the model found. F1 is the harmonic mean of the two. The usual trade-off: raising the threshold improves precision and lowers recall, and the other way round. In intrusion or fraud detection, recall comes first (nothing should slip through). In spam filtering, precision comes first (legitimate mail must not be blocked). Use F1 when you need a single number.",
+    conceptExplanation: "Precision asks how many predicted positives were correct. Recall asks how many actual positives were found. F1 is their harmonic mean.\n\n```python-external\nfrom sklearn.metrics import precision_score, recall_score\nactual, predicted = [1, 1, 0, 0], [1, 0, 0, 0]\nprint(precision_score(actual, predicted), recall_score(actual, predicted))\n```\n\n```text\n1.0 0.5\n```",
     hints: [
           "precision_score, recall_score, and f1_score reside in sklearn.metrics, sharing the same signature as accuracy_score.",
           "For multiclass evaluation, pass average='macro' (unweighted mean) or 'weighted'.",
@@ -293,7 +293,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use mean_squared_error(y_actual, y_pred) and print the result.",
     narrative: "Mean squared error: the standard regression metric.",
     concept: "Regression Metrics",
-    conceptExplanation: "Mean squared error (MSE) is the average of (y_actual - y_pred)². Squaring makes errors nonnegative and gives greater weight to large misses. The square root of MSE is RMSE, which has the same units as the data. Mean absolute error (MAE) takes the absolute value of each error and gives less weight to large misses.",
+    conceptExplanation: "MSE averages the squared errors. A prediction far from its target has more influence on this metric.\n\n```python-external\nfrom sklearn.metrics import mean_squared_error\nprint(mean_squared_error([10, 14], [11, 17]))\n```\n\n```text\n5.0\n```",
     hints: [
           "mean_squared_error calculates the average of SQUARED deviations: severely penalizing large outliers.",
           "To compute RMSE (same scale as raw targets): np.sqrt(mse). For absolute linear error: mean_absolute_error.",
@@ -306,7 +306,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use r2_score(y_actual, y_pred) and print the result.",
     narrative: "Coefficient of determination: how well the model explains the variance.",
     concept: "R² (Coefficient of Determination)",
-    conceptExplanation: "R² is the share of the variance in y that the model explains. R² = 1 means perfect predictions; R² = 0 means the model does no better than always predicting the mean of y; a negative R² means it does worse than that. What counts as a good R² depends on the problem, so don't compare values across different domains. With several features, adjusted R² penalizes the ones that don't help. It is what .score() returns for scikit-learn regressors.",
+    conceptExplanation: "Compute R² with targets and predictions in the same order. Compare models on the same evaluation set.\n\n```python-external\nfrom sklearn.metrics import r2_score\nactual = [2, 4, 6]\nprint(r2_score(actual, [4, 4, 4]))\n```\n\n```text\n0.0\n```",
     hints: [
           "r2_score returns values between -infinity and 1. 1 = perfect prediction; 0 = trivial mean baseline; negative = worse than average.",
           "Represents the default evaluation metric returned by .score() in regression estimators.",
@@ -319,7 +319,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create a Pipeline with scaler and clf. Then print how many steps the pipeline has.",
     narrative: "Combine preprocessing and model in a single object.",
     concept: "Pipelines",
-    conceptExplanation: "A Pipeline chains transformers and a final model into one object. Benefits: (1) it prevents data leakage, because the transformations (scaling, imputation) learn their statistics only from the training data; (2) one object with a single .fit() and .predict(); (3) GridSearchCV can tune the preprocessing and model parameters together. Syntax: Pipeline([('scaler', StandardScaler()), ('model', LogisticRegression())]). To build one without naming the steps, use make_pipeline.",
+    conceptExplanation: "A pipeline chains preprocessing and a model. During validation, its steps learn only from the training data in that split.\n\n```python-external\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nmodel = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=1))\nmodel.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[8]])[0])\n```\n\n```text\n1\n```",
     hints: [
           "Pipeline accepts a list of tuples via the steps argument.",
           "In this simulator, steps are stored in pipe.s.",
@@ -332,7 +332,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use cross_val_score(model, X, y, cv=5), save to scores, and print the mean rounded to 2 decimal places.",
     narrative: "A more reliable evaluation: 5 rotating splits.",
     concept: "Cross-Validation (K-Fold)",
-    conceptExplanation: "A single train/test split can mislead if that split happens to be unusually easy or hard. K-fold cross-validation splits the data into K equal parts (folds): it trains on K-1 folds and tests on the remaining one, rotating until every fold has been the test set. cross_val_score does this for you and returns K scores. Their mean and standard deviation give a more reliable estimate of how the model performs. For classification, StratifiedKFold keeps the class proportions in every fold. cv=5 or cv=10 are common choices.",
+    conceptExplanation: "K-fold splits data into K parts. Each takes a turn as validation and contributes its own score.\n\n```python-external\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nX = [[n] for n in range(9)]\ny = [n * 2 for n in range(9)]\nprint(len(cross_val_score(LinearRegression(), X, y, cv=3)))\n```\n\n```text\n3\n```",
     hints: [
           "cross_val_score returns an array of scores, one per fold.",
           "Calculate the mean without numpy: sum(scores) / len(scores).",
@@ -345,7 +345,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create GridSearchCV with C=[0.1,1,10], cv=3. Print how many C values will be evaluated.",
     narrative: "Automatic search for the best hyperparameters.",
     concept: "Hyperparameter Tuning",
-    conceptExplanation: "GridSearchCV tries hyperparameters for you: give it a model and a dictionary of candidate values, and it tests every combination with cross-validation. After .fit(): grid.best_params_ holds the best settings, grid.best_score_ the best CV score and grid.best_estimator_ the model retrained on all the data. When there are too many combinations, use RandomizedSearchCV, which tests a random sample of them and is much faster. For Bayesian optimization, there are Optuna and Hyperopt. Key rule: never tune on the final test set.",
+    conceptExplanation: "GridSearchCV tests hyperparameter combinations through cross-validation. Hold out data for final evaluation.\n\n```python-external\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.tree import DecisionTreeClassifier\nsearch = GridSearchCV(DecisionTreeClassifier(), {\"max_depth\": [1, 2]}, cv=2)\nsearch.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(search.best_params_)\n```",
     hints: [
           "param_grid is a dictionary where key 'C' holds the list of candidate values.",
           "After initializing grid, access grid.param_grid['C'] to examine the list.",
@@ -358,7 +358,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create KMeans(n_clusters=3), train on X, and print kmeans.labels_ generated by fit.",
     narrative: "UNsupervised learning: grouping without labels.",
     concept: "Unsupervised Learning",
-    conceptExplanation: "Clustering is unsupervised learning: you give the algorithm X without labels, and it finds groups on its own. KMeans takes K, places K centroids and assigns each point to the nearest one, then moves the centroids and repeats until they settle. After fitting: .labels_ (the cluster of each point) and .cluster_centers_ (the centroid coordinates). Uses: customer segmentation, grouping patterns, finding anomalies. To choose K, use the elbow method (plot inertia against K) or the silhouette score.",
+    conceptExplanation: "K-means groups points without training labels. It assigns each point to one of K learned centers.\n\n```python-external\nfrom sklearn.cluster import KMeans\nmodel = KMeans(n_clusters=2, random_state=7, n_init=10)\nlabels = model.fit_predict([[1], [2], [9], [10]])\nprint(labels[0] == labels[1])\n```\n\n```text\nTrue\n```",
     hints: [
           "KMeans computes cluster labels upon fitting.",
           "Inspect discovered partition groups via kmeans.labels_.",
@@ -371,7 +371,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import DBSCAN, create 'dbs', and run fit(X). Print 'DBSCAN ok.'.",
     narrative: "Density-based clustering: finds clusters of any shape.",
     concept: "DBSCAN",
-    conceptExplanation: "DBSCAN (Density-Based Spatial Clustering of Applications with Noise) finds clusters by how dense the points are, not by distance to a centroid. Advantages over KMeans: (1) you don't set the number of clusters; (2) it finds clusters of any shape (rings, curves); (3) it marks isolated points as noise (label -1). Parameters: eps (neighborhood radius) and min_samples (points needed to form a dense region). Good for anomaly detection and irregular shapes. Drawback: it struggles with many dimensions, where distances become less meaningful.",
+    conceptExplanation: "DBSCAN finds dense regions using a radius and a minimum neighborhood size. Label -1 marks noise.\n\n```python-external\nfrom sklearn.cluster import DBSCAN\nlabels = DBSCAN(eps=1.1, min_samples=2).fit_predict([[0], [1], [10]])\nprint(labels.tolist())\n```\n\n```text\n[0, 0, -1]\n```",
     hints: [
           "DBSCAN is part of sklearn.cluster. It does not require predefining cluster counts.",
           "Key parameters: eps (maximum neighbor radius) and min_samples (minimum points to form a core point).",
@@ -384,7 +384,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create PCA(n_components=2), apply fit_transform(X), save to reduced, and print the first reduced row.",
     narrative: "Reduce dimensionality while keeping as much variance as possible.",
     concept: "PCA (Principal Component Analysis)",
-    conceptExplanation: "PCA reduces the number of dimensions by finding new orthogonal axes (principal components) that capture as much of the variance as possible. Uses: (1) plotting data with many features in 2D or 3D; (2) faster training (fewer columns); (3) easing the curse of dimensionality; (4) removing noise (the low-variance components often hold noise). pca.explained_variance_ratio_ gives the share of variance each component keeps; add them up (np.cumsum) and keep enough components for 80-95%. Always scale with StandardScaler first: PCA is very sensitive to scale. For non-linear reduction, look at t-SNE or UMAP.",
+    conceptExplanation: "PCA projects data onto directions that capture variance. Scale features first if their units make the comparison misleading.\n\n```python-external\nfrom sklearn.decomposition import PCA\nX = [[1, 2], [2, 4], [3, 6]]\nprojected = PCA(n_components=1).fit_transform(X)\nprint(projected.shape)\n```\n\n```text\n(3, 1)\n```",
     hints: [
           "fit_transform returns a compressed projection matrix with reduced columns.",
           "Access the initial sample row at reduced[0].",
@@ -398,7 +398,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Assemble a dictionary config with hidden_layers=3 and tensors=128. Print config['tensors'].",
     narrative: "Start up the deep neural network.",
     concept: "Deep Learning Frameworks",
-    conceptExplanation: "TensorFlow (from Google) and PyTorch (created at Meta) are the two main deep learning frameworks, and most deep learning code uses one of them. Both work with tensors: multidimensional arrays (0D scalar, 1D vector, 2D matrix, 3D color image, 4D batch of images). Both do automatic differentiation: they record the operations and compute exact gradients, which is what makes backpropagation work. TensorFlow with Keras is common in production; PyTorch dominates research and LLM development. Both can run on GPUs, which are much faster than CPUs for this kind of math.",
+    conceptExplanation: "Deep learning frameworks provide tensors, layers, and gradients. A Python dictionary can store design choices before you build the network.\n\n```python\narchitecture = {\"layers\": 2, \"width\": 32}\nprint(architecture[\"layers\"])\n```\n\n```text\n2\n```",
     hints: [
           "Use a Python dictionary to define the neural network configuration parameters.",
           "Access dictionary elements using key indexing: config['tensors'].",
@@ -411,7 +411,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create model = Sequential([Dense(64), Dense(10)]) and print how many layers it contains.",
     narrative: "Stack layers to build the network.",
     concept: "Sequential API and Dense Layers",
-    conceptExplanation: "Sequential is the simplest way to build a model in Keras: you pass an ordered list of layers and the data flows through them in order. Dense (fully connected) is the basic layer: each neuron is connected to every neuron in the previous layer. Hidden layers often have 32, 64, 128 or 256 units, depending on the task. The last layer depends on the goal: 1 neuron for regression, N neurons for N classes. For models with branches or several inputs (Transformers, ResNets), use the Functional API. Other common layers: Conv2D, LSTM, Dropout.",
+    conceptExplanation: "Sequential links layers in order. Dense computes a learned combination of the inputs for each unit.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((3,)), layers.Dense(8), layers.Dense(1)])\nprint(model.output_shape)\n```\n\n```text\n(None, 1)\n```",
     hints: [
           "Sequential takes a list of layer instances.",
           "In this simulation environment, layers are stored in model.l.",
@@ -424,7 +424,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Call model.compile(optimizer='adam', loss='mse') and print the loss recorded on the model.",
     narrative: "Set up how the network learns.",
     concept: "Compilation (Optimizer and Loss)",
-    conceptExplanation: "compile() defines how the model will train. (1) Optimizer: 'adam' (adaptive, the usual default), 'sgd' (classic stochastic gradient descent), 'rmsprop' (often used with recurrent networks). (2) Loss, the function that measures the error: 'mse' (regression), 'binary_crossentropy' (two classes, sigmoid output), 'categorical_crossentropy' (several classes, one-hot targets), 'sparse_categorical_crossentropy' (several classes, integer targets). (3) Optional metrics: ['accuracy']. Without compile(), fit() can't run: the network needs to know how to measure its error and correct its weights.",
+    conceptExplanation: "compile sets the optimizer, loss function, and metrics used in training and evaluation.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\", metrics=[\"mae\"])\n```",
     hints: [
           "compile defines optimizer dynamics and the loss criterion prior to training.",
           "Once compiled, read the configured loss via model.loss.",
@@ -437,7 +437,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Call model.fit(X, y, epochs=5) and print model.epochs.",
     narrative: "Set the number of passes through the data in the simulated training call.",
     concept: "Epochs and Batches",
-    conceptExplanation: "An epoch is one full pass over the training data. Within each epoch the data is split into mini-batches (for example 32 or 64 samples), and the weights are updated after each batch ('mini-batch gradient descent'). More epochs lower the training loss, but too many lead to overfitting (the network memorizes the data). Watch the validation performance (validation_split=0.2 in fit): when the validation loss stops falling and starts to rise while the training loss keeps dropping, the network is overfitting. Countermeasures: dropout, weight regularization, early stopping or data augmentation.",
+    conceptExplanation: "An epoch is a pass through the training set. A batch is the group of samples used for one update step.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nhistory = model.fit(X, y, epochs=3, batch_size=2, verbose=0)\nprint(len(history.history[\"loss\"]))\n```\n\n```text\n3\n```",
     hints: [
           "Pass X and y to .fit().",
           "Use epochs=5 and read the recorded setting from model.epochs.",
@@ -450,7 +450,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Dense(64, activation='relu') and print 'ReLU activated.'.",
     narrative: "ReLU is the default activation function in modern networks.",
     concept: "Activation Functions",
-    conceptExplanation: "Activation functions add non-linearity to a network. Without them, any number of layers collapses into a single linear transformation. ReLU (Rectified Linear Unit) = max(0, x) is the usual default: cheap to compute, easy to differentiate and less prone to the vanishing gradients that held back older networks built on tanh and sigmoid. Variants: LeakyReLU (a small slope for negative inputs, to avoid 'dead neurons'), ELU and GELU (common in Transformers). Hidden Dense layers almost always use ReLU.",
+    conceptExplanation: "A nonlinear activation lets stacked layers represent nonlinear relationships. ReLU clamps negative inputs to zero.\n\n```python-external\nimport keras\nvalues = keras.ops.convert_to_tensor([-2.0, 0.0, 3.0])\nprint(keras.ops.convert_to_numpy(keras.activations.relu(values)).tolist())\n```\n\n```text\n[0.0, 0.0, 3.0]\n```",
     hints: [
           "Pass activation='relu' when instantiating the layer. Without activations, layers behave as basic linear mappings.",
           "ReLU = max(0, x): maps negatives to zero while passing positive values straight through.",
@@ -463,7 +463,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Dense(1, activation='sigmoid') for binary output. Print 'Sigmoid ready.'.",
     narrative: "For binary problems, the output has to be a probability between 0 and 1.",
     concept: "Sigmoid (Binary Output)",
-    conceptExplanation: "The sigmoid function maps any real number into the range (0, 1): S(x) = 1 / (1 + e^-x). It is the standard output activation for binary classification: a single neuron gives the probability of class 1. With sigmoid on the output, compile with loss='binary_crossentropy'. Avoid sigmoid in deep hidden layers: its derivative gets close to 0 for large positive or negative inputs, which causes vanishing gradients and stalls training.",
+    conceptExplanation: "Sigmoid maps a number to a value between zero and one. A sigmoid unit can represent the probability of the positive class.\n\n```python-external\nimport keras\nprint(float(keras.activations.sigmoid(keras.ops.convert_to_tensor(0.0))))\n```\n\n```text\n0.5\n```",
     hints: [
           "For binary classification, use 1 neuron equipped with sigmoid: bounding outputs between 0 and 1.",
           "Pair with loss='binary_crossentropy' inside compile().",
@@ -476,7 +476,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Dense(10, activation='softmax') for 10 classes. Print 'Softmax configured.'.",
     narrative: "To classify the digits 0-9, you need 10 probabilities that add up to 1.",
     concept: "Softmax (Multiclass)",
-    conceptExplanation: "Softmax extends sigmoid to several classes: it takes the raw output scores (logits) for N classes and turns them into probabilities that add up to 1. Each output neuron gives the probability of one class. Use Dense(n_classes, activation='softmax') as the last layer. Pair it with loss='categorical_crossentropy' if the targets are one-hot, or 'sparse_categorical_crossentropy' if they are integer class IDs. To get the predicted class: np.argmax(predictions, axis=1).",
+    conceptExplanation: "Softmax maps scores for mutually exclusive classes to values that sum to one along the class axis.\n\n```python-external\nimport keras\nvalues = keras.activations.softmax(keras.ops.convert_to_tensor([1.0, 1.0]))\nprint(keras.ops.convert_to_numpy(values).tolist())\n```\n\n```text\n[0.5, 0.5]\n```",
     hints: [
           "Softmax outputs N values that sum to 1.0: forming a proper probability distribution across classes.",
           "Configure Dense(N_CLASSES, activation='softmax') and pair with categorical_crossentropy.",
@@ -489,7 +489,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Dense(64, input_shape=(784,)) and print 'Input defined.'.",
     narrative: "The first layer needs to know the shape of the input.",
     concept: "Input Shape",
-    conceptExplanation: "The first layer of a network must declare input_shape, so the framework knows how many weights to create. input_shape is a tuple with the shape of one sample, without the batch dimension (which varies and is handled for you). For 28x28 grayscale images flattened into a vector: input_shape=(784,). For color images: input_shape=(224, 224, 3). For a table with 20 features: input_shape=(20,). The following layers work out their input shapes from the previous layer. Newer Keras versions prefer starting the model with keras.Input(shape=(784,)), which does the same.",
+    conceptExplanation: "The input shape describes one example. The batch dimension is left out of Input(shape=...).\n\n```python-external\nimport keras\nfrom keras import layers\ninputs = keras.Input(shape=(8, 3))\nprint(inputs.shape)\n```\n\n```text\n(None, 8, 3)\n```",
     hints: [
           "input_shape takes a TUPLE: define it exclusively on the FIRST layer (subsequent layers infer dimensions automatically).",
           "For flattened 28x28 images: (784,). Do NOT include the dynamic batch dimension.",
@@ -502,7 +502,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Dropout(0.5) and print 'Dropout active.'.",
     narrative: "Regularization: randomly 'switch off' neurons to avoid overfitting.",
     concept: "Dropout",
-    conceptExplanation: "Dropout randomly switches off a fraction of the neurons (sets their output to zero) on each training batch. This forces the network to spread what it learns across many neurons instead of depending on a few. The rate parameter is the fraction switched off (usually 0.2 to 0.5). Dropout only acts during training (fit); in evaluate and predict every neuron is active. Keras rescales the values during training, so nothing changes at prediction time. It is one of the main tools against overfitting in deep networks.",
+    conceptExplanation: "Dropout randomly zeros some activations during training. It is inactive during inference by default.\n\n```python-external\nimport keras\nfrom keras import layers\nblock = keras.Sequential([layers.Input((4,)), layers.Dense(8), layers.Dropout(0.2)])\nprint(block.output_shape)\n```\n\n```text\n(None, 8)\n```",
     hints: [
           "Dropout(rate) accepts the probability of deactivating each neuron (float between 0 and 1).",
           "A rate of 0.5 is standard: 50% of units are silenced randomly per batch DURING TRAINING (all stay active during inference).",
@@ -515,7 +515,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create BatchNormalization() and print 'BatchNorm.'.",
     narrative: "Normalize the activations per batch: faster, more stable training.",
     concept: "Batch Normalization",
-    conceptExplanation: "BatchNormalization normalizes the activations of each mini-batch (mean 0, variance 1) and then scales and shifts them with two learned parameters (gamma and beta). Benefits: (1) faster training, often with higher learning rates; (2) more stable gradients; (3) a mild regularizing effect. It usually goes right after a Conv2D or Dense layer, before or after the activation. It is standard in convolutional networks such as ResNet.",
+    conceptExplanation: "Batch normalization uses batch statistics in training and moving statistics in inference. It also learns scale and offset.\n\n```python-external\nimport keras\nfrom keras import layers\nblock = keras.Sequential([layers.Input((4,)), layers.BatchNormalization()])\nprint(block.output_shape)\n```\n\n```text\n(None, 4)\n```",
     hints: [
           "BatchNormalization() takes no mandatory arguments. Insert it downstream of Dense or Conv2D layers.",
           "Standardizes layer activations (mean 0, variance 1) across batches: stabilizing internal representations.",
@@ -528,7 +528,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Flatten() to collapse a 2D tensor into 1D. Print 'Flatten ok.'.",
     narrative: "To connect a Conv2D output to a Dense layer, flatten it first.",
     concept: "Flatten",
-    conceptExplanation: "Flatten turns multidimensional outputs (such as the 3D output of a Conv2D layer: height, width, channels) into a 1D vector that a Dense layer can take. For example, a (7, 7, 64) tensor becomes a vector of 3,136 values. It has no trainable weights; it only reshapes. A common alternative is GlobalAveragePooling2D, which takes the average of each channel: it leads to far fewer parameters and less overfitting, as in ResNet.",
+    conceptExplanation: "Flatten collapses each example's dimensions into a vector. The batch dimension stays separate.\n\n```python-external\nimport keras\nfrom keras import layers\nx = keras.ops.zeros((2, 3, 4))\nprint(layers.Flatten()(x).shape)\n```\n\n```text\n(2, 12)\n```",
     hints: [
           "Flatten() converts a tensor (h, w, c) into a 1D vector: commonly placed between Conv2D and Dense layers.",
           "It requires no arguments: it simply reshapes tensor dimensions.",
@@ -541,7 +541,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Conv2D(32, kernel_size=(3,3), activation='relu') and print 'Conv2D ready.'.",
     narrative: "Convolutional layers are the basis of computer vision.",
     concept: "Convolutional Neural Networks",
-    conceptExplanation: "Conv2D is the basic layer of CNNs (convolutional neural networks), for years the standard approach in computer vision. It slides small weight windows (filters, usually 3x3 or 5x5) over the image to detect local patterns: edges, textures, corners, shapes. Unlike Dense layers, which treat each pixel separately, Conv2D keeps the 2D structure and reuses the same weights across the whole image. Main parameters: filters (how many patterns to learn), kernel_size (filter size), strides (step size) and padding ('same' keeps the size, 'valid' trims the borders). Well-known architectures: ResNet, VGG, Inception, EfficientNet.",
+    conceptExplanation: "Conv2D slides filters over the spatial dimensions. Each filter learns to detect a local pattern.\n\n```python-external\nimport keras\nfrom keras import layers\nimage = keras.ops.zeros((1, 8, 8, 1))\nprint(layers.Conv2D(4, 3, padding=\"same\")(image).shape)\n```\n\n```text\n(1, 8, 8, 4)\n```",
     hints: [
           "Conv2D(filters, kernel_size, activation). filters defines how many feature maps to generate.",
           "kernel_size=(3,3) represents the classic standard filter size for image recognition.",
@@ -554,7 +554,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create MaxPooling2D(pool_size=(2,2)) and print 'Pool ok.'.",
     narrative: "Shrink the spatial dimensions and keep the strongest values.",
     concept: "Pooling",
-    conceptExplanation: "Pooling shrinks the spatial size between convolution layers: less computation, and the network becomes less sensitive to small shifts in the image. MaxPooling keeps the largest value in each window; AveragePooling takes the mean (a smoother result). The usual size is pool_size=(2,2), with strides=(2,2) by default, which halves the width and height. Classic CNN pattern: Conv2D → ReLU → MaxPooling, repeated, then Flatten + Dense. Newer architectures often replace pooling with strided convolutions or GlobalAveragePooling.",
+    conceptExplanation: "Max pooling summarizes each region by its largest value. This reduces spatial resolution without learning weights.\n\n```python-external\nimport keras\nfrom keras import layers\nimage = keras.ops.zeros((1, 8, 8, 4))\nprint(layers.MaxPooling2D(pool_size=2)(image).shape)\n```\n\n```text\n(1, 4, 4, 4)\n```",
     hints: [
           "MaxPooling2D(pool_size=(2,2)) halves image dimensions by taking the MAXIMUM value across each 2x2 patch.",
           "It always goes after Conv2D, in the usual pattern Conv → ReLU → Pool.",
@@ -567,7 +567,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create LSTM(64) to process sequential streams. Print 'LSTM active.'.",
     narrative: "For text and time series, recurrent networks remember the past.",
     concept: "Recurrent Neural Networks (LSTM)",
-    conceptExplanation: "LSTM (Long Short-Term Memory) is the classic recurrent network (RNN) for sequences: text, audio, sensor readings over time. Unlike a feedforward network, it keeps an internal state from one step to the next, so it remembers earlier context. Its gates (forget, input and output) solve the vanishing gradient problem of simple RNNs. Variants: GRU (simpler, fewer gates) and Bidirectional (reads the sequence in both directions). In NLP today, Transformers (BERT, GPT) have largely replaced LSTMs, because they process the whole sequence in parallel and handle long-range context better.",
+    conceptExplanation: "An LSTM processes sequences with state that carries information between steps. Its input has batch, time, and feature dimensions.\n\n```python-external\nimport keras\nfrom keras import layers\nsequence = keras.ops.zeros((2, 5, 3))\nprint(layers.LSTM(4)(sequence).shape)\n```\n\n```text\n(2, 4)\n```",
     hints: [
           "LSTM(units) creates a recurrent layer. Essential for sequential data (text, time-series).",
           "Maintains an internal 'state' across sequence steps: bridging short-term and long-term memory.",
@@ -580,7 +580,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create Embedding(input_dim=10000, output_dim=128) and print 'Embedding created.'.",
     narrative: "Text becomes dense vectors before it reaches any network.",
     concept: "Embeddings",
-    conceptExplanation: "An Embedding layer is the entry point for text and other categorical sequences. It maps each integer token ID in a vocabulary to a dense vector that is learned during training. Advantages over one-hot vectors: (1) far fewer values (a 50,000-word vocabulary maps to 128 dimensions instead of 50,000-wide vectors); (2) similar meanings end up close together (king - queen ≈ man - woman). The weights are learned with the rest of the network or loaded from pretrained vectors (Word2Vec, GloVe). Text models usually start with an Embedding layer before the attention or recurrent layers.",
+    conceptExplanation: "Embedding maps each integer ID to a learned vector. IDs must be between zero and input_dim - 1.\n\n```python-external\nimport keras\nfrom keras import layers\ntokens = keras.ops.convert_to_tensor([[2, 7, 1]])\nprint(layers.Embedding(input_dim=16, output_dim=4)(tokens).shape)\n```\n\n```text\n(1, 3, 4)\n```",
     hints: [
           "Embedding(vocab_size, dim) maps integer word indices into dense continuous vector embeddings.",
           "First layer in NLP models: inputs are token index integers, outputs are dense continuous vectors.",
@@ -593,7 +593,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use model.predict(X), save to pred, and print the first predicted value.",
     narrative: "Apply the trained model to new data.",
     concept: "Inference in Keras",
-    conceptExplanation: "model.predict(X) runs the trained network on new data and returns a NumPy array of predictions. X must have the full input shape (batch_size, features...). For binary classification with sigmoid, you get probabilities; for multiclass with softmax, one probability vector per sample. To get the predicted class: np.argmax(predictions, axis=1). For a single sample, keep the batch dimension: model.predict(X[0:1]). When serving many requests, predict_on_batch or exporting the model to a lighter format (such as ONNX) can reduce latency.",
+    conceptExplanation: "predict produces one output per input without updating weights. Keep the preprocessing used in training.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nmodel.fit(X, y, epochs=1, verbose=0)\nprint(model.predict(X[:2], verbose=0).shape)\n```\n\n```text\n(2, 1)\n```",
     hints: [
           "predict returns a 2D array structure in this simulator environment.",
           "Access row zero, column zero using pred[0][0].",
@@ -606,7 +606,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use model.evaluate(X_test, y_test), save to metric_values, and print the accuracy.",
     narrative: "Calculate the loss and the metrics on the test set.",
     concept: "Evaluate",
-    conceptExplanation: "model.evaluate(X, y) calculates the loss and every metric set in compile() on the data you pass, similar to scikit-learn's .score(). It returns a list: [loss, metric1, metric2, ...]; model.metrics_names tells you which is which. Always evaluate on a separate test set, never on the training data. predict returns one prediction per sample; evaluate returns summary numbers. It is useful for comparing model versions before a release.",
+    conceptExplanation: "evaluate compares predictions with targets using the loss and metrics configured in compile. return_dict names each value.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nmodel.fit(X, y, epochs=1, verbose=0)\nmetrics = model.evaluate(X, y, verbose=0, return_dict=True)\nprint(sorted(metrics))\n```\n\n```text\n['loss']\n```",
     hints: [
           "evaluate typically returns [loss, metrics...].",
           "In this setup, accuracy is located at index 1.",
@@ -619,7 +619,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Call model.summary() and print 'Summary generated.'.",
     narrative: "Review the architecture and the parameter count before training.",
     concept: "Model Summary",
-    conceptExplanation: "model.summary() prints a table of the network: the name of each layer, its output shape and its number of parameters (weights + biases), plus the total of trainable parameters. Run it right after building the model to check the shapes before spending hours on a training run that won't work. Keep an eye on the total: too many parameters slow training and make overfitting more likely; too few limit what the model can learn. For very large models, consider lighter architectures (MobileNet, EfficientNet) or transfer learning.",
+    conceptExplanation: "summary inspects a built model's layers, shapes, and parameter counts.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.summary()\n```",
     hints: [
           "model.summary() prints a breakdown table detailing layer topologies, shapes, and weights.",
           "Invoke it right after defining the model to verify layer shapes align properly.",
@@ -632,7 +632,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create EarlyStopping(patience=5) and print 'Callback configured.'.",
     narrative: "Stop training automatically when the model stops improving.",
     concept: "Callbacks (Early Stopping)",
-    conceptExplanation: "EarlyStopping watches a validation metric during training: if it doesn't improve for N epochs in a row (patience), training stops by itself. This prevents overfitting and saves time. Main arguments: monitor='val_loss' (the metric to watch), patience=N (how many epochs to wait), restore_best_weights=True (goes back to the weights from the best epoch). Pass it to fit: model.fit(..., callbacks=[es]). It is standard practice in deep learning. Other useful callbacks: ModelCheckpoint, ReduceLROnPlateau and TensorBoard.",
+    conceptExplanation: "EarlyStopping monitors a metric each epoch. When monitoring val_loss, give fit validation data.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nstop = keras.callbacks.EarlyStopping(monitor=\"val_loss\", patience=2, restore_best_weights=True)\nmodel.fit(X, y, epochs=12, validation_split=0.25, callbacks=[stop], verbose=0)\n```",
     hints: [
           "EarlyStopping monitors a validation metric (val_loss by default).",
           "patience=5 allows 5 epochs without improvement before triggering early termination.",
@@ -645,7 +645,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create ModelCheckpoint('best.h5', save_best_only=True) and print 'Checkpoint armed.'.",
     narrative: "Save the best model automatically during training.",
     concept: "Model Checkpoint",
-    conceptExplanation: "ModelCheckpoint saves the model to disk during training. With save_best_only=True, the file is only overwritten when the monitored metric beats every previous epoch, so you keep the best version instead of the last one, which may already be overfitting. Main arguments: filepath (for example 'best.keras'; older code uses .h5, and the name can include values such as {epoch:02d}), monitor (the metric) and mode ('min' for loss, 'max' for accuracy). Use it with EarlyStopping to keep the best weights however training ends.",
+    conceptExplanation: "ModelCheckpoint can save only the best model observed so far. It receives the monitored metric during fit.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\ncheckpoint = keras.callbacks.ModelCheckpoint(\"best.keras\", monitor=\"val_loss\", save_best_only=True)\nmodel.fit(X, y, epochs=3, validation_split=0.25, callbacks=[checkpoint], verbose=0)\n```",
     hints: [
           "ModelCheckpoint(filepath, save_best_only=True) saves checkpoints during training, retaining only the top-performing version.",
           "Monitors val_loss by default: pass monitor='val_accuracy' to track classification accuracy.",
@@ -658,7 +658,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Configure Adam(learning_rate=0.001) and print 'LR configured.'.",
     narrative: "The learning rate is the most important hyperparameter of a neural network.",
     concept: "Learning Rate",
-    conceptExplanation: "The learning rate (LR) is the size of each step the weights take against the gradient of the loss. Too high: the updates overshoot and training becomes unstable or diverges. Too low: training is very slow and can get stuck in a poor solution. Instead of passing the string 'adam' to compile(), create Adam(learning_rate=0.001) to choose the value yourself. Common starting points: 1e-3 (Adam's default), 1e-4 or 1e-2. Many setups also lower the LR during training with a schedule (ReduceLROnPlateau or cosine decay, for example).",
+    conceptExplanation: "The learning rate controls the scale of optimizer updates. Too high a value can make convergence difficult.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\noptimizer = keras.optimizers.Adam(learning_rate=0.0003)\nmodel.compile(optimizer=optimizer, loss=\"mse\")\n```",
     hints: [
           "Instead of passing the 'adam' string to compile, instantiate Adam(learning_rate=X) for explicit step-size control.",
           "Typical values: 0.001 (standard Adam default), 0.01, 0.0001. Too high causes divergence; too low stalls training.",
@@ -671,7 +671,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Call model.save('network.h5') and print 'Model saved.'.",
     narrative: "Save the trained model to disk for later use.",
     concept: "Model Persistence",
-    conceptExplanation: "model.save('model.keras') saves the whole model in a single file: the architecture, the trained weights, the compile settings (loss, optimizer) and the optimizer state, so you can resume training later. In current Keras, the .keras format is the standard; .h5 (HDF5) is the older format you will still see in existing code, as in this exercise. A saved model can be loaded on a server or another device without the code that defined it.",
+    conceptExplanation: "The .keras format stores the configuration and weights. A compiled model can also include optimizer state.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.save(\"radio.keras\")\n```",
     hints: [
           "model.save('model.h5') bundles network topology, weights, and optimizer parameters into a single archive.",
           "Modern standard format: 'model.keras' (SavedModel) replacing legacy .h5.",
@@ -684,7 +684,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Use load_model('network.h5') and print 'Model loaded.'.",
     narrative: "Load the trained model to make predictions in production.",
     concept: "Load Model",
-    conceptExplanation: "load_model(filepath) rebuilds a saved model from disk: it recreates the architecture and restores the trained weights and the optimizer state, so the model is ready for .predict() or more training without the original code. If the model uses custom layers, functions or losses, pass them with custom_objects={'CustomLayer': CustomLayer} when loading. This is how a model gets into production, for example behind an API built with FastAPI or Flask.",
+    conceptExplanation: "Load a saved model to reuse its architecture and weights. Apply the same input transformations used in training before prediction.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.save(\"radio.keras\")\nrestored = keras.models.load_model(\"radio.keras\")\nprint(restored.output_shape)\n```\n\n```text\n(None, 1)\n```",
     hints: [
           "load_model(filepath) restores the entire model structure from disk.",
           "Once loaded, the model is instantly primed for .predict() without reconstructing layer definitions.",
@@ -697,7 +697,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Import torch. Create t = torch.tensor([1, 2, 3]) and print it.",
     narrative: "PyTorch is the preferred alternative in research.",
     concept: "PyTorch Tensors",
-    conceptExplanation: "PyTorch is the standard framework in research and is widely used in industry for deep learning, LLMs and computer vision. Its core data structure is the tensor: an n-dimensional array very similar to NumPy's ndarray, but able to run on a GPU and to track gradients. Ways to create them: torch.tensor([1, 2, 3]), torch.zeros((3, 3)), torch.randn((10, 5)). Converting to and from NumPy is easy: torch.from_numpy(arr) and t.numpy() share the same memory, without copying the data.",
+    conceptExplanation: "A tensor has a shape, dtype, and device. Choose the dtype to match the computation.\n\n```python-external\nimport torch\nreadings = torch.tensor([[11, 12], [10, 14]], dtype=torch.float32)\nprint(readings.shape)\n```\n\n```text\ntorch.Size([2, 2])\n```",
     hints: [
           "Import without an alias: simply write 'import torch'.",
           "torch.tensor(list) parallels NumPy's np.array(), backed by hardware acceleration features.",
@@ -710,7 +710,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create linear = nn.Linear(in_features=10, out_features=5) and print 'Linear ready.'.",
     narrative: "PyTorch's equivalent of the Keras Dense layer.",
     concept: "PyTorch Layers (nn.Linear)",
-    conceptExplanation: "nn.Linear(in_features, out_features) is PyTorch's fully connected layer, the equivalent of Keras' Dense. It computes y = xA^T + b. One difference: Keras works out the input size from the previous layer, while PyTorch asks for both in_features (input size) and out_features (output size). With an input x of shape (batch, 10), Linear(10, 5) returns a tensor of shape (batch, 5). Its trainable parameters are linear.weight and linear.bias.",
+    conceptExplanation: "nn.Linear transforms the last input dimension. in_features is its input size and out_features is its output size.\n\n```python-external\nimport torch\nfrom torch import nn\nlayer = nn.Linear(4, 2)\nprint(layer(torch.zeros(3, 4)).shape)\n```\n\n```text\ntorch.Size([3, 2])\n```",
     hints: [
           "nn.Linear(in, out) is PyTorch's direct equivalent to Keras Dense.",
           "Unlike Keras (which infers inputs dynamically), PyTorch explicitly requires in_features and out_features.",
@@ -723,7 +723,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create a class MyNetwork(nn.Module). Print 'Module created.'.",
     narrative: "The idiomatic way to build networks in PyTorch.",
     concept: "nn.Module",
-    conceptExplanation: "In PyTorch, you build a network as a Python class that inherits from nn.Module. The usual pattern: (1) call super().__init__() in the constructor; (2) create the layers (nn.Linear, nn.Conv2d, nn.Dropout) as attributes of self inside __init__; (3) write def forward(self, x):, which describes how the input passes through the layers to produce the output. Inheriting from nn.Module registers the layers, tracks their parameters (model.parameters()) and lets you move the model to a device (model.to('cuda')).",
+    conceptExplanation: "An nn.Module subclass registers layers assigned after `super()`.`__init__()`. forward defines how inputs move through them.\n\n```python-external\nfrom torch import nn\n\nclass RadioModel(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.output = nn.Linear(4, 1)\n\n    def forward(self, readings):\n        return self.output(readings)\n```",
     hints: [
           "In PyTorch, custom architectures are classes that INHERIT from nn.Module.",
           "Define layers inside __init__ and data flow in forward(self, x). Here, just define the class skeleton.",
@@ -736,7 +736,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create t = torch.tensor(2.0, requires_grad=True) and print 'Gradient enabled.'.",
     narrative: "requires_grad turns on automatic differentiation.",
     concept: "Autograd (Automatic Differentiation)",
-    conceptExplanation: "Autograd is what lets networks learn in PyTorch: it records every operation on tensors created with requires_grad=True, building a computation graph as the code runs. When you call loss.backward(), PyTorch goes through that graph backward, from the loss to the inputs (backpropagation), and computes the gradient for every tensor with requires_grad=True. The gradients are stored in tensor.grad, where the optimizer reads them to update the weights. The parameters of an nn.Module already have requires_grad=True by default.",
+    conceptExplanation: "Autograd tracks operations on marked tensors. backward computes the gradient of the output with respect to those tensors.\n\n```python-external\nimport torch\nx = torch.tensor(3.0, requires_grad=True)\ny = x ** 2\ny.backward()\nprint(x.grad.item())\n```\n\n```text\n6.0\n```",
     hints: [
           "Pass requires_grad=True when creating the tensor: PyTorch will track all downstream operations.",
           "Subsequently calling .backward() computes gradients with respect to this tensor.",
@@ -749,7 +749,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create optim.Adam(parameters, lr=0.001) and print 'Optim Adam created.'.",
     narrative: "The optimizer is what actually updates the weights at each step.",
     concept: "PyTorch Optimizers",
-    conceptExplanation: "torch.optim contains PyTorch's optimizers: Adam, SGD, RMSprop, AdamW. An optimizer needs the model's parameters (model.parameters()) and a learning rate (lr). In PyTorch you write the training step yourself, which makes it more explicit than Keras' fit: (1) optimizer.zero_grad(): clears the gradients from the previous step; (2) forward pass: outputs = model(inputs); (3) loss = criterion(outputs, targets); (4) loss.backward(): computes the gradients with autograd; (5) optimizer.step(): updates the weights using those gradients.",
+    conceptExplanation: "The optimizer holds references to parameters. Clear gradients, run backward, then call step to update them.\n\n```python-external\nimport torch\nfrom torch import nn\nmodel = nn.Linear(1, 1)\noptimizer = torch.optim.Adam(model.parameters(), lr=0.001)\noptimizer.zero_grad()\nloss = (model(torch.tensor([[2.0]])) - 5).square().mean()\nloss.backward()\noptimizer.step()\n```",
     hints: [
           "optim.Adam takes model parameters (model.parameters()) and the target learning rate.",
           "Standard training loop: optimizer.zero_grad(), then loss.backward(), followed by optimizer.step().",
@@ -762,7 +762,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Create t = Tensor(), move it to GPU with t.cuda(), and print the device of the returned tensor.",
     narrative: "To train modern networks in a reasonable time, you need a GPU.",
     concept: "GPU Acceleration in PyTorch",
-    conceptExplanation: "GPUs are what make modern deep learning practical: training that would take days on a CPU can take hours on a GPU. The usual PyTorch pattern: device = 'cuda' if torch.cuda.is_available() else 'cpu'. Move tensors and models with tensor.to(device) or .cuda(). Rule: everything involved in an operation (inputs, targets, model weights) must be on the same device, or PyTorch raises a device mismatch error. Tips: create tensors directly on the device (torch.tensor([1, 2], device='cuda')); use pin_memory=True in the DataLoader for faster transfers to the GPU. For several GPUs: DistributedDataParallel.",
+    conceptExplanation: "The model and inputs need to share a device. Choose CUDA when available or use the CPU.\n\n```python-external\nimport torch\ndevice = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\nreadings = torch.tensor([11.0, 12.0], device=device)\nprint(readings.device)\n```",
     hints: [
           "cuda() moves the tensor to GPU memory and returns the allocated tensor reference.",
           "Store the return value of t.cuda() before printing its device attribute.",
@@ -775,7 +775,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
     description: "Load base = ResNet50(weights='imagenet') and print the weights used.",
     narrative: "Start from weights pretrained on millions of images instead of training from scratch.",
     concept: "Transfer Learning",
-    conceptExplanation: "Transfer learning is how most real deep learning projects start: instead of training a network from random weights (which needs millions of labeled examples and a lot of GPU time), you load weights pretrained on huge datasets (ImageNet for images, BERT or GPT-style models for text) and adapt them to your task with much less data. Two approaches: (1) feature extraction: freeze the pretrained layers and train only a new output layer; (2) fine-tuning: also unfreeze the top pretrained layers and train them with a small learning rate. In Keras: tf.keras.applications.ResNet50(weights='imagenet'). In PyTorch: torchvision.models.",
+    conceptExplanation: "Transfer learning reuses weights from an earlier task. You can freeze the base and train a new output head.\n\n```python-external\nimport keras\nfrom keras import layers\nbase = keras.applications.MobileNetV2(weights=\"imagenet\", include_top=False, pooling=\"avg\")\nbase.trainable = False\nmodel = keras.Sequential([base, layers.Dense(2)])\n```",
     hints: [
           "Transfer learning begins by importing pretrained architectural weights.",
           "Pass weights='imagenet' when instantiating ResNet50.",
