@@ -2,6 +2,7 @@ import { GameState, GameAction } from "@/lib/gameTypes";
 import { ACHIEVEMENTS_ROOT, LEGACY_TITLE_REWARDS } from "@/lib/achievements";
 import { isSameDay, isYesterday } from "@/lib/gameLogic";
 import { WORLDS } from "@/lib/challenges";
+import { INITIAL_PROGRESSION, migrateProgression } from "@/lib/progression/migration";
 
 const allowDevAction = () => import.meta.env.DEV;
 
@@ -25,6 +26,7 @@ export const INITIAL_STATE: GameState = {
   isDevMode: false,
   studyAnswerUses: 0,
   lastStudyAnswerDate: null,
+  progression: INITIAL_PROGRESSION,
 };
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
@@ -77,8 +79,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         return rootAch;
       });
 
+      // Saves de quando os setores abriam por XP ganham a progressão narrativa aqui.
       return {
-        ...action.state,
+        ...migrateProgression(action.state),
         bossProgress: action.state.bossProgress ?? {},
         hasSeenArenaTour: action.state.hasSeenArenaTour ?? false,
         hasSeenCyberSecIntro: action.state.hasSeenCyberSecIntro ?? false,
@@ -138,8 +141,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         bestChars: undefined,
       };
 
-      const baseScore = Math.max(0, action.xp - action.hintsUsed * 10);
-      const score = action.usedStudyAnswer ? 0 : baseScore;
+      // Dicas e erros não tiram XP; só a resposta revelada no Modo Estudo não pontua.
+      const score = action.usedStudyAnswer ? 0 : action.xp;
       const isFirstTimeCompletion = !prev.completed;
       const newXP = isFirstTimeCompletion ? state.totalXP + score : state.totalXP;
       
@@ -204,6 +207,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
               ? action.durationSec
               : Math.min(prev?.durationSec ?? action.durationSec, action.durationSec),
           },
+        },
+      };
+    }
+
+    case "PASS_ASSESSMENT": {
+      const progression = state.progression ?? INITIAL_PROGRESSION;
+      if (progression.assessments[action.assessmentId]) return state;
+      return {
+        ...state,
+        progression: {
+          ...progression,
+          assessments: { ...progression.assessments, [action.assessmentId]: { passedAt: Date.now() } },
         },
       };
     }

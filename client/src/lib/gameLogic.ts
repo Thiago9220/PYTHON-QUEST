@@ -1,6 +1,7 @@
-import { WORLDS } from "@/lib/challenges";
 import type { BossProgress } from "@/lib/gameTypes";
 import { isDemoLocked } from "@/lib/platform";
+import { isSectorUnlocked, type ProgressSnapshot } from "@/lib/progression/rules";
+import type { PlayMode } from "@/lib/progression/types";
 
 export const LEVELS = [
   { level: 1, title: "Curioso", minXP: 0 },
@@ -53,18 +54,16 @@ export function calculatePlayerLevel(xp: number) {
 
 export const PREMIUM_WORLDS: string[] = [];
 
+/** Setor aberto pela progressão narrativa (rules.ts). O XP não participa. */
 export function getWorldUnlockStatus(
   worldId: string,
-  totalXP: number,
+  progress: ProgressSnapshot,
   isDevMode: boolean,
-  _purchasedWorlds: string[] = []
+  mode: PlayMode = "learning"
 ) {
   // A demo nunca abre setores do jogo completo, nem em modo dev.
   if (isDemoLocked(worldId)) return false;
-  if (isDevMode) return true;
-  const world = WORLDS.find((w) => w.id === worldId);
-  if (!world) return false;
-  return totalXP >= world.unlockRequirement;
+  return isSectorUnlocked(worldId, progress, { devMode: isDevMode, mode });
 }
 
 const minDefined = (a?: number, b?: number) =>

@@ -15,6 +15,7 @@ type EngineState = {
   feedback: string;
   expectedOutput?: string;
   executionFailed?: boolean;
+  completedInDevMode: boolean;
   hintsUsed: number;
   attempts: number;
   showHint: boolean;
@@ -49,6 +50,7 @@ export function useChallengeEngine(
     output: "",
     isCorrect: null,
     feedback: "",
+    completedInDevMode: false,
     hintsUsed: 0,
     attempts: 0,
     showHint: false,
@@ -74,6 +76,7 @@ export function useChallengeEngine(
         feedback: "",
         expectedOutput: undefined,
         executionFailed: false,
+        completedInDevMode: false,
         hintsUsed: 0,
         attempts: 0,
         showHint: false,
@@ -104,7 +107,14 @@ export function useChallengeEngine(
   const handleRun = useCallback(async () => {
     if (!challenge || state.isRunning) return;
 
-    setState((prev) => ({ ...prev, isRunning: true, isCorrect: null, expectedOutput: undefined, executionFailed: false }));
+    setState((prev) => ({
+      ...prev,
+      isRunning: true,
+      isCorrect: null,
+      expectedOutput: undefined,
+      executionFailed: false,
+      completedInDevMode: false,
+    }));
 
     try {
       const validation = await validatePythonChallenge(state.code, challenge, getSavedLanguage(), {
@@ -193,6 +203,7 @@ export function useChallengeEngine(
         feedback: "",
         expectedOutput: undefined,
         executionFailed: false,
+      completedInDevMode: false,
         showHint: false,
         currentHintIdx: 0,
         hintsUsed: 0,
@@ -210,7 +221,7 @@ export function useChallengeEngine(
     },
     forceSuccess: () => {
       if (!import.meta.env.DEV) return;
-      if (!challenge) return;
+      if (!challenge || state.isRunning) return;
       soundManager.playSuccess();
       dispatch({
         type: "COMPLETE_CHALLENGE",
@@ -226,11 +237,11 @@ export function useChallengeEngine(
         isCorrect: true,
         expectedOutput: undefined,
         executionFailed: false,
+        completedInDevMode: true,
+        report: undefined,
         showCutscene: !isChallengeCompleted(challenge.id) && challenge.successDisplay === "transmission",
-        feedback: getSavedLanguage() === "en"
-        ? "Mission cleared by dev mode. (DEV BYPASS)"
-        : "Missão liberada pelo modo dev. (DEV BYPASS)",
-        output: challenge.expectedOutput || "Bypass Output",
+        feedback: "",
+        output: "",
       }));
     },
   };

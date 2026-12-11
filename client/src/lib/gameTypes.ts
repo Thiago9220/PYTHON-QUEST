@@ -1,4 +1,5 @@
 import type { Achievement } from "./achievements";
+import type { ProgressionState } from "./progression/types";
 
 export type { Achievement };
 
@@ -39,6 +40,8 @@ export type GameState = {
   isDevMode: boolean;
   studyAnswerUses: number;
   lastStudyAnswerDate: string | null;
+  /** Progressão narrativa (setores abertos por saves antigos, avaliações). */
+  progression?: ProgressionState;
 };
 
 export type GameAction =
@@ -47,6 +50,7 @@ export type GameAction =
   | { type: "DEFEAT_BOSS"; bossId: string; xp: number; hintsUsed: number; durationSec: number }
   | { type: "RECORD_ATTEMPT"; challengeId: string }
   | { type: "USE_STUDY_ANSWER" }
+  | { type: "PASS_ASSESSMENT"; assessmentId: string }
   | { type: "SET_CURRENT_CHALLENGE"; worldId: string; challengeId: string }
   | { type: "UNLOCK_ACHIEVEMENT"; achievementId: string }
   | { type: "SET_TITLE"; title: string }

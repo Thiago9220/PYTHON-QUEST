@@ -10,6 +10,7 @@ import {
   Zap,
 } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
+import { isDevAccount } from "@/lib/devAccounts";
 import { Button } from "@/components/ui/button";
 import PythonEditor from "@/components/PythonEditor";
 import { Codex } from "@/components/Codex";
@@ -57,7 +58,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
   const challenge = rawChallenge ? getLocalizedChallenge(rawChallenge, lang) : rawChallenge;
   const world = rawWorld ? getLocalizedWorld(rawWorld, lang) : rawWorld;
   const engine = useChallengeEngine(challenge ?? null, dispatch, isChallengeCompleted);
-  const isMaster = import.meta.env.DEV && user?.email === "thiago.ramoss2009@gmail.com";
+  const isMaster = import.meta.env.DEV && isDevAccount(user?.email);
   const [isShaking, setIsShaking] = useState(false);
   const prevAttemptsRef = useRef(0);
 
@@ -350,6 +351,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
                       <Button
                         variant="ghost"
                         size="sm"
+                        disabled={engine.isRunning}
                         onClick={() => {
                           engine.setCode(answerCode);
                           engine.forceSuccess();
@@ -398,6 +400,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onNext }:
             feedback={engine.feedback}
             expectedOutput={engine.expectedOutput}
             executionFailed={engine.executionFailed}
+            completedInDevMode={engine.completedInDevMode}
             signal={docksSignal && challenge.successStory ? {
               ...docksSignal,
               npc: successSpeaker,

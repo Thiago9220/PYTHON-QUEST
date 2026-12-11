@@ -6,6 +6,7 @@ import { Button } from "./ui/button";
 import { RotateCcw, Terminal, Trash2, Zap, Unlock, X, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
+import { isDevAccount } from "@/lib/devAccounts";
 
 export function DevPanel() {
   const { user } = useAuth();
@@ -14,7 +15,7 @@ export function DevPanel() {
   const [isOpen, setIsOpen] = useState(false);
 
   // Ferramentas locais de desenvolvimento nao devem aparecer no build publicado.
-  if (!import.meta.env.DEV || user?.email !== "thiago.ramoss2009@gmail.com") return null;
+  if (!import.meta.env.DEV || !isDevAccount(user?.email)) return null;
 
   const getActiveWorldId = () => {
     if (state.currentWorldId) return state.currentWorldId;

@@ -15,6 +15,7 @@ interface Props {
   feedback: string;
   expectedOutput?: string;
   executionFailed?: boolean;
+  completedInDevMode: boolean;
   successNote?: string;
   signal?: { title: string; message: string; npc: string; portrait: string; reply: string };
   output: string;
@@ -41,6 +42,7 @@ export function ResultPanel({
   feedback,
   expectedOutput,
   executionFailed,
+  completedInDevMode,
   successNote,
   signal,
   output,
@@ -59,9 +61,15 @@ export function ResultPanel({
   const { t, lang } = useLanguage();
   const s = modalityStrings(lang);
   const showNextButton = isCorrect || wasAlreadyCompleted;
-  const detail = feedback || (isCorrect ? successNote : undefined);
+  const detail = feedback || (isCorrect && !completedInDevMode ? successNote : undefined);
   const hideOutput = outputLocked && !isCorrect;
   const consequence = isCorrect && !signal ? brief?.consequence : undefined;
+  const successStatus = completedInDevMode
+    ? t("devMissionCleared")
+    : signal?.title ?? consequence?.title ?? t("missionRunCompleted");
+  const failureStatus = t(executionFailed ? "missionExecutionFailed" : "missionCheckFailed");
+  const emptyOutput = t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput");
+  const StatusIcon = completedInDevMode ? Terminal : isCorrect ? CheckCircle2 : XCircle;
 
   return (
     <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500 focus-visible:outline-2 focus-visible:outline-sky-400`}>
@@ -88,7 +96,9 @@ export function ResultPanel({
           ) : output ? (
             <pre className="whitespace-pre-wrap [overflow-wrap:anywhere]">{output}</pre>
           ) : (
-            <div className="text-slate-400">{t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput")}</div>
+            <div className="text-slate-400">
+              {completedInDevMode ? t("devExecutionSkipped") : emptyOutput}
+            </div>
           )}
         </div>
         {isCorrect && signal && (
@@ -111,13 +121,17 @@ export function ResultPanel({
         )}
       </div>
 
-      <div className="p-4 bg-slate-900/60 border-t border-white/5">
+      <div className="space-y-3 border-t border-slate-700/60 bg-slate-900/80 px-4 py-3">
         <div role="status">
           {isCorrect !== null && (
-            <div className={"mb-4 border-l-2 py-1 pl-3 " + (isCorrect ? "border-emerald-400 text-emerald-300" : "border-red-400 text-red-300")}>
-              <div className="flex items-center gap-2 text-sm font-semibold">
-                {isCorrect ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
-                <span>{isCorrect && signal ? signal.title : isCorrect && consequence ? consequence.title : t(isCorrect ? "missionTestsPassed" : executionFailed ? "missionExecutionFailed" : "missionCheckFailed")}</span>
+            <div>
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-100">
+                <StatusIcon
+                  size={15}
+                  className={completedInDevMode ? "text-slate-400" : isCorrect ? "text-emerald-300" : "text-red-300"}
+                  aria-hidden="true"
+                />
+                <span>{isCorrect ? successStatus : failureStatus}</span>
               </div>
               {detail && expectedOutput === undefined && <p className="mt-1 text-sm leading-relaxed text-slate-300">{detail}</p>}
             </div>
@@ -129,7 +143,7 @@ export function ResultPanel({
             type="button"
             variant="outline"
             onClick={onShowDebrief}
-            className="mb-4 h-10 w-full rounded-lg border-slate-700 text-slate-200 hover:bg-white/5 hover:text-white"
+            className="h-10 w-full rounded-lg border-slate-700 text-slate-200 hover:bg-white/5 hover:text-white"
           >
             <GraduationCap aria-hidden="true" />
             {s.debriefButton}
@@ -137,7 +151,7 @@ export function ResultPanel({
         )}
 
         {isCorrect && signal && (
-          <div role="status" className="mb-4 flex items-start gap-3 rounded-lg border border-slate-700/70 bg-slate-950/55 p-3">
+          <div role="status" className="flex items-start gap-3 rounded-lg border border-slate-700/70 bg-slate-950/55 p-3">
             <img src={signal.portrait} alt="" className="size-10 shrink-0 rounded-md object-cover" />
             <div>
               <p className="mb-0.5 text-sm font-semibold text-slate-100">{signal.npc}</p>
@@ -146,7 +160,7 @@ export function ResultPanel({
           </div>
         )}
 
-        <dl className="mb-4 flex items-center justify-between gap-3 text-sm">
+        <dl className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
           <div className="flex items-baseline gap-1.5">
             <dt className="text-slate-400">{t("attemptsCount")}</dt>
             <dd className="font-semibold tabular-nums text-slate-100">{attempts}</dd>
@@ -157,17 +171,19 @@ export function ResultPanel({
           </div>
           <div className="flex items-baseline gap-1.5">
             <dt className="text-slate-400">{t("rewardCount")}</dt>
-            <dd className="font-semibold tabular-nums text-emerald-300">{xpEarned} XP</dd>
+            <dd className="font-semibold tabular-nums text-slate-100">{xpEarned} XP</dd>
           </div>
         </dl>
 
         {showNextButton && (
-          <Button 
-            onClick={hasNextChallenge ? onNext : onBack} 
-            className="h-11 w-full rounded-lg bg-emerald-300 font-semibold text-slate-950 hover:bg-emerald-200"
+          <Button
+            type="button"
+            variant="outline"
+            onClick={hasNextChallenge ? onNext : onBack}
+            className="h-10 w-full justify-between border-slate-600 bg-slate-800/60 px-3 text-slate-100 hover:bg-slate-700/70 hover:text-white"
           >
             {hasNextChallenge ? t("nextMission") : t("backToListBtn")}
-            <ArrowRight className="w-4 h-4 ml-2" />
+            <ArrowRight aria-hidden="true" />
           </Button>
         )}
       </div>
