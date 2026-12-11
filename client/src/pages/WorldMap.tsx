@@ -10,6 +10,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { formatNumber } from "@/lib/i18n/formatNumber";
 import { getSectorStory } from "@/lib/campaignMilestones";
 import { getDocksLog } from "@/lib/docksRelay";
+import { getSectorPlan } from "@/lib/progression/plans";
+import { getSectorStatus } from "@/lib/progression/rules";
+import { usePlayMode, useShowXp } from "@/lib/progression/preferences";
 import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
 import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
@@ -74,6 +77,8 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   } = useGame();
   const { user, logout } = useAuth();
   const { t, lang } = useLanguage();
+  const playMode = usePlayMode();
+  const showXp = useShowXp();
   const { level, title } = getPlayerLevel();
   const localizedTitle = getLocalizedLevelTitle(title, lang);
   const unlockedAchievements = state.achievements.filter((a) => a.unlocked);
@@ -83,8 +88,6 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const labNames = lang === "en"
     ? (showCyberSec ? "Git, Docker, network and CyberSec" : "Git, Docker and network")
     : (showCyberSec ? "Git, Docker, Redes e CyberSec" : "Git, Docker e Redes");
-  const lockedLabel = (worldId: string, xpRequired: number) =>
-    isDemoLocked(worldId) ? fullGameLabel : `${formatNumber(xpRequired, lang)} ${t("xpRequired")}`;
   const [isCodexOpen, setIsCodexOpen] = useState(false);
   const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -127,7 +130,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-profile",
           title: "Your level and XP",
-          content: "XP raises your level. If a sector is locked by XP, its card shows how much you need.",
+          content: "XP raises your level. A locked sector's card tells you which part of the investigation opens it.",
         },
       ]
     : [
@@ -159,7 +162,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-profile",
           title: "Seu nível e XP",
-          content: "O XP faz seu nível subir. Se um setor estiver bloqueado por XP, o mapa mostra quanto você precisa acumular.",
+          content: "O XP faz seu nível subir. O cartão de um setor bloqueado mostra qual parte da investigação abre o acesso.",
         },
       ];
 
@@ -168,7 +171,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     if (!state.hasSeenTutorial) dispatch({ type: "COMPLETE_TUTORIAL" });
   };
 
-  const showLockedToast = (xpRequired: number) => {
+  const showLockedToast = (requirement: string) => {
     toast.custom(
       (toastId) => (
         <div
@@ -180,13 +183,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             <div className="text-sm font-semibold text-white">
               {lang === "en" ? "Sector locked" : "Setor bloqueado"}
             </div>
-            <div className="mt-0.5 text-sm text-slate-400">
-              {lang === "en" ? (
-                <>Reach <span className="font-semibold text-slate-200">{formatNumber(xpRequired, lang)} XP</span> to open it.</>
-              ) : (
-                <>Chegue a <span className="font-semibold text-slate-200">{formatNumber(xpRequired, lang)} XP</span> para abrir.</>
-              )}
-            </div>
+            <div className="mt-0.5 text-sm text-slate-400">{requirement}</div>
           </div>
         </div>
       ),
@@ -211,6 +208,9 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const total = world.challenges.length;
     const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
     const { latest } = getSectorStory(world.id, isChallengeCompleted);
+    const plan = getSectorPlan(world.id);
+    const status = unlocked ? getSectorStatus(world.id, state, { mode: playMode, devMode: state.isDevMode }) : "locked";
+    const restored = status === "restored";
     const bossDefeated = Boolean(world.boss && isBossDefeated(world.boss.id));
     const next = route[index + 1];
     const connected = unlocked && !!next && isWorldUnlocked(next.id);
@@ -219,7 +219,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const openSector = () => {
       if (!unlocked) {
         if (demoLocked && onDemoLocked) onDemoLocked();
-        else showLockedToast(world.unlockRequirement);
+        else showLockedToast(plan?.requirement[lang] ?? t("sealed"));
         return;
       }
       if (DS_WORLD_IDS.has(world.id) && pythonCompleted < RECOMMENDED_PYTHON_CHALLENGES) {
@@ -230,7 +230,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     };
 
     return (
-      <li key={world.id} className="relative min-w-0" data-connected={connected} data-restored={bossDefeated}>
+      <li key={world.id} className="relative min-w-0" data-connected={connected} data-restored={restored}>
         <article className={`relative z-10 flex h-full min-w-0 overflow-hidden rounded-xl border bg-[#0b1521] md:flex-col ${unlocked ? "border-teal-600/65" : "border-slate-600/75"}`}>
           <div className="relative w-[24%] shrink-0 overflow-hidden bg-slate-950 md:h-24 md:w-full lg:h-28">
             {thumbnail && (
@@ -244,7 +244,9 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             </p>
             <h3 id={titleId} className="text-base font-semibold leading-snug text-slate-100">{world.title}</h3>
             <p className="mb-3 mt-1.5 text-sm leading-relaxed text-slate-300">
-              {unlocked && latest ? latest.text[lang].title : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
+              {restored ? plan?.states.restored[lang]
+                : unlocked && latest ? latest.text[lang].title
+                : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
               {unlocked && bossDefeated && (
                 <span className="mt-1 block text-xs font-medium text-emerald-200">{t("bossDefeated")}</span>
               )}
@@ -265,7 +267,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               ) : (
                 <>
                   <Lock className="size-3.5" aria-hidden="true" />
-                  {lockedLabel(world.id, world.unlockRequirement)}
+                  {demoLocked ? fullGameLabel : plan?.states.locked[lang] ?? t("sealed")}
                 </>
               )}
               </button>
