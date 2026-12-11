@@ -1,11 +1,11 @@
-import { SimulatorTour } from "./SimulatorTour";
+import { SimulatorTour, TourGlossary, TourLevels, TourPoints, TOUR_HEADING, TOUR_KEY, TOUR_LIST, TOUR_TEXT } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowLeft, Terminal, FileCode, Github, CheckCircle2, Folder, GitCommit,
+  ArrowLeft, FileCode, Github, CheckCircle2, Folder, GitCommit,
   GitBranch, Save, X, Edit3, Lock, Trophy, AlertTriangle,
-  Cloud, Users, Clock, BookOpen, Lightbulb,
+  Cloud, BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GitCodex } from "./GitCodex";
@@ -498,8 +498,8 @@ export function GitSimulator({ onBack }: Props) {
     {
       type: "info",
       text: isEn
-        ? "⚠️ Note: These commands are simulated. To use them on your real PC, you'll need to install Git (git-scm.com)."
-        : "⚠️ Nota: Estes comandos são simulados. Para usá-los no seu PC real, você precisará instalar o Git (git-scm.com).",
+        ? "Note: These commands are simulated. To use them on your real PC, you'll need to install Git (git-scm.com)."
+        : "Nota: Estes comandos são simulados. Para usá-los no seu PC real, você precisará instalar o Git (git-scm.com).",
     },
   ]);
   const [input, setInput] = useState("");
@@ -614,7 +614,7 @@ export function GitSimulator({ onBack }: Props) {
         out("  clear | reset | help");
         out("Atalhos: ↑/↓ histórico  •  Tab autocomplete contextual  •  Clique em arquivo para editar");
         out("");
-        out("⚠️ Estes comandos funcionam apenas neste ambiente simulado.");
+        out("Estes comandos funcionam apenas neste ambiente simulado.");
         out("Para usá-los no seu PC, instale o Git real em git-scm.com.");
       }
       return;
@@ -1243,87 +1243,60 @@ export function GitSimulator({ onBack }: Props) {
   // ---------- Render ----------
   // ---------- Intro screen ----------
   if (phase === "intro") {
-    const levelStyles = [
-      { border: "border-amber-500/20", bg: "bg-amber-500/10", borderInner: "border-amber-500/30", text: "text-amber-400" },
-      { border: "border-sky-500/20", bg: "bg-sky-500/10", borderInner: "border-sky-500/30", text: "text-sky-400" },
-      { border: "border-red-500/20", bg: "bg-red-500/10", borderInner: "border-red-500/30", text: "text-red-400" },
-      { border: "border-fuchsia-500/20", bg: "bg-fuchsia-500/10", borderInner: "border-fuchsia-500/30", text: "text-fuchsia-400" },
-      { border: "border-violet-500/20", bg: "bg-violet-500/10", borderInner: "border-violet-500/30", text: "text-violet-400" },
-    ];
     const glossaryItems = isEn
       ? [
-          { t: "Repository", d: "Folder tracked by Git (contains a hidden .git subfolder with the full history).", c: "text-emerald-300" },
-          { t: "Commit", d: "A snapshot of your files at a point in time, with a message and unique hash (e.g., a3f9c1b).", c: "text-sky-300" },
-          { t: "Branch", d: "Parallel timeline. Lets you work on features without touching main.", c: "text-fuchsia-300" },
-          { t: "HEAD", d: "Pointer showing where you are. Usually points to the latest commit on the current branch.", c: "text-amber-300" },
-          { t: "Merge", d: "Combines two branches into one. Can be a clean fast-forward or create a merge commit.", c: "text-violet-300" },
-          { t: "Conflict", d: "When two branches modify the same line. You need to manually choose what stays.", c: "text-red-300" },
-          { t: "Remote", d: "A copy of the repository hosted elsewhere (e.g., GitHub). 'origin' is the default name.", c: "text-cyan-300" },
-          { t: "Push / Pull", d: "Push sends local commits to the remote. Pull downloads commits from the remote to local.", c: "text-pink-300" },
+          { t: "Repository", d: "Folder tracked by Git (contains a hidden .git subfolder with the full history)." },
+          { t: "Commit", d: "A snapshot of your files at a point in time, with a message and unique hash (e.g., a3f9c1b)." },
+          { t: "Branch", d: "Parallel timeline. Lets you work on features without touching main." },
+          { t: "HEAD", d: "Pointer showing where you are. Usually points to the latest commit on the current branch." },
+          { t: "Merge", d: "Combines two branches into one. Can be a clean fast-forward or create a merge commit." },
+          { t: "Conflict", d: "When two branches modify the same line. You need to manually choose what stays." },
+          { t: "Remote", d: "A copy of the repository hosted elsewhere (e.g., GitHub). 'origin' is the default name." },
+          { t: "Push / Pull", d: "Push sends local commits to the remote. Pull downloads commits from the remote to local." },
         ]
       : [
-          { t: "Repositório", d: "Pasta monitorada pelo Git (tem uma subpasta .git oculta com o histórico).", c: "text-emerald-300" },
-          { t: "Commit", d: "Uma fotografia do estado dos arquivos num momento, com mensagem e hash único (ex: a3f9c1b).", c: "text-sky-300" },
-          { t: "Branch", d: "Linha do tempo paralela. Permite trabalhar em features sem mexer na main.", c: "text-fuchsia-300" },
-          { t: "HEAD", d: "Ponteiro que indica onde você está. Geralmente aponta para o último commit da branch atual.", c: "text-amber-300" },
-          { t: "Merge", d: "Juntar duas branches em uma só. Pode ser fast-forward (limpinho) ou criar um commit de merge.", c: "text-violet-300" },
-          { t: "Conflito", d: "Quando duas branches modificam a mesma linha. Você precisa escolher manualmente o que fica.", c: "text-red-300" },
-          { t: "Remote", d: "Cópia do repositório em outro lugar (ex: GitHub). 'origin' é o nome padrão.", c: "text-cyan-300" },
-          { t: "Push / Pull", d: "Push envia commits locais para o remote. Pull baixa commits do remote para o local.", c: "text-pink-300" },
+          { t: "Repositório", d: "Pasta monitorada pelo Git (tem uma subpasta .git oculta com o histórico)." },
+          { t: "Commit", d: "Uma fotografia do estado dos arquivos num momento, com mensagem e hash único (ex: a3f9c1b)." },
+          { t: "Branch", d: "Linha do tempo paralela. Permite trabalhar em features sem mexer na main." },
+          { t: "HEAD", d: "Ponteiro que indica onde você está. Geralmente aponta para o último commit da branch atual." },
+          { t: "Merge", d: "Juntar duas branches em uma só. Pode ser fast-forward (limpinho) ou criar um commit de merge." },
+          { t: "Conflito", d: "Quando duas branches modificam a mesma linha. Você precisa escolher manualmente o que fica." },
+          { t: "Remote", d: "Cópia do repositório em outro lugar (ex: GitHub). 'origin' é o nome padrão." },
+          { t: "Push / Pull", d: "Push envia commits locais para o remote. Pull baixa commits do remote para o local." },
         ];
     const steps: { title: string; content: React.ReactNode }[] = [
       {
         title: isEn ? "Welcome" : "Boas-vindas",
         content: (
-          <div className="text-center pt-6">
-            <div className="inline-flex p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mb-5">
-              <Terminal className="w-10 h-10" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4 tracking-tight">{isEn ? "Git simulator" : "Simulador de Git"}</h1>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+          <section>
+            <h1 className={TOUR_HEADING}>{isEn ? "Git simulator" : "Simulador de Git"}</h1>
+            <p className={TOUR_TEXT}>
               {isEn
                 ? "A simulated terminal for you to practice Git and GitHub by typing real commands. No installation required, featuring a live commit graph and missions that teach from scratch."
                 : "Um terminal simulado para você praticar Git e GitHub digitando comandos reais. Sem instalar nada, com grafo de commits ao vivo e missões que ensinam do zero."}
             </p>
-          </div>
+          </section>
         ),
       },
       {
         title: isEn ? "Why learn Git?" : "Por que aprender Git?",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
-              <Lightbulb className="w-4 h-4" /> {isEn ? "Why learn Git?" : "Por que aprender Git?"}
-            </h2>
-            <div className="grid md:grid-cols-3 gap-3">
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <Clock className="w-6 h-6 text-amber-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "Keep a history" : "Guardar o histórico"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {isEn
-                    ? "See what changed between commits and recover a file from a version you saved."
-                    : "Confira o que mudou entre commits e recupere um arquivo de uma versão que você registrou."}
-                </p>
-              </div>
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <Users className="w-6 h-6 text-sky-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "Teamwork" : "Trabalho em time"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {isEn
-                    ? "Branches let teammates work in parallel. During a merge, Git flags conflicts that the team needs to resolve."
-                    : "Branches permitem que o time trabalhe em paralelo. No merge, o Git aponta os conflitos que precisam de revisão."}
-                </p>
-              </div>
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <GitCommit className="w-6 h-6 text-fuchsia-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? "Review changes" : "Revisar alterações"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {isEn
-                    ? "Compare versions to see which lines were added, changed or removed before sharing your work."
-                    : "Compare versões para ver quais linhas foram adicionadas, alteradas ou removidas antes de compartilhar seu trabalho."}
-                </p>
-              </div>
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? "Why learn Git?" : "Por que aprender Git?"}</h2>
+            <TourPoints
+              columns={3}
+              items={isEn
+                ? [
+                    ["Keep a history", "See what changed between commits and recover a file from a version you saved."],
+                    ["Teamwork", "Branches let teammates work in parallel. During a merge, Git flags conflicts that the team needs to resolve."],
+                    ["Review changes", "Compare versions to see which lines were added, changed or removed before sharing your work."],
+                  ]
+                : [
+                    ["Guardar o histórico", "Confira o que mudou entre commits e recupere um arquivo de uma versão que você registrou."],
+                    ["Trabalho em time", "Branches permitem que o time trabalhe em paralelo. No merge, o Git aponta os conflitos que precisam de revisão."],
+                    ["Revisar alterações", "Compare versões para ver quais linhas foram adicionadas, alteradas ou removidas antes de compartilhar seu trabalho."],
+                  ]}
+            />
           </section>
         ),
       },
@@ -1331,38 +1304,20 @@ export function GitSimulator({ onBack }: Props) {
         title: "Git vs GitHub",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
-              <BookOpen className="w-4 h-4" /> Git vs GitHub
-            </h2>
-            <div className="grid md:grid-cols-2 gap-3">
-              <div className="bg-slate-900/60 border border-emerald-500/20 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold mb-3">
-                  <Terminal className="w-3.5 h-3.5" /> {isEn ? "Git (program)" : "Git (programa)"}
-                </div>
-                <p className="text-base text-slate-300 leading-relaxed mb-3">
-                  {isEn
-                    ? 'Command-line program installed on your computer. Takes "snapshots" of the project at each commit, keeps history, and manages branches.'
-                    : 'Programa de linha de comando instalado no seu computador. Tira "fotografias" do projeto a cada commit, mantém histórico, gerencia branches.'}
-                </p>
-                <p className="text-xs text-slate-500 font-mono">
-                  {isEn ? "Local • Offline • Command line" : "Local • Offline • Linha de comando"}
-                </p>
-              </div>
-              <div className="bg-slate-900/60 border border-sky-500/20 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-sky-400 text-sm font-bold mb-3">
-                  <Cloud className="w-3.5 h-3.5" /> {isEn ? "GitHub (website)" : "GitHub (site)"}
-                </div>
-                <p className="text-base text-slate-300 leading-relaxed mb-3">
-                  {isEn
-                    ? "Cloud platform that hosts Git repositories. Lets you share code, collaborate via Pull Requests, and works as a public portfolio."
-                    : "Plataforma na nuvem que hospeda repositórios Git. Permite compartilhar código, colaborar via Pull Requests, e funciona como portfólio público."}
-                </p>
-                <p className="text-xs text-slate-500 font-mono">
-                  {isEn ? "Cloud • Online • Web interface" : "Nuvem • Online • Interface web"}
-                </p>
-              </div>
-            </div>
-            <p className="text-sm text-slate-500 mt-4 text-center italic">
+            <h2 className={TOUR_HEADING}>Git vs GitHub</h2>
+            <TourPoints
+              columns={2}
+              items={isEn
+                ? [
+                    ["Git (program)", 'Command-line program installed on your computer. Takes "snapshots" of the project at each commit, keeps history, and manages branches.'],
+                    ["GitHub (website)", "Cloud platform that hosts Git repositories. Lets you share code, collaborate via Pull Requests, and works as a public portfolio."],
+                  ]
+                : [
+                    ["Git (programa)", 'Programa de linha de comando instalado no seu computador. Tira "fotografias" do projeto a cada commit, mantém histórico, gerencia branches.'],
+                    ["GitHub (site)", "Plataforma na nuvem que hospeda repositórios Git. Permite compartilhar código, colaborar via Pull Requests, e funciona como portfólio público."],
+                  ]}
+            />
+            <p className={`${TOUR_TEXT} mt-5`}>
               {isEn
                 ? "Analogy: Git is Word; GitHub is Google Drive. You use the local program and sync with the cloud."
                 : "Analogia: Git é o Word; GitHub é o Google Drive. Você usa o programa local e sincroniza com a nuvem."}
@@ -1374,10 +1329,8 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? "The 3 areas of Git" : "As 3 áreas do Git",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
-              <Folder className="w-4 h-4" /> {isEn ? "The 3 areas of Git" : "As 3 áreas do Git"}
-            </h2>
-            <p className="text-base text-slate-400 mb-5">
+            <h2 className={TOUR_HEADING}>{isEn ? "The 3 areas of Git" : "As 3 áreas do Git"}</h2>
+            <p className={`${TOUR_TEXT} mb-5`}>
               {isEn
                 ? "When you edit a file, it goes through three stages before becoming part of history:"
                 : "Quando você edita um arquivo, ele passa por três estágios antes de virar parte do histórico:"}
@@ -1386,13 +1339,11 @@ export function GitSimulator({ onBack }: Props) {
               title={isEn ? "From edit to commit" : "Da edição ao commit"}
               steps={[
                 {
-                  icon: Folder,
                   title: isEn ? "Working tree" : "Diretório de trabalho",
                   description: isEn ? "Edit and save the file as usual." : "Edite e salve o arquivo normalmente.",
                   detail: "notas.txt",
                 },
                 {
-                  icon: FileCode,
                   title: isEn ? "Index (staging area)" : "Índice (staging area)",
                   description: isEn
                     ? "Stage the current contents of the file for the next commit."
@@ -1400,7 +1351,6 @@ export function GitSimulator({ onBack }: Props) {
                   detail: "git add notas.txt",
                 },
                 {
-                  icon: GitCommit,
                   title: isEn ? "Repository" : "Repositório",
                   description: isEn
                     ? "Save a snapshot of the index in the repository history."
@@ -1421,17 +1371,8 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? "Glossary" : "Glossário",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
-              <BookOpen className="w-4 h-4" /> {isEn ? "Quick glossary" : "Glossário rápido"}
-            </h2>
-            <dl className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5">
-              {glossaryItems.map((item, i) => (
-                <div key={i} className="grid gap-1 px-4 py-3.5 sm:grid-cols-[minmax(7rem,9rem)_1fr] sm:gap-3">
-                  <dt className={`text-sm font-bold font-mono ${item.c}`}>{item.t}</dt>
-                  <dd className="min-w-0 break-words text-sm leading-relaxed text-slate-300">{item.d}</dd>
-                </div>
-              ))}
-            </dl>
+            <h2 className={TOUR_HEADING}>{isEn ? "Quick glossary" : "Glossário rápido"}</h2>
+            <TourGlossary items={glossaryItems} />
           </section>
         ),
       },
@@ -1439,23 +1380,8 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? `The ${levels.length} levels` : `Os ${levels.length} níveis`,
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
-              <Trophy className="w-4 h-4" /> {isEn ? `The ${levels.length} levels` : `Os ${levels.length} níveis`}
-            </h2>
-            <div className="space-y-2">
-              {levels.map((lv, i) => {
-                const s = levelStyles[i] ?? levelStyles[0];
-                return (
-                  <div key={lv.id} className={`bg-slate-900/40 border ${s.border} rounded-xl p-4 flex items-start gap-4`}>
-                    <div className={`w-10 h-10 rounded-lg ${s.bg} border ${s.borderInner} ${s.text} flex items-center justify-center font-semibold text-base shrink-0`}>{lv.id}</div>
-                    <div className="flex-1">
-                      <p className="text-base font-bold text-white mb-1">{lv.title}</p>
-                      <p className="text-sm text-slate-400 leading-relaxed">{lv.briefing}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? `The ${levels.length} levels` : `Os ${levels.length} níveis`}</h2>
+            <TourLevels levels={levels} />
           </section>
         ),
       },
@@ -1463,38 +1389,31 @@ export function GitSimulator({ onBack }: Props) {
         title: isEn ? "Ready to start" : "Pronto para começar",
         content: (
           <section>
-            <div className="bg-gradient-to-br from-emerald-900/10 via-slate-900/40 to-sky-900/10 border border-emerald-500/20 rounded-2xl p-6 mb-6">
-              <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-emerald-400">
-                <Lightbulb className="w-4 h-4" /> {isEn ? "Simulator tips" : "Dicas do simulador"}
-              </h2>
-              <ul className="text-sm text-slate-400 space-y-2">
-                {isEn ? (
-                  <>
-                    <li>• Type <code className="text-emerald-300 font-mono">help</code> at any time to see all commands</li>
-                    <li>• Use <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↑</kbd>/<kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↓</kbd> to navigate command history</li>
-                    <li>• <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">Tab</kbd> autocompletes commands</li>
-                    <li>• Click any file in the Working Directory to open the editor</li>
-                    <li>• <code className="text-emerald-300 font-mono">reset</code> restarts the level, <code className="text-emerald-300 font-mono">clear</code> clears the terminal</li>
-                  </>
-                ) : (
-                  <>
-                    <li>• Digite <code className="text-emerald-300 font-mono">help</code> a qualquer momento para ver todos os comandos</li>
-                    <li>• Use <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↑</kbd>/<kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↓</kbd> para navegar no histórico</li>
-                    <li>• <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">Tab</kbd> autocompleta comandos</li>
-                    <li>• Clique em qualquer arquivo do Working Directory para abrir o editor</li>
-                    <li>• <code className="text-emerald-300 font-mono">reset</code> reinicia o nível, <code className="text-emerald-300 font-mono">clear</code> limpa o terminal</li>
-                  </>
-                )}
-              </ul>
-            </div>
-            <div className="text-center">
-              <p className="text-base text-slate-300 mb-1">{isEn ? "You are ready." : "Você está pronto."}</p>
-              <p className="text-xs text-slate-500 font-mono">
-                {isEn
-                  ? "Start with Level 1 — the others unlock as you progress"
-                  : "Comece pelo Nível 1 — os outros desbloqueiam conforme você avança"}
-              </p>
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? "Simulator tips" : "Dicas do simulador"}</h2>
+            <ul className={TOUR_LIST}>
+              {isEn ? (
+                <>
+                  <li>Type <code className="font-mono text-emerald-200">help</code> at any time to see all commands</li>
+                  <li>Use <kbd className={TOUR_KEY}>↑</kbd>/<kbd className={TOUR_KEY}>↓</kbd> to navigate command history</li>
+                  <li><kbd className={TOUR_KEY}>Tab</kbd> autocompletes commands</li>
+                  <li>Click any file in the Working Directory to open the editor</li>
+                  <li><code className="font-mono text-emerald-200">reset</code> restarts the level, <code className="font-mono text-emerald-200">clear</code> clears the terminal</li>
+                </>
+              ) : (
+                <>
+                  <li>Digite <code className="font-mono text-emerald-200">help</code> a qualquer momento para ver todos os comandos</li>
+                  <li>Use <kbd className={TOUR_KEY}>↑</kbd>/<kbd className={TOUR_KEY}>↓</kbd> para navegar no histórico</li>
+                  <li><kbd className={TOUR_KEY}>Tab</kbd> autocompleta comandos</li>
+                  <li>Clique em qualquer arquivo do Working Directory para abrir o editor</li>
+                  <li><code className="font-mono text-emerald-200">reset</code> reinicia o nível, <code className="font-mono text-emerald-200">clear</code> limpa o terminal</li>
+                </>
+              )}
+            </ul>
+            <p className={`${TOUR_TEXT} mt-6`}>
+              {isEn
+                ? "Start with Level 1. The others unlock as you progress."
+                : "Comece pelo Nível 1. Os outros abrem conforme você avança."}
+            </p>
           </section>
         ),
       },
@@ -1536,9 +1455,6 @@ export function GitSimulator({ onBack }: Props) {
             <Button variant="ghost" size="icon" onClick={onBack} className="text-slate-400 hover:text-white rounded-full">
               <ArrowLeft className="w-5 h-5" />
             </Button>
-            <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-              <Terminal className="w-5 h-5" />
-            </div>
             <div>
               <h2 className="text-lg font-semibold text-white">{isEn ? "Git simulator" : "Simulador de Git"}</h2>
             </div>
@@ -1621,9 +1537,6 @@ export function GitSimulator({ onBack }: Props) {
 
         {/* Level briefing */}
         <div className="bg-slate-900/40 border border-white/5 rounded-2xl p-4 mb-4 flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
-            <BookOpen className="w-4 h-4" />
-          </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-emerald-400 font-mono mb-1">
               {isEn ? `About level ${level.id}` : `Sobre o nível ${level.id}`}

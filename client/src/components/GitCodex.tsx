@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  GitBranch, GitCommit, Github, Terminal, X, Zap, 
+  Github, X, Zap, 
   Flame, Split, BookOpen,
   RefreshCw, RotateCcw, Cloud, Settings, Copy, Play
 } from "lucide-react";
@@ -107,11 +107,8 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-                <GitBranch size={120} />
-              </div>
-              <h3 className="text-2xl font-semibold text-white flex items-center gap-3 mb-4 relative font-serif">
-                <Terminal className="text-emerald-400" /> {isEn ? GIT_CODEX_EN.conceptsTitle : "Como o Git funciona"}
+              <h3 className="text-2xl font-semibold text-white mb-4 relative">
+                {isEn ? GIT_CODEX_EN.conceptsTitle : "Como o Git funciona"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
                 {isEn ? (
@@ -129,8 +126,8 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             </div>
             
             <div className="p-6 md:p-8 border border-white/5 rounded-[1.5rem] bg-slate-900/50">
-              <h3 className="text-xs font-semibold text-emerald-400 mb-6 flex items-center gap-2">
-                <Zap size={16} /> {isEn ? GIT_CODEX_EN.threeAreasHeading : "As 3 áreas do Git"}
+              <h3 className="text-xs font-semibold text-emerald-400 mb-6">
+                {isEn ? GIT_CODEX_EN.threeAreasHeading : "As 3 áreas do Git"}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
@@ -172,8 +169,8 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-red-500/20 rounded-[1.5rem] bg-red-500/5 relative overflow-hidden">
-              <h3 className="text-xs font-semibold text-red-400 mb-4 flex items-center gap-2">
-                <X size={16} /> {isEn ? GIT_CODEX_EN.conflictAlertTitle : "Cuidado com o histórico compartilhado"}
+              <h3 className="text-xs font-semibold text-red-400 mb-4">
+                {isEn ? GIT_CODEX_EN.conflictAlertTitle : "Cuidado com o histórico compartilhado"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
                 {isEn
@@ -195,8 +192,8 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             </div>
             
             <div className="p-6 md:p-8 border border-emerald-500/20 rounded-[1.5rem] bg-emerald-500/5">
-              <h3 className="text-xs font-semibold text-emerald-400 mb-6 flex items-center gap-2">
-                <Flame size={16} /> {isEn ? GIT_CODEX_EN.commitProtocolsTitle : "Boas práticas de commit"}
+              <h3 className="text-xs font-semibold text-emerald-400 mb-6">
+                {isEn ? GIT_CODEX_EN.commitProtocolsTitle : "Boas práticas de commit"}
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
@@ -332,9 +329,6 @@ export function GitCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             {/* Sidebar */}
             <div className="w-full md:w-80 bg-[#080b0f] border-b md:border-b-0 md:border-r border-white/5 flex flex-col shrink-0">
               <div className="p-8 pb-6 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                  <GitCommit className="w-6 h-6" />
-                </div>
                 <h2 className="text-3xl font-semibold text-white font-mono tracking-tight">Manual.git</h2>
               </div>
               

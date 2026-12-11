@@ -356,7 +356,7 @@ export const NETWORK_HELP_LINES_EN = [
   "  clear | reset | help",
   "Shortcuts: ↑/↓ history  •  Tab contextual autocomplete  •  click hosts on the map",
   "",
-  "⚠️ These commands only work in this simulated environment.",
+  "These commands only work in this simulated environment.",
   "To use them on your PC, install the real tools (nmap.org, wireshark.org, etc.).",
 ];
 
@@ -425,6 +425,6 @@ export const NETWORK_HELP_LINES_PT = [
   "  clear | reset | help",
   "Atalhos: ↑/↓ histórico  •  Tab autocomplete contextual  •  clique nos hosts do mapa",
   "",
-  "⚠️ Estes comandos funcionam apenas neste ambiente simulado.",
+  "Estes comandos funcionam apenas neste ambiente simulado.",
   "Para usá-los no seu PC, instale as ferramentas reais (nmap.org, wireshark.org, etc).",
 ];

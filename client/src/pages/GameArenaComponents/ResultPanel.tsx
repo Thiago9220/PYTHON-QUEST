@@ -75,6 +75,20 @@ export function ResultPanel({
   const failureStatus = t(executionFailed ? "missionExecutionFailed" : "missionCheckFailed");
   const emptyOutput = t(isCorrect === null ? "waitingExecutionOutput" : "noExecutionOutput");
   const StatusIcon = completedInDevMode ? Terminal : isCorrect ? CheckCircle2 : XCircle;
+  const showFooterStatus = isCorrect !== null && (!isCorrect || !signal || completedInDevMode);
+  const checks = report && <ChecksPanel report={report} brief={brief} />;
+  const showNextInStory = Boolean(nextLabel && isCorrect && signal);
+  const nextButton = showNextButton && (
+    <Button
+      type="button"
+      variant="outline"
+      onClick={hasNextChallenge ? onNext : onBack}
+      className="h-auto min-h-10 w-full justify-between whitespace-normal border-slate-600 bg-slate-800/60 px-3 text-left text-slate-100 hover:bg-slate-700/70 hover:text-white"
+    >
+      {nextLabel ?? t(hasNextChallenge ? "nextMission" : "backToListBtn")}
+      <ArrowRight aria-hidden="true" />
+    </Button>
+  );
 
   return (
     <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500 focus-visible:outline-2 focus-visible:outline-sky-400`}>
@@ -109,11 +123,34 @@ export function ResultPanel({
         {worldFeedback && (
           <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{worldFeedback}</p>
         )}
-        {report && (
-          <div className="mt-4 border-t border-slate-700 pt-3">
-            <ChecksPanel report={report} brief={brief} />
+        {isCorrect && signal && (
+          <div className="mt-4 rounded-lg border border-slate-700 bg-slate-900/70 p-3">
+            <div role="status">
+              {!completedInDevMode && (
+                <p className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-100">
+                  <CheckCircle2 size={15} className="shrink-0 text-emerald-300" aria-hidden="true" />
+                  {signal.title}
+                </p>
+              )}
+              <div className="flex items-start gap-3">
+                {signal.portrait && <img src={signal.portrait} alt="" className="size-10 shrink-0 rounded-md object-cover" />}
+                <div>
+                  <p className="mb-0.5 text-sm font-medium text-slate-100">{signal.npc}</p>
+                  <p className="text-sm leading-relaxed text-slate-300">{signal.reply}</p>
+                </div>
+              </div>
+            </div>
+            {showNextInStory && <div className="mt-3">{nextButton}</div>}
           </div>
         )}
+        {checks && (isCorrect && signal ? (
+          <details className="mt-4 border-t border-slate-700 pt-3">
+            <summary className="cursor-pointer text-sm font-medium text-slate-300">{t("missionCheckDetails")}</summary>
+            <div className="mt-3">{checks}</div>
+          </details>
+        ) : (
+          <div className="mt-4 border-t border-slate-700 pt-3">{checks}</div>
+        ))}
         {expectedOutput !== undefined && (
           <div className="mt-4 border-t border-slate-700 pt-3">
             <p className="mb-1 text-sm font-medium text-slate-300">{t("expectedOutputLabel")}</p>
@@ -124,8 +161,8 @@ export function ResultPanel({
       </div>
 
       <div className="space-y-3 border-t border-slate-700/60 bg-slate-900/80 px-4 py-3">
-        <div role="status">
-          {isCorrect !== null && (
+        <div role="status" className={showFooterStatus ? undefined : "sr-only"}>
+          {showFooterStatus && (
             <div>
               <div className="flex items-center gap-2 text-sm font-medium text-slate-100">
                 <StatusIcon
@@ -152,16 +189,6 @@ export function ResultPanel({
           </Button>
         )}
 
-        {isCorrect && signal && (
-          <div role="status" className="flex items-start gap-3 rounded-lg border border-slate-700/70 bg-slate-950/55 p-3">
-            {signal.portrait && <img src={signal.portrait} alt="" className="size-10 shrink-0 rounded-md object-cover" />}
-            <div>
-              <p className="mb-0.5 text-sm font-semibold text-slate-100">{signal.npc}</p>
-              <p className="text-sm leading-relaxed text-slate-300">{signal.reply}</p>
-            </div>
-          </div>
-        )}
-
         <dl className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
           <div className="flex items-baseline gap-1.5">
             <dt className="text-slate-400">{t("attemptsCount")}</dt>
@@ -179,17 +206,7 @@ export function ResultPanel({
           )}
         </dl>
 
-        {showNextButton && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={hasNextChallenge ? onNext : onBack}
-            className="h-auto min-h-10 w-full justify-between whitespace-normal border-slate-600 bg-slate-800/60 px-3 text-left text-slate-100 hover:bg-slate-700/70 hover:text-white"
-          >
-            {nextLabel ?? t(hasNextChallenge ? "nextMission" : "backToListBtn")}
-            <ArrowRight aria-hidden="true" />
-          </Button>
-        )}
+        {!showNextInStory && nextButton}
       </div>
     </div>
   );

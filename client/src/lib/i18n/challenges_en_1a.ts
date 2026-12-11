@@ -515,7 +515,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
   "py-cond-13": {
     "title": "The Barrier That Stops Lia",
     "description": "Gate D-04's rule denies people who should pass and lets through people who should be stopped. Fix the conditions without changing the output: UNLOCKED or DENIED.",
-    "narrative": "Lia reached Gate D-04 with the insulin. The reader accepted her badge and the barrier stayed down. Minutes earlier, an unregistered badge went through the same barrier. Proxy-01 pulled the rule that runs at the gate.",
+    "narrative": "I reached D-04 with the insulin. The reader accepted my badge and the barrier stayed down. Minutes earlier, someone got through with an unregistered badge. Proxy-01 pulled a copy of the gate rule.",
     "concept": "Debugging Conditions",
     "conceptExplanation": "To debug a rule, use cases where each condition changes on its own. Compare the results with the intended behavior.\n\n```python\nfor stock in [0, 1, 2]:\n    print(stock, stock >= 1)\n```\n\n```text\n0 False\n1 True\n2 True\n```",
     "hints": [

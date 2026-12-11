@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Container as ContainerIcon, X, Zap, 
+  X, Zap, 
   Flame, Cpu, BookOpen,
   RefreshCw, Settings, Copy, Play, Boxes, Network, Server
 } from "lucide-react";
@@ -105,11 +105,8 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-sky-500/20 rounded-[1.5rem] bg-sky-500/5 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-                <Boxes size={120} />
-              </div>
-              <h3 className="text-2xl font-semibold text-white flex items-center gap-3 mb-4 relative font-serif">
-                <ContainerIcon className="text-sky-400" /> {isEn ? DOCKER_CODEX_EN.ui.conceptsTitle : "O que o Docker resolve"}
+              <h3 className="text-2xl font-semibold text-white mb-4 relative">
+                {isEn ? DOCKER_CODEX_EN.ui.conceptsTitle : "O que o Docker resolve"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
                 {isEn ? DOCKER_CODEX_EN.ui.conceptsBodyPrefix : "O Docker resolve o clássico problema do "}
@@ -121,8 +118,8 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             </div>
             
             <div className="p-6 md:p-8 border border-white/5 rounded-[1.5rem] bg-slate-900/50">
-              <h3 className="text-xs font-semibold text-sky-400 mb-6 flex items-center gap-2">
-                <Zap size={16} /> {isEn ? DOCKER_CODEX_EN.ui.imageVsContainer : "Imagem vs Container"}
+              <h3 className="text-xs font-semibold text-sky-400 mb-6">
+                {isEn ? DOCKER_CODEX_EN.ui.imageVsContainer : "Imagem vs Container"}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-6 border border-white/5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors">
@@ -142,8 +139,8 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-6 md:p-8 border border-amber-500/20 rounded-[1.5rem] bg-amber-500/5 relative overflow-hidden">
-              <h3 className="text-xs font-semibold text-amber-400 mb-4 flex items-center gap-2">
-                <Flame size={16} /> {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesTitle : "Imagens grandes"}
+              <h3 className="text-xs font-semibold text-amber-400 mb-4">
+                {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesTitle : "Imagens grandes"}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium italic text-lg">
                 {isEn ? DOCKER_CODEX_EN.ui.bloatedImagesQuote : "Uma imagem de 1 GB para um app de 10 MB é desperdício."}
@@ -153,8 +150,8 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             </div>
             
             <div className="p-6 md:p-8 border border-sky-500/20 rounded-[1.5rem] bg-sky-500/5">
-              <h3 className="text-xs font-semibold text-sky-400 mb-6 flex items-center gap-2">
-                <Cpu size={16} /> {isEn ? DOCKER_CODEX_EN.ui.optProtocolsTitle : "Como reduzir o tamanho"}
+              <h3 className="text-xs font-semibold text-sky-400 mb-6">
+                {isEn ? DOCKER_CODEX_EN.ui.optProtocolsTitle : "Como reduzir o tamanho"}
               </h3>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
@@ -264,9 +261,6 @@ export function DockerCodex({ isOpen, onClose, onSendToTerminal }: Props) {
             {/* Sidebar */}
             <div className="w-full md:w-80 bg-[#080b0f] border-b md:border-b-0 md:border-r border-white/5 flex flex-col shrink-0">
               <div className="p-8 pb-6 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl border border-sky-500/30 bg-sky-500/10 flex items-center justify-center text-sky-400">
-                  <ContainerIcon className="w-6 h-6" />
-                </div>
                 <h2 className="text-3xl font-semibold text-white font-mono tracking-tight">{isEn ? DOCKER_CODEX_EN.ui.manualTitle : "Manual.docker"}</h2>
               </div>
               

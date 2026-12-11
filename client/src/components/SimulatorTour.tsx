@@ -5,6 +5,55 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { isSteamMode } from "@/lib/platform";
 import { cn } from "@/lib/utils";
 
+/** Estilos do conteúdo dos tours: o mesmo visual sóbrio do tour de Redes. */
+export const TOUR_HEADING = "mb-4 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl";
+export const TOUR_TEXT = "max-w-prose text-sm leading-relaxed text-slate-300 sm:text-base";
+export const TOUR_LIST = "max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-300";
+export const TOUR_KEY = "rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-xs";
+
+/** Ideias lado a lado, separadas por um traço, sem ícones nem cartões. */
+export function TourPoints({ items, columns }: { items: readonly (readonly [string, string])[]; columns: 2 | 3 }) {
+  return (
+    <dl className={cn("grid gap-x-8 gap-y-5", columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+      {items.map(([term, text]) => (
+        <div key={term} className="border-t border-slate-800 pt-3">
+          <dt className="font-semibold text-slate-100">{term}</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-slate-300">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function TourGlossary({ items }: { items: readonly { t: string; d: string }[] }) {
+  return (
+    <dl className="divide-y divide-slate-800 border-y border-slate-800">
+      {items.map(({ t, d }) => (
+        <div key={t} className="grid gap-1 py-2.5 text-sm sm:grid-cols-[9rem_1fr] sm:gap-4">
+          <dt className="font-semibold">{t}</dt>
+          <dd className="leading-relaxed text-slate-300">{d}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function TourLevels({ levels }: { levels: readonly { id: number; title: string; briefing: string }[] }) {
+  return (
+    <ol className="divide-y divide-slate-800 border-y border-slate-800" role="list">
+      {levels.map((level) => (
+        <li key={level.id} className="grid grid-cols-[1.5rem_1fr] gap-2 py-3 text-sm sm:gap-3">
+          <span className="tabular-nums text-slate-400">{level.id}.</span>
+          <div>
+            <h3 className="font-semibold">{level.title}</h3>
+            <p className="mt-1 leading-relaxed text-slate-300">{level.briefing}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 type SimulatorTourProps = {
   label: string;
   background: string;

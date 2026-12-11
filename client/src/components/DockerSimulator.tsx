@@ -1,10 +1,10 @@
-import { SimulatorTour } from "./SimulatorTour";
+import { SimulatorTour, TourGlossary, TourLevels, TourPoints, TOUR_HEADING, TOUR_KEY, TOUR_LIST, TOUR_TEXT } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowLeft, X, Save, Edit3, Lock, Trophy, BookOpen, Lightbulb,
-  Container as ContainerIcon, Package, Cloud, FileCode, Layers, Network, HardDrive, Server, Boxes,
+  ArrowLeft, X, Save, Edit3, Lock, Trophy, BookOpen,
+  Container as ContainerIcon, Package, Cloud, FileCode, Layers, Network, HardDrive,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DockerCodex } from "./DockerCodex";
@@ -677,7 +677,7 @@ export function DockerSimulator({ onBack }: Props) {
   const [missionIdx, setMissionIdx] = useState(0);
   const [lines, setLines] = useState<Line[]>(() => [
     { type: "info", text: isEn ? DOCKER_SIM_EN.terminal.initLine1 : "Simulador de Docker pronto. Digite 'help' para ver os comandos." },
-    { type: "info", text: isEn ? DOCKER_SIM_EN.terminal.initLine2 : "⚠️ Nota: Estes comandos são simulados. Para usá-los no seu PC real, você precisará instalar o Docker Desktop (docker.com)." },
+    { type: "info", text: isEn ? DOCKER_SIM_EN.terminal.initLine2 : "Nota: Estes comandos são simulados. Para usá-los no seu PC real, você precisará instalar o Docker Desktop (docker.com)." },
   ]);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -851,7 +851,7 @@ export function DockerSimulator({ onBack }: Props) {
       out("  curl localhost:<porta>               testa porta mapeada");
       out("  clear | reset | help");
       out("");
-      out("⚠️ Estes comandos funcionam apenas neste ambiente simulado.");
+      out("Estes comandos funcionam apenas neste ambiente simulado.");
       out("Para usá-los no seu PC, instale o Docker Desktop em docker.com.");
       out("Atalhos: ↑/↓ histórico • Tab autocomplete contextual • clique no Dockerfile/compose para editar");
       return;
@@ -1604,59 +1604,32 @@ export function DockerSimulator({ onBack }: Props) {
 
   // ---------- Intro screen ----------
   if (phase === "intro") {
-    const levelStyles = [
-      { border: "border-sky-500/20", bg: "bg-sky-500/10", borderInner: "border-sky-500/30", text: "text-sky-400" },
-      { border: "border-emerald-500/20", bg: "bg-emerald-500/10", borderInner: "border-emerald-500/30", text: "text-emerald-400" },
-      { border: "border-amber-500/20", bg: "bg-amber-500/10", borderInner: "border-amber-500/30", text: "text-amber-400" },
-      { border: "border-fuchsia-500/20", bg: "bg-fuchsia-500/10", borderInner: "border-fuchsia-500/30", text: "text-fuchsia-400" },
-      { border: "border-rose-500/20", bg: "bg-rose-500/10", borderInner: "border-rose-500/30", text: "text-rose-400" },
-      { border: "border-violet-500/20", bg: "bg-violet-500/10", borderInner: "border-violet-500/30", text: "text-violet-400" },
-      { border: "border-teal-500/20", bg: "bg-teal-500/10", borderInner: "border-teal-500/30", text: "text-teal-400" },
-      { border: "border-cyan-500/20", bg: "bg-cyan-500/10", borderInner: "border-cyan-500/30", text: "text-cyan-400" },
-      { border: "border-indigo-500/20", bg: "bg-indigo-500/10", borderInner: "border-indigo-500/30", text: "text-indigo-400" },
-      { border: "border-pink-500/20", bg: "bg-pink-500/10", borderInner: "border-pink-500/30", text: "text-pink-400" },
-      { border: "border-lime-500/20", bg: "bg-lime-500/10", borderInner: "border-lime-500/30", text: "text-lime-400" },
-    ];
     const introEn = DOCKER_SIM_EN.intro;
     const steps: { title: string; content: React.ReactNode }[] = [
       {
         title: isEn ? introEn.steps.welcomeTitle : "Boas-vindas",
         content: (
-          <div className="text-center pt-6">
-            <div className="inline-flex p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 mb-5">
-              <ContainerIcon className="w-10 h-10" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4 tracking-tight">{isEn ? "Docker simulator" : "Simulador de Docker"}</h1>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-              {isEn ? introEn.steps.welcomeDesc : "Aprenda Docker digitando comandos reais. Sem instalar Docker, sem WSL — tudo simulado no navegador. Veja imagens sendo baixadas, containers ligando, portas mapeadas e volumes persistindo."}
+          <section>
+            <h1 className={TOUR_HEADING}>{isEn ? "Docker simulator" : "Simulador de Docker"}</h1>
+            <p className={TOUR_TEXT}>
+              {isEn ? introEn.steps.welcomeDesc : "Aprenda Docker digitando comandos reais. Sem instalar Docker, sem WSL: tudo simulado no navegador. Veja imagens sendo baixadas, containers ligando, portas mapeadas e volumes persistindo."}
             </p>
-          </div>
+          </section>
         ),
       },
       {
         title: isEn ? introEn.steps.whyTitle : "Por que Docker?",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
-              <Lightbulb className="w-4 h-4" /> {isEn ? introEn.steps.whyTitle : "Por que Docker?"}
-            </h2>
-            <div className="grid md:grid-cols-3 gap-3">
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <Boxes className="w-6 h-6 text-sky-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? introEn.steps.whyCard1Title : '"Funciona na minha máquina"'}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">{isEn ? introEn.steps.whyCard1Desc : "Empacota seu app + dependências numa caixa portátil que roda igual em qualquer lugar."}</p>
-              </div>
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <Server className="w-6 h-6 text-emerald-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? introEn.steps.whyCard2Title : "Deploy descomplicado"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">{isEn ? introEn.steps.whyCard2Desc : '"Build once, run anywhere". A mesma imagem vai do laptop pro servidor sem surpresas.'}</p>
-              </div>
-              <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
-                <Layers className="w-6 h-6 text-fuchsia-400 mb-3" />
-                <p className="text-base font-bold text-white mb-2">{isEn ? introEn.steps.whyCard3Title : "Isolamento"}</p>
-                <p className="text-sm text-slate-400 leading-relaxed">{isEn ? introEn.steps.whyCard3Desc : "Rode 5 versões diferentes de Node ou Postgres na mesma máquina sem conflitos."}</p>
-              </div>
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? introEn.steps.whyTitle : "Por que Docker?"}</h2>
+            <TourPoints
+              columns={3}
+              items={[
+                [isEn ? introEn.steps.whyCard1Title : '"Funciona na minha máquina"', isEn ? introEn.steps.whyCard1Desc : "Empacota seu app + dependências numa caixa portátil que roda igual em qualquer lugar."],
+                [isEn ? introEn.steps.whyCard2Title : "Deploy descomplicado", isEn ? introEn.steps.whyCard2Desc : '"Build once, run anywhere". A mesma imagem vai do laptop pro servidor sem surpresas.'],
+                [isEn ? introEn.steps.whyCard3Title : "Isolamento", isEn ? introEn.steps.whyCard3Desc : "Rode 5 versões diferentes de Node ou Postgres na mesma máquina sem conflitos."],
+              ]}
+            />
           </section>
         ),
       },
@@ -1664,14 +1637,11 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.imgVsCtrTitle : "Imagem vs Container",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
-              <BookOpen className="w-4 h-4" /> {isEn ? introEn.steps.imgVsCtrTitle : "Imagem vs Container"}
-            </h2>
+            <h2 className={TOUR_HEADING}>{isEn ? introEn.steps.imgVsCtrTitle : "Imagem vs Container"}</h2>
             <TutorialDiagram
               title={isEn ? "From Dockerfile to running app" : "Do Dockerfile ao aplicativo em execução"}
               steps={[
                 {
-                  icon: FileCode,
                   title: "Dockerfile",
                   description: isEn
                     ? "Define the steps for building the image."
@@ -1679,7 +1649,6 @@ export function DockerSimulator({ onBack }: Props) {
                   detail: "docker build -t app-local .",
                 },
                 {
-                  icon: Package,
                   title: isEn ? "Image" : "Imagem",
                   description: isEn
                     ? "The build packages the app and its dependencies into read-only layers."
@@ -1687,7 +1656,6 @@ export function DockerSimulator({ onBack }: Props) {
                   detail: "app-local:latest",
                 },
                 {
-                  icon: ContainerIcon,
                   title: "Container",
                   description: isEn
                     ? "Run an isolated instance of the image with its own writable layer."
@@ -1708,35 +1676,14 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.connectTitle : "Como tudo se conecta",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
-              <Network className="w-4 h-4" /> {isEn ? introEn.steps.connectTitle : "Como tudo se conecta"}
-            </h2>
-            <div className="bg-slate-900/40 border border-white/5 rounded-2xl p-6">
-              <div className="grid md:grid-cols-4 gap-3 items-center text-center">
-                <div className="bg-fuchsia-500/5 border border-fuchsia-500/20 rounded-xl p-4">
-                  <Cloud className="w-7 h-7 text-fuchsia-400 mx-auto mb-2" />
-                  <p className="text-sm font-bold text-white">Docker Hub</p>
-                  <p className="text-xs text-slate-500 mt-1">{isEn ? introEn.steps.publicRegistry : "Registry público"}</p>
-                </div>
-                <div className="text-slate-600 font-mono text-xs hidden md:block">docker pull →</div>
-                <div className="bg-sky-500/5 border border-sky-500/20 rounded-xl p-4">
-                  <Package className="w-7 h-7 text-sky-400 mx-auto mb-2" />
-                  <p className="text-sm font-bold text-white">{isEn ? introEn.steps.localImages : "Imagens Locais"}</p>
-                  <p className="text-xs text-slate-500 mt-1">{isEn ? introEn.steps.onDisk : "No seu disco"}</p>
-                </div>
-                <div className="text-slate-600 font-mono text-xs hidden md:block">docker run →</div>
-              </div>
-              <div className="grid md:grid-cols-4 gap-3 items-center text-center mt-4">
-                <div></div>
-                <div></div>
-                <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-4">
-                  <ContainerIcon className="w-7 h-7 text-emerald-400 mx-auto mb-2" />
-                  <p className="text-sm font-bold text-white">Containers</p>
-                  <p className="text-xs text-slate-500 mt-1">{isEn ? introEn.steps.runningOrStopped : "Rodando ou parados"}</p>
-                </div>
-                <div></div>
-              </div>
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? introEn.steps.connectTitle : "Como tudo se conecta"}</h2>
+            <TutorialDiagram
+              steps={[
+                { title: "Docker Hub", description: isEn ? introEn.steps.publicRegistry : "Registry público", detail: "nginx:latest" },
+                { title: isEn ? introEn.steps.localImages : "Imagens Locais", description: isEn ? introEn.steps.onDisk : "No seu disco", detail: "docker pull nginx" },
+                { title: "Containers", description: isEn ? introEn.steps.runningOrStopped : "Rodando ou parados", detail: "docker run nginx" },
+              ]}
+            />
           </section>
         ),
       },
@@ -1744,26 +1691,19 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.glossaryTitle : "Glossário",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
-              <BookOpen className="w-4 h-4" /> {isEn ? introEn.steps.glossaryHeading : "Glossário rápido"}
-            </h2>
-            <div className="bg-slate-900/40 border border-white/5 rounded-2xl divide-y divide-white/5">
-              {(isEn ? introEn.steps.glossaryItems : [
-                { t: "Imagem", d: "Template imutável. Identificada por nome:tag (ex: nginx:latest).", c: "text-sky-300" },
-                { t: "Container", d: "Instância em execução de uma imagem. Tem ID único e status (running/stopped).", c: "text-emerald-300" },
-                { t: "Dockerfile", d: "Arquivo de receita usado pelo 'docker build' para construir uma imagem customizada.", c: "text-amber-300" },
-                { t: "Tag", d: "Versão de uma imagem (latest, 1.2, alpine). Permite ter múltiplas versões coexistindo.", c: "text-fuchsia-300" },
-                { t: "Registry", d: "Servidor que hospeda imagens. O Docker Hub é o registry padrão e público.", c: "text-cyan-300" },
-                { t: "Volume", d: "Pasta persistente fora do container — sobrevive a stops/removes. Usado para dados.", c: "text-violet-300" },
-                { t: "Port mapping", d: "Conecta uma porta do host (-p 8080) com uma porta do container (:80) para acesso externo.", c: "text-rose-300" },
-                { t: "docker-compose", d: "Ferramenta para orquestrar múltiplos containers via um arquivo YAML único.", c: "text-pink-300" },
-              ]).map((item, i) => (
-                <div key={i} className="flex items-start gap-3 p-4">
-                  <span className={`text-sm font-bold font-mono ${item.c} min-w-[160px] pt-0.5`}>{item.t}</span>
-                  <span className="text-sm text-slate-400 leading-relaxed flex-1">{item.d}</span>
-                </div>
-              ))}
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? introEn.steps.glossaryHeading : "Glossário rápido"}</h2>
+            <TourGlossary
+              items={isEn ? introEn.steps.glossaryItems : [
+                { t: "Imagem", d: "Template imutável. Identificada por nome:tag (ex: nginx:latest)." },
+                { t: "Container", d: "Instância em execução de uma imagem. Tem ID único e status (running/stopped)." },
+                { t: "Dockerfile", d: "Arquivo de receita usado pelo 'docker build' para construir uma imagem customizada." },
+                { t: "Tag", d: "Versão de uma imagem (latest, 1.2, alpine). Permite ter múltiplas versões coexistindo." },
+                { t: "Registry", d: "Servidor que hospeda imagens. O Docker Hub é o registry padrão e público." },
+                { t: "Volume", d: "Pasta persistente fora do container: sobrevive a stops/removes. Usado para dados." },
+                { t: "Port mapping", d: "Conecta uma porta do host (-p 8080) com uma porta do container (:80) para acesso externo." },
+                { t: "docker-compose", d: "Ferramenta para orquestrar múltiplos containers via um arquivo YAML único." },
+              ]}
+            />
           </section>
         ),
       },
@@ -1771,23 +1711,8 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.levelsTitle : "Os níveis",
         content: (
           <section>
-            <h2 className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
-              <Trophy className="w-4 h-4" /> {isEn ? introEn.steps.levelsHeading(localizedLevels.length) : `Os ${localizedLevels.length} níveis`}
-            </h2>
-            <div className="space-y-2">
-              {localizedLevels.map((lv, i) => {
-                const s = levelStyles[i] ?? levelStyles[0];
-                return (
-                  <div key={lv.id} className={`bg-slate-900/40 border ${s.border} rounded-xl p-4 flex items-start gap-4`}>
-                    <div className={`w-10 h-10 rounded-lg ${s.bg} border ${s.borderInner} ${s.text} flex items-center justify-center font-semibold text-base shrink-0`}>{lv.id}</div>
-                    <div className="flex-1">
-                      <p className="text-base font-bold text-white mb-1">{lv.title}</p>
-                      <p className="text-sm text-slate-400 leading-relaxed">{lv.briefing}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? introEn.steps.levelsHeading(localizedLevels.length) : `Os ${localizedLevels.length} níveis`}</h2>
+            <TourLevels levels={localizedLevels} />
           </section>
         ),
       },
@@ -1795,22 +1720,15 @@ export function DockerSimulator({ onBack }: Props) {
         title: isEn ? introEn.steps.readyTitle : "Pronto para começar",
         content: (
           <section>
-            <div className="bg-gradient-to-br from-sky-900/10 via-slate-900/40 to-emerald-900/10 border border-sky-500/20 rounded-2xl p-6 mb-6">
-              <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-sky-400">
-                <Lightbulb className="w-4 h-4" /> {isEn ? introEn.steps.tipsHeading : "Dicas do simulador"}
-              </h2>
-              <ul className="text-sm text-slate-400 space-y-2">
-                <li>• {isEn ? introEn.steps.tip1Pre : "Digite "}<code className="text-sky-300 font-mono">help</code>{isEn ? introEn.steps.tip1Post : " a qualquer momento para ver todos os comandos"}</li>
-                <li>• {isEn ? introEn.steps.tip2Pre : "Use "}<kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↑</kbd>/<kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">↓</kbd>{isEn ? introEn.steps.tip2Mid : " para histórico e "}<kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-white/10 text-xs font-mono">Tab</kbd>{isEn ? introEn.steps.tip2Post : " para autocompletar"}</li>
-                <li>• {isEn ? introEn.steps.tip3Pre : "Clique no "}<code className="text-amber-300 font-mono">Dockerfile</code>{isEn ? introEn.steps.tip3Mid : " ou "}<code className="text-amber-300 font-mono">docker-compose.yml</code>{isEn ? introEn.steps.tip3Post : " para abrir o editor (níveis 2 e 4)"}</li>
-                <li>• <code className="text-sky-300 font-mono">{isEn ? introEn.steps.tip4Code : "curl localhost:<porta>"}</code>{isEn ? introEn.steps.tip4Post : " testa portas mapeadas"}</li>
-                <li>• <code className="text-sky-300 font-mono">reset</code>{isEn ? introEn.steps.tip5Mid : " reinicia o nível, "}<code className="text-sky-300 font-mono">clear</code>{isEn ? introEn.steps.tip5Post : " limpa o terminal"}</li>
-              </ul>
-            </div>
-            <div className="text-center">
-              <p className="text-base text-slate-300 mb-1">{isEn ? introEn.steps.readyLine : "Você está pronto."}</p>
-              <p className="text-xs text-slate-500 font-mono">{isEn ? introEn.steps.readySub : "Comece pelo Nível 1 — os outros desbloqueiam conforme você avança"}</p>
-            </div>
+            <h2 className={TOUR_HEADING}>{isEn ? introEn.steps.tipsHeading : "Dicas do simulador"}</h2>
+            <ul className={TOUR_LIST}>
+              <li>{isEn ? introEn.steps.tip1Pre : "Digite "}<code className="font-mono text-sky-200">help</code>{isEn ? introEn.steps.tip1Post : " a qualquer momento para ver todos os comandos"}</li>
+              <li>{isEn ? introEn.steps.tip2Pre : "Use "}<kbd className={TOUR_KEY}>↑</kbd>/<kbd className={TOUR_KEY}>↓</kbd>{isEn ? introEn.steps.tip2Mid : " para histórico e "}<kbd className={TOUR_KEY}>Tab</kbd>{isEn ? introEn.steps.tip2Post : " para autocompletar"}</li>
+              <li>{isEn ? introEn.steps.tip3Pre : "Clique no "}<code className="font-mono text-sky-200">Dockerfile</code>{isEn ? introEn.steps.tip3Mid : " ou "}<code className="font-mono text-sky-200">docker-compose.yml</code>{isEn ? introEn.steps.tip3Post : " para abrir o editor (níveis 2 e 4)"}</li>
+              <li><code className="font-mono text-sky-200">{isEn ? introEn.steps.tip4Code : "curl localhost:<porta>"}</code>{isEn ? introEn.steps.tip4Post : " testa portas mapeadas"}</li>
+              <li><code className="font-mono text-sky-200">reset</code>{isEn ? introEn.steps.tip5Mid : " reinicia o nível, "}<code className="font-mono text-sky-200">clear</code>{isEn ? introEn.steps.tip5Post : " limpa o terminal"}</li>
+            </ul>
+            <p className={`${TOUR_TEXT} mt-6`}>{isEn ? introEn.steps.readySub : "Comece pelo Nível 1. Os outros abrem conforme você avança."}</p>
           </section>
         ),
       },
@@ -1900,9 +1818,6 @@ export function DockerSimulator({ onBack }: Props) {
             <Button variant="ghost" size="icon" onClick={onBack} className="text-slate-400 hover:text-white rounded-full">
               <ArrowLeft className="w-5 h-5" />
             </Button>
-            <div className="p-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400">
-              <ContainerIcon className="w-5 h-5" />
-            </div>
             <div>
               <h2 className="text-lg font-semibold text-white">{isEn ? "Docker simulator" : "Simulador de Docker"}</h2>
             </div>
@@ -1983,9 +1898,6 @@ export function DockerSimulator({ onBack }: Props) {
 
         {/* Briefing */}
         <div className="bg-slate-900/40 border border-white/5 rounded-2xl p-4 mb-4 flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-400 shrink-0">
-            <BookOpen className="w-4 h-4" />
-          </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-sky-400 font-mono mb-1">{isEn ? uiEn.levelBriefing(level.id) : `Sobre o nível ${level.id}`}</p>
             <p className="text-sm text-slate-300 leading-relaxed">{level.briefing}</p>
@@ -2047,7 +1959,7 @@ export function DockerSimulator({ onBack }: Props) {
               {state.images.map((i) => (
                 <div key={i.id} className="flex items-center justify-between text-xs font-mono px-2 py-1.5 rounded bg-slate-950/50 border border-white/5">
                   <span className="text-sky-300">{i.name}:{i.tag}</span>
-                  <span className="text-[10px] text-slate-500">{i.id.slice(0, 7)} · {i.size}{i.builtFromDockerfile ? " · 🔨" : ""}</span>
+                  <span className="text-[10px] text-slate-500">{i.id.slice(0, 7)} · {i.size}{i.builtFromDockerfile ? " · build" : ""}</span>
                 </div>
               ))}
             </div>

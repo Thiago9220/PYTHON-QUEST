@@ -1,31 +1,30 @@
 import type { ReactNode } from "react";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 type DiagramStep = {
-  icon: LucideIcon;
   title: string;
   description: string;
   detail: string;
 };
 
 type TutorialDiagramProps = {
-  title: string;
+  title?: string;
   steps: DiagramStep[];
-  caption: ReactNode;
+  caption?: ReactNode;
 };
 
 export function TutorialDiagram({ title, steps, caption }: TutorialDiagramProps) {
   return (
     <figure className="rounded-2xl border border-slate-700 bg-slate-950 p-4 sm:p-5">
-      <figcaption className="mb-4 text-base font-semibold text-slate-100">{title}</figcaption>
+      {title && <figcaption className="mb-4 text-base font-semibold text-slate-100">{title}</figcaption>}
       <ol className="m-0 flex list-none flex-col gap-7 p-0 sm:flex-row">
-        {steps.map(({ icon: Icon, title, description, detail }, index) => (
+        {steps.map(({ title, description, detail }, index) => (
           <li
             key={title}
             className="relative flex min-w-0 flex-1 flex-col rounded-xl border border-slate-700 bg-slate-900 p-3"
           >
-            <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Icon className="size-4 shrink-0 text-sky-300" aria-hidden="true" />
+            <div className="mb-2 flex items-baseline gap-2 text-sm font-semibold text-slate-100">
+              <span className="tabular-nums text-slate-400">{index + 1}.</span>
               {title}
             </div>
             <p className="mb-3 text-sm leading-relaxed text-slate-300">{description}</p>
@@ -41,9 +40,11 @@ export function TutorialDiagram({ title, steps, caption }: TutorialDiagramProps)
           </li>
         ))}
       </ol>
-      <p className="mt-4 border-t border-slate-700 pt-3 text-sm leading-relaxed text-slate-300">
-        {caption}
-      </p>
+      {caption && (
+        <p className="mt-4 border-t border-slate-700 pt-3 text-sm leading-relaxed text-slate-300">
+          {caption}
+        </p>
+      )}
     </figure>
   );
 }

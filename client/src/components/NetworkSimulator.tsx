@@ -1,7 +1,7 @@
 import { NetworkTour } from "./NetworkTour";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
-  ArrowLeft, Wifi, Lock, Trophy, Globe, Server, Shield, BookOpen, Radio,
+  ArrowLeft, Lock, Trophy, Globe, Server, Shield, BookOpen, Radio,
   Router, Laptop, ShieldAlert, Flag, X, Zap, Network as NetworkIcon, Monitor,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -808,8 +808,8 @@ export function NetworkSimulator({ onBack }: Props) {
     {
       type: "info",
       text: lang === "en"
-        ? "⚠️ Note: These commands are simulated. To use them on your real PC, you will need to install the tools (e.g., Nmap, Wireshark)."
-        : "⚠️ Nota: Estes comandos são simulados. Para usá-los no seu PC real, você precisará instalar as ferramentas (ex: Nmap, Wireshark).",
+        ? "Note: These commands are simulated. To use them on your real PC, you will need to install the tools (e.g., Nmap, Wireshark)."
+        : "Nota: Estes comandos são simulados. Para usá-los no seu PC real, você precisará instalar as ferramentas (ex: Nmap, Wireshark).",
     },
   ]);
   const [input, setInput] = useState("");
@@ -2494,9 +2494,6 @@ export function NetworkSimulator({ onBack }: Props) {
             <Button variant="ghost" size="icon" onClick={onBack} className="text-slate-400 hover:text-white rounded-full">
               <ArrowLeft className="w-5 h-5" />
             </Button>
-            <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-              <Wifi className="w-5 h-5" />
-            </div>
             <div>
               <h2 className="text-lg font-semibold text-white">{isEn ? "Network simulator" : "Simulador de Redes"}</h2>
               <p className="text-xs text-cyan-400 font-mono">
@@ -2579,9 +2576,6 @@ export function NetworkSimulator({ onBack }: Props) {
 
         {/* Briefing */}
         <div className="bg-slate-900/40 border border-white/5 rounded-2xl p-4 mb-3 flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shrink-0">
-            <BookOpen className="w-4 h-4" />
-          </div>
           <div className="flex-1">
             <p className="text-xs text-cyan-400 font-mono mb-1">
               {isEn ? `About level ${level.id}` : `Sobre o nível ${level.id}`}

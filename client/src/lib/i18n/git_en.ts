@@ -374,6 +374,6 @@ export const GIT_SIM_HELP_EN = [
   "  clear | reset | help",
   "Shortcuts: ↑/↓ history  •  Tab contextual autocomplete  •  Click a file to edit",
   "",
-  "⚠️ These commands only work inside this simulated environment.",
+  "These commands only work inside this simulated environment.",
   "To use them on your PC, install real Git at git-scm.com.",
 ];

@@ -290,7 +290,7 @@ export const VALE_CONDICOES_WORLD: World = {
       challengeType: "debugging",
       title: "A cancela que barra a Lia",
       description: "A regra do Portão D-04 nega quem devia passar e libera quem devia ser barrado. Corrija as condições sem mudar a saída: LIBERADO ou NEGADO.",
-      narrative: "A Lia chegou ao Portão D-04 com a insulina. O leitor aceitou o crachá dela e a cancela continuou fechada. Minutos antes, um crachá sem registro passou pela mesma cancela. O Proxy-01 separou a regra que roda no portão.",
+      narrative: "Cheguei ao D-04 com a insulina. O leitor aceitou meu crachá e a cancela ficou fechada. Minutos antes, alguém passou com um crachá sem registro. O Proxy-01 conseguiu uma cópia da regra do portão.",
       difficulty: "avancado",
       setupCode: "cracha_valido = True\nnivel = 3\ncarga_medica = True",
       expectedOutput: "LIBERADO",

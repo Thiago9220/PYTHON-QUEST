@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Network as NetworkIcon, Globe, Shield, Terminal, X, 
+  Shield, Terminal, X, 
   Flame, BookOpen, Search,
   Copy, Play,
   Wifi, Crosshair, Radar
@@ -125,11 +125,8 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className={`p-6 md:p-8 border ${colors.border} rounded-[1.5rem] ${colors.bg} relative overflow-hidden`}>
-              <div className={`absolute top-0 right-0 p-8 opacity-10 pointer-events-none ${colors.text}`}>
-                <NetworkIcon size={120} />
-              </div>
-              <h3 className="text-2xl font-semibold text-white flex items-center gap-3 mb-4 relative font-serif">
-                <Globe className={colors.text} /> {copy.net101.heading}
+              <h3 className="text-2xl font-semibold text-white mb-4 relative">
+                {copy.net101.heading}
               </h3>
               <p className="text-slate-300 leading-relaxed font-medium text-lg relative">
                 {copy.net101.intro}
@@ -215,9 +212,6 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
             {/* Sidebar */}
             <div className="w-full md:w-80 bg-[#080b0f] border-b md:border-b-0 md:border-r border-white/5 flex flex-col shrink-0">
               <div className="p-8 pb-6 flex items-center gap-3">
-                <div className={`w-12 h-12 rounded-xl border ${colors.border.replace('20', '30')} ${colors.bg.replace('5', '10')} flex items-center justify-center ${colors.text}`}>
-                  <Wifi className="w-6 h-6" />
-                </div>
                 <h2 className="text-3xl font-semibold text-white font-mono tracking-tight leading-none">{copy.brandPrefix}<span className={colors.text}>{primaryColor === 'rose' ? 'Sec' : 'Ops'}</span></h2>
               </div>
               
