@@ -478,10 +478,10 @@ export function GameProvider({
     void resyncSteamAchievements(state.achievements);
   }, [hasHydrated, state.achievements]);
 
-  // 3. ACHIEVEMENT MONITORING (Queued â€” max 1 toast at a time)
+  // 3. ACHIEVEMENT MONITORING ? apresenta??o sequencial no Arquivo do Operador
   const processedAchievementsRef = useRef<Set<string>>(new Set());
 
-  // A fila pertence a esta sessao: nenhum aviso sobrevive ao logout ou a troca de conta.
+  // A fila pertence ? sess?o: nenhum aviso sobrevive ao logout ou ? troca de conta.
   useEffect(() => () => achievementNotifications.clear(), [userId]);
 
   useEffect(() => {

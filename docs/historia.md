@@ -92,6 +92,9 @@ Nenhum final é o "certo": os dois respondem ao mesmo problema (uma IA sem freio
 | Abertura do jogo | `client/src/pages/Welcome.tsx` |
 | Descrição de cada setor (`lore`) | `client/src/lib/worlds/*.ts` (EN: `client/src/lib/i18n/worlds_en.ts`) |
 | Fala do AI-7 ao entrar em cada setor (`introStory` do 1º desafio) | `client/src/lib/worlds/*.ts` (EN: `client/src/lib/i18n/challenges_en_*.ts`) |
+| Fala depois de cada desafio (`successStory`; quem fala vem de `successNpc`, AI-7 por padrão) | `client/src/lib/worlds/*.ts` (EN: `client/src/lib/i18n/challenges_en_*.ts`) |
+| Marcos da campanha (sinal no painel após certos desafios) | `client/src/lib/campaignMilestones.ts` (PT e EN) |
+| Recompensa e estados de cada setor no mapa | `client/src/lib/progression/plans.ts` (PT e EN) |
 | Interrupções de AURORA e falas dos fragmentos na entrada dos setores do Ato 2 | `client/src/lib/campaignStory.ts` (PT e EN) |
 | Mini-chefes do Ato 2 | `client/src/lib/bosses/aurora_minibosses.ts` (PT e EN) |
 | Chefes (introdução, atos, final) | `client/src/lib/bosses/*.ts` (EN: `BOSSES_EN` em `worlds_en.ts`) |
