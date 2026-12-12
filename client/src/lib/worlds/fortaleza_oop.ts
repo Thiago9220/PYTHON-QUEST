@@ -32,7 +32,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Classes e Instâncias",
       conceptExplanation: "Uma classe define o comportamento de um tipo. Chame-a para criar uma instância que possa ter seus próprios dados.\n\n```python\nclass Radio:\n    pass\n\nunit = Radio()\nprint(type(unit).__name__)\n```\n\n```text\nRadio\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Molde definido. A matriz começou a gerar as primeiras instâncias.",
+      successStory: "O molde existe. A partir dele, a linha de montagem pode criar quantos bots precisar.",
       solution: "class Bot:\n    pass\n\nmeu_bot = Bot()\nprint(type(meu_bot))",
     },
     {
@@ -54,7 +54,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Construtor e Propriedades",
       conceptExplanation: "O Python chama __init__ na criação da instância. Atribuir a self guarda dados naquele objeto.\n\n```python\nclass Radio:\n    def __init__(self, channel):\n        self.channel = channel\n\nprint(Radio(3).channel)\n```\n\n```text\n3\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Identidade ativada. O Bot Alpha agora tem consciência de sua própria existência.",
+      successStory: "O Alpha já nasce sabendo o próprio nome. O __init__ roda no momento em que o objeto é criado.",
       solution: "class Bot:\n    def __init__(self, nome):\n        self.nome = nome\n\nmeu_bot = Bot('Alpha')\nprint(meu_bot.nome)",
     },
     {
@@ -76,7 +76,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Métodos de Classe",
       conceptExplanation: "Quando você chama um método por uma instância, o Python passa esse objeto como self.\n\n```python\nclass Radio:\n    channel = 3\n\n    def tune(self):\n        return f\"CH {self.channel}\"\n\nprint(Radio().tune())\n```\n\n```text\nCH 3\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Protocolo ofensivo ativado. O objeto executou a sub-rotina de combate autonomamente.",
+      successStory: "O Zeta executou a ação usando o próprio nome. Um método é uma função que pertence ao objeto.",
       solution: "class Bot:\n    def __init__(self, nome):\n        self.nome = nome\n    def atacar(self):\n        print(f'{self.nome} está atacando!')\n\nb = Bot('Zeta')\nb.atacar()",
     },
     {
@@ -97,7 +97,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Estado (State)",
       conceptExplanation: "O estado é o conjunto de dados que um objeto guarda entre chamadas. Um método pode alterá-lo.\n\n```python\nclass Gate:\n    def __init__(self):\n        self.open = False\n\n    def unlock(self):\n        self.open = True\n\ngate = Gate()\ngate.unlock()\nprint(gate.open)\n```\n\n```text\nTrue\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Simulação de combate finalizada. O bot registrou o impacto mantendo seu estado persistente.",
+      successStory: "A energia caiu para 80, e só neste bot. Cada objeto guarda o próprio estado.",
       solution: "class Bot:\n    def __init__(self):\n        self.energia = 100\n    def tomar_dano(self):\n        self.energia -= 20\n\nb = Bot()\nb.tomar_dano()\nprint(b.energia)",
     },
     {
@@ -118,7 +118,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Herança (Inheritance)",
       conceptExplanation: "Uma subclasse herda atributos e métodos da classe base e pode acrescentar comportamento próprio.\n\n```python\nclass Vehicle:\n    def start(self):\n        return \"ready\"\n\nclass Lift(Vehicle):\n    pass\n\nprint(Lift().start())\n```\n\n```text\nready\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Nova unidade gerada! A classe herdou toda a estrutura base sem redundância de código.",
+      successStory: "O BotSniper já veio com energia e dano, sem reescrever nada. Herdou tudo do Bot.",
       solution: "class Bot:\n    def __init__(self):\n        self.energia = 100\n    def tomar_dano(self):\n        self.energia -= 20\n\nclass BotSniper(Bot):\n    pass\n\nsniper = BotSniper()\nsniper.tomar_dano()\nprint(sniper.energia)",
     },
     {
@@ -303,7 +303,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Atributos de Classe vs Instância",
       conceptExplanation: "O atributo da classe é consultado pelas instâncias. Atribuir o mesmo nome em uma instância cria um valor próprio para ela.\n\n```python\nclass Radio:\n    channel = 1\n\nbackup = Radio()\nbackup.channel = 7\nprint(Radio.channel, backup.channel)\n```\n\n```text\n1 7\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Lealdade configurada. Toda a divisão responde à mesma facção sem duplicação de dados.",
+      successStory: "A facção foi definida uma vez, na classe. Todos os soldados compartilham o mesmo valor.",
       solution: "class Soldado:\n    faccao = 'Resistencia'\n\ns = Soldado()\nprint(Soldado.faccao)",
     },
     {
@@ -325,7 +325,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Método __str__",
       conceptExplanation: "O método __str__ devolve a string que print usa para representar o objeto.\n\n```python\nclass Gate:\n    def __str__(self):\n        return \"Gate A\"\n\nprint(Gate())\n```\n\n```text\nGate A\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Auto-descrição habilitada. Os logs agora exibem identidade legível, não endereços de memória.",
+      successStory: "Agora o print mostra o nome do agente, e não um endereço de memória sem sentido.",
       solution: "class Agente:\n    def __init__(self, nome):\n        self.nome = nome\n    def __str__(self):\n        return f'Agente:{self.nome}'\n\na = Agente('Smith')\nprint(a)",
     },
     {
@@ -346,7 +346,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Métodos com Argumentos",
       conceptExplanation: "Um método pode receber argumentos além de self. Quem chama passa apenas esses argumentos.\n\n```python\nclass Radio:\n    def tune(self, channel):\n        self.channel = channel\n\nradio = Radio()\nradio.tune(7)\nprint(radio.channel)\n```\n\n```text\n7\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Transações registradas. O cofre processou os depósitos sequenciais sem perda de estado.",
+      successStory: "250 mais 150: saldo de 400. A conta guardou cada depósito.",
       solution: "class Conta:\n    def __init__(self):\n        self.saldo = 0\n    def depositar(self, valor):\n        self.saldo += valor\n\nc = Conta()\nc.depositar(250)\nc.depositar(150)\nprint(c.saldo)",
     },
     {
@@ -368,7 +368,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Encapsulamento",
       conceptExplanation: "Métodos permitem validar mudanças de estado. O sublinhado em _balance é uma convenção de uso interno.\n\n```python\nclass Battery:\n    def __init__(self):\n        self._charge = 0\n\n    def add(self, amount):\n        if amount > 0:\n            self._charge += amount\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Cofre selado. A senha só é acessível através do canal autorizado.",
+      successStory: "A senha tem um sublinhado na frente, que quer dizer: não mexa. Para conferir, passe pelo método público.",
       solution: "class Cofre:\n    def __init__(self):\n        self._senha = '1234'\n    def verificar(self, tentativa):\n        return tentativa == self._senha\n\nc = Cofre()\nprint(c.verificar('1234'))",
     },
     {
@@ -390,7 +390,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "@property",
       conceptExplanation: "Uma propriedade permite calcular um valor com um método e lê-lo com a sintaxe de atributo.\n\n```python\nclass Tank:\n    capacity = 12\n    used = 5\n\n    @property\n    def free(self):\n        return self.capacity - self.used\n\nprint(Tank().free)\n```\n\n```text\n7\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Conversão térmica encapsulada. A API ficou limpa, sem expor a fórmula de cálculo.",
+      successStory: "100 °C viraram 212 °F, lidos como se fossem um atributo. A fórmula fica escondida dentro da classe.",
       solution: "class Reator:\n    def __init__(self, temp_celsius):\n        self.temp_celsius = temp_celsius\n    @property\n    def fahrenheit(self):\n        return self.temp_celsius * 9/5 + 32\n\nr = Reator(100)\nprint(r.fahrenheit)",
     },
     {
@@ -412,7 +412,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Override (Sobrescrita)",
       conceptExplanation: "Uma subclasse sobrescreve um método ao defini-lo com o mesmo nome. A chamada usa a versão da subclasse.\n\n```python\nclass Radio:\n    def status(self):\n        return \"ready\"\n\nclass BackupRadio(Radio):\n    def status(self):\n        return \"standby\"\n\nprint(BackupRadio().status())\n```\n\n```text\nstandby\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Subclasse especializada. A unidade aérea agora opera com sua própria mecânica de movimento.",
+      successStory: "Mesmo método, outro comportamento: o avião voa em vez de rodar. A classe filha substituiu o que herdou.",
       solution: "class Veiculo:\n    def mover(self):\n        print('rodando')\n\nclass Aviao(Veiculo):\n    def mover(self):\n        print('voando')\n\na = Aviao()\na.mover()",
     },
     {
@@ -434,7 +434,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "super()",
       conceptExplanation: "O super procura o método na próxima classe da ordem de herança. Use-o para reaproveitar a inicialização da classe base.\n\n```python\nclass Device:\n    def __init__(self, name):\n        self.name = name\n\nclass Radio(Device):\n    def __init__(self, name, channel):\n        super().__init__(name)\n        self.channel = channel\n\nprint(Radio(\"RX\", 3).name)\n```\n\n```text\nRX\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Cadeia de inicialização integrada. A subclasse honrou os contratos da classe ancestral.",
+      successStory: "O super() reaproveitou o construtor da classe mãe. A subclasse só precisou acrescentar o salário.",
       solution: "class Pessoa:\n    def __init__(self, nome):\n        self.nome = nome\n\nclass Funcionario(Pessoa):\n    def __init__(self, nome, salario):\n        super().__init__(nome)\n        self.salario = salario\n\nf = Funcionario('Ana', 5000)\nprint(f.nome)\nprint(f.salario)",
     },
     {
@@ -456,7 +456,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Polimorfismo",
       conceptExplanation: "Objetos diferentes podem responder à mesma chamada. O código que chama só precisa do comportamento que usa.\n\n```python\ndef uppercase_all(items):\n    return [item.upper() for item in items]\n\nprint(uppercase_all([\"rx\", b\"tx\"]))\n```\n\n```text\n['RX', b'TX']\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Resposta unificada. Tipos distintos atenderam à mesma chamada com comportamentos próprios.",
+      successStory: "Mesma chamada, duas respostas diferentes. Não precisei saber qual animal era qual.",
       solution: "class Gato:\n    def falar(self):\n        return 'miau'\n\nclass Cachorro:\n    def falar(self):\n        return 'au'\n\nanimais = [Gato(), Cachorro()]\nfor a in animais:\n    print(a.falar())",
     },
     {
@@ -478,7 +478,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "isinstance()",
       conceptExplanation: "O isinstance aceita instâncias da classe informada e de suas subclasses.\n\n```python\nclass Device:\n    pass\n\nclass Radio(Device):\n    pass\n\nprint(isinstance(Radio(), Device))\n```\n\n```text\nTrue\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Validação de tipo aprovada. O sistema rejeita inputs incompatíveis antes da execução.",
+      successStory: "É texto, não é número: True e depois False. Agora sabemos o que esse objeto é antes de usá-lo.",
       solution: "obj = 'Texto'\nprint(isinstance(obj, str))\nprint(isinstance(obj, int))",
     },
     {
@@ -500,7 +500,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "@classmethod",
       conceptExplanation: "Um @classmethod recebe a classe como cls. Isso permite criar instâncias mesmo quando o método é herdado.\n\n```python\nclass Radio:\n    def __init__(self, channel):\n        self.channel = channel\n\n    @classmethod\n    def from_text(cls, value):\n        return cls(int(value))\n\nprint(Radio.from_text(\"7\").channel)\n```\n\n```text\n7\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Contador centralizado ativo. As operações administrativas operam no nível da classe, não da instância.",
+      successStory: "Três chamadas, total 3. Esse contador pertence à classe, não a um objeto só.",
       solution: "class Contador:\n    total = 0\n    @classmethod\n    def incrementar(cls):\n        cls.total += 1\n\nContador.incrementar()\nContador.incrementar()\nContador.incrementar()\nprint(Contador.total)",
     },
     {
@@ -522,7 +522,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "@staticmethod",
       conceptExplanation: "Um @staticmethod pertence ao espaço de nomes da classe e recebe apenas os argumentos explícitos.\n\n```python\nclass Radio:\n    @staticmethod\n    def valid_channel(channel):\n        return 1 <= channel <= 16\n\nprint(Radio.valid_channel(3))\n```\n\n```text\nTrue\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Utilitário registrado. A função vive dentro do namespace da classe sem custo de instância.",
+      successStory: "15 mais 27 dá 42. A função mora na classe, mas não precisa de objeto nenhum.",
       solution: "class Calculadora:\n    @staticmethod\n    def somar(a, b):\n        return a + b\n\nprint(Calculadora.somar(15, 27))",
     },
     {
@@ -544,7 +544,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Herança Múltipla",
       conceptExplanation: "Com herança múltipla, uma classe recebe comportamento de mais de uma base. O Python tem uma ordem definida de busca de atributos.\n\n```python\nclass Receiver:\n    can_receive = True\n\nclass Transmitter:\n    can_transmit = True\n\nclass Radio(Receiver, Transmitter):\n    pass\n\nprint(Radio.can_receive, Radio.can_transmit)\n```\n\n```text\nTrue True\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Linhagens combinadas. A unidade absorveu capacidades de ambos os ancestrais sem conflito.",
+      successStory: "O pato voa e nada. Herdou uma habilidade de cada classe.",
       solution: "class Voador:\n    def voar(self):\n        print('voa')\n\nclass Nadador:\n    def nadar(self):\n        print('nada')\n\nclass Pato(Voador, Nadador):\n    pass\n\np = Pato()\np.voar()\np.nadar()",
     },
     {
@@ -566,7 +566,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Composição",
       conceptExplanation: "Na composição, um objeto guarda outro objeto e lhe delega parte do trabalho.\n\n```python\nclass Motor:\n    def start(self):\n        return \"running\"\n\nclass Lift:\n    def __init__(self, motor):\n        self.motor = motor\n\n    def move(self):\n        return self.motor.start()\n\nprint(Lift(Motor()).move())\n```\n\n```text\nrunning\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Subsistema acoplado. O carro delegou funcionalidades ao motor sem amarrar identidade.",
+      successStory: "O carro tem um motor de 200 de potência. Ele usa o motor, em vez de ser um motor.",
       solution: "class Motor:\n    def __init__(self, potencia):\n        self.potencia = potencia\n\nclass Carro:\n    def __init__(self, nome):\n        self.nome = nome\n        self.motor = Motor(200)\n\nc = Carro('Mustang')\nprint(c.motor.potencia)",
     },
     {
@@ -588,7 +588,7 @@ export const FORTALEZA_OOP_WORLD: World = {
       concept: "Método __eq__",
       conceptExplanation: "O __eq__ define o significado de == entre instâncias. Retorne NotImplemented se o outro tipo não for compatível.\n\n```python\nclass Tag:\n    def __init__(self, code):\n        self.code = code\n\n    def __eq__(self, other):\n        if not isinstance(other, Tag):\n            return NotImplemented\n        return self.code == other.code\n\nprint(Tag(\"RX\") == Tag(\"RX\"))\n```\n\n```text\nTrue\n```",
       successNpc: "Arquiteto de Sistemas",
-      successStory: "Critério de equivalência ativo. O sistema agora compara conteúdo, não identidade na memória.",
+      successStory: "As duas chaves têm o mesmo código, então agora contam como iguais. Comparamos o conteúdo, não o lugar na memória.",
       solution: "class Chave:\n    def __init__(self, codigo):\n        self.codigo = codigo\n    def __eq__(self, outro):\n        return self.codigo == outro.codigo\n\nc1 = Chave('AB')\nc2 = Chave('AB')\nprint(c1 == c2)",
     },
   ],

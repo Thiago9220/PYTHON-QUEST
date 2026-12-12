@@ -8,7 +8,8 @@ import {
   useRef,
   type ReactNode,
 } from "react";
-import { AchievementIcon } from "@/components/AchievementIcon";
+import { AchievementNotifications } from "@/components/achievement-notifications/AchievementNotifications";
+import { achievementNotifications } from "@/lib/achievement-notifications";
 import { soundManager } from "@/lib/sounds";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
@@ -34,8 +35,6 @@ import { clearLocalProgress } from "@/lib/localProgress";
 import { INITIAL_PROGRESSION, mergeProgression } from "@/lib/progression/migration";
 import { isBossUnlocked as isBossUnlockedByRules } from "@/lib/progression/rules";
 import { usePlayMode } from "@/lib/progression/preferences";
-import { getSavedLanguage } from "./LanguageContext";
-import { getLocalizedAchievement } from "@/lib/i18n/localize";
 
 type GameContextType = {
   state: GameState;
@@ -480,9 +479,10 @@ export function GameProvider({
   }, [hasHydrated, state.achievements]);
 
   // 3. ACHIEVEMENT MONITORING (Queued â€” max 1 toast at a time)
-  const achievementQueueRef = useRef<string[]>([]);
   const processedAchievementsRef = useRef<Set<string>>(new Set());
-  const queueTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // A fila pertence a esta sessao: nenhum aviso sobrevive ao logout ou a troca de conta.
+  useEffect(() => () => achievementNotifications.clear(), [userId]);
 
   useEffect(() => {
     if (!userId || loadingRef.current || !hasHydrated) return;
@@ -513,52 +513,8 @@ export function GameProvider({
       }
     });
 
-    // Add to toast queue
-    achievementQueueRef.current.push(...newlyUnlocked);
+    achievementNotifications.enqueue(newlyUnlocked.map(id => ACHIEVEMENTS_ROOT.find(achievement => achievement.id === id)!));
 
-    // Start processing if not already running
-    const startQueue = () => {
-      if (queueTimerRef.current) return; // already running
-
-      const showNext = () => {
-        const nextId = achievementQueueRef.current.shift();
-        if (!nextId) {
-          queueTimerRef.current = null;
-          return;
-        }
-        const rawAch = ACHIEVEMENTS_ROOT.find(a => a.id === nextId);
-        if (rawAch) {
-          const lang = getSavedLanguage();
-          const ach = getLocalizedAchievement(rawAch, lang);
-          soundManager.playAchievement();
-
-          toast.custom(
-            () => (
-              <div className="flex w-fit max-w-full items-center gap-3 rounded-md border border-slate-700 bg-slate-900 px-3 py-2.5 shadow-lg shadow-black/25">
-                <AchievementIcon className="text-amber-200" />
-                <div className="min-w-0">
-                  <p className="break-words text-sm font-semibold text-slate-100">{ach.title}</p>
-                  <p className="mt-0.5 text-xs text-slate-400">{lang === "en" ? "New achievement" : "Nova conquista"}</p>
-                </div>
-              </div>
-            ),
-            {
-              duration: 5000,
-              position: "bottom-left",
-              className: "max-sm:mb-12",
-              style: { background: "transparent", boxShadow: "none", backdropFilter: "none" },
-            },
-          );
-        }
-        if (achievementQueueRef.current.length > 0) {
-          queueTimerRef.current = setTimeout(showNext, 3000);
-        } else {
-          queueTimerRef.current = null;
-        }
-      };
-      showNext();
-    };
-    startQueue();
   }, [state.challengeProgress, state.totalXP, state.streak, hasHydrated, userId]);
 
   // 4. PROGRESS SYNC
@@ -597,6 +553,7 @@ export function GameProvider({
     if (!userId) return;
     // Sem isso, uma conquista já ganha nesta sessão não seria desbloqueada de novo no save zerado.
     processedAchievementsRef.current.clear();
+    achievementNotifications.clear();
     if (isSteamMode()) {
       clearLocalProgress(localStorage);
       dispatch({ type: "RESET_STATE" });
@@ -797,6 +754,7 @@ export function GameProvider({
       }}
     >
       {children}
+      <AchievementNotifications />
     </GameContext.Provider>
   );
 }

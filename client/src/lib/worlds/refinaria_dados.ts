@@ -57,7 +57,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Seleção de Coluna (Series)",
       conceptExplanation: "df[\"coluna\"] seleciona uma coluna como Series. Ela conserva o índice das linhas.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df[\"volts\"].tolist())\n```\n\n```text\n[11, 12, 14]\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "IPs extraídos. O resto dos campos foi descartado.",
+      successStory: "Só a coluna de IPs. Para este relatório, o resto não interessa.",
       solution: "print(df['IP'])",
     },
     {
@@ -80,7 +80,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Seleção Múltipla",
       conceptExplanation: "Passe uma lista de rótulos entre colchetes para selecionar colunas e manter o resultado como DataFrame.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df[[\"gate\", \"volts\"]].columns.tolist())\n```\n\n```text\n['gate', 'volts']\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Subset criado. Relatório enxuto.",
+      successStory: "IP e risco lado a lado. Os analistas recebem só o que pediram.",
       solution: "print(df[['IP', 'Risco']])",
     },
     {
@@ -103,7 +103,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Boolean Indexing",
       conceptExplanation: "Uma comparação com uma coluna produz uma máscara booleana. Aplique-a à tabela para ficar com as linhas verdadeiras.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df[df[\"volts\"] > 12][\"gate\"].tolist())\n```\n\n```text\n['A']\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Anomalias isoladas. CyberSec alertada.",
+      successStory: "Só as linhas com risco acima de 8. Essas vão direto para a equipe de segurança.",
       solution: "print(df[df['Risco'] > 8])",
     },
     {
@@ -150,7 +150,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "GroupBy (Split-Apply-Combine)",
       conceptExplanation: "O groupby separa linhas por chave. O agg aplica uma ou mais operações a cada grupo.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df.groupby(\"gate\")[\"volts\"].agg([\"sum\", \"mean\"]).loc[\"A\"].tolist())\n```\n\n```text\n[25.0, 12.5]\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Setor Core identificado como ponto crítico.",
+      successStory: "Agrupei os acessos por setor. O Core concentra o tráfego suspeito, bem onde a AURORA toma as decisões.",
       solution: "resumo = df.groupby('Setor')['Acessos'].agg(['sum', 'mean'])\nprint(resumo.loc['Core', 'sum'])",
     },
     {
@@ -173,7 +173,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Inspeção Inicial",
       conceptExplanation: "O head(n) mostra as primeiras n linhas na ordem atual. É útil para conferir colunas e valores após carregar uma tabela.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df.head(2)[\"volts\"].tolist())\n```\n\n```text\n[11, 12]\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Primeira inspeção feita. Estrutura compreendida.",
+      successStory: "As cinco primeiras linhas já mostram como a tabela está organizada.",
       solution: "print(df.head())",
     },
     {
@@ -196,7 +196,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Estatística Descritiva (describe)",
       conceptExplanation: "O describe resume as colunas numéricas por padrão. Entre os resultados estão contagem, média e percentis.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df.describe().loc[\"mean\", \"volts\"].round(2))\n```\n\n```text\n12.33\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Panorama estatístico mapeado.",
+      successStory: "Média, desvio e quartis de cada coluna numérica. Agora sabemos o que é normal nesses dados.",
       solution: "print(df.describe())",
     },
     {
@@ -219,7 +219,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Atributos do DataFrame",
       conceptExplanation: "O shape é uma tupla com o número de linhas e o número de colunas, nessa ordem. É um atributo.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df.shape)\n```\n\n```text\n(3, 2)\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Dimensões do dataset confirmadas.",
+      successStory: "Agora sabemos quantas linhas e colunas a tabela tem antes de carregar tudo.",
       solution: "print(df.shape)",
     },
     {
@@ -242,7 +242,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Renomeação de Colunas",
       conceptExplanation: "Passe ao rename um dicionário de nomes antigos para novos. Por padrão, ele devolve uma nova tabela.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nrenamed = df.rename(columns={\"volts\": \"voltage\"})\nprint(renamed.columns.tolist())\n```\n\n```text\n['gate', 'voltage']\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Esquema padronizado.",
+      successStory: "A coluna ganhou o nome que o sistema novo usa. Assim as tabelas antigas e as novas se encaixam.",
       solution: "df = df.rename(columns={'IP': 'Endereco'})\nprint(df)",
     },
     {
@@ -265,7 +265,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Ordenação (sort_values)",
       conceptExplanation: "O sort_values ordena linhas pelos valores indicados. Use ascending=False para começar pelo maior.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df.sort_values(\"volts\", ascending=False)[\"volts\"].tolist())\n```\n\n```text\n[14, 12, 11]\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Top ameaças listadas.",
+      successStory: "Ordenei pelo risco. O IP mais perigoso aparece no topo do painel.",
       solution: "ranking = df.sort_values('Risco', ascending=False)\nprint(ranking.iloc[0]['IP'])",
     },
     {
@@ -288,7 +288,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Detecção de Nulos",
       conceptExplanation: "O isna marca dados ausentes com True. Somar essas marcas por coluna conta quantos valores faltam.\n\n```python\nimport pandas as pd\nreadings = pd.Series([12, None, 11, None])\nprint(readings.isna().sum())\n```\n\n```text\n2\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Buracos no dataset mapeados.",
+      successStory: "Agora sabemos quantos campos vazios cada coluna tem. Vazio não é zero, e isso importa.",
       solution: "print(df.isna().sum())",
     },
     {
@@ -311,7 +311,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Preenchimento de Nulos (fillna)",
       conceptExplanation: "O fillna preenche só os dados ausentes da Series ou da tabela. Escolha um valor que faça sentido para a medição.\n\n```python\nimport pandas as pd\nreadings = pd.Series([12.0, None, 10.0])\nprint(readings.fillna(readings.median()).tolist())\n```\n\n```text\n[12.0, 11.0, 10.0]\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Lacunas preenchidas. Dataset pronto para modelo.",
+      successStory: "Os vazios viraram zero. A tabela pode seguir para o modelo, mas lembre: esses zeros fomos nós que colocamos.",
       solution: "print(df.fillna(0))",
     },
     {
@@ -334,7 +334,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Remoção de Nulos (dropna)",
       conceptExplanation: "O dropna elimina linhas com dados ausentes. Use subset para explicitar quais colunas determinam a exclusão.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\"], \"volts\": [12, None]})\nprint(df.dropna(subset=[\"volts\"])[\"gate\"].tolist())\n```\n\n```text\n['A']\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Linhas corrompidas eliminadas.",
+      successStory: "As linhas incompletas saíram da tabela. Melhor ter menos dados do que dados inventados.",
       solution: "print(df.dropna())",
     },
     {
@@ -357,7 +357,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Deduplicação",
       conceptExplanation: "O drop_duplicates mantém a primeira ocorrência por padrão. O subset define quais colunas precisam coincidir.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df.drop_duplicates(subset=[\"gate\"])[\"volts\"].tolist())\n```\n\n```text\n[11, 12]\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Repetições eliminadas. Métricas confiáveis.",
+      successStory: "As linhas repetidas saíram. Agora cada registro conta uma vez só.",
       solution: "print(df.drop_duplicates())",
     },
     {
@@ -380,7 +380,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Conversão de Tipos (astype)",
       conceptExplanation: "O astype converte os valores para o tipo pedido. Strings que não representam números impedem uma conversão direta para inteiro.\n\n```python\nimport pandas as pd\ncodes = pd.Series([\"11\", \"7\"]).astype(int)\nprint(codes.sum())\n```\n\n```text\n18\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Tipos corrigidos. Pipeline numérico desbloqueado.",
+      successStory: "A coluna de valores agora é número de verdade. Dá para fazer contas com ela.",
       solution: "df['Valor'] = df['Valor'].astype(int)\nprint(df['Valor'].dtype)",
     },
     {
@@ -403,7 +403,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Apply",
       conceptExplanation: "O apply de uma Series chama uma função para cada valor. Passe a função ou uma lambda.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df[\"gate\"].apply(lambda name: f\"DOCK-{name}\").tolist())\n```\n\n```text\n['DOCK-A', 'DOCK-B', 'DOCK-A']\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Transformação custom aplicada com sucesso.",
+      successStory: "Cada valor dobrado com apply. Quando a regra é sua, o apply resolve.",
       solution: "df['Dobro'] = df['Valor'].apply(lambda x: x * 2)\nprint(df['Dobro'].sum())",
     },
     {
@@ -426,7 +426,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "value_counts",
       conceptExplanation: "O value_counts conta ocorrências de cada valor. Dados ausentes ficam de fora por padrão.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df[\"gate\"].value_counts().to_dict())\n```\n\n```text\n{'A': 2, 'B': 1}\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Distribuição de status mapeada.",
+      successStory: "Agora sabemos que fração dos pacotes ficou OK. Proporção diz mais do que um número solto.",
       solution: "proporcoes = df['Status'].value_counts(normalize=True)\nprint(round(proporcoes['OK'], 2))",
     },
     {
@@ -449,7 +449,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Indexação .loc (label-based)",
       conceptExplanation: "O .loc usa rótulos de linha e de coluna. Um rótulo inteiro também continua sendo um rótulo.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nby_gate = df.set_index(\"gate\")\nprint(by_gate.loc[\"B\", \"volts\"])\n```\n\n```text\n12\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Acesso preciso por rótulo confirmado.",
+      successStory: "Peguei a linha pelo rótulo 0. Com .loc, você pede pelo nome do índice.",
       solution: "print(df.loc[0])",
     },
     {
@@ -472,7 +472,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Indexação .iloc (position-based)",
       conceptExplanation: "O .iloc usa posições inteiras começando em zero. Numa fatia, o limite final fica de fora.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nprint(df.iloc[0:2, 1].tolist())\n```\n\n```text\n[11, 12]\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Linha 2 (posição 1) capturada.",
+      successStory: "Segunda linha, posição 1. Com .iloc, você pede pela posição.",
       solution: "print(df.iloc[1])",
     },
     {
@@ -495,7 +495,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Concatenação",
       conceptExplanation: "O concat empilha DataFrames por padrão. Com ignore_index=True, as linhas recebem um novo índice sequencial.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nbackup = pd.DataFrame({\"gate\": [\"C\"], \"volts\": [10]})\nprint(pd.concat([df, backup], ignore_index=True)[\"gate\"].tolist())\n```\n\n```text\n['A', 'B', 'A', 'C']\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Logs unificados em dataset único.",
+      successStory: "Os registros dos dois servidores viraram uma tabela só.",
       solution: "logs = pd.concat([df1, df2], ignore_index=True)\nprint(logs.shape[0])",
     },
     {
@@ -702,7 +702,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Pivot Tables",
       conceptExplanation: "Uma tabela dinâmica agrupa por chaves e resume valores. Use aggfunc para escolher o cálculo.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"gate\": [\"A\", \"B\", \"A\"], \"volts\": [11, 12, 14]})\nsummary = df.pivot_table(index=\"gate\", values=\"volts\", aggfunc=\"sum\")\nprint(summary.loc[\"A\", \"volts\"])\n```\n\n```text\n25\n```",
       successNpc: "Engenheiro de Dados",
-      successStory: "Matriz analítica gerada. Dashboard atualizado.",
+      successStory: "A tabela virou uma grade: cidade nas linhas, categoria nas colunas. O painel lê isso de primeira.",
       solution: "matriz = df.pivot_table(index='Cidade', columns='Categoria', values='Vendas', aggfunc='sum')\nprint(matriz.loc['RJ', 'B'])",
     },
     {
@@ -725,7 +725,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Arrays NumPy",
       conceptExplanation: "Operações aritméticas com arrays NumPy são feitas elemento a elemento quando os formatos são compatíveis.\n\n```python\nimport numpy as np\nvolts = np.array([11, 12, 14])\nprint(volts + 1)\n```\n\n```text\n[12 13 15]\n```",
       successNpc: "Técnico de Matrizes",
-      successStory: "Aceleração vetorial ativada.",
+      successStory: "O array multiplicou tudo por 10 de uma vez, sem loop. É por isso que eu trabalho com NumPy.",
       solution: "import numpy as np\narr = np.array([1, 2, 3, 4, 5])\nprint(arr * 10)",
     },
     {
@@ -748,7 +748,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Estatística com NumPy",
       conceptExplanation: "Funções do NumPy resumem um array. Em uma matriz, axis=0 aplica o cálculo ao longo das linhas e dá um resultado por coluna.\n\n```python\nimport numpy as np\nreadings = np.array([[10, 12], [14, 16]])\nprint(readings.mean(axis=0))\n```\n\n```text\n[12. 14.]\n```",
       successNpc: "Técnico de Matrizes",
-      successStory: "Variância dentro do limite seguro.",
+      successStory: "Média e desvio das temperaturas. Uma leitura muito longe da média merece atenção.",
       solution: "import numpy as np\ntemp = np.array([22, 28, 35, 19, 41])\nprint(np.mean(temp))\nprint(np.std(temp))",
     },
     {
@@ -771,7 +771,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Inicialização de Arrays",
       conceptExplanation: "Zeros, ones e full criam arrays de tamanho conhecido. Passe uma tupla para criar várias dimensões.\n\n```python\nimport numpy as np\nprint(np.full((2, 3), 7))\n```\n\n```text\n[[7 7 7]\n [7 7 7]]\n```",
       successNpc: "Técnico de Matrizes",
-      successStory: "Buffer zerado pronto para uso.",
+      successStory: "Três zeros, prontos para receber dados.",
       solution: "import numpy as np\nprint(np.zeros(3))",
     },
     {
@@ -794,7 +794,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Sequências (arange/linspace)",
       conceptExplanation: "O arange recebe um passo e exclui o fim. O linspace recebe o número de pontos e inclui o fim por padrão.\n\n```python\nimport numpy as np\nprint(np.arange(0, 5, 2))\nprint(np.linspace(0, 1, 3))\n```\n\n```text\n[0 2 4]\n[0.  0.5 1. ]\n```",
       successNpc: "Técnico de Matrizes",
-      successStory: "Sequência gerada.",
+      successStory: "De 0 a 9, sem digitar um por um.",
       solution: "import numpy as np\nprint(np.arange(10))",
     },
     {
@@ -817,7 +817,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Reshape e Shapes",
       conceptExplanation: "O reshape reorganiza os mesmos elementos. O produto das novas dimensões deve manter a contagem total.\n\n```python\nimport numpy as np\nvalues = np.arange(6).reshape(2, 3)\nprint(values)\n```\n\n```text\n[[0 1 2]\n [3 4 5]]\n```",
       successNpc: "Técnico de Matrizes",
-      successStory: "Tensor reformatado para entrada do modelo.",
+      successStory: "Seis valores, agora em 2 linhas e 3 colunas. Os números são os mesmos, só mudou o formato.",
       solution: "import numpy as np\narr = np.arange(6)\nprint(arr.reshape(2, 3))",
     },
     {
@@ -840,7 +840,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Boolean Mask",
       conceptExplanation: "Indexar um array com uma máscara booleana devolve só os elementos em que a máscara é True.\n\n```python\nimport numpy as np\nvolts = np.array([11, 12, 14])\nprint(volts[volts >= 12])\n```\n\n```text\n[12 14]\n```",
       successNpc: "Técnico de Matrizes",
-      successStory: "Outliers filtrados vetorialmente.",
+      successStory: "Só os valores maiores que 3. A máscara filtrou tudo de uma vez.",
       solution: "import numpy as np\narr = np.array([1, 5, 3, 8, 2])\nprint(arr[arr > 3])",
     },
     {
@@ -863,7 +863,7 @@ export const REFINARIA_DADOS_WORLD: World = {
       concept: "Geração Aleatória",
       conceptExplanation: "Use uma semente para repetir uma sequência pseudoaleatória. Em integers, o limite superior fica de fora por padrão.\n\n```python\nimport numpy as np\nrng = np.random.default_rng(7)\nprint(rng.integers(1, 7, size=4))\n```",
       successNpc: "Técnico de Matrizes",
-      successStory: "Ruído controlado gerado.",
+      successStory: "Três números aleatórios, mas com seed fixa. Quem rodar de novo vai ver os mesmos valores.",
       solution: "import numpy as np\nnp.random.seed(0)\nprint(np.random.rand(3))",
     },
   ],

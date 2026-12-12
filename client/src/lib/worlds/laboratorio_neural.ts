@@ -149,7 +149,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       conceptExplanation: "Um R² de 1 indica previsão perfeita. Zero equivale ao erro de prever a média dos valores avaliados. Um valor negativo indica erro maior.\n\n```python-external\nfrom sklearn.linear_model import LinearRegression\nmodel = LinearRegression().fit([[0], [1]], [1, 3])\nprint(model.score([[2], [3]], [5, 7]))\n```\n\n```text\n1.0\n```",
       successNpc: "Mente Sintética",
       successDisplay: "note",
-      successStory: "R² de aproximadamente 0,918 no conjunto de teste, acima do limiar de 0,9.",
+      successStory: "O R² ficou em cerca de 0,92 com dados que o modelo nunca viu. Acima de 0,9, a reta é confiável.",
       solution: "score = modelo.score(X_test, y_test)\nprint(score >= 0.9)",
     },
     {
@@ -173,7 +173,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Regressão Logística",
       conceptExplanation: "A regressão logística é um classificador. Use predict_proba para consultar as probabilidades na ordem de classes_.\n\n```python-external\nfrom sklearn.linear_model import LogisticRegression\nmodel = LogisticRegression().fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.classes_.tolist(), model.predict([[8]])[0])\n```\n\n```text\n[0, 1] 1\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você praticou a chamada a fit da regressão logística.",
+      successStory: "O classificador logístico aprendeu a responder sim ou não. Foi com um modelo assim que a AURORA começou a separar casos.",
       solution: "from sklearn.linear_model import LogisticRegression\nclf = LogisticRegression()\nclf.fit(X, y)",
     },
     {
@@ -197,7 +197,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Decision Tree",
       conceptExplanation: "Uma árvore faz perguntas sobre as entradas até chegar a uma folha. Limitar a profundidade restringe sua complexidade.\n\n```python-external\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = DecisionTreeClassifier(max_depth=1).fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[3], [7]]).tolist())\n```\n\n```text\n[0, 1]\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você praticou a chamada a fit da árvore de decisão.",
+      successStory: "A árvore está treinada. Diferente de outros modelos, dá para ler as perguntas que ela faz.",
       solution: "from sklearn.tree import DecisionTreeClassifier\ntree = DecisionTreeClassifier()\ntree.fit(X, y)",
     },
     {
@@ -221,7 +221,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Random Forest",
       conceptExplanation: "Uma floresta aleatória combina várias árvores treinadas com variação nos dados e nas entradas consideradas.\n\n```python-external\nfrom sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=12, random_state=7)\nmodel.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(len(model.estimators_))\n```\n\n```text\n12\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você praticou a chamada a fit da floresta aleatória.",
+      successStory: "Várias árvores votando juntas. Quando uma erra, as outras compensam.",
       solution: "from sklearn.ensemble import RandomForestClassifier\nrf = RandomForestClassifier()\nrf.fit(X, y)",
     },
     {
@@ -245,7 +245,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "K-Nearest Neighbors",
       conceptExplanation: "O KNN estima a classe pelos vizinhos mais próximos nos dados de treino. A escala das entradas afeta as distâncias.\n\n```python-external\nfrom sklearn.neighbors import KNeighborsClassifier\nmodel = KNeighborsClassifier(n_neighbors=3).fit([[0], [2], [4], [16]], [0, 0, 1, 1])\nprint(model.predict([[3]])[0])\n```\n\n```text\n0\n```",
       successNpc: "Mente Sintética",
-      successStory: "O exercício usa três vizinhos na configuração do KNN.",
+      successStory: "Com três vizinhos, cada caso novo é classificado pelos três mais parecidos com ele.",
       solution: "from sklearn.neighbors import KNeighborsClassifier\nknn = KNeighborsClassifier(n_neighbors=3)\nknn.fit(X, y)",
     },
     {
@@ -269,7 +269,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Support Vector Machine",
       conceptExplanation: "Um SVM aprende uma fronteira que busca uma margem ampla entre classes. Use kernel linear para uma fronteira linear nas entradas originais.\n\n```python-external\nfrom sklearn.svm import SVC\nmodel = SVC(kernel=\"linear\").fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[2], [9]]).tolist())\n```\n\n```text\n[0, 1]\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você praticou a chamada a fit do SVC.",
+      successStory: "O SVM está treinado. Ele procura a fronteira que separa melhor as duas classes.",
       solution: "from sklearn.svm import SVC\nsvm = SVC()\nsvm.fit(X, y)",
     },
     {
@@ -293,7 +293,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Naive Bayes",
       conceptExplanation: "O Naive Bayes estima a classe a partir das probabilidades das entradas, assumindo independência condicional. GaussianNB modela entradas contínuas.\n\n```python-external\nfrom sklearn.naive_bayes import GaussianNB\nmodel = GaussianNB().fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[9]])[0])\n```\n\n```text\n1\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você praticou a chamada a fit do GaussianNB.",
+      successStory: "O Naive Bayes está treinado. Ele decide pela classe mais provável.",
       solution: "from sklearn.naive_bayes import GaussianNB\nnb = GaussianNB()\nnb.fit(X, y)",
     },
     {
@@ -317,7 +317,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Regularização L2 (Ridge)",
       conceptExplanation: "O Ridge penaliza o quadrado dos coeficientes. Aumentar alpha tende a encolhê-los.\n\n```python-external\nfrom sklearn.linear_model import Ridge\nmodel = Ridge(alpha=2).fit([[0], [1], [2]], [0, 4, 8])\nprint(round(model.coef_[0], 2))\n```\n\n```text\n2.0\n```",
       successNpc: "Mente Sintética",
-      successStory: "A configuração do Ridge usa alpha=1.0.",
+      successStory: "Ridge com alpha 1.0. Ele segura os pesos para o modelo não decorar os dados de treino.",
       solution: "from sklearn.linear_model import Ridge\nridge = Ridge(alpha=1.0)\nridge.fit(X, y)",
     },
     {
@@ -341,7 +341,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Regularização L1 (Lasso)",
       conceptExplanation: "O Lasso penaliza o valor absoluto dos coeficientes. A penalidade pode levar alguns coeficientes exatamente a zero.\n\n```python-external\nfrom sklearn.linear_model import Lasso\nmodel = Lasso(alpha=0.5).fit([[0, 3], [1, 3], [2, 3]], [0, 2, 4])\nprint(model.coef_[1] == 0)\n```\n\n```text\nTrue\n```",
       successNpc: "Mente Sintética",
-      successStory: "A configuração do Lasso usa alpha=0.1.",
+      successStory: "Lasso com alpha 0.1. Ele zera o peso das colunas que não ajudam.",
       solution: "from sklearn.linear_model import Lasso\nlasso = Lasso(alpha=0.1)\nlasso.fit(X, y)",
     },
     {
@@ -365,7 +365,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Gradient Boosting",
       conceptExplanation: "No gradient boosting, cada nova árvore tenta reduzir a perda do conjunto construído até ali.\n\n```python-external\nfrom sklearn.ensemble import GradientBoostingClassifier\nmodel = GradientBoostingClassifier(n_estimators=10, random_state=7)\nmodel.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[9]])[0])\n```\n\n```text\n1\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você praticou a chamada a fit do Gradient Boosting.",
+      successStory: "O Gradient Boosting está treinado. Cada árvore nova corrige os erros da anterior.",
       solution: "from sklearn.ensemble import GradientBoostingClassifier\ngb = GradientBoostingClassifier()\ngb.fit(X, y)",
     },
     {
@@ -389,7 +389,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Standardização",
       conceptExplanation: "O StandardScaler centraliza cada entrada pela média e divide pelo desvio padrão do treino. Reuse o scaler no teste.\n\n```python-external\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler().fit([[10], [20], [30]])\nprint(scaler.transform([[20]])[0, 0])\n```\n\n```text\n0.0\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você chamou fit_transform no scaler de teste.",
+      successStory: "As colunas agora estão na mesma escala. Um número grande não pesa mais só por ser grande.",
       solution: "from sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nscaler.fit_transform(X)",
     },
     {
@@ -413,7 +413,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Normalização Min-Max",
       conceptExplanation: "O MinMaxScaler mapeia o mínimo e o máximo do treino aos limites escolhidos. Pontos novos podem passar dessa faixa.\n\n```python-external\nfrom sklearn.preprocessing import MinMaxScaler\nscaler = MinMaxScaler().fit([[10], [30]])\nprint(scaler.transform([[20]])[0, 0])\n```\n\n```text\n0.5\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você chamou fit_transform no MinMaxScaler de teste.",
+      successStory: "Todos os valores agora vão de 0 a 1.",
       solution: "from sklearn.preprocessing import MinMaxScaler\nscaler = MinMaxScaler()\nscaler.fit_transform(X)",
     },
     {
@@ -437,7 +437,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Label Encoding",
       conceptExplanation: "O LabelEncoder transforma rótulos do alvo em inteiros. Para categorias das entradas, use uma codificação apropriada como one-hot.\n\n```python-external\nfrom sklearn.preprocessing import LabelEncoder\nencoder = LabelEncoder()\nprint(encoder.fit_transform([\"north\", \"east\", \"north\"]).tolist())\n```\n\n```text\n[1, 0, 1]\n```",
       successNpc: "Mente Sintética",
-      successStory: "O codificador de teste devolveu os rótulos de exemplo [0, 1, 0].",
+      successStory: "Os rótulos viraram números: [0, 1, 0]. O modelo só entende números.",
       solution: "from sklearn.preprocessing import LabelEncoder\nle = LabelEncoder()\nle.fit_transform(['gato', 'cao', 'gato'])",
     },
     {
@@ -461,7 +461,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "One-Hot Encoding",
       conceptExplanation: "One-hot cria uma coluna indicadora por categoria. Assim as categorias não ganham uma ordem numérica artificial.\n\n```python-external\nfrom sklearn.preprocessing import OneHotEncoder\nencoder = OneHotEncoder(sparse_output=False)\nprint(encoder.fit_transform([[\"east\"], [\"west\"], [\"east\"]]))\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você chamou fit_transform no codificador de teste.",
+      successStory: "Cada categoria virou uma coluna de 0 e 1. Assim o modelo não acha que A vale menos que B.",
       solution: "from sklearn.preprocessing import OneHotEncoder\nohe = OneHotEncoder()\nohe.fit_transform([['A'],['B'],['A']])",
     },
     {
@@ -485,7 +485,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Imputação de Nulos",
       conceptExplanation: "O imputador aprende um valor de preenchimento por coluna. Ajuste-o no treino e use o mesmo valor nos dados novos.\n\n```python-external\nimport numpy as np\nfrom sklearn.impute import SimpleImputer\nimputer = SimpleImputer(strategy=\"median\").fit([[11], [12], [21]])\nprint(imputer.transform([[np.nan]])[0, 0])\n```\n\n```text\n12.0\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você configurou a estratégia de média no imputador de teste.",
+      successStory: "Os vazios foram preenchidos com a média da coluna. Anote isso: são valores estimados, não medidos.",
       solution: "from sklearn.impute import SimpleImputer\nimp = SimpleImputer(strategy='mean')\nimp.fit_transform(X)",
     },
     {
@@ -509,7 +509,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Acurácia",
       conceptExplanation: "A acurácia divide previsões corretas pelo total. Se uma classe dominar os dados, veja também métricas por classe.\n\n```python-external\nfrom sklearn.metrics import accuracy_score\nprint(accuracy_score([0, 1, 1, 0], [0, 0, 1, 0]))\n```\n\n```text\n0.75\n```",
       successNpc: "Mente Sintética",
-      successStory: "Métrica de acerto registrada.",
+      successStory: "A acurácia diz quantas previsões acertaram no total. Mas ela não diz quem foi prejudicado pelos erros.",
       solution: "from sklearn.metrics import accuracy_score\nprint(accuracy_score(y_real, y_pred))",
     },
     {
@@ -558,7 +558,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Classification Report",
       conceptExplanation: "O relatório reúne precisão, revocação, F1 e suporte por classe. Suporte é o número de ocorrências reais da classe.\n\n```python-external\nfrom sklearn.metrics import classification_report\nprint(classification_report([0, 1, 1, 0], [0, 0, 1, 0]))\n```",
       successNpc: "Mente Sintética",
-      successStory: "O exemplo retornou os nomes das colunas do relatório.",
+      successStory: "O relatório mostra precisão, recall e f1 para cada classe. É aqui que os erros aparecem grupo por grupo.",
       solution: "from sklearn.metrics import classification_report\nprint(classification_report(y_real, y_pred))",
     },
     {
@@ -607,7 +607,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Métricas de Regressão",
       conceptExplanation: "O MSE calcula a média dos erros ao quadrado. Uma previsão muito distante pesa mais nessa métrica.\n\n```python-external\nfrom sklearn.metrics import mean_squared_error\nprint(mean_squared_error([10, 14], [11, 17]))\n```\n\n```text\n5.0\n```",
       successNpc: "Mente Sintética",
-      successStory: "Erro quadrático calculado.",
+      successStory: "O erro quadrático médio está calculado. Quanto menor, mais perto do real ficam as previsões.",
       solution: "from sklearn.metrics import mean_squared_error\nprint(mean_squared_error(y_real, y_pred))",
     },
     {
@@ -656,7 +656,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Pipelines",
       conceptExplanation: "Um pipeline encadeia pré-processamento e modelo. Durante a validação, cada etapa aprende apenas a partir do treino daquela divisão.\n\n```python-external\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nmodel = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=1))\nmodel.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(model.predict([[8]])[0])\n```\n\n```text\n1\n```",
       successNpc: "Mente Sintética",
-      successStory: "O pipeline de teste tem duas etapas registradas.",
+      successStory: "Preparação e modelo agora são um objeto só, com duas etapas. Ninguém esquece de escalar os dados antes.",
       solution: "from sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\npipe = Pipeline(steps=[('scaler', StandardScaler()), ('clf', LogisticRegression())])\nprint(len(pipe.s))",
     },
     {
@@ -704,7 +704,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Tuning de Hiperparâmetros",
       conceptExplanation: "O GridSearchCV testa combinações de hiperparâmetros por validação cruzada. Separe dados para a avaliação final.\n\n```python-external\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.tree import DecisionTreeClassifier\nsearch = GridSearchCV(DecisionTreeClassifier(), {\"max_depth\": [1, 2]}, cv=2)\nsearch.fit([[1], [2], [8], [9]], [0, 0, 1, 1])\nprint(search.best_params_)\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você configurou três valores de C para a busca.",
+      successStory: "A busca vai testar três valores de C e ficar com o melhor.",
       solution: "from sklearn.model_selection import GridSearchCV\ngrid = GridSearchCV(modelo, param_grid={'C': [0.1, 1, 10]}, cv=3)\nprint(len(grid.param_grid['C']))",
     },
     {
@@ -728,7 +728,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "Aprendizado Não-Supervisionado",
       conceptExplanation: "O K-means agrupa pontos sem rótulos de treino. Ele aproxima cada ponto de um dos K centros aprendidos.\n\n```python-external\nfrom sklearn.cluster import KMeans\nmodel = KMeans(n_clusters=2, random_state=7, n_init=10)\nlabels = model.fit_predict([[1], [2], [9], [10]])\nprint(labels[0] == labels[1])\n```\n\n```text\nTrue\n```",
       successNpc: "Mente Sintética",
-      successStory: "O modelo de teste devolveu a lista de rótulos do exemplo.",
+      successStory: "O KMeans separou os pontos em três grupos sem ninguém dizer quais eram.",
       solution: "from sklearn.cluster import KMeans\nkmeans = KMeans(n_clusters=3)\nkmeans.fit(X)\nprint(kmeans.labels_)",
     },
     {
@@ -752,7 +752,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "DBSCAN",
       conceptExplanation: "O DBSCAN encontra regiões densas usando um raio e um mínimo de vizinhos. O rótulo -1 indica ruído.\n\n```python-external\nfrom sklearn.cluster import DBSCAN\nlabels = DBSCAN(eps=1.1, min_samples=2).fit_predict([[0], [1], [10]])\nprint(labels.tolist())\n```\n\n```text\n[0, 0, -1]\n```",
       successNpc: "Mente Sintética",
-      successStory: "Você praticou a chamada a fit do DBSCAN.",
+      successStory: "O DBSCAN agrupa o que está perto. Ele acha grupos de qualquer formato.",
       solution: "from sklearn.cluster import DBSCAN\ndbs = DBSCAN()\ndbs.fit(X)\nprint('DBSCAN ok.')",
     },
     {
@@ -776,7 +776,7 @@ export const LABORATORIO_NEURAL_WORLD: World = {
       concept: "PCA (Análise de Componentes Principais)",
       conceptExplanation: "O PCA projeta os dados em direções que capturam variância. Ajuste a escala antes se as unidades das entradas tornarem a comparação injusta.\n\n```python-external\nfrom sklearn.decomposition import PCA\nX = [[1, 2], [2, 4], [3, 6]]\nprojected = PCA(n_components=1).fit_transform(X)\nprint(projected.shape)\n```\n\n```text\n(3, 1)\n```",
       successNpc: "Mente Sintética",
-      successStory: "O PCA de teste devolveu uma linha com dois valores de exemplo.",
+      successStory: "Cada linha agora tem só duas colunas, e quase toda a informação continua lá.",
       solution: "from sklearn.decomposition import PCA\npca = PCA(n_components=2)\nreduzido = pca.fit_transform(X)\nprint(reduzido[0])",
     },
   ],

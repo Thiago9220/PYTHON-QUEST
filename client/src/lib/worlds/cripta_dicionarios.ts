@@ -55,7 +55,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Acesso por Chave",
       conceptExplanation: "Use colchetes com a chave para buscar o valor. Uma chave ausente gera KeyError.\n\n```python\nstock = {\"cable\": 3, \"fuse\": 8}\nprint(stock[\"fuse\"])\n```\n\n```text\n8\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Porta extraída. A conexão direta pode ser estabelecida agora.",
+      successStory: "Pedi a porta pelo nome da chave, e o cofre entregou o valor.",
       solution: "print(config['porta'])",
     },
     {
@@ -77,7 +77,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Método get()",
       conceptExplanation: "O get retorna um valor padrão quando a chave está ausente. Sem segundo argumento, o padrão é None.\n\n```python\nstock = {\"fuse\": 8}\nprint(stock.get(\"cable\", 0))\n```\n\n```text\n0\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Crash evitado. O sistema lidou com a ausência do token graciosamente.",
+      successStory: "O token não estava lá, e o .get() devolveu um aviso em vez de travar o sistema.",
       solution: "print(auth.get('token', 'Nao Encontrado'))",
     },
     {
@@ -119,7 +119,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Método keys()",
       conceptExplanation: "O método `keys()` retorna uma visão das chaves. Converta para lista se precisar imprimir ou indexar uma cópia.\n\n```python\nstock = {\"fuse\": 8, \"cable\": 2}\nprint(list(stock.keys()))\n```\n\n```text\n['fuse', 'cable']\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Estrutura do pacote mapeada. As chaves foram extraídas para análise.",
+      successStory: "Aqui estão os nomes de todos os campos. Os valores ficam para depois.",
       solution: "print(list(dados.keys()))",
     },
     {
@@ -141,7 +141,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Método items()",
       conceptExplanation: "O `items()` fornece pares de chave e valor. O for pode desempacotar cada par em dois nomes.\n\n```python\nfor tag, status in {\"E4\": \"ready\", \"B1\": \"offline\"}.items():\n    print(tag, status)\n```\n\n```text\nE4 ready\nB1 offline\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Auditoria finalizada. Todos os atributos do sistema foram listados com precisão.",
+      successStory: "Cada campo saiu ao lado do seu valor. Qualquer pessoa consegue ler essa auditoria.",
       solution: "for chave, valor in sistema.items():\n    print(f'Chave: {chave} -> Valor: {valor}')",
     },
     {
@@ -163,7 +163,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Conjuntos (set)",
       conceptExplanation: "Um conjunto armazena valores distintos. Use sorted quando precisar mostrá-los numa ordem previsível.\n\n```python\ntags = set([\"RX\", \"TX\", \"RX\"])\nprint(sorted(tags))\n```\n\n```text\n['RX', 'TX']\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Redundâncias eliminadas. O número real de atacantes é menor do que parecia.",
+      successStory: "Sem as repetições, sobram menos IPs do que parecia. O set guarda cada um uma vez só.",
       solution: "unicos = set(ips)\nprint(len(unicos))",
     },
     {
@@ -184,7 +184,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Operações de Conjunto",
       conceptExplanation: "A interseção de dois conjuntos contém apenas os valores presentes em ambos.\n\n```python\nnorth = {\"radio\", \"gate\"}\nsouth = {\"radio\", \"lift\"}\nprint(sorted(north & south))\n```\n\n```text\n['radio']\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Computador ponte localizado. É por aí que faremos o pivô de rede.",
+      successStory: "Esse IP aparece nas duas redes. É a ponte entre os dois setores.",
       solution: "print(rede_a & rede_b)",
     },
     {
@@ -206,7 +206,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Método values()",
       conceptExplanation: "Use `values()` para percorrer os valores quando as chaves não interessam.\n\n```python\nstock = {\"cable\": 3, \"fuse\": 8}\nprint(sum(stock.values()))\n```\n\n```text\n11\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Quantidades extraídas. O inventário pode ser somado para análise de capacidade.",
+      successStory: "Só as quantidades, sem os nomes dos itens. Agora dá para somar o estoque.",
       solution: "estoque = {'CPU': 4, 'RAM': 16, 'SSD': 2}\nprint(list(estoque.values()))",
     },
     {
@@ -227,7 +227,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Método pop()",
       conceptExplanation: "O pop de dicionário remove uma chave e devolve o valor. Um segundo argumento evita KeyError se a chave faltar.\n\n```python\nstock = {\"cable\": 3, \"fuse\": 8}\nprint(stock.pop(\"fuse\"), stock)\n```\n\n```text\n8 {'cable': 3}\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Credencial sensível purgada. O log pode agora ser salvo em armazenamento não criptografado.",
+      successStory: "A senha saiu do registro antes de ele ser salvo. O log pode ser guardado sem expor ninguém.",
       solution: "credenciais = {'user': 'root', 'senha': '12345', 'token': 'abc'}\ncredenciais.pop('senha')\nprint(credenciais)",
     },
     {
@@ -249,7 +249,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Operador in",
       conceptExplanation: "Em um dicionário, in consulta se a chave existe. Para buscar um valor, use `values()`.\n\n```python\nstatus = {\"east\": \"ready\"}\nprint(\"east\" in status, \"ready\" in status)\n```\n\n```text\nTrue False\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Tentativa de elevação de privilégio bloqueada. O cofre não permitiu o acesso indevido.",
+      successStory: "Não existe a chave 'admin' aqui, então o acesso foi negado. Eu não abro o cofre para quem não está na lista.",
       solution: "perms = {'user': 'r', 'guest': 'r'}\nif 'admin' in perms:\n    print('autorizado')\nelse:\n    print('negado')",
     },
     {
@@ -270,7 +270,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Método update()",
       conceptExplanation: "O update modifica o dicionário, adicionando chaves novas e substituindo as repetidas.\n\n```python\nstock = {\"cable\": 3}\nstock.update({\"cable\": 5, \"fuse\": 2})\nprint(stock)\n```\n\n```text\n{'cable': 5, 'fuse': 2}\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Configurações fundidas. O servidor agora opera com a porta 8080 e SSL ativo.",
+      successStory: "As duas configurações viraram uma. O que era novo entrou, e o que mudou foi atualizado.",
       solution: "base = {'host': 'localhost', 'porta': 80}\nextra = {'porta': 8080, 'ssl': True}\nbase.update(extra)\nprint(base)",
     },
     {
@@ -292,7 +292,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Dicionários Aninhados",
       conceptExplanation: "Em um dicionário aninhado, cada par de colchetes desce um nível da estrutura.\n\n```python\nmap_data = {\"east\": {\"signal\": 7}}\nprint(map_data[\"east\"][\"signal\"])\n```\n\n```text\n7\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Coordenada extraída do nó profundo. O servidor web foi identificado na hierarquia da rede.",
+      successStory: "Uma chave dentro da outra até chegar ao IP do servidor web. É assim que se desce num registro em camadas.",
       solution: "rede = {'web': {'ip': '10.0.0.1', 'porta': 443}, 'db': {'ip': '10.0.0.2', 'porta': 5432}}\nprint(rede['web']['ip'])",
     },
     {
@@ -314,7 +314,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Dict Comprehension",
       conceptExplanation: "Uma compreensão de dicionário calcula a chave e o valor de cada entrada a partir de um iterável.\n\n```python\nprint({n: n * 10 for n in [2, 4]})\n```\n\n```text\n{2: 20, 4: 40}\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Tabela hash construída em uma linha. Performance máxima, código mínimo.",
+      successStory: "Cada número com o seu quadrado, numa linha só.",
       solution: "nums = [1, 2, 3, 4]\nprint({n: n**2 for n in nums})",
     },
     {
@@ -357,7 +357,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "sorted() em Dicionários",
       conceptExplanation: "O sorted aplicado a um dicionário devolve uma lista ordenada das chaves.\n\n```python\nstock = {\"fuse\": 8, \"cable\": 3}\nprint(sorted(stock))\n```\n\n```text\n['cable', 'fuse']\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Lista alfabetizada. O relatório segue agora o padrão exigido pela auditoria.",
+      successStory: "Nomes em ordem alfabética. Assim a auditoria encontra qualquer operador rápido.",
       solution: "ranking = {'zeta': 10, 'alpha': 5, 'gamma': 7}\nprint(sorted(ranking))",
     },
     {
@@ -379,7 +379,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "max() com key",
       conceptExplanation: "O argumento key de max define como comparar os itens. O retorno é o item original que venceu a comparação.\n\n```python\nreadings = {\"east\": 3, \"west\": 8}\nprint(max(readings, key=readings.get))\n```\n\n```text\nwest\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Alvo prioritário identificado: srv2. Mobilizando contramedidas para o servidor sob maior pressão.",
+      successStory: "O srv2 é o servidor com mais tráfego. É ele que precisa de ajuda primeiro.",
       solution: "trafego = {'srv1': 120, 'srv2': 890, 'srv3': 340}\nprint(max(trafego, key=trafego.get))",
     },
     {
@@ -401,7 +401,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "União de Sets (|)",
       conceptExplanation: "A união reúne os valores de dois conjuntos. Valores repetidos entram uma vez.\n\n```python\nprint(sorted({\"radio\", \"gate\"} | {\"gate\", \"lift\"}))\n```\n\n```text\n['gate', 'lift', 'radio']\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Listas consolidadas: 5 alvos únicos no total. A operação combinada pode prosseguir.",
+      successStory: "Juntando as duas listas sem repetir, são 5 alvos no total.",
       solution: "alvos_a = {'srv1', 'srv2', 'srv3'}\nalvos_b = {'srv3', 'srv4', 'srv5'}\nprint(len(alvos_a | alvos_b))",
     },
     {
@@ -423,7 +423,7 @@ export const CRIPTA_DICIONARIOS_WORLD: World = {
       concept: "Diferença de Sets (-)",
       conceptExplanation: "A diferença A - B contém valores que estão em A e faltam em B. A ordem dos conjuntos importa.\n\n```python\nprint(sorted({\"radio\", \"gate\"} - {\"gate\", \"lift\"}))\n```\n\n```text\n['radio']\n```",
       successNpc: "Guardião da Cripta",
-      successStory: "Alvos suspeitos isolados. Os 2 IPs não-whitelistados serão analisados em profundidade.",
+      successStory: "Dois IPs estão fora da lista de seguros. São esses que vamos investigar.",
       solution: "todos_ips = {'10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4'}\nips_seguros = {'10.0.0.1', '10.0.0.4'}\nprint(sorted(todos_ips - ips_seguros))",
     },
     {

@@ -33,7 +33,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Matplotlib e Pyplot",
       conceptExplanation: "O pyplot reúne funções para criar e exibir gráficos. Em plot(x, y), cada posição de x se combina com a mesma posição de y.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [11, 12, 14])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Renderização ativa.",
+      successStory: "O primeiro gráfico está na tela. Agora dá para mostrar o que os números escondem.",
       solution: "plt.plot([1, 2, 3])\nplt.show()",
     },
     {
@@ -56,7 +56,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Anotação de Gráficos",
       conceptExplanation: "Dê um título ao gráfico e use os rótulos de eixo para indicar a grandeza e a unidade de cada medida.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([0, 1, 2], [11, 12, 14])\nplt.title(\"Radio power\")\nplt.xlabel(\"Time (s)\")\nplt.ylabel(\"Voltage (V)\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Relatório legível.",
+      successStory: "Com título e rótulos, qualquer pessoa entende o gráfico sem precisar de mim.",
       solution: "plt.title('Ataques por Hora')\nplt.xlabel('Hora')\nplt.ylabel('Quantidade')\nplt.show()",
     },
     {
@@ -79,7 +79,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Bar Chart",
       conceptExplanation: "Um gráfico de barras compara categorias. Cada rótulo tem uma barra cuja altura representa seu valor.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.bar([\"north\", \"south\"], [8, 5])\nplt.ylabel(\"Repairs\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Distribuição clara.",
+      successStory: "O Core tem a barra mais alta, bem acima dos outros.",
       solution: "categorias = ['Core', 'Edge', 'DMZ']\nvalores = [12, 7, 4]\nplt.bar(categorias, valores)\nplt.show()",
     },
     {
@@ -102,7 +102,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Scatter Plot",
       conceptExplanation: "Use scatter para comparar duas medidas por observação. Cada ponto recebe seu próprio par x e y.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.scatter([6, 10, 14], [3, 4, 7])\nplt.xlabel(\"Distance (m)\")\nplt.ylabel(\"Delay (ms)\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Outliers identificados.",
+      successStory: "Cada ponto é um registro. Os que ficam longe do grupo são os primeiros a investigar.",
       solution: "x = [1, 2, 3, 4]\ny = [10, 15, 13, 20]\nplt.scatter(x, y)\nplt.show()",
     },
     {
@@ -125,7 +125,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Histograma",
       conceptExplanation: "Um histograma agrupa valores numéricos em intervalos. A altura de cada barra conta quantas observações caíram ali.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.hist([3, 4, 4, 6, 9, 11], bins=[0, 5, 10, 15])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Distribuição mapeada.",
+      successStory: "O histograma mostra onde os valores se acumulam. Uma média sozinha esconderia isso.",
       solution: "plt.hist([1, 2, 2, 3, 3, 3, 4, 4, 5])\nplt.show()",
     },
     {
@@ -148,7 +148,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Pie Chart",
       conceptExplanation: "Em um gráfico de setores, cada fatia representa a proporção daquele valor na soma. Use partes de um mesmo total.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.pie([8, 2], labels=[\"ready\", \"offline\"], autopct=\"%1.0f%%\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Proporções renderizadas.",
+      successStory: "A pizza mostra a fatia de cada fonte. A maior é metade do tráfego.",
       solution: "plt.pie([30, 20, 50])\nplt.show()",
     },
     {
@@ -171,7 +171,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Boxplot",
       conceptExplanation: "A caixa cobre os quartis centrais e a linha interna marca a mediana. Pontos além dos bigodes aparecem separados.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.boxplot([7, 8, 9, 10, 11, 30])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Quartis e anomalias visíveis.",
+      successStory: "O 100 ficou sozinho, longe da caixa. O boxplot mostra na hora o que foge do padrão.",
       solution: "plt.boxplot([1, 2, 3, 4, 5, 100])\nplt.show()",
     },
     {
@@ -194,7 +194,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Múltiplas Séries",
       conceptExplanation: "Desenhe séries comparáveis nos mesmos eixos. Dê um rótulo a cada série para distingui-las na legenda.\n\n```python-external\nimport matplotlib.pyplot as plt\nhours = [1, 2, 3]\nplt.plot(hours, [5, 6, 8], label=\"Inbound\")\nplt.plot(hours, [4, 5, 5], label=\"Outbound\")\nplt.legend()\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Séries sobrepostas para comparação.",
+      successStory: "As duas séries no mesmo gráfico. Fica fácil ver onde elas se cruzam.",
       solution: "plt.plot([1, 3, 2, 4])\nplt.plot([2, 1, 3, 5])\nplt.show()",
     },
     {
@@ -217,7 +217,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Cor em Plots",
       conceptExplanation: "O argumento color controla a cor. Um nome reconhecido ou um código hexadecimal são opções válidas.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.bar([\"A\", \"B\"], [6, 8], color=[\"#476f83\", \"#91684c\"])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Destaque visual aplicado.",
+      successStory: "Linha em vermelho. A cor chama o olho para o que importa.",
       solution: "plt.plot([1, 2, 3], color='red')\nplt.show()",
     },
     {
@@ -240,7 +240,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Estilos de Linha",
       conceptExplanation: "Use linestyle para diferenciar séries inclusive quando forem vistas sem cor. A opção \"--\" desenha uma linha tracejada.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([0, 1, 2], [12, 12, 12], linestyle=\"--\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Estilo customizado.",
+      successStory: "Linha tracejada é previsão, linha cheia é dado real. Quem lê não confunde os dois.",
       solution: "plt.plot([1, 2, 3], linestyle='--')\nplt.show()",
     },
     {
@@ -263,7 +263,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Marcadores",
       conceptExplanation: "Um marker indica as observações individuais sobre a linha. A opção \"o\" desenha círculos.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([0, 1, 2], [9, 12, 11], marker=\"o\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Observações destacadas.",
+      successStory: "Cada medição tem o seu círculo. Com poucos pontos, dá para ver cada um.",
       solution: "plt.plot([1, 2, 3], marker='o')\nplt.show()",
     },
     {
@@ -286,7 +286,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Legenda",
       conceptExplanation: "O legend usa os rótulos fornecidos a cada série. Use loc para posicioná-lo longe dos dados.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([1, 2], [4, 8], label=\"Gate A\")\nplt.legend(loc=\"upper left\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Séries identificadas.",
+      successStory: "Com legenda, ninguém precisa adivinhar qual linha é qual.",
       solution: "plt.plot([1,2,3], label='A')\nplt.plot([3,2,1], label='B')\nplt.legend()\nplt.show()",
     },
     {
@@ -309,7 +309,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Grid",
       conceptExplanation: "Uma grade ajuda a seguir uma marca do eixo até os dados. Use axis para limitar as linhas a uma direção.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.bar([\"A\", \"B\"], [4, 8])\nplt.grid(axis=\"y\", alpha=0.25)\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Grade ativada.",
+      successStory: "A grade de fundo ajuda a ler o valor exato de cada ponto.",
       solution: "plt.plot([1,2,3])\nplt.grid(True)\nplt.show()",
     },
     {
@@ -332,7 +332,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Limites de Eixo (xlim/ylim)",
       conceptExplanation: "Os limites do eixo controlam a faixa visível do gráfico. Os dados permanecem no objeto do gráfico.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([0, 1, 2, 3], [11, 12, 13, 14])\nplt.xlim(1, 3)\nplt.ylim(10, 15)\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Escala fixada.",
+      successStory: "O eixo vai de 0 a 10. Uma escala cortada faz uma diferença pequena parecer enorme. Eu sei, já fiz isso.",
       solution: "plt.plot([1,2,3])\nplt.ylim(0, 10)\nplt.show()",
     },
     {
@@ -355,7 +355,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Customização de Ticks",
       conceptExplanation: "Informe as posições das marcas e os rótulos correspondentes. A posição continua nas coordenadas do gráfico.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([0, 1, 2], [5, 8, 6])\nplt.xticks([0, 1, 2], [\"Mon\", \"Tue\", \"Wed\"])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Rótulos legíveis.",
+      successStory: "Rótulos inclinados, sem um passar por cima do outro.",
       solution: "categorias = ['Janeiro', 'Fevereiro', 'Marco']\nvalores = [10, 20, 15]\nplt.bar(categorias, valores)\nplt.xticks(rotation=45)\nplt.show()",
     },
     {
@@ -378,7 +378,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Subplots",
       conceptExplanation: "O subplots devolve a figura e seus eixos. Chame os métodos de cada eixo para controlar seu painel.\n\n```python-external\nimport matplotlib.pyplot as plt\nfig, (left, right) = plt.subplots(1, 2)\nleft.bar([\"A\", \"B\"], [4, 7])\nright.plot([1, 2], [12, 11])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Painel composto pronto.",
+      successStory: "Dois gráficos lado a lado na mesma figura. É o começo de um painel.",
       solution: "fig, axes = plt.subplots(1, 2)\nprint('Subplots criados.')",
     },
     {
@@ -401,7 +401,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Tamanho da Figura",
       conceptExplanation: "O figsize define largura e altura em polegadas. Junto com o DPI, ele determina as dimensões de uma imagem rasterizada.\n\n```python-external\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots(figsize=(6, 3), dpi=100)\nax.plot([0, 1], [9, 12])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Dimensões padronizadas.",
+      successStory: "A figura agora tem o tamanho padrão dos relatórios.",
       solution: "plt.figure(figsize=(10, 4))\nprint('Figura customizada.')",
     },
     {
@@ -424,7 +424,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Exportação",
       conceptExplanation: "O savefig grava a figura. A extensão indica o formato e o DPI controla a densidade de pixels em formatos como PNG.\n\n```python-external\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([0, 1], [9, 12])\nfig.savefig(\"readings.png\", dpi=150, bbox_inches=\"tight\")\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Gráfico exportado.",
+      successStory: "O gráfico virou um arquivo. Dá para anexar ao relatório e mandar para quem precisa.",
       solution: "plt.plot([1,2,3])\nplt.savefig('grafico.png')",
     },
     {
@@ -447,7 +447,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Anotações",
       conceptExplanation: "Use annotate para ligar um texto a um ponto. xy marca o dado e xytext indica onde o texto vai aparecer.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([0, 1, 2], [2, 7, 3])\nplt.annotate(\"peak\", xy=(1, 7), xytext=(1.25, 6), arrowprops={\"arrowstyle\": \"->\"})\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Evento crítico marcado.",
+      successStory: "O pico tem uma marca agora. Ninguém vai passar por ele sem ver.",
       solution: "plt.annotate('Pico', xy=(2, 10))",
     },
     {
@@ -470,7 +470,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Escala Logarítmica",
       conceptExplanation: "Numa escala logarítmica, distâncias iguais correspondem a razões iguais. Use valores positivos no eixo logarítmico padrão.\n\n```python-external\nimport matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [10, 100, 1000])\nplt.yscale(\"log\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Escala logarítmica revela toda a distribuição.",
+      successStory: "Na escala log, os valores pequenos não somem perto dos grandes.",
       solution: "plt.plot([1, 10, 100, 1000])\nplt.yscale('log')\nplt.show()",
     },
     {
@@ -493,7 +493,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Heatmap",
       conceptExplanation: "Um heatmap representa os valores de uma matriz por cor. Use a escala de cores para interpretar os tons.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.heatmap([[2, 8], [5, 4]], annot=True, cmap=\"Blues\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Correlações fortes identificadas.",
+      successStory: "O mapa de calor mostra quais variáveis andam juntas. Quanto mais forte a cor, mais forte a relação.",
       solution: "import seaborn as sns\nimport matplotlib.pyplot as plt\nsns.heatmap(matriz, annot=True, cmap='coolwarm')\nplt.show()\nprint(matriz[0][1])",
     },
     {
@@ -516,7 +516,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Countplot",
       conceptExplanation: "O countplot conta observações em cada categoria. A entrada tem uma linha para cada observação.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.countplot(x=[\"north\", \"south\", \"north\", \"north\"])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Distribuição categórica plotada.",
+      successStory: "Uma barra por categoria, contada automaticamente.",
       solution: "import seaborn as sns\nsns.countplot(x=valores)\nplt.show()\ncategorias = sorted(set(valores))\nprint(categorias)",
     },
     {
@@ -539,7 +539,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Barplot",
       conceptExplanation: "No Seaborn, barplot estima um resumo numérico por categoria. O estimador padrão é a média.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.barplot(x=[\"A\", \"A\", \"B\", \"B\"], y=[10, 12, 8, 16], errorbar=None)\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Médias e intervalos plotados.",
+      successStory: "As barras comparam as categorias, e a mais alta salta aos olhos.",
       solution: "import seaborn as sns\nsns.barplot(x=x, y=y)\nplt.show()\nmaior = x[y.index(max(y))]\nprint(maior)",
     },
     {
@@ -562,7 +562,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Histplot",
       conceptExplanation: "O histplot agrupa dados numéricos em intervalos. O argumento binwidth controla a largura desses intervalos.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.histplot(x=[3, 4, 4, 6, 9, 11], binwidth=3)\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Distribuição refinada.",
+      successStory: "Três faixas e a amplitude dos dados. Agora sabemos de onde até onde os valores vão.",
       solution: "import seaborn as sns\nsns.histplot(dados, bins=3)\nplt.show()\nprint(max(dados) - min(dados))",
     },
     {
@@ -585,7 +585,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Boxplot",
       conceptExplanation: "Um boxplot por categoria ajuda a comparar medianas e dispersões na mesma escala.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.boxplot(x=[\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], y=[9, 11, 12, 4, 8, 16])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Distribuição quartilizada.",
+      successStory: "O mesmo boxplot, agora com seaborn. O 100 continua isolado lá em cima.",
       solution: "import seaborn as sns\nsns.boxplot(y=[1,2,3,4,5,100])\nplt.show()",
     },
     {
@@ -608,7 +608,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Violinplot",
       conceptExplanation: "O violino mostra uma estimativa de densidade. As regiões mais largas indicam maior concentração de observações.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.violinplot(x=[\"A\"] * 5 + [\"B\"] * 5, y=[3, 4, 4, 5, 7, 5, 7, 8, 8, 10], cut=0)\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Densidade visualizada.",
+      successStory: "O violino mostra onde os valores se concentram e onde ficam raros.",
       solution: "import seaborn as sns\nsns.violinplot(y=[1,2,3,4,5])\nplt.show()",
     },
     {
@@ -631,7 +631,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Lineplot",
       conceptExplanation: "Use lineplot para ligar medidas ao longo de uma ordem, como tempo ou distância. Por padrão, pontos com mesmo x são agregados.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.lineplot(x=[0, 1, 2], y=[11, 12, 14], marker=\"o\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Tendência traçada.",
+      successStory: "A linha mostra a tendência: os valores sobem cada vez mais rápido.",
       solution: "import seaborn as sns\nsns.lineplot(x=[1,2,3], y=[1,4,9])\nplt.show()",
     },
     {
@@ -654,7 +654,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Seaborn Scatterplot",
       conceptExplanation: "O scatterplot pode usar hue para indicar grupos sem mudar as duas medidas dos eixos.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.scatterplot(x=[3, 5, 6, 8], y=[6, 10, 4, 7], hue=[\"A\", \"A\", \"B\", \"B\"])\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Pontos plotados com estética estatística.",
+      successStory: "Pontos no gráfico, com o visual do seaborn. Cor e tamanho podem entrar depois.",
       solution: "import seaborn as sns\nsns.scatterplot(x=[1,2,3], y=[4,5,6])\nplt.show()",
     },
     {
@@ -677,7 +677,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Pairplot",
       conceptExplanation: "Um pairplot coloca distribuições individuais na diagonal e comparações entre pares nas outras células.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport pandas as pd\nreadings = pd.DataFrame({\"volts\": [11, 12, 14, 15], \"delay\": [8, 7, 7, 5]})\nsns.pairplot(readings, diag_kind=\"hist\")\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Panorama completo de relações.",
+      successStory: "Uma chamada, e todas as combinações de colunas aparecem lado a lado.",
       solution: "import seaborn as sns\nsns.pairplot(df, hue='classe')\nprint(len(df))",
     },
     {
@@ -700,7 +700,7 @@ export const SALA_COMANDO_VISUAL_WORLD: World = {
       concept: "Regplot (Regressão Visual)",
       conceptExplanation: "O regplot sobrepõe uma reta ajustada aos pontos. A reta resume uma tendência e, sozinha, não prova causalidade.\n\n```python-external\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.regplot(x=[1, 2, 3, 4], y=[5, 7, 8, 11], ci=None)\nplt.show()\n```",
       successNpc: "Estrategista de Dados",
-      successStory: "Tendência ajustada visualmente.",
+      successStory: "A reta mostra a tendência, e a inclinação diz quanto y sobe a cada passo de x.",
       solution: "import seaborn as sns\nsns.regplot(x=x, y=y)\nplt.show()\ninclinacao = (y[-1] - y[0]) / (x[-1] - x[0])\nprint(inclinacao)",
     },
   ],

@@ -12,7 +12,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Use the syntax 'class Bot:' and put 'pass' inside it so it does not raise an error.",
       "To instantiate it, do: my_bot = Bot()"
     ],
-    "successStory": "Blueprint defined. The matrix has begun generating the first instances."
+    "successStory": "The blueprint exists. From it, the assembly line can build as many bots as it needs."
   },
   "py-oop-02": {
     "title": "The Soul of the Object (__init__)",
@@ -24,7 +24,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "def __init__(self, name):\n    self.name = name",
       "my_bot = Bot('Alpha')\nprint(my_bot.name)"
     ],
-    "successStory": "Identity online. Bot Alpha is now self-aware."
+    "successStory": "Alpha is born knowing its own name. __init__ runs the moment the object is created."
   },
   "py-oop-03": {
     "title": "Autonomous Action (Methods)",
@@ -36,7 +36,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "def attack(self):\n    print(f'{self.name} is attacking!')",
       "Instantiate: b = Bot('Zeta'). Then call: b.attack()"
     ],
-    "successStory": "Offensive protocol engaged. The object autonomously executed the combat subroutine."
+    "successStory": "Zeta performed the action using its own name. A method is a function that belongs to the object."
   },
   "py-oop-04": {
     "title": "State Mutation",
@@ -47,7 +47,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "Inside take_damage, do: self.energy -= 20"
     ],
-    "successStory": "Combat simulation concluded. The bot logged the damage while preserving persistent state."
+    "successStory": "Energy dropped to 80, and only on this bot. Each object keeps its own state."
   },
   "py-oop-05": {
     "title": "Code Evolution (Inheritance)",
@@ -58,7 +58,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "class SniperBot(Bot):\n    pass"
     ],
-    "successStory": "New unit deployed! The class inherited the baseline architecture without redundant code."
+    "successStory": "The BotSniper came with energy and damage handling without rewriting anything. It inherited it all from Bot."
   },
   "py-oop-06": {
     "title": "The Floodgate Tests",
@@ -145,7 +145,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "class Soldier:\n    faction = 'Resistance'",
       "print(Soldier.faction): direct access via the class."
     ],
-    "successStory": "Allegiance configured. The entire division reports to the same faction without data duplication."
+    "successStory": "The faction was set once, on the class. Every soldier shares the same value."
   },
   "py-oop-08": {
     "title": "String Representation (__str__)",
@@ -157,7 +157,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "__str__ must RETURN a string, not call print.",
       "def __str__(self):\n    return f'Agent:{self.name}'"
     ],
-    "successStory": "Self-description enabled. System logs now display readable identities instead of raw pointer addresses."
+    "successStory": "Now print shows the agent's name instead of a meaningless memory address."
   },
   "py-oop-09": {
     "title": "Method with Parameters",
@@ -168,7 +168,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "def deposit(self, value):\n    self.balance += value"
     ],
-    "successStory": "Transactions logged. The vault processed sequential deposits with zero loss of state."
+    "successStory": "250 plus 150: a balance of 400. The account kept track of each deposit."
   },
   "py-oop-10": {
     "title": "Encapsulation (_ Convention)",
@@ -180,7 +180,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Python has no hard 'private' keyword: we use the `_` prefix by standard convention.",
       "def verify(self, attempt):\n    return attempt == self._password"
     ],
-    "successStory": "Vault sealed. The passcode is accessible only through verified authorization channels."
+    "successStory": "The password has an underscore in front, which means: don't touch. To check it, go through the public method."
   },
   "py-oop-11": {
     "title": "Property (Magic Getter)",
@@ -192,7 +192,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "@property turns a method into a computed attribute — accessed without ().",
       "@property\ndef fahrenheit(self):\n    return self.temp_celsius * 9/5 + 32"
     ],
-    "successStory": "Thermal conversion encapsulated. The interface remains clean without leaking raw computational routines."
+    "successStory": "100 °C became 212 °F, read as if it were an attribute. The formula stays hidden inside the class."
   },
   "py-oop-12": {
     "title": "Method Overriding",
@@ -204,7 +204,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Simply declare a method with the same name in the child class: Python prioritizes the most specific definition.",
       "class Airplane(Vehicle):\n    def move(self):\n        print('flying')"
     ],
-    "successStory": "Specialized subclass registered. The aerial unit now navigates using its own flight protocol."
+    "successStory": "Same method, different behavior: the plane flies instead of driving. The child class replaced what it inherited."
   },
   "py-oop-13": {
     "title": "Parent Class Delegation (super)",
@@ -216,7 +216,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Inside the child's __init__, call: super().__init__(name)",
       "class Employee(Person):\n    def __init__(self, name, salary):\n        super().__init__(name)\n        self.salary = salary"
     ],
-    "successStory": "Initialization chain integrated. The subclass fulfilled the contracts established by its ancestor class."
+    "successStory": "super() reused the parent constructor. The subclass only had to add the salary."
   },
   "py-oop-14": {
     "title": "Tactical Polymorphism",
@@ -228,7 +228,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "No inheritance required here: both classes simply need a method with the exact same name.",
       "for a in animals:\n    print(a.speak())"
     ],
-    "successStory": "Unified interface response. Distinct types executed unique behaviors across a single dispatch loop."
+    "successStory": "Same call, two different answers. I didn't need to know which animal was which."
   },
   "py-oop-15": {
     "title": "Type Verification (isinstance)",
@@ -240,7 +240,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "isinstance(val, type) returns True if the value matches the type or inherits from it.",
       "print(isinstance(obj, str))\nprint(isinstance(obj, int))"
     ],
-    "successStory": "Type verification successful. The system intercepts incompatible payloads prior to execution."
+    "successStory": "It's text, not a number: True, then False. Now we know what this object is before we use it."
   },
   "py-oop-16": {
     "title": "Class Method (@classmethod)",
@@ -252,7 +252,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "@classmethod\ndef increment(cls):\n    cls.total += 1",
       "Invoke directly on the class: Counter.increment()"
     ],
-    "successStory": "Centralized counter active. Administrative routines operate at the class level rather than per instance."
+    "successStory": "Three calls, total 3. That counter belongs to the class, not to a single object."
   },
   "py-oop-17": {
     "title": "Static Method (@staticmethod)",
@@ -264,7 +264,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "@staticmethod\ndef add(a, b):\n    return a + b",
       "Call: Calculator.add(15, 27), without instantiating."
     ],
-    "successStory": "Utility registered. The procedure lives in the class namespace with zero instance overhead."
+    "successStory": "15 plus 27 is 42. The function lives in the class but doesn't need any object."
   },
   "py-oop-18": {
     "title": "Multiple Inheritance",
@@ -276,7 +276,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Syntax: class Duck(Flyer, Swimmer):",
       "You can simply put 'pass' in Duck's body: it inherits all routines automatically."
     ],
-    "successStory": "Lineages synthesized. The unit absorbed capabilities from both ancestor classes without conflict."
+    "successStory": "The duck flies and swims. It inherited one skill from each class."
   },
   "py-oop-19": {
     "title": "Composition (Object Inside Object)",
@@ -288,7 +288,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Composition = HAS-A relationship. Inheritance = IS-A relationship. Here Car HAS A engine, rather than IS A engine.",
       "class Car:\n    def __init__(self, name):\n        self.name = name\n        self.engine = Engine(200)"
     ],
-    "successStory": "Subsystem linked. The vehicle delegated mechanical power to its engine without hardcoding inheritance."
+    "successStory": "The car has a 200-power engine. It uses the engine instead of being one."
   },
   "py-oop-20": {
     "title": "Custom Equality (__eq__)",
@@ -300,7 +300,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "def __eq__(self, other):\n    return self.secret_code == other.secret_code",
       "Without __eq__, c1 == c2 evaluates to False even with matching codes because it compares memory IDs."
     ],
-    "successStory": "Equivalence criterion activated. The system now validates content equivalence rather than raw memory addresses."
+    "successStory": "Both keys have the same code, so now they count as equal. We compare content, not the place in memory."
   },
   "py-exc-01": {
     introStory: "The Resilience Master kept an exception that was slated for deletion. I recognized the voice on the recording: ‘if nobody can challenge the decision…’. The rest was cut. The original copy is behind Kernel Panic.",
@@ -312,7 +312,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "The basic structure is:\ntry:\n    print(10 / 0)\nexcept:\n    print('Error Detected')"
     ],
-    "successStory": "Panic averted. The Kernel maintained runtime stability despite the arithmetic breach."
+    "successStory": "The division by zero was caught, and the system stayed up. That's what try is for."
   },
   "py-exc-02": {
     "title": "Specific Exception Handling",
@@ -323,7 +323,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "except ValueError: intercepts only invalid conversion errors, allowing unexpected exceptions to surface for system auditing."
     ],
-    "successStory": "Robust data sanitization. The system filtered out malformed inputs without interrupting core execution."
+    "successStory": "Text doesn't turn into a number, and the ValueError was caught. The bad data stayed out without breaking anything."
   },
   "py-exc-03": {
     "title": "The False Alarm",
@@ -336,7 +336,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "except Exception as e: stores the error in e. print(e) shows just the message.",
       "try:\n    raise Exception('Intruder')\nexcept Exception as e:\n    print(e)"
     ],
-    "successStory": "False alarm dispatched successfully. The incident response squad is hunting ghosts."
+    "successStory": "The alarm went off and was caught before it could take down your script. The trackers went looking in the wrong place."
   },
   "py-exc-04": {
     "title": "Importing math",
@@ -359,7 +359,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "The selective import syntax is: from random import randint",
       "from random import randint\nprint(randint(1, 10))"
     ],
-    "successStory": "Entropy injected. Your telemetry trail is now completely unpredictable."
+    "successStory": "A number drawn between 1 and 10. Nobody can predict the next signature."
   },
   "py-exc-06": {
     "title": "Capturing Error Messages (as)",
@@ -371,7 +371,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "The syntax is: except ErrorType as variable:",
       "try:\n    items[10]\nexcept IndexError as e:\n    print(str(e))"
     ],
-    "successStory": "Diagnostic payload captured. Telemetry details routed to the security audit console."
+    "successStory": "Now we know why: the index is outside the list. Reading the error message is half the fix."
   },
   "py-exc-07": {
     "title": "The Finally Block (Cleanup)",
@@ -383,7 +383,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "finally runs ALWAYS: whether an error occurred or not. Ideal for teardown routines.",
       "try:\n    1/0\nexcept:\n    print('error')\nfinally:\n    print('cleanup')"
     ],
-    "successStory": "Shutdown sequence complete. Allocated resources were safely released despite the crash."
+    "successStory": "There was an error, and the cleanup still ran. finally always executes."
   },
   "py-exc-08": {
     "title": "The Happy Path (else)",
@@ -395,7 +395,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "The else block runs only if NO exception occurred in try. It precedes finally.",
       "try:\n    value = int('42')\nexcept ValueError:\n    print('failed')\nelse:\n    print(value)"
     ],
-    "successStory": "Conversion successful. Post-validation logic executed smoothly along the verified path."
+    "successStory": "The conversion worked, so else ran and showed 42. Risky code and success code stay apart."
   },
   "py-exc-09": {
     "title": "Multiple Error Vectors",
@@ -407,7 +407,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "You can chain multiple except clauses. Python executes the first matching block.",
       "try:\n    int('abc')\nexcept ValueError:\n    print('value')\nexcept KeyError:\n    print('key')"
     ],
-    "successStory": "Fault routing active. Each failure category now routes to its dedicated handler."
+    "successStory": "It was a ValueError, and it landed in the right except. Each kind of failure gets its own response."
   },
   "py-exc-10": {
     "title": "Grouped Catch (Tuple)",
@@ -419,7 +419,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Use parentheses: except (ValueError, TypeError):",
       "try:\n    int('abc')\nexcept (ValueError, TypeError):\n    print('data_error')"
     ],
-    "successStory": "Unified handler deployed. Divergent failure vectors converge into a single countermeasure protocol."
+    "successStory": "Two kinds of error, one handler. The tuple puts both in the same except."
   },
   "py-exc-11": {
     "title": "Missing Key (KeyError)",
@@ -431,7 +431,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Querying a missing key via brackets automatically triggers KeyError.",
       "try:\n    config['port']\nexcept KeyError:\n    print('missing_key')"
     ],
-    "successStory": "Incomplete configuration detected. The system shifted into safe operating mode."
+    "successStory": "The configuration had no port. The KeyError was caught, and the system carried on in safe mode."
   },
   "py-exc-12": {
     "title": "Index Out of Bounds (IndexError)",
@@ -443,7 +443,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Accessing an index >= len(items) triggers IndexError.",
       "try:\n    items[5]\nexcept IndexError:\n    print('out_of_bounds')"
     ],
-    "successStory": "Out-of-bounds buffer read blocked. Potential buffer overflow neutralized."
+    "successStory": "The list only has two items, and index 5 doesn't exist. The read was stopped before it broke the program."
   },
   "py-exc-13": {
     "title": "Type Mismatch (TypeError)",
@@ -455,7 +455,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "len() accepts sequences and collections: passing an int triggers TypeError.",
       "try:\n    len(5)\nexcept TypeError:\n    print('invalid_type')"
     ],
-    "successStory": "Type mismatch isolated. The pipeline continues without propagating faults to downstream modules."
+    "successStory": "len() doesn't work on a number. The TypeError was caught before it could spread."
   },
   "py-exc-14": {
     "title": "Invalid Arithmetic Division",
@@ -466,7 +466,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "try:\n    100/0\nexcept ZeroDivisionError:\n    print('div_zero')\nprint('continued')"
     ],
-    "successStory": "Arithmetic core preserved. The system resumed pipeline execution after neutralizing the division error."
+    "successStory": "The division by zero was caught, and the program kept going. That's the proof I wanted."
   },
   "py-exc-15": {
     "title": "Custom Exception",
@@ -478,7 +478,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "class AccessDeniedError(Exception):\n    pass",
       "try:\n    raise AccessDeniedError('no permission')\nexcept AccessDeniedError as e:\n    print(str(e))"
     ],
-    "successStory": "Custom error class registered. Internal security taxonomy now identifies domain-specific access violations."
+    "successStory": "Now the failure has its own name: access denied. Anyone reading the error knows right away what happened."
   },
   "py-exc-16": {
     "title": "Re-raising After Logging (raise)",
@@ -490,7 +490,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Inside the inner except, print 'logged_in' and then write raise on its own, with nothing after it.",
       "try:\n    try:\n        int('xyz')\n    except ValueError:\n        print('logged_in')\n        raise\nexcept ValueError:\n    print('escalated')"
     ],
-    "successStory": "Fault recorded in security logs and escalated up the call stack. Audit trail preserved."
+    "successStory": "The failure was logged and then passed up. Nobody lost track of the original error."
   },
   "py-exc-17": {
     "title": "System Timestamp (datetime)",
@@ -502,7 +502,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "from datetime import datetime",
       "current_time = datetime.now()\nprint(type(current_time))"
     ],
-    "successStory": "Timestamp applied. Every execution record now carries an exact temporal signature."
+    "successStory": "Now we know the exact time of each operation. Without a time, a record proves nothing."
   },
   "py-exc-18": {
     "title": "Random Choice (random.choice)",
@@ -514,7 +514,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "choice(seq) returns a single random element from the sequence.",
       "from random import choice\nprint(choice(['a', 'b', 'c']))"
     ],
-    "successStory": "Vector randomly selected. The exfiltration pattern remains fully unpredictable."
+    "successStory": "A randomly drawn route. Without a pattern, our trail is hard to follow."
   },
   "py-exc-19": {
     "title": "Module Aliasing (import as)",
@@ -526,12 +526,12 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
       "Syntax: import module as alias",
       "import math as m\nprint(m.pi)"
     ],
-    "successStory": "Namespace aliased. Code density increased without compromising readability."
+    "successStory": "math became m. The name got shorter, and the code is still easy to read."
   },
   "py-exc-20": {
     "title": "The Relay That Lost the Insulin",
     "description": "The relay says it processed every order, but the insulin never arrived. Analyze relay.log, write lost_orders(lines) and answer the analysis about the cause of the failures.",
-    "narrative": "At 06:00 the dispatch relay processed the morning queue and shut down without an alarm. Lia still has no insulin at the Docks. The Resilience Master pulled the relay log and needs two things: the exact list of lost orders, to resend by hand, and the cause, so it doesn't happen again tomorrow.",
+    "narrative": "At 06:00 the dispatch relay processed the morning queue and shut down without an alarm. The Docks clinic is still waiting for insulin. The Resilience Master pulled the relay log and needs two things: the exact list of lost orders, to resend by hand, and the cause, so it doesn't happen again tomorrow.",
     "concept": "Log and Traceback Analysis",
     "conceptExplanation": "Read the last line of a traceback for the exception type and message. The frame just above it shows where the exception started.\n\n```python\ndef parse(raw):\n    return int(raw)\n\nparse(\"offline\")\n```",
     "hints": [

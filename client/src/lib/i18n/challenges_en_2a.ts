@@ -13,7 +13,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Use an f-string to format the output string: f'Hello, {name}!'",
       "def greet(name):\n    print(f'Hello, {name}!')\n\ngreet('Admin')",
     ],
-    successStory: "Module committed successfully. The system can now automatically scale calls to the handshake subroutine.",
+    successStory: "The greeting is a function now. Call it with another name and the reply changes.",
   },
   "py-func-02": {
     title: "Signal Power Computation",
@@ -26,7 +26,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "def signal(base, gain):",
       "signal(10, 5)",
     ],
-    successStory: "Signal power calculated. The transmission is now strong enough to penetrate the adjacent sector's firewall.",
+    successStory: "10 times 5 is 50. With the function ready, any sector can work out its own signal.",
   },
   "py-func-03": {
     title: "Master Key Generator",
@@ -39,7 +39,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Example: return x * 100",
       "result = generate_key(7)\nprint(result)",
     ],
-    successStory: "Master key 700 generated. Access to the Central Repository is completely unlocked.",
+    successStory: "The function handed back 700 with return. Now that value can go into the access log.",
   },
   "py-func-04": {
     title: "Default Port Configuration",
@@ -51,7 +51,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "You can define a default parameter value: `def func(a, b=10):`",
       "print(f'Connecting to {ip}:{port}')",
     ],
-    successStory: "Connection routine optimized. The system now automatically defaults to standard web ports.",
+    successStory: "Called with just the IP, the function used port 80. That's what default values are for.",
   },
   "py-func-05": {
     title: "Multi-Layer Extraction",
@@ -63,7 +63,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "To return multiple values, use `return val1, val2`.",
       "When printed, Python displays the returned values grouped inside parentheses as a tuple.",
     ],
-    successStory: "Layered extraction complete. Redundancy analysis verified the integrity of the duplicated payload.",
+    successStory: "One call, two results: the number and its double.",
   },
   "py-func-06": {
     "title": "The Rule Copied Three Times",
@@ -182,7 +182,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "def add_packets(*args): return sum(args)",
       "print(add_packets(10, 20, 30, 40))",
     ],
-    successStory: "Packets consolidated. The sniffer now handles bursts of arbitrary length without code modifications.",
+    successStory: "I added 10, 20, 30 and 40 with a single function. With *args, it takes as many numbers as come in.",
   },
   "py-func-08": {
     title: "Dynamic Configuration (**kwargs)",
@@ -194,7 +194,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "`**kwargs` gathers arbitrary keyword arguments into a dictionary.",
       "for key, value in kwargs.items(): print(f'{key}={value}')",
     ],
-    successStory: "Dynamic configuration active. The module accepts any parameter the operator passes in.",
+    successStory: "Each setting came out as key=value. With **kwargs, the function takes any name you pass.",
   },
   "py-func-09": {
     title: "Anonymous Subroutine (Lambda)",
@@ -206,7 +206,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Syntax: `lambda parameter: expression`",
       "double = lambda x: x * 2",
     ],
-    successStory: "Inline operation executed. Leaner code footprint, fewer traces for rival intrusion detection systems to analyze.",
+    successStory: "Twice 21 is 42. For a small calculation like that, a lambda does the job.",
   },
   "py-func-10": {
     title: "Isolated Local Scope",
@@ -218,7 +218,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Variables initialized inside a function are local: they do not exist in outer scope.",
       "Accessing an out-of-scope local variable raises `NameError`.",
     ],
-    successStory: "Memory isolation verified. The subroutine sealed its local enclave, eliminating state leakage.",
+    successStory: "The secret stayed inside the function. Outside, it doesn't even exist. That protects the rest of the system.",
   },
   "py-func-11": {
     title: "Shared Global Variable",
@@ -230,7 +230,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Without `global`, Python simply binds a new local variable with that name.",
       "def increment():\n    global counter\n    counter += 1",
     ],
-    successStory: "Global counter synchronized. The system tracks centralized telemetry events with deterministic precision.",
+    successStory: "Three calls, counter at 3. Every function shares the same number, but use global carefully.",
   },
   "py-func-12": {
     title: "Recursion: Factorial Calculation",
@@ -242,7 +242,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Every recursive algorithm requires a base case to halt execution.",
       "if n <= 1: return 1\nreturn n * factorial(n - 1)",
     ],
-    successStory: "Factorial 120 computed. The call stack descended five frames and unwound cleanly.",
+    successStory: "5 factorial is 120. The function called itself down to 1, then multiplied its way back up.",
   },
   "py-func-13": {
     title: "Recursion: Countdown Sequence",
@@ -254,7 +254,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Base case: `if n == 0: print('LIFTOFF'); return`",
       "Print the current value of `n` before initiating the recursive call.",
     ],
-    successStory: "Countdown complete. Ignition protocol fired with zero phase drift across call frames.",
+    successStory: "3, 2, 1, launch. Each call printed its number and handed off to the next.",
   },
   "py-func-14": {
     title: "Nested Function (Inner Function)",
@@ -266,7 +266,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "The inner function exists only during the outer function's execution lifecycle.",
       "def outer():\n    def inner():\n        ...\n    inner()",
     ],
-    successStory: "Private subroutine executed. The internal helper completed its duties without surfacing its signature to the global API.",
+    successStory: "The main routine called the secondary one, which only exists inside it. Nobody outside can use it.",
   },
   "py-func-15": {
     title: "Closure: State Counter Generator",
@@ -278,7 +278,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Use `nonlocal n` inside the inner function to rebind the outer function's variable.",
       "def make_counter():\n    n = 0\n    def increment():\n        nonlocal n\n        n += 1\n        return n\n    return increment",
     ],
-    successStory: "Persistent state counter activated. Local state remains safely encapsulated, shielded from external interference.",
+    successStory: "1, 2, 3. The counter remembers where it stopped between calls, with no global variable.",
   },
   "py-func-16": {
     title: "Callback: Functions as Arguments",
@@ -290,7 +290,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "In Python, functions are first-class objects that can be passed like any other variable.",
       "def run(function, value):\n    return function(value)",
     ],
-    successStory: "Callback executed successfully. The execution engine now accepts dynamic runtime strategy delegates.",
+    successStory: "I passed a function as an argument and got 64. You can swap the strategy without rewriting the rest.",
   },
   "py-func-17": {
     title: "Batch Transformation (map)",
@@ -302,7 +302,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "`map(function, iterable)` applies the function to each element. Wrap with `list()` to view the output.",
       "print(list(map(lambda x: x ** 2, nums)))",
     ],
-    successStory: "Batch transformation complete. All 4 values were mapped without an explicit iterative loop.",
+    successStory: "All four values squared, without writing a loop. map() does the pass for you.",
   },
   "py-func-18": {
     title: "Packet Filtering (filter)",
@@ -314,7 +314,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "`filter(function, iterable)` retains items where the predicate evaluates to `True`.",
       "print(list(filter(lambda p: p > 100, ports)))",
     ],
-    successStory: "Signal noise eliminated. Only priority port vectors proceed to the deep reconnaissance phase.",
+    successStory: "Only the ports above 100 stayed. The rest was noise.",
   },
   "py-func-19": {
     title: "Decorator: Invocation Logger",
@@ -327,7 +327,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "def log(func):\n    def wrapper():\n        print('before')\n        func()\n        print('after')\n    return wrapper",
       "@log\ndef task():\n    print('running')\n\ntask()",
     ],
-    successStory: "Instrumentation activated. Subroutine executions now leave precise telemetry traces without cluttering business logic.",
+    successStory: "Before, running, after. Every call leaves a trace now, and the original function stays the same.",
   },
   "py-func-20": {
     title: "Type Annotations (Type Hints)",
@@ -339,7 +339,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Syntax: `def name(param: type) -> return_type:`",
       "def add(a: int, b: int) -> int:\n    return a + b",
     ],
-    successStory: "Signature formally typed. Static verification checks passed, approving subroutine integration into the primary repository.",
+    successStory: "The function says what it takes and what it returns. Anyone reading the code gets it right away.",
   },
   "py-dict-01": {
     introStory: "The Vault Keeper gave us the key to Lia's record. Risk flagged. Justification blank. For a moment, I remembered someone tapping the desk and asking me to leave that field blank. The memory has no date.",
@@ -364,7 +364,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "To retrieve a value, use brackets with the key name: `dictionary['key']`.",
       "print(config['port'])",
     ],
-    successStory: "Target port extracted. Direct connection tunnel established.",
+    successStory: "I asked for the port by its key, and the vault handed over the value.",
   },
   "py-dict-03": {
     title: "Safe Access (.get)",
@@ -376,7 +376,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "`dict.get('key', default_val)` queries the key; if absent, it returns the specified default value.",
       "print(auth.get('token', 'Not Found'))",
     ],
-    successStory: "Crash averted. The runtime handled the missing token smoothly.",
+    successStory: "The token wasn't there, and .get() returned a fallback instead of crashing the system.",
   },
   "py-dict-04": {
     title: "Missing Profile Field",
@@ -398,7 +398,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     hints: [
       "Use `list(data.keys())` to convert the dictionary keys view into a regular list.",
     ],
-    successStory: "Packet schema mapped. Field keys isolated for structural auditing.",
+    successStory: "Here are the names of every field. The values can wait.",
   },
   "py-dict-06": {
     title: "Key-Value Pair Scan",
@@ -410,7 +410,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "The `.items()` method yields `(key, value)` tuples.",
       "for key, value in system.items():",
     ],
-    successStory: "Audit complete. All system configuration parameters cataloged with fidelity.",
+    successStory: "Each field came out beside its value. Anyone can read this audit.",
   },
   "py-dict-07": {
     title: "Unique Deduplication (Sets)",
@@ -422,7 +422,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Passing a list to `set(items)` strips duplicates instantly.",
       "unique_values = set(ips)\nprint(len(unique_values))",
     ],
-    successStory: "Redundancies purged. The actual threat actor footprint is confirmed.",
+    successStory: "Without the repeats, there are fewer IPs than it looked. A set keeps each one only once.",
   },
   "py-dict-08": {
     title: "Network Intersection",
@@ -433,7 +433,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     hints: [
       "The `&` operator (or `.intersection()` method) extracts elements shared across both sets.",
     ],
-    successStory: "Bridge machine located. Network pivoting route successfully established.",
+    successStory: "That IP shows up on both networks. It's the bridge between the two sectors.",
   },
   "py-dict-09": {
     title: "Value Payload Extractor",
@@ -445,7 +445,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "The `.values()` method provides a dynamic view of all values in the dictionary.",
       "print(list(stock.values()))",
     ],
-    successStory: "Quantities extracted. Inventory metrics ready for capacity analysis.",
+    successStory: "Just the quantities, without the item names. Now we can add up the stock.",
   },
   "py-dict-10": {
     title: "Credential Purge (.pop)",
@@ -456,7 +456,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     hints: [
       "`credentials.pop('password')` excises the key and returns its bound value.",
     ],
-    successStory: "Confidential credentials purged. Sanitized telemetry safely written to storage.",
+    successStory: "The password came out of the record before it was saved. The log can be stored without exposing anyone.",
   },
   "py-dict-11": {
     title: "Access Verification (in)",
@@ -468,7 +468,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "The `in` operator evaluates to `True` or `False` when checking for key membership.",
       "if 'admin' in perms: print('authorized')\nelse: print('denied')",
     ],
-    successStory: "Privilege escalation attempt repelled. Access control rejected unverified credentials.",
+    successStory: "There's no 'admin' key here, so access was denied. I don't open the vault for anyone who isn't on the list.",
   },
   "py-dict-12": {
     title: "Configuration Merge (.update)",
@@ -479,7 +479,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
     hints: [
       "`base.update(extra)` modifies `base` in-place with key-value pairs from `extra`.",
     ],
-    successStory: "Configurations merged. The server now runs on port 8080 with SSL enforcement enabled.",
+    successStory: "The two configurations became one. New entries went in, and changed ones were updated.",
   },
   "py-dict-13": {
     title: "Deep Navigation (Nested Dictionaries)",
@@ -491,7 +491,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Chain square brackets: `dict['level1']['level2']`.",
       "print(network['web']['ip'])",
     ],
-    successStory: "Deep node address retrieved. The web cluster endpoint has been located within the subnet topology.",
+    successStory: "One key inside another until we reached the web server's IP. That's how you dig into a layered record.",
   },
   "py-dict-14": {
     title: "Compact Constructor (Dict Comprehension)",
@@ -503,7 +503,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "Dict comprehension syntax: `{n: n**2 for n in nums}`",
       "print({n: n**2 for n in nums})",
     ],
-    successStory: "Hash table constructed in a single instruction. Peak efficiency, minimal code.",
+    successStory: "Each number paired with its square, in a single line.",
   },
   "py-dict-15": {
     title: "Vault Census (len)",
@@ -526,7 +526,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "`sorted(dictionary)` automatically sorts and returns the keys.",
       "print(sorted(ranking))",
     ],
-    successStory: "Keys sorted alphabetically. Audit report aligns with protocol specifications.",
+    successStory: "Names in alphabetical order. That way the audit can find any operator quickly.",
   },
   "py-dict-17": {
     title: "Peak Detection (max with key)",
@@ -538,7 +538,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "`max(dictionary, key=dictionary.get)` returns the key with the highest value.",
       "print(max(traffic, key=traffic.get))",
     ],
-    successStory: "Priority target identified: srv2. Deploying automated load mitigations to relieve critical infrastructure.",
+    successStory: "srv2 is the server with the most traffic. It needs help first.",
   },
   "py-dict-18": {
     title: "Intelligence Union (Sets)",
@@ -550,7 +550,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "The `|` operator (or `.union()` method) fuses two sets while eliminating duplicates.",
       "print(len(targets_a | targets_b))",
     ],
-    successStory: "Targets consolidated: 5 unique endpoints recorded. Joint operation authorized.",
+    successStory: "Combining both lists with no repeats, there are 5 targets in total.",
   },
   "py-dict-19": {
     title: "Tactical Difference (Sets)",
@@ -562,7 +562,7 @@ export const CHALLENGES_EN_2A: Record<string, LocalizedChallengeFields> = {
       "The `-` operator returns elements from the first set that do NOT exist in the second.",
       "Use `sorted()` to produce a deterministic output: `print(sorted(all_ips - safe_ips))`",
     ],
-    successStory: "Rogue endpoints isolated. The 2 unlisted IP addresses have been quarantined for forensic inspection.",
+    successStory: "Two IPs are missing from the safe list. Those are the ones we'll look into.",
   },
   "py-dict-20": {
     "title": "The Count That Freezes the Vault",

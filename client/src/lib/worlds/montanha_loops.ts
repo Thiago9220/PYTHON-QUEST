@@ -33,7 +33,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Loop de Repetição 'for'",
       conceptExplanation: "range(n) gera os inteiros de 0 até n - 1. O for executa o bloco uma vez para cada valor.\n\n```python\nfor step in range(3):\n    print(step)\n```\n\n```text\n0\n1\n2\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Varredura concluída. O loop de processamento estabilizou as portas de entrada do setor.",
+      successStory: "Cinco voltas, de 0 a 4. Cada porta foi conferida sem ninguém digitar o comando cinco vezes.",
       solution: "for i in range(5):\n    print(i)",
     },
     {
@@ -55,7 +55,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Range com Passo Negativo",
       conceptExplanation: "Um passo negativo faz o range descer. O limite final continua de fora.\n\n```python\nfor step in range(3, 0, -1):\n    print(step)\n```\n\n```text\n3\n2\n1\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Cronômetro sincronizado. O protocolo de autodestruição foi abortado com sucesso.",
+      successStory: "5, 4, 3, 2, 1. O cancelamento chegou a tempo. Nada foi destruído.",
       solution: "for i in range(5, 0, -1):\n    print(i)",
     },
     {
@@ -77,7 +77,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Acumuladores",
       conceptExplanation: "Um acumulador começa antes do laço e recebe uma contribuição a cada rodada.\n\n```python\ntotal = 0\nfor weight in [3, 5, 2]:\n    total += weight\nprint(total)\n```\n\n```text\n10\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Soma concluída. O arquivo de 100 bytes foi reconstruído e está pronto para análise.",
+      successStory: "Somei todas as cargas: 100 bytes. O arquivo está inteiro de novo.",
       solution: "total = 0\nfor c in cargas:\n    total += c\nprint(total)",
     },
     {
@@ -100,7 +100,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Loop Condicional 'while'",
       conceptExplanation: "O while verifica a condição antes de cada rodada. Atualize o que ela testa para o laço poder terminar.\n\n```python\ncharge = 2\nwhile charge > 0:\n    print(charge)\n    charge -= 1\n```\n\n```text\n2\n1\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Criptografia quebrada no último ciclo. O acesso ao setor foi mantido.",
+      successStory: "O while rodou até as tentativas acabarem e parou sozinho no zero. Nenhuma volta a mais.",
       solution: "while tentativas > 0:\n    print(tentativas)\n    tentativas -= 1",
     },
     {
@@ -122,7 +122,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Interrupção de Loops (break)",
       conceptExplanation: "O break encerra o laço assim que você encontra o que procura.\n\n```python\nfor gate in [\"A\", \"B\", \"C\"]:\n    if gate == \"B\":\n        break\n    print(gate)\n```\n\n```text\nA\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Intruso localizado e isolado. O scanner foi interrompido para economizar recursos de defesa.",
+      successStory: "Achei o IP suspeito e parei na hora. Com break, não preciso ler o resto da lista.",
       solution: "for ip in ips:\n    print(ip)\n    if ip == '192.168.1.100':\n        print('ALERTA')\n        break",
     },
     {
@@ -144,7 +144,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Pular Iterações (continue)",
       conceptExplanation: "O continue pula o restante da rodada atual e segue para o próximo item.\n\n```python\nfor reading in [4, -1, 7]:\n    if reading < 0:\n        continue\n    print(reading)\n```\n\n```text\n4\n7\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Ruído filtrado. Apenas dados úteis foram processados, economizando 40% de banda de rede.",
+      successStory: "Pulei os zeros com continue. Só os valores reais foram processados.",
       solution: "for d in dados:\n    if d == 0:\n        continue\n    print(d)",
     },
     {
@@ -188,7 +188,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Função enumerate()",
       conceptExplanation: "O enumerate fornece um par com a posição e o valor. Use start para escolher a primeira posição.\n\n```python\nfor number, dock in enumerate([\"east\", \"west\"], start=1):\n    print(number, dock)\n```\n\n```text\n1 east\n2 west\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Relatório emitido. O carregador conhece a posição exata de cada componente do sistema.",
+      successStory: "Cada módulo saiu com a sua posição ao lado. O enumerate() conta para mim.",
       solution: "for i, m in enumerate(modulos):\n    print(f'{i}: {m}')",
     },
     {
@@ -210,7 +210,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Loops Aninhados",
       conceptExplanation: "Em laços aninhados, o laço interno percorre todos os seus itens para cada rodada do externo.\n\n```python\nfor row in [1, 2]:\n    for column in [\"A\", \"B\"]:\n        print(row, column)\n```\n\n```text\n1 A\n1 B\n2 A\n2 B\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Grade varrida em sua totalidade. Nenhuma célula da matriz escapou ao scanner.",
+      successStory: "Um loop dentro do outro: cada linha, depois cada coluna. Nenhuma célula ficou de fora.",
       solution: "for linha in grid:\n    for valor in linha:\n        print(valor)",
     },
     {
@@ -233,7 +233,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Loop Infinito Controlado",
       conceptExplanation: "while True inicia um laço sem limite próprio. Defina a condição de saída dentro dele.\n\n```python\nattempt = 0\nwhile True:\n    attempt += 1\n    if attempt == 2:\n        break\nprint(attempt)\n```\n\n```text\n2\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Bateria em estado crítico. O sistema entrou em hibernação preservando os dados coletados.",
+      successStory: "A energia caiu abaixo de 25 e o loop parou. Um while True sempre precisa de uma saída.",
       solution: "while True:\n    print(energia)\n    energia -= 25\n    if energia < 25:\n        break",
     },
     {
@@ -255,7 +255,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Iteração sobre Strings",
       conceptExplanation: "Uma string é iterável. Cada rodada do for recebe um caractere.\n\n```python\nfor character in \"RX\":\n    print(character)\n```\n\n```text\nR\nX\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Token desmontado caractere a caractere. A análise de dicionário pode começar.",
+      successStory: "O token saiu letra por letra. Agora dá para analisar cada caractere.",
       solution: "for c in token:\n    print(c)",
     },
     {
@@ -277,7 +277,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Contagem Condicional",
       conceptExplanation: "Inicie o contador em zero e incremente só quando o item passa na condição.\n\n```python\ncount = 0\nfor value in [6, 2, 8]:\n    if value > 5:\n        count += 1\nprint(count)\n```\n\n```text\n2\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Quatro pacotes pares confirmados. O catálogo do coletor foi atualizado.",
+      successStory: "Quatro números pares na lista. Contei cada um ao passar.",
       solution: "contador = 0\nfor v in valores:\n    if v % 2 == 0:\n        contador += 1\nprint(contador)",
     },
     {
@@ -299,7 +299,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Função zip()",
       conceptExplanation: "O zip emparelha itens da mesma posição. Por padrão, termina quando acaba a sequência mais curta.\n\n```python\nfor dock, open_now in zip([\"A\", \"B\"], [True, False]):\n    print(dock, open_now)\n```\n\n```text\nA True\nB False\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Streams alinhados. Os endpoints completos foram montados sem perda de pacotes.",
+      successStory: "Cada IP encontrou a sua porta. O zip() andou nas duas listas ao mesmo tempo.",
       solution: "for ip, p in zip(ips, portas):\n    print(f'{ip}:{p}')",
     },
     {
@@ -321,7 +321,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "List Comprehension Avançada",
       conceptExplanation: "Uma compreensão cria uma lista aplicando uma expressão a cada item do iterável.\n\n```python\nvalues = [n ** 2 for n in range(4)]\nprint(values)\n```\n\n```text\n[0, 1, 4, 9]\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Compilação massiva concluída em um único ciclo. O Setor de Iteração reconhece sua maestria sobre os ciclos de CPU.",
+      successStory: "Todos os quadrados numa linha só. Menos código, mesmo resultado.",
       solution: "quadrados = [n ** 2 for n in numeros]\nprint(quadrados)",
     },
     {
@@ -343,7 +343,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "range(inicio, fim)",
       conceptExplanation: "Em range(início, fim), o início entra e o fim fica de fora.\n\n```python\nprint(list(range(4, 7)))\n```\n\n```text\n[4, 5, 6]\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Faixa de portas escaneada. As 5 entradas intermediárias foram registradas.",
+      successStory: "De 2 a 6. O range para antes do 7, como eu queria.",
       solution: "for i in range(2, 7):\n    print(i)",
     },
     {
@@ -365,7 +365,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "range com Passo",
       conceptExplanation: "O terceiro argumento de range define quanto o valor avança a cada rodada.\n\n```python\nprint(list(range(2, 10, 3)))\n```\n\n```text\n[2, 5, 8]\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Blocos alinhados varridos. Cada endereço-base foi auditado sem perda de ciclos.",
+      successStory: "0, 5, 10, 15, 20. Com passo 5, pulei direto de um bloco para o outro.",
       solution: "for i in range(0, 21, 5):\n    print(i)",
     },
     {
@@ -387,7 +387,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Função reversed()",
       conceptExplanation: "O reversed percorre uma sequência de trás para frente sem mudar a ordem original.\n\n```python\ndocks = [\"A\", \"B\", \"C\"]\nprint(list(reversed(docks)))\n```\n\n```text\n['C', 'B', 'A']\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Eventos processados em ordem inversa. A resposta priorizou o incidente mais recente.",
+      successStory: "Do mais recente para o mais antigo. O último incidente foi atendido primeiro.",
       solution: "pilha = ['evt1', 'evt2', 'evt3']\nfor ev in reversed(pilha):\n    print(ev)",
     },
     {
@@ -409,7 +409,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "for/else",
       conceptExplanation: "O else de um for executa quando o iterável acaba sem que o laço passe por break.\n\n```python\nfor item in [\"cable\", \"bolt\"]:\n    if item == \"key\":\n        break\nelse:\n    print(\"key missing\")\n```\n\n```text\nkey missing\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Varredura completa sem hits. O sistema documentou a falha total para escalonamento.",
+      successStory: "Nenhuma tentativa deu certo, então o else do for rodou e registrou a falha.",
       solution: "tentativas = ['x', 'y', 'z']\nfor t in tentativas:\n    if t == 'SUCESSO':\n        print('achei')\n        break\nelse:\n    print('fracasso')",
     },
     {
@@ -551,7 +551,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Iteração em Dicionário",
       conceptExplanation: "Um for que percorre um dicionário diretamente recebe suas chaves.\n\n```python\nsignals = {\"east\": 3, \"west\": 1}\nfor sector in signals:\n    print(sector)\n```\n\n```text\neast\nwest\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Catálogo de campos emitido. A estrutura do sistema foi mapeada.",
+      successStory: "Listei os nomes de todos os campos. Agora sabemos o que esse sistema guarda.",
       solution: "sistema = {'os': 'linux', 'cpu': '8c', 'ram': '16g'}\nfor chave in sistema:\n    print(chave)",
     },
     {
@@ -573,7 +573,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Iteração com items()",
       conceptExplanation: "O método `items()` fornece pares de chave e valor para que o for receba os dois.\n\n```python\nfor sector, signal in {\"east\": 3, \"west\": 1}.items():\n    print(sector, signal)\n```\n\n```text\neast 3\nwest 1\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Arquivo .env gerado. As configurações estão prontas para deploy.",
+      successStory: "Cada configuração saiu no formato chave=valor, pronta para o arquivo do servidor.",
       solution: "config = {'host': 'local', 'port': 8080, 'ssl': True}\nfor k, v in config.items():\n    print(f'{k}={v}')",
     },
     {
@@ -595,7 +595,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Comprehension com if",
       conceptExplanation: "O if no fim de uma compreensão filtra os itens antes de gerar a lista.\n\n```python\nsignals = [0, 4, -1, 7]\nprint([n for n in signals if n > 0])\n```\n\n```text\n[4, 7]\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Filtro denso aplicado. Apenas pares cruzaram o pipeline.",
+      successStory: "Só os pares, numa expressão só.",
       solution: "valores = [1, 2, 3, 4, 5, 6, 7]\npares = [v for v in valores if v % 2 == 0]\nprint(pares)",
     },
     {
@@ -617,7 +617,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Generator Expression",
       conceptExplanation: "Uma expressão geradora entre parênteses produz valores sob demanda. O sum pode consumi-los sem criar uma lista.\n\n```python\nprint(sum(n * 2 for n in [1, 3, 5]))\n```\n\n```text\n18\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Cálculo otimizado em streaming. Nenhuma memória foi desperdiçada com lista temporária.",
+      successStory: "Somei só os pacotes maiores que 10, sem criar uma lista no meio do caminho.",
       solution: "numeros = [5, 15, 8, 20, 3, 25]\nprint(sum(n for n in numeros if n > 10))",
     },
     {
@@ -639,7 +639,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Acumulador Multiplicativo",
       conceptExplanation: "Para acumular um produto, comece em 1. Multiplicar um total iniciado em 0 sempre deixa 0.\n\n```python\nresult = 1\nfor factor in [2, 3, 4]:\n    result *= factor\nprint(result)\n```\n\n```text\n24\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Chave fatorial 720 gerada. O motor de criptografia está pronto para o handshake.",
+      successStory: "6 fatorial é 720. A chave está pronta.",
       solution: "resultado = 1\nfor i in range(1, 7):\n    resultado *= i\nprint(resultado)",
     },
     {
@@ -661,7 +661,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Algoritmo Iterativo Clássico",
       conceptExplanation: "Na sequência de Fibonacci, os dois últimos valores determinam o próximo. A atribuição simultânea usa os valores antigos dos dois lados.\n\n```python\na, b = 0, 1\nfor _ in range(4):\n    print(a)\n    a, b = b, a + b\n```\n\n```text\n0\n1\n1\n2\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Sequência fractal alimentada ao gerador. Os honeytokens seguirão padrões orgânicos.",
+      successStory: "Sete termos de Fibonacci, cada um somando os dois anteriores. Esse padrão deixa os dados de isca parecidos com tráfego real.",
       solution: "a, b = 0, 1\ncontador = 0\nwhile contador < 7:\n    print(a)\n    a, b = b, a + b\n    contador += 1",
     },
     {
@@ -683,7 +683,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Padrão Flag",
       conceptExplanation: "Uma variável booleana pode guardar se algo aconteceu durante o laço e ser consultada depois.\n\n```python\nfound = False\nfor signal in [0, 1, 0]:\n    if signal == 1:\n        found = True\nprint(found)\n```\n\n```text\nTrue\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Backdoor detectado e registrado. O scanner continuou a varredura mesmo após o match.",
+      successStory: "Achei o BACKDOOR e marquei na flag. A varredura seguiu até o fim, sem parar no primeiro achado.",
       solution: "alvos = ['firewall', 'BACKDOOR', 'router']\nprocurado = 'BACKDOOR'\nencontrado = False\nfor a in alvos:\n    if a == procurado:\n        encontrado = True\nif encontrado:\n    print('achei')\nelse:\n    print('nao_achei')",
     },
     {
@@ -705,7 +705,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Dict Comprehension",
       conceptExplanation: "Uma compreensão de dicionário usa uma expressão chave: valor para cada item.\n\n```python\nlengths = {name: len(name) for name in [\"air\", \"water\"]}\nprint(lengths)\n```\n\n```text\n{'air': 3, 'water': 5}\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Tabela de lookup precomputada. As consultas serão instantâneas em runtime.",
+      successStory: "A tabela de cubos ficou pronta numa expressão. Para consultar, basta pedir a chave.",
       solution: "tabela = {n: n**3 for n in range(1, 4)}\nprint(tabela)",
     },
     {
@@ -727,7 +727,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Set Comprehension",
       conceptExplanation: "Uma compreensão de conjunto transforma os itens e mantém apenas valores distintos.\n\n```python\ncodes = [\"A1\", \"A2\", \"B1\"]\nprint(sorted({code[0] for code in codes}))\n```\n\n```text\n['A', 'B']\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Atacantes únicos contados: 4. Equipe de resposta priorizará os IPs distintos.",
+      successStory: "Tirei as repetições: são 4 IPs diferentes. Esses são os que importam.",
       solution: "logs = ['ip1', 'ip2', 'ip1', 'ip3', 'ip2', 'ip4']\nunicos = {x for x in logs}\nprint(len(unicos))",
     },
     {
@@ -749,7 +749,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Range Reverso com Passo",
       conceptExplanation: "Num range decrescente, um passo como -2 salta um valor a cada rodada. O limite final fica de fora.\n\n```python\nprint(list(range(9, 2, -2)))\n```\n\n```text\n[9, 7, 5, 3]\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Contagem regressiva sincronizada. O desligamento ocorreu no tique correto do relógio.",
+      successStory: "10, 8, 6, 4, 2. A contagem desceu de 2 em 2, no ritmo do relógio.",
       solution: "for i in range(10, 0, -2):\n    print(i)",
     },
     {
@@ -771,7 +771,7 @@ export const MONTANHA_LOOPS_WORLD: World = {
       concept: "Comprehension Aninhada",
       conceptExplanation: "Para transpor uma matriz retangular, fixe uma coluna e pegue o valor dessa coluna em cada linha.\n\n```python\nmatrix = [[1, 2, 3], [4, 5, 6]]\nprint([[row[i] for row in matrix] for i in range(3)])\n```\n\n```text\n[[1, 4], [2, 5], [3, 6]]\n```",
       successNpc: "Iter-8, Autômato de Ciclos",
-      successStory: "Matriz transposta gerada em uma expressão. O Setor de Iteração registra você como Mestre dos Ciclos.",
+      successStory: "Linhas viraram colunas, numa expressão só. Você já domina os ciclos deste setor.",
       solution: "matriz = [[1, 2, 3], [4, 5, 6]]\ntransposta = [[linha[i] for linha in matriz] for i in range(len(matriz[0]))]\nprint(transposta)",
     },
   ],

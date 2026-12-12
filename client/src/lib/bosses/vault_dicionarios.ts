@@ -4,11 +4,11 @@ export const VAULT_DICIONARIOS_BOSS: BossChallenge = {
   id: "boss-cripta-dicionarios",
   worldId: "cripta-dicionarios",
   title: "Guardião Hash",
-  codename: "Indexação do Cofre",
+  codename: "A Chave do Cofre",
   intro:
-    "AI-7 acessa os registros chave-valor da Cripta Hash. // ALERTA: O Guardião Hash protege os metadados dos servidores. Manipule dicionários aninhados, atualize chaves dinamicamente e faça busca segura com `.get()` para extrair a chave mestra.",
+    "O Guardião Hash protege o cofre de cadastros da cidade. Para chegar à chave mestra, você vai mexer em dicionários: mudar valores, contar acessos e buscar uma chave com .get() sem travar o sistema.",
   finalStory:
-    "COFRE INDEXADO. Você atravessou a Cripta Hash em tempo O(1) e extraiu a chave mestra sem disparar KeyError.",
+    "O cofre abriu sem nenhum KeyError. A chave mestra está com você, e o cadastro de Lia não tem mais onde se esconder.",
   unlockThreshold: 0.7,
   xpReward: 13500,
   acts: [

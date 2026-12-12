@@ -13,7 +13,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Print each one on separate lines with two print() calls.",
       "print(statistics.mean(data))\nprint(statistics.median(data))"
     ],
-    "successStory": "Distribution center identified."
+    "successStory": "Mean and median calculated. When the two drift apart, some value is pulling the result."
   },
   "ds-stat-02": {
     "title": "Variance & Standard Deviation",
@@ -26,7 +26,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Print them on separate lines.",
       "print(statistics.variance(data))\nprint(statistics.stdev(data))"
     ],
-    "successStory": "Dispersion quantified."
+    "successStory": "Variance and deviation say how spread out the data is. A mean without them tells only half the story."
   },
   "ds-stat-03": {
     "title": "Normal Distribution",
@@ -39,7 +39,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "loc is the mean (μ), scale is the standard deviation (σ). Standard normal: loc=0, scale=1.",
       "print(stats.norm.pdf(0, loc=0, scale=1))"
     ],
-    "successStory": "Bell curve mapped."
+    "successStory": "The height of the normal curve at zero. That's the center of the bell."
   },
   "ds-stat-04": {
     "title": "Z-Score",
@@ -52,7 +52,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Positive Z = above average; negative = below. |Z| > 3 typically flags an outlier.",
       "z = (value - average) / deviation\nprint(z)"
     ],
-    "successStory": "Value standardized in deviations."
+    "successStory": "z = 1.5. That value is one and a half deviations above the mean."
   },
   "ds-stat-05": {
     "title": "CDF (Cumulative Probability)",
@@ -65,7 +65,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "1.96 is the classic critical z-value: cdf returns ~0.975 (95% two-tailed confidence).",
       "print(stats.norm.cdf(1.96))"
     ],
-    "successStory": "Cumulative probability calculated."
+    "successStory": "About 97.5% of values fall below 1.96. That number will come back when we talk about confidence."
   },
   "ds-stat-06": {
     "title": "Binomial Distribution",
@@ -78,7 +78,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "PMF (Probability Mass Function) for discrete variables is the counterpart to PDF for continuous ones.",
       "print(stats.binom.pmf(k=3, n=10, p=0.5))"
     ],
-    "successStory": "Success probability isolated."
+    "successStory": "The chance of exactly 3 successes in 10 tries, at 50% each. Calculations like this decide if a pattern is real or luck."
   },
   "ds-stat-07": {
     "title": "Poisson Distribution",
@@ -91,7 +91,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Examples: calls/hour, server requests/minute, errors/day.",
       "print(stats.poisson.pmf(k=5, mu=3))"
     ],
-    "successStory": "Rare-event model applied."
+    "successStory": "If the average is 3 per interval, that's the chance of seeing 5. Poisson is for counting rare events."
   },
   "ds-stat-08": {
     "title": "Quartiles & Percentiles",
@@ -104,7 +104,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Q1=25, Q2=50 (median), Q3=75. IQR (interquartile range) = Q3 - Q1.",
       "print(np.percentile(data, 75))"
     ],
-    "successStory": "Quantile isolated."
+    "successStory": "The third quartile: 75% of the data falls below it."
   },
   "ds-stat-09": {
     "title": "Pearson Correlation",
@@ -117,7 +117,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Values range from -1 to 1: 1 = perfect positive linear correlation, -1 = perfect negative, 0 = no linear relation.",
       "r, p = stats.pearsonr(x, y)\nprint(r)"
     ],
-    "successStory": "Linear relationship quantified."
+    "successStory": "Pearson's coefficient shows whether the two variables rise together in a straight line, and how strongly."
   },
   "ds-stat-10": {
     "title": "Spearman Correlation",
@@ -130,7 +130,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Detects monotonic relationships (as one grows, the other consistently moves in one direction, even non-linearly).",
       "r, p = stats.spearmanr(x, y)\nprint(r)"
     ],
-    "successStory": "Monotonic trend captured."
+    "successStory": "Spearman catches relationships that rise together even without forming a straight line."
   },
   "ds-stat-11": {
     "title": "Hypothesis Testing (Concept)",
@@ -143,7 +143,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "alpha=0.05 (standard) means accepting a 5% false-positive risk of rejecting a true H0.",
       "if p_value < alpha:\n    print('Reject H0')\nelse:\n    print('Fail to reject H0')"
     ],
-    "successStory": "Statistical decision executed."
+    "successStory": "p of 0.03, below 0.05: we reject H0. But there's still a chance we're wrong."
   },
   "ds-stat-12": {
     "title": "One-Sample T-Test",
@@ -156,7 +156,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "It returns (t_statistic, p_value). Print only the p_value.",
       "t, p = stats.ttest_1samp(data, popmean=50)\nprint(p)"
     ],
-    "successStory": "Hypothesis verified."
+    "successStory": "The p-value says whether the sample mean differs from 50 or the gap could be chance."
   },
   "ds-stat-13": {
     "title": "Two-Sample T-Test",
@@ -169,7 +169,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "It's the standard test for A/B experiments: control group vs. treatment group.",
       "t, p = stats.ttest_ind(group_a, group_b)\nprint(p)"
     ],
-    "successStory": "Inter-group divergence confirmed."
+    "successStory": "The p-value compares the two groups. Now we can say whether the difference between them holds up to a test."
   },
   "ds-stat-14": {
     "title": "Paired T-Test",
@@ -182,7 +182,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "More powerful than ttest_ind because it removes baseline individual variance.",
       "t, p = stats.ttest_rel(before, after)\nprint(p)"
     ],
-    "successStory": "Intervention impact proven."
+    "successStory": "Same people, before and after. The paired test says whether the change was real."
   },
   "ds-stat-15": {
     "title": "ANOVA",
@@ -195,7 +195,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Use ANOVA instead of stacked t-tests to keep family-wise Type I error under control.",
       "f, p = stats.f_oneway(g1, g2, g3)\nprint(p)"
     ],
-    "successStory": "Multi-group variance analyzed."
+    "successStory": "Three groups in a single test. The p-value says whether at least one has a different mean."
   },
   "ds-stat-16": {
     "title": "Chi-Square Test",
@@ -208,7 +208,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Returns (chi2, p_value, dof, expected). Print the second element.",
       "chi2, p, dof, expected = stats.chi2_contingency(table)\nprint(p)"
     ],
-    "successStory": "Categorical independence tested."
+    "successStory": "The test says whether the two categories go together or are independent."
   },
   "ds-stat-17": {
     "title": "Normality Test",
@@ -221,7 +221,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "On huge samples, tiny quirks trigger low p-values: always inspect visually with a Q-Q plot too.",
       "w, p = stats.shapiro(data)\nprint(p)"
     ],
-    "successStory": "Distribution shape verified."
+    "successStory": "The Shapiro test says whether the data looks normal. That decides which test to use next."
   },
   "ds-stat-18": {
     "title": "Mann-Whitney U",
@@ -234,7 +234,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Use it when distributions are skewed or data is ordinal (Likert scales, rankings).",
       "u, p = stats.mannwhitneyu(a, b)\nprint(p)"
     ],
-    "successStory": "Non-parametric protocol applied."
+    "successStory": "Mann-Whitney compares the groups by the ranks of their values, with no normal curve required."
   },
   "ds-stat-19": {
     "title": "Confidence Interval",
@@ -247,7 +247,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Print the lower bound (average - 1.96*sem) and upper bound (average + 1.96*sem).",
       "print(average - 1.96 * sem)\nprint(average + 1.96 * sem)"
     ],
-    "successStory": "Confidence band calculated."
+    "successStory": "From 46.08 to 53.92. Now the report shows the estimate with its margin of uncertainty."
   },
   "ds-stat-20": {
     "title": "Standard Error of the Mean",
@@ -260,7 +260,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Use math.sqrt(n) for the square root.",
       "sem = deviation / math.sqrt(n)\nprint(sem)"
     ],
-    "successStory": "Estimate precision quantified."
+    "successStory": "Standard error of 2. With more samples, that number drops and the mean gets more precise."
   },
   "ds-stat-21": {
     "title": "Central Limit Theorem",
@@ -273,7 +273,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Store those sample means in a list named averages.",
       "averages = [sum(a) / len(a) for a in samples]\noverall_average = sum(averages) / len(averages)\nprint(round(overall_average, 1))"
     ],
-    "successStory": "Fundamental law understood."
+    "successStory": "The sample means gather around a center. That's what the central limit theorem promises."
   },
   "ds-stat-22": {
     "title": "Sample Size",
@@ -286,7 +286,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Exponentiation in Python uses **2.",
       "n = math.ceil(16 / effect**2)\nprint(n)"
     ],
-    "successStory": "Experiment properly sized."
+    "successStory": "That's 64 per group. With fewer, a real difference could go unnoticed."
   },
   "ds-stat-23": {
     "title": "A/B Testing Framework",
@@ -299,7 +299,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Print the exact required string literal.",
       "if p_value < 0.05:\n    print('Variant B is significantly better.')\nelse:\n    print('Inconclusive.')"
     ],
-    "successStory": "Product decision validated."
+    "successStory": "The test said whether variant B is better or whether it's too early to tell. Without a p-value, it would just be opinion."
   },
   "ds-stat-24": {
     "title": "Bootstrap",
@@ -312,7 +312,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Use a list comprehension: [data[i] for i in indices].",
       "boot_sample = [data[i] for i in indices]\nprint(sum(boot_sample) / len(boot_sample))"
     ],
-    "successStory": "Universal resampling mastered."
+    "successStory": "I resampled from the data itself and took the mean. You can measure uncertainty even without a ready-made formula."
   },
   "ds-stat-25": {
     "title": "Bonferroni Correction",
@@ -325,7 +325,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Simply divide alpha by n_tests.",
       "print(alpha / n_tests)"
     ],
-    "successStory": "Type I error contained."
+    "successStory": "With 5 tests, the threshold drops to 0.01. The more tests you run, the easier it is to find a false positive."
   },
   "ds-stat-26": {
     "title": "Linear Regression (Statsmodels)",
@@ -338,7 +338,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Unlike scikit-learn (prediction-first), statsmodels targets STATISTICAL INFERENCE with coefficient p-values and CIs.",
       "model = sm.OLS(y, X).fit()\nprint('Regression fitted.')"
     ],
-    "successStory": "Inferential model ready."
+    "successStory": "The regression is fitted, with p-values and intervals for each coefficient. Anyone reviewing can check it all."
   },
   "ds-stat-27": {
     "title": "Adjusted R²",
@@ -351,7 +351,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Mind operator precedence: wrap terms in parentheses carefully.",
       "r2_ajustado = 1 - (1 - r2) * (n - 1) / (n - k - 1)\nprint(r2_ajustado)"
     ],
-    "successStory": "Honest metric computed."
+    "successStory": "Adjusted R² discounts the extra columns. It's a more honest measure than plain R²."
   },
   "ds-stat-28": {
     "title": "Bayesian Inference",
@@ -364,7 +364,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Divide the joint probability (sensitivity * prior) by that denominator.",
       "posterior = (sensitivity * prior) / (sensitivity * prior + false_positive * (1 - prior))\nprint(round(posterior, 3))"
     ],
-    "successStory": "Beliefs updated with evidence."
+    "successStory": "Even with a positive test, the real chance is only 16%. When a case is rare, most positives are false alarms. That's how she locked gates."
   },
   "ds-stat-29": {
     "title": "Student's t-Distribution",
@@ -377,7 +377,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "For large df (>30) it approximates the normal; for small df, tails stay heavier.",
       "print(stats.t.cdf(2.0, df=10))"
     ],
-    "successStory": "Heavy-tail model calibrated."
+    "successStory": "Student's t looks like the normal curve, but with heavier tails. It's more careful with small samples."
   },
   "ds-stat-30": {
     "title": "Type I vs Type II Error",
@@ -390,7 +390,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Type II ('Type II') occurs when H0 is false and you fail to reject it.",
       "def classify_error(h0_true, rejected_h0):\n    if h0_true and rejected_h0:\n        return 'Type I'\n    if not h0_true and not rejected_h0:\n        return 'Type II'\n    return 'No error'\n\nprint(classify_error(True, True))"
     ],
-    "successStory": "Error trade-off understood."
+    "successStory": "Rejecting H0 when it's true is a Type I error: a false positive. Each one was a gate shut for no reason."
   },
   "ds-ts-01": {
     introStory: "AURORA forecasts the city's future: traffic, energy, crowds. Her forecasts become orders. To challenge them, you need to understand how time series work.",
@@ -404,7 +404,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "For custom formats: pd.to_datetime(s, format='%d/%m/%Y').",
       "print(pd.to_datetime('2024-03-15'))"
     ],
-    "successStory": "Chronological timestamp parsed successfully."
+    "successStory": "The date became a Timestamp. Now Python knows it's a date, not just text."
   },
   "ds-ts-02": {
     "title": "DatetimeIndex",
@@ -417,7 +417,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "periods sets the count; alternatively pass end instead of periods.",
       "dates = pd.date_range('2024-01-01', periods=5, freq='D')\nprint(dates)"
     ],
-    "successStory": "Temporal timeline generated."
+    "successStory": "Five days in a row, starting January 1st. Every series starts with dates in order."
   },
   "ds-ts-03": {
     "title": "Datetime Components",
@@ -430,7 +430,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Use two print() calls to output each on a separate line.",
       "print(dt.year)\nprint(dt.month)"
     ],
-    "successStory": "Temporal components extracted."
+    "successStory": "Year and month pulled out without slicing text. The date knows how to split itself."
   },
   "ds-ts-04": {
     "title": "Resample (Downsample)",
@@ -443,7 +443,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Freq: 'D' daily, 'W' weekly, 'M' month-end, 'Q' quarter, 'Y' annual.",
       "series.resample('M').sum()\nprint('Resample OK.')"
     ],
-    "successStory": "Temporal granularity aggregated."
+    "successStory": "The days became months. Summed by month, the bigger pattern shows up."
   },
   "ds-ts-05": {
     "title": "Moving Average (Rolling)",
@@ -456,7 +456,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "A window of 7 = weekly average. Other aggregations: .std(), .sum(), .max().",
       "series.rolling(window=7).mean()\nprint('Rolling OK.')"
     ],
-    "successStory": "Signal smoothed successfully."
+    "successStory": "A 7-day moving average. The daily ups and downs fade, and the trend appears."
   },
   "ds-ts-06": {
     "title": "Differencing",
@@ -469,7 +469,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Useful for making a series stationary: a prerequisite for ARIMA.",
       "series.diff()"
     ],
-    "successStory": "Trend component eliminated."
+    "successStory": "Each value minus the one before. Now we see only how much changed from one day to the next."
   },
   "ds-ts-07": {
     "title": "Shift / Lag",
@@ -482,7 +482,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Negative lag (shift(-1)) shifts backward: used to build future TARGET labels.",
       "series.shift(1)"
     ],
-    "successStory": "Historical lag memory configured."
+    "successStory": "Each row now carries the previous day's value. The model can look back."
   },
   "ds-ts-08": {
     "title": "Seasonal Decomposition",
@@ -495,7 +495,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "period represents the seasonal cycle: 12 for monthly/yearly, 7 for daily/weekly, 24 for hourly/daily.",
       "seasonal_decompose(series, period=12)\nprint('Decomposed.')"
     ],
-    "successStory": "Decomposed into isolated signal components."
+    "successStory": "The series is split into trend, cycle and noise. Each part tells a different story."
   },
   "ds-ts-09": {
     "title": "ACF (Autocorrelation)",
@@ -508,7 +508,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "High spikes at specific lags indicate seasonality or underlying AR/MA orders.",
       "plot_acf(series)\nprint('ACF plotted.')"
     ],
-    "successStory": "Autocorrelation memory unveiled."
+    "successStory": "The chart shows how much each value resembles earlier ones. The series has memory."
   },
   "ds-ts-10": {
     "title": "PACF",
@@ -521,7 +521,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Useful for identifying the AR/ARIMA order p: look for a sharp cutoff after lag p.",
       "plot_pacf(series)\nprint('PACF plotted.')"
     ],
-    "successStory": "Direct correlation isolated."
+    "successStory": "The PACF shows the direct link to each lag, without the effect of the ones in between."
   },
   "ds-ts-11": {
     "title": "Stationarity Test",
@@ -534,7 +534,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "H0: the series is NOT stationary. p < 0.05 -> REJECT -> the series is stationary.",
       "result = adfuller(series)\nprint(result[1])"
     ],
-    "successStory": "Stationarity verified across temporal stream."
+    "successStory": "The p-value says whether the series is stable enough for ARIMA. Without that, the forecast misleads."
   },
   "ds-ts-12": {
     "title": "ARIMA (Concept)",
@@ -547,7 +547,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "The final tuple should be (params['p'], params['d'], params['q']).",
       "params = {'p': 1, 'd': 1, 'q': 1}\nprint((params['p'], params['d'], params['q']))"
     ],
-    "successStory": "The ARIMA order is set."
+    "successStory": "(1, 1, 1): how much of the past to look at, how many differences to take, and how much of the past error to use."
   },
   "ds-ts-13": {
     "title": "Train ARIMA",
@@ -560,7 +560,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "order=(1,1,1) is the simplest non-trivial ARIMA: 1 AR, 1 diff, 1 MA.",
       "model = ARIMA(series, order=(1,1,1)).fit()"
     ],
-    "successStory": "Historical model calibrated."
+    "successStory": "ARIMA learned from the history. Now we have a forecast to compare with what really happened."
   },
   "ds-ts-14": {
     "title": "ARIMA Forecast",
@@ -573,7 +573,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "To include confidence intervals: get_forecast(steps=N).summary_frame().",
       "model.forecast(steps=5)"
     ],
-    "successStory": "Future projection synthesized."
+    "successStory": "Five steps ahead. A forecast, not an order."
   },
   "ds-ts-15": {
     "title": "Seasonal SARIMA",
@@ -586,7 +586,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "The last item of the tuple can be accessed with seasonal_order[-1].",
       "seasonal_order = (1, 1, 1, 12)\nprint(seasonal_order[-1])"
     ],
-    "successStory": "Seasonal harmonics parameterized."
+    "successStory": "s = 12: the pattern repeats every 12 periods, like the months of a year."
   },
   "ds-ts-16": {
     "title": "Prophet (Meta)",
@@ -599,7 +599,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Works well with minimal tuning: robust against outliers and missing data.",
       "model = Prophet()\nprint('Prophet initialized.')"
     ],
-    "successStory": "Prophet forecasting engine initialized."
+    "successStory": "Prophet is ready. It handles trend and seasonality without much tuning."
   },
   "ds-ts-17": {
     "title": "Prophet with Holidays",
@@ -612,7 +612,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Also includes built-in country holidays: model.add_country_holidays(country_name='BR').",
       "model = Prophet(holidays=holiday_list)\nprint('Holidays configured.')"
     ],
-    "successStory": "Calendar event multipliers registered."
+    "successStory": "Holidays are marked now. An unusual day won't be mistaken for the pattern."
   },
   "ds-ts-18": {
     "title": "Exponential Smoothing",
@@ -625,7 +625,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "The annual seasonal period for monthly data is 12.",
       "config = {'trend': 'add', 'seasonal': 'add', 'seasonal_periods': 12}\nprint(config['seasonal_periods'])"
     ],
-    "successStory": "Exponential smoothing parameters configured."
+    "successStory": "A 12-period cycle, with additive trend and seasonality. Recent data weighs more."
   },
   "ds-ts-19": {
     "title": "Forecast RMSE",
@@ -638,7 +638,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Subtract, square, mean, and square root. You can use parentheses or intermediate variables.",
       "rmse = np.sqrt(np.mean((y_actual - y_pred)**2))\nprint(rmse)"
     ],
-    "successStory": "Forecasting deviation quantified."
+    "successStory": "RMSE says, in the data's own units, how far off the forecast is on average."
   },
   "ds-ts-20": {
     "title": "MAPE",
@@ -651,7 +651,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Warning: if y_actual contains zeros, MAPE explodes. Exercise caution with values near zero.",
       "mape = np.mean(np.abs((y_actual - y_pred) / y_actual)) * 100\nprint(mape)"
     ],
-    "successStory": "Percentage error metric calculated."
+    "successStory": "Average error of 10%. As a percentage, you can compare series of different sizes."
   },
   "ds-ts-21": {
     "title": "Temporal Train/Test Split",
@@ -664,7 +664,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Use array slicing: series[:split] for training, series[split:] for testing.",
       "split = int(len(series) * 0.8)\ntrain = series[:split]\nprint(len(train))"
     ],
-    "successStory": "Chronological partition established."
+    "successStory": "The first 80% for training, the rest for testing, no shuffling. The forecast can't peek at the future."
   },
   "ds-ts-22": {
     "title": "Walk-Forward Validation",
@@ -677,7 +677,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Use range(2, len(series)) to generate predictions for the last two points.",
       "for i in range(2, len(series)):\n    predictions.append(series[i - 1])\nprint(predictions)"
     ],
-    "successStory": "Walk-forward validation cycle executed."
+    "successStory": "Each prediction used only what had already happened. That's how you test honestly."
   },
   "ds-ts-23": {
     "title": "Temporal Feature Engineering",
@@ -690,7 +690,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Other components: .dt.month, .dt.day, .dt.hour, .dt.quarter, .dt.is_weekend, .dt.is_month_end.",
       "df['weekday'] = df['data'].dt.dayofweek"
     ],
-    "successStory": "Temporal feature vector assembled."
+    "successStory": "Each date now carries its day of the week. Mondays and Saturdays tend to look very different."
   },
   "ds-ts-24": {
     "title": "Cyclical Seasonality",
@@ -703,7 +703,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Compute two features: math.sin(angle) and math.cos(angle).",
       "angle = 2 * math.pi * hour / period\nhour_sin = math.sin(angle)\nhour_cos = math.cos(angle)"
     ],
-    "successStory": "Cyclical coordinates mapped to unit circle."
+    "successStory": "Sine and cosine put the hour on a circle. That way 11 p.m. sits close to midnight, like in real life."
   },
   "ds-ts-25": {
     "title": "Anomaly Detection",
@@ -716,7 +716,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "abs(x - average) > 3 * std -> print 'Anomaly'.",
       "if abs(x - average) > 3 * std:\n    print('Anomaly')"
     ],
-    "successStory": "Temporal anomaly intercepted."
+    "successStory": "85 is more than three deviations from the mean. That's an anomaly, and it deserves a human look."
   },
   "ds-ts-26": {
     "title": "Pct_change",
@@ -729,7 +729,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Equivalent to series.diff() / series.shift(1).",
       "series.pct_change()"
     ],
-    "successStory": "Percentage delta returns extracted."
+    "successStory": "The percentage change from one period to the next. It shows the pace of change."
   },
   "ds-ts-27": {
     "title": "LSTM for Time Series",
@@ -742,7 +742,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "The loop must iterate up to len(series) - window_size.",
       "for i in range(len(series) - window_size):\n    X.append(series[i:i+window_size])\n    y.append(series[i+window_size])"
     ],
-    "successStory": "Temporal LSTM tensors formulated."
+    "successStory": "Each window has 3 values, and the target is the next one. That's how an LSTM learns to follow a sequence."
   },
   "ds-ts-28": {
     "title": "Windowing for LSTM",
@@ -755,7 +755,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Print the subtraction result directly.",
       "print(size - window_size)"
     ],
-    "successStory": "Sliding window dataset configured."
+    "successStory": "That's 95 windows of 5 values. Each one links what was known to what came next."
   },
   "ds-ts-29": {
     "title": "Concept Drift",
@@ -768,7 +768,7 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "Drift triggers if errors[-1] > average * 1.5.",
       "average = sum(errors[:-1]) / len(errors[:-1])\ndrift = errors[-1] > average * 1.5\nprint(drift)"
     ],
-    "successStory": "Concept drift detected; retrain triggered."
+    "successStory": "The last error is more than 1.5 times the average of the earlier ones. The model has gone stale and needs retraining."
   },
   "ds-ts-30": {
     "title": "Hierarchical Forecasting",
@@ -781,6 +781,6 @@ export const CHALLENGES_EN_DS2A: Record<string, LocalizedChallengeFields> = {
       "The last item in a list is accessed with list[-1].",
       "forecast_total = sum(region[-1] for region in sales.values())\nprint(forecast_total)"
     ],
-    "successStory": "Hierarchical forecasts reconciled."
+    "successStory": "North and south add up to the total. The regional and overall forecasts tell the same story."
   }
 };

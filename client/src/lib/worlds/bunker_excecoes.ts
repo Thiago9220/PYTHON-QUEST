@@ -31,7 +31,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Tratamento de Exceções",
       conceptExplanation: "Coloque a operação que pode falhar no try. O except roda quando ocorre a exceção que ele trata.\n\n```python\ntry:\n    port = int(\"offline\")\nexcept ValueError:\n    print(\"invalid port\")\n```\n\n```text\ninvalid port\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Pânico evitado. O Kernel se manteve estável apesar do ataque aritmético.",
+      successStory: "A divisão por zero foi capturada, e o sistema continuou de pé. É para isso que serve o try.",
       solution: "try:\n    print(10 / 0)\nexcept:\n    print('Erro Detectado')",
     },
     {
@@ -52,7 +52,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Exceções Específicas",
       conceptExplanation: "Capturar um tipo específico permite reagir à falha esperada e deixar outros erros aparecerem.\n\n```python\ntry:\n    reading = float(\"no reading\")\nexcept ValueError:\n    reading = None\nprint(reading)\n```\n\n```text\nNone\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Sanitização robusta. O sistema filtrou os dados corruptos sem afetar o fluxo principal.",
+      successStory: "Texto não vira número, e o ValueError foi capturado. O dado ruim ficou de fora sem derrubar nada.",
       solution: "try:\n    numero = int(dado)\nexcept ValueError:\n    print('Dado Invalido')",
     },
     {
@@ -75,7 +75,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Levantamento de Erros (raise)",
       conceptExplanation: "Use raise para interromper uma operação e indicar por que ela falhou.\n\n```python\ndef set_channel(number):\n    if number < 1:\n        raise ValueError(\"channel must be positive\")\n    return number\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Alarme forjado com sucesso. A equipe de resposta a incidentes está caçando fantasmas.",
+      successStory: "O alarme disparou e foi capturado antes de derrubar o seu script. Os rastreadores foram olhar no lugar errado.",
       solution: "try:\n    raise Exception('Invasor')\nexcept Exception as e:\n    print(e)",
     },
     {
@@ -119,7 +119,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Imports Específicos",
       conceptExplanation: "Com from ... import, você traz um nome específico para o escopo atual e pode usá-lo diretamente.\n\n```python\nfrom math import ceil\nprint(ceil(4.2))\n```\n\n```text\n5\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Aleatoriedade injetada. Seu rastro agora é completamente imprevisível.",
+      successStory: "Um número sorteado entre 1 e 10. Ninguém consegue prever a próxima assinatura.",
       solution: "from random import randint\nprint(randint(1, 10))",
     },
     {
@@ -141,7 +141,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "except ... as",
       conceptExplanation: "A cláusula as dá um nome ao objeto de exceção. Você pode consultar sua mensagem dentro do except.\n\n```python\ntry:\n    raise ValueError(\"empty reading\")\nexcept ValueError as error:\n    print(str(error))\n```\n\n```text\nempty reading\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Mensagem capturada. O diagnóstico foi enviado para o painel de auditoria com detalhes precisos.",
+      successStory: "Agora sabemos o motivo: o índice está fora da lista. Ler a mensagem do erro é metade do conserto.",
       solution: "lista = [1, 2, 3]\ntry:\n    lista[10]\nexcept IndexError as e:\n    print(str(e))",
     },
     {
@@ -163,7 +163,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Cláusula finally",
       conceptExplanation: "O finally roda quando o try termina, inclusive se houver erro. É o lugar para liberar um recurso que você abriu.\n\n```python\ntry:\n    print(\"reading\")\nfinally:\n    print(\"closing\")\n```\n\n```text\nreading\nclosing\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Procedimento de desligamento executado. Os recursos foram liberados mesmo após a falha.",
+      successStory: "Deu erro, e mesmo assim a limpeza rodou. O finally sempre executa.",
       solution: "try:\n    1/0\nexcept:\n    print('erro')\nfinally:\n    print('limpeza')",
     },
     {
@@ -185,7 +185,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Cláusula else no try",
       conceptExplanation: "O else de um try executa quando o bloco try chega ao fim sem levantar exceção.\n\n```python\ntry:\n    count = int(\"4\")\nexcept ValueError:\n    print(\"invalid count\")\nelse:\n    print(count)\n```\n\n```text\n4\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Conversão bem-sucedida. O fluxo pós-validação executou no caminho limpo.",
+      successStory: "A conversão deu certo, então o else rodou e mostrou 42. O código de risco e o de sucesso ficam separados.",
       solution: "try:\n    valor = int('42')\nexcept ValueError:\n    print('falha')\nelse:\n    print(valor)",
     },
     {
@@ -207,7 +207,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Múltiplos except",
       conceptExplanation: "Com vários blocos except, o Python executa o primeiro que corresponde ao tipo da exceção.\n\n```python\ntry:\n    value = int({\"east\": \"4\"}[\"west\"])\nexcept KeyError:\n    print(\"missing sensor\")\nexcept ValueError:\n    print(\"invalid reading\")\n```\n\n```text\nmissing sensor\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Roteamento de erros ativo. Cada categoria de falha tem seu handler dedicado.",
+      successStory: "Foi um ValueError, e ele caiu no except certo. Cada tipo de falha tem a sua resposta.",
       solution: "try:\n    int('abc')\nexcept ValueError:\n    print('valor')\nexcept KeyError:\n    print('chave')",
     },
     {
@@ -229,7 +229,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Tupla de Exceções",
       conceptExplanation: "Passe uma tupla de tipos ao except quando falhas diferentes devem ter o mesmo tratamento.\n\n```python\ntry:\n    amount = int(None)\nexcept (TypeError, ValueError):\n    print(\"invalid amount\")\n```\n\n```text\ninvalid amount\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Handler unificado. Múltiplos vetores convergem para o mesmo protocolo de resposta.",
+      successStory: "Dois tipos de erro, um tratamento só. A tupla junta os dois no mesmo except.",
       solution: "try:\n    int('abc')\nexcept (ValueError, TypeError):\n    print('erro_dado')",
     },
     {
@@ -251,7 +251,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "KeyError",
       conceptExplanation: "A leitura por colchetes de uma chave ausente gera KeyError. Use get quando a ausência for esperada e houver um valor padrão.\n\n```python\ntry:\n    print({\"east\": 3}[\"west\"])\nexcept KeyError:\n    print(\"unknown sector\")\n```\n\n```text\nunknown sector\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Configuração incompleta detectada. O sistema operou em modo seguro.",
+      successStory: "A configuração não tinha a porta. O KeyError foi capturado, e o sistema seguiu em modo seguro.",
       solution: "config = {'host': 'local'}\ntry:\n    config['porta']\nexcept KeyError:\n    print('chave_ausente')",
     },
     {
@@ -273,7 +273,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "IndexError",
       conceptExplanation: "Um índice fora dos limites de uma lista gera IndexError. A primeira posição é 0.\n\n```python\ntry:\n    print([\"RX\", \"TX\"][2])\nexcept IndexError:\n    print(\"position unavailable\")\n```\n\n```text\nposition unavailable\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Tentativa de leitura fora do buffer bloqueada. Possível overflow neutralizado.",
+      successStory: "A lista só tem dois itens, e o índice 5 não existe. A leitura foi barrada antes de quebrar o programa.",
       solution: "lista = [10, 20]\ntry:\n    lista[5]\nexcept IndexError:\n    print('fora_dos_limites')",
     },
     {
@@ -295,7 +295,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "TypeError",
       conceptExplanation: "Um TypeError indica que a operação recebeu um tipo incompatível, como tentar somar um inteiro e uma string.\n\n```python\ntry:\n    print(3 + \"4\")\nexcept TypeError:\n    print(\"number expected\")\n```\n\n```text\nnumber expected\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Mismatch de tipos isolado. O pipeline continua sem propagar o erro para os módulos a jusante.",
+      successStory: "len() não funciona com número. O TypeError foi capturado antes de se espalhar.",
       solution: "try:\n    len(5)\nexcept TypeError:\n    print('tipo_invalido')",
     },
     {
@@ -316,7 +316,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "ZeroDivisionError",
       conceptExplanation: "Dividir por zero com /, // ou % gera ZeroDivisionError para números comuns do Python.\n\n```python\ntry:\n    print(12 / 0)\nexcept ZeroDivisionError:\n    print(\"rate unavailable\")\n```\n\n```text\nrate unavailable\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Núcleo aritmético preservado. O sistema continuou o pipeline após neutralizar a divisão impossível.",
+      successStory: "A divisão por zero foi capturada, e o programa continuou. Era essa a prova que eu queria.",
       solution: "try:\n    100/0\nexcept ZeroDivisionError:\n    print('div_zero')\nprint('continuou')",
     },
     {
@@ -338,7 +338,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Exceções Customizadas",
       conceptExplanation: "Crie uma exceção própria quando o chamador precisar distinguir uma falha do seu domínio. Ela pode herdar de Exception.\n\n```python\nclass GateOffline(Exception):\n    pass\n\ntry:\n    raise GateOffline(\"no signal\")\nexcept GateOffline as error:\n    print(error)\n```\n\n```text\nno signal\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Categoria de erro registrada no protocolo. A taxonomia interna agora distingue falhas por domínio.",
+      successStory: "Agora a falha tem nome próprio: acesso negado. Quem ler o erro sabe na hora o que aconteceu.",
       solution: "class AcessoNegadoError(Exception):\n    pass\n\ntry:\n    raise AcessoNegadoError('sem permissao')\nexcept AcessoNegadoError as e:\n    print(str(e))",
     },
     {
@@ -360,7 +360,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Re-raise",
       conceptExplanation: "Um raise sem argumento dentro de except propaga a mesma exceção, preservando o traceback.\n\n```python\ntry:\n    int(\"offline\")\nexcept ValueError:\n    print(\"conversion failed\")\n    raise\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Falha registrada no log e devolvida ao escalonamento superior. Auditoria intacta.",
+      successStory: "A falha foi registrada e depois repassada para cima. Ninguém perdeu a informação do erro original.",
       solution: "try:\n    try:\n        int('xyz')\n    except ValueError:\n        print('logado')\n        raise\nexcept ValueError:\n    print('escalado')",
     },
     {
@@ -382,7 +382,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Módulo datetime",
       conceptExplanation: "O módulo datetime representa datas e horários. Subtrair duas datas produz um timedelta com a diferença.\n\n```python\nfrom datetime import date\nelapsed = date(2026, 2, 8) - date(2026, 2, 3)\nprint(elapsed.days)\n```\n\n```text\n5\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Carimbo temporal aplicado. Toda operação agora carrega o instante exato de execução.",
+      successStory: "Agora sabemos a hora exata de cada operação. Sem horário, um registro não prova nada.",
       solution: "from datetime import datetime\nagora = datetime.now()\nprint(type(agora))",
     },
     {
@@ -404,7 +404,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "random.choice",
       conceptExplanation: "O random.choice seleciona um item de uma sequência não vazia. O resultado pode mudar a cada execução.\n\n```python\nimport random\nprint(random.choice([\"north\", \"south\"]))\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Rota selecionada aleatoriamente. O padrão de exfiltração permanece imprevisível.",
+      successStory: "Uma rota sorteada. Sem padrão, fica difícil seguir o nosso rastro.",
       solution: "from random import choice\nprint(choice(['a', 'b', 'c']))",
     },
     {
@@ -426,7 +426,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       concept: "Aliases de Import",
       conceptExplanation: "Use as para dar um nome local ao módulo importado. As funções continuam sendo as do módulo original.\n\n```python\nimport statistics as stats\nprint(stats.mean([2, 4, 6]))\n```\n\n```text\n4\n```",
       successNpc: "Mestre da Resiliência",
-      successStory: "Namespace abreviado. O código ganhou densidade sem perder clareza.",
+      successStory: "math virou m. O nome ficou curto, e o código continua fácil de ler.",
       solution: "import math as m\nprint(m.pi)",
     },
     {
@@ -435,7 +435,7 @@ export const BUNKER_EXCECOES_WORLD: World = {
       challengeType: "log-analysis",
       title: "O relay que perdeu a insulina",
       description: "O relay diz que processou todos os pedidos, mas a insulina não chegou. Analise relay.log, escreva pedidos_perdidos(linhas) e responda à análise sobre a causa das falhas.",
-      narrative: "Às 06:00 o relay de despacho processou a fila da manhã e encerrou sem alarme. A Lia continua sem insulina nas Docas. O Mestre da Resiliência puxou o log do relay e precisa de duas coisas: a lista exata dos pedidos perdidos, para reenviar à mão, e a causa, para não acontecer de novo amanhã.",
+      narrative: "Às 06:00 o relay de despacho processou a fila da manhã e encerrou sem alarme. A enfermaria das Docas ainda está esperando insulina. O Mestre da Resiliência puxou o log do relay e precisa de duas coisas: a lista exata dos pedidos perdidos, para reenviar à mão, e a causa, para não acontecer de novo amanhã.",
       difficulty: "epico",
       setupCode: [
         "_qa.write_file('relay.log', '''06:00:00 WARN  healthcheck failed: link latency 900ms",

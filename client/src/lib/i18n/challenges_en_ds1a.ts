@@ -26,7 +26,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Alternatively, you can use attribute notation: df.IP, but this only works if the column name has no spaces or special characters.",
       "print(df['IP'])"
     ],
-    "successStory": "IPs extracted. The remaining fields have been purged."
+    "successStory": "Just the IP column. For this report, the rest doesn't matter."
   },
   "ds-pandas-03": {
     "title": "Multiple Columns",
@@ -39,7 +39,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Unlike a single column (which returns a Series), selecting multiple columns returns a DataFrame.",
       "print(df[['IP', 'Risk']])"
     ],
-    "successStory": "Subset created. Lean operational report."
+    "successStory": "IP and risk side by side. The analysts get exactly what they asked for."
   },
   "ds-pandas-04": {
     "title": "Anomaly Filtering",
@@ -52,7 +52,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "To combine conditions, use & (and) and | (or) with parentheses: df[(df['a'] > 5) & (df['b'] < 10)]. Do NOT use Python's 'and'/'or' here.",
       "print(df[df['Risk'] > 8])"
     ],
-    "successStory": "Anomalies isolated. CyberSec alerted."
+    "successStory": "Only the rows with risk above 8. Those go straight to the security team."
   },
   "ds-pandas-05": {
     "title": "Derived Column",
@@ -78,7 +78,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Then access row Core and column sum with .loc.",
       "summary = df.groupby('Sector')['Accesses'].agg(['sum', 'mean'])\nprint(summary.loc['Core', 'sum'])"
     ],
-    "successStory": "Core sector identified as a critical vulnerability hotspot."
+    "successStory": "I grouped the accesses by sector. The Core holds most of the suspicious traffic, right where AURORA makes her decisions."
   },
   "ds-pandas-07": {
     "title": "Inspection with .head()",
@@ -91,7 +91,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "For a specific count: df.head(10) returns 10 rows.",
       "print(df.head())"
     ],
-    "successStory": "Initial inspection complete. Data schema mapped."
+    "successStory": "The first five rows already show how the table is laid out."
   },
   "ds-pandas-08": {
     "title": "Statistical Summary",
@@ -104,7 +104,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "To include text columns as well, use df.describe(include='all').",
       "print(df.describe())"
     ],
-    "successStory": "Statistical landscape mapped."
+    "successStory": "Mean, deviation and quartiles for each numeric column. Now we know what's normal in this data."
   },
   "ds-pandas-09": {
     "title": "DataFrame Shape",
@@ -117,7 +117,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Other handy attributes: df.columns (names), df.dtypes (types), df.size (total cell count).",
       "print(df.shape)"
     ],
-    "successStory": "Dataset dimensions verified."
+    "successStory": "Now we know how many rows and columns the table has before loading it all."
   },
   "ds-pandas-10": {
     "title": "Rename Columns",
@@ -130,7 +130,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "df = df.rename(columns={'IP': 'Address'}). Reassign to persist changes, or pass inplace=True.",
       "df = df.rename(columns={'IP': 'Address'})\nprint(df)"
     ],
-    "successStory": "Schema standardized."
+    "successStory": "The column now has the name the new system uses. That way the old and new tables line up."
   },
   "ds-pandas-11": {
     "title": "Sorting",
@@ -143,7 +143,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Use .iloc[0] to grab the top row after sorting.",
       "ranking = df.sort_values('Risk', ascending=False)\nprint(ranking.iloc[0]['IP'])"
     ],
-    "successStory": "Top threats cataloged."
+    "successStory": "I sorted by risk. The most dangerous IP shows up at the top of the dashboard."
   },
   "ds-pandas-12": {
     "title": "Detect Missing Values",
@@ -156,7 +156,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Sum the booleans per column using .sum(): True counts as 1, False as 0. Result: count of nulls per column.",
       "print(df.isna().sum())"
     ],
-    "successStory": "Gaps in the dataset mapped."
+    "successStory": "Now we know how many empty fields each column has. Empty isn't zero, and that matters."
   },
   "ds-pandas-13": {
     "title": "Fill Missing Values",
@@ -169,7 +169,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "You can provide distinct strategies per column: df.fillna({'A': 0, 'B': df['B'].mean()}).",
       "print(df.fillna(0))"
     ],
-    "successStory": "Gaps patched. Dataset ready for model ingestion."
+    "successStory": "The gaps became zero. The table can go to the model, but remember: we're the ones who put those zeros there."
   },
   "ds-pandas-14": {
     "title": "Drop Missing Values",
@@ -182,7 +182,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "To drop only when an ENTIRE row is NaN, use how='all'. To drop columns instead of rows, pass axis=1.",
       "print(df.dropna())"
     ],
-    "successStory": "Corrupted records eradicated."
+    "successStory": "The incomplete rows are out of the table. Better less data than made-up data."
   },
   "ds-pandas-15": {
     "title": "Drop Duplicates",
@@ -195,7 +195,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "To check duplicates on specific columns only: drop_duplicates(subset=['col']). To keep the last occurrence: keep='last'.",
       "print(df.drop_duplicates())"
     ],
-    "successStory": "Redundancies purged. Telemetry metrics verified."
+    "successStory": "The repeated rows are gone. Each record counts only once now."
   },
   "ds-pandas-16": {
     "title": "Convert Types",
@@ -208,7 +208,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "To print the resulting type, use print(df['Value'].dtype). Note: dtype (singular attribute), not dtypes.",
       "df['Value'] = df['Value'].astype(int)\nprint(df['Value'].dtype)"
     ],
-    "successStory": "Types corrected. Numeric pipeline unblocked."
+    "successStory": "The value column holds real numbers now. We can do math with it."
   },
   "ds-pandas-17": {
     "title": "Apply on Column",
@@ -221,7 +221,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Then compute df['Double'].sum().",
       "df['Double'] = df['Value'].apply(lambda x: x * 2)\nprint(df['Double'].sum())"
     ],
-    "successStory": "Custom transformation successfully deployed."
+    "successStory": "Every value doubled with apply. When the rule is your own, apply handles it."
   },
   "ds-pandas-18": {
     "title": "Value Counts",
@@ -234,7 +234,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "The proportion for OK is located at proportions['OK'].",
       "proportions = df['Status'].value_counts(normalize=True)\nprint(round(proportions['OK'], 2))"
     ],
-    "successStory": "Status distribution breakdown verified."
+    "successStory": "Now we know what share of the packets came back OK. A proportion says more than a raw number."
   },
   "ds-pandas-19": {
     "title": "Access with .loc",
@@ -247,7 +247,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Advanced syntax: df.loc[row, col]. Example: df.loc[0, 'IP'] gets a specific cell. df.loc[:, 'IP'] extracts the entire column.",
       "print(df.loc[0])"
     ],
-    "successStory": "Precise label-based retrieval confirmed."
+    "successStory": "I pulled the row labeled 0. With .loc, you ask by the index label."
   },
   "ds-pandas-20": {
     "title": "Access with .iloc",
@@ -260,7 +260,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Syntax: df.iloc[row, column]. iloc slicing is EXCLUSIVE of the endpoint (standard Python): df.iloc[0:5] grabs positions 0 through 4.",
       "print(df.iloc[1])"
     ],
-    "successStory": "Row 2 (position 1) intercepted."
+    "successStory": "Second row, position 1. With .iloc, you ask by position."
   },
   "ds-pandas-21": {
     "title": "Concatenate DataFrames",
@@ -273,7 +273,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "shape[0] returns the total row count.",
       "logs = pd.concat([df1, df2], ignore_index=True)\nprint(logs.shape[0])"
     ],
-    "successStory": "Logs unified into a single coherent stream."
+    "successStory": "The records from both servers are now one table."
   },
   "ds-pandas-22": {
     "title": "Dispatches vs Deliveries",
@@ -408,7 +408,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Then retrieve the cell with matrix.loc['RJ', 'B'].",
       "matrix = df.pivot_table(index='City', columns='Category', values='Sales', aggfunc='sum')\nprint(matrix.loc['RJ', 'B'])"
     ],
-    "successStory": "Analytical matrix generated. Executive dashboard synchronized."
+    "successStory": "The table became a grid: city in the rows, category in the columns. The dashboard reads it at a glance."
   },
   "ds-numpy-01": {
     "title": "NumPy Array",
@@ -421,7 +421,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "np.array(lst) converts the list. Unlike Python lists (where list * 10 duplicates items), NumPy arrays perform element-wise arithmetic.",
       "arr = np.array(items)\nprint(arr * 10)"
     ],
-    "successStory": "Vector acceleration engaged."
+    "successStory": "The array multiplied everything by 10 in one go, no loop. That's why I work with NumPy."
   },
   "ds-numpy-02": {
     "title": "NumPy Statistics",
@@ -434,7 +434,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Print on separate lines using two distinct print() calls.",
       "print(np.mean(temp))\nprint(np.std(temp))"
     ],
-    "successStory": "Variance within operational security thresholds."
+    "successStory": "Mean and deviation of the temperatures. A reading far from the mean deserves a closer look."
   },
   "ds-numpy-03": {
     "title": "Special Arrays",
@@ -447,7 +447,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "For a 1D 3-element array, pass 3 or (3,). Elements default to float. Related: np.ones, np.full.",
       "print(np.zeros(3))"
     ],
-    "successStory": "Zero buffer primed for ingestion."
+    "successStory": "Three zeros, ready to receive data."
   },
   "ds-numpy-04": {
     "title": "Sequences with arange",
@@ -460,7 +460,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Full syntax: np.arange(start, stop, step), exclusive of stop. For float intervals, prefer np.linspace.",
       "print(np.arange(10))"
     ],
-    "successStory": "Index sequence materialized."
+    "successStory": "From 0 to 9, without typing each one."
   },
   "ds-numpy-05": {
     "title": "Reshape",
@@ -473,7 +473,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "For automatic dimension inference, pass -1: arr.reshape(2, -1) lets NumPy resolve the missing dimension.",
       "print(arr.reshape(2, 3))"
     ],
-    "successStory": "Tensor reformatted for model input."
+    "successStory": "Six values, now in 2 rows and 3 columns. Same numbers, new shape."
   },
   "ds-numpy-06": {
     "title": "Boolean Mask",
@@ -486,7 +486,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Index the array with that boolean mask: arr[arr > 3] extracts only entries satisfying the condition.",
       "print(arr[arr > 3])"
     ],
-    "successStory": "Outliers filtered via vector predicates."
+    "successStory": "Only the values greater than 3. The mask filtered them all at once."
   },
   "ds-numpy-07": {
     "title": "Random Numbers",
@@ -499,7 +499,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "After np.random.seed(0), the pseudo-random sequence is fully deterministic: yielding identical values on every run.",
       "print(np.random.rand(3))"
     ],
-    "successStory": "Controlled entropy generated."
+    "successStory": "Three random numbers, but with a fixed seed. Anyone who runs it again will see the same values."
   },
   "ds-viz-01": {
     introStory: "This is the room AURORA watches the city from. Dashboards, charts, heatmaps. If we learn to read what she reads, we'll see the city through her eyes.",
@@ -513,7 +513,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "plt.plot(data) constructs the line chart; plt.show() renders the output canvas.",
       "plt.plot([1, 2, 3])\nplt.show()"
     ],
-    "successStory": "Graphical display online."
+    "successStory": "The first chart is on screen. Now we can show what the numbers hide."
   },
   "ds-viz-02": {
     "title": "Title and Labels",
@@ -526,7 +526,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Call order between title/xlabel/ylabel does not matter; just ensure plt.show() is the FINAL call.",
       "plt.title('Attacks per Hour')\nplt.xlabel('Hour')\nplt.ylabel('Count')\nplt.show()"
     ],
-    "successStory": "Report rendered with operational clarity."
+    "successStory": "With a title and labels, anyone can read the chart without me there to explain it."
   },
   "ds-viz-03": {
     "title": "Bar Chart",
@@ -539,7 +539,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Both lists must share identical lengths.",
       "plt.bar(categories, values)\nplt.show()"
     ],
-    "successStory": "Sector distribution visualized."
+    "successStory": "The Core has the tallest bar, well above the others."
   },
   "ds-viz-04": {
     "title": "Scatter Plot",
@@ -552,7 +552,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "It is the standard diagnostic tool for examining correlation between dual numeric features.",
       "plt.scatter(x, y)\nplt.show()"
     ],
-    "successStory": "Scatter anomalies isolated."
+    "successStory": "Each dot is a record. The ones far from the group are the first to look into."
   },
   "ds-viz-05": {
     "title": "Histogram",
@@ -565,7 +565,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Parameter bins configures bucket granularity: plt.hist(data, bins=20). Default is 10.",
       "plt.hist(data)\nplt.show()"
     ],
-    "successStory": "Frequency distribution mapped."
+    "successStory": "The histogram shows where the values pile up. An average alone would hide that."
   },
   "ds-viz-06": {
     "title": "Pie Chart",
@@ -578,7 +578,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Useful arguments: labels=[...] (wedge labels), autopct='%.1f%%' (displays percentage numbers).",
       "plt.pie(values)\nplt.show()"
     ],
-    "successStory": "Proportions rendered."
+    "successStory": "The pie shows each source's share. The biggest is half the traffic."
   },
   "ds-viz-07": {
     "title": "Boxplot",
@@ -591,7 +591,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Points extending past the whiskers (typically 1.5*IQR) are rendered as isolated outlier dots.",
       "plt.boxplot(data)\nplt.show()"
     ],
-    "successStory": "Quartiles and telemetry anomalies highlighted."
+    "successStory": "The 100 sits alone, far from the box. A boxplot shows at once what breaks the pattern."
   },
   "ds-viz-08": {
     "title": "Multiple Lines",
@@ -604,7 +604,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Execute plt.plot(series1), then plt.plot(series2), and conclude with plt.show().",
       "plt.plot(series1)\nplt.plot(series2)\nplt.show()"
     ],
-    "successStory": "Trajectories overlaid for comparative analysis."
+    "successStory": "Both series on the same chart. It's easy to see where they cross."
   },
   "ds-viz-09": {
     "title": "Line Color",
@@ -617,7 +617,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Hex codes are also supported: color='#FF5733', as well as normalized RGB tuples.",
       "plt.plot([1, 2, 3], color='red')\nplt.show()"
     ],
-    "successStory": "Visual accent applied."
+    "successStory": "The line is red now. Color draws the eye to what matters."
   },
   "ds-viz-10": {
     "title": "Dashed Line",
@@ -630,7 +630,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Shorthand syntax: pass formatting as a positional string: plt.plot(data, '--').",
       "plt.plot([1, 2, 3], linestyle='--')\nplt.show()"
     ],
-    "successStory": "Custom line style applied."
+    "successStory": "A dashed line is a forecast, a solid line is real data. Readers won't mix them up."
   },
   "ds-viz-11": {
     "title": "Markers",
@@ -643,7 +643,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Scale size with markersize=10. Without markers (default), only the connecting line is drawn.",
       "plt.plot([1, 2, 3], marker='o')\nplt.show()"
     ],
-    "successStory": "Observation points accentuated."
+    "successStory": "Each measurement has its own circle. With so few points, you can see every one."
   },
   "ds-viz-12": {
     "title": "Legend",
@@ -656,7 +656,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "plt.legend(loc='upper left') anchors placement; 'best' (default) automatically finds an unobtrusive corner.",
       "plt.plot([1,2,3], label='A')\nplt.plot([3,2,1], label='B')\nplt.legend()\nplt.show()"
     ],
-    "successStory": "Telemetry series identified."
+    "successStory": "With a legend, nobody has to guess which line is which."
   },
   "ds-viz-13": {
     "title": "Grid",
@@ -669,7 +669,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Customize style: plt.grid(True, linestyle='--', alpha=0.5), for a subtle semi-transparent dashed grid.",
       "plt.plot([1,2,3])\nplt.grid(True)\nplt.show()"
     ],
-    "successStory": "Reference grid engaged."
+    "successStory": "The background grid helps read each point's exact value."
   },
   "ds-viz-14": {
     "title": "Axis Limits",
@@ -682,7 +682,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "By default, matplotlib auto-scales to data bounds. Enforcing limits is vital for standardizing comparison across charts.",
       "plt.plot([1,2,3])\nplt.ylim(0, 10)\nplt.show()"
     ],
-    "successStory": "Scale fixed to baseline."
+    "successStory": "The axis runs from 0 to 10. A trimmed scale makes a small difference look huge. I know. I've done it."
   },
   "ds-viz-15": {
     "title": "Tick Rotation",
@@ -695,7 +695,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "To assign custom labels simultaneously: plt.xticks(positions, labels, rotation=45).",
       "plt.bar(categories, values)\nplt.xticks(rotation=45)\nplt.show()"
     ],
-    "successStory": "Axis labels aligned for readability."
+    "successStory": "Tilted labels, none overlapping."
   },
   "ds-viz-16": {
     "title": "Subplots",
@@ -708,7 +708,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "axes is an array (for multiple panels) or a single Axes instance. Call axes[0].plot(...) to render onto individual subplots.",
       "fig, axes = plt.subplots(1, 2)\nprint('Subplots created.')"
     ],
-    "successStory": "Composite monitoring pane initialized."
+    "successStory": "Two charts side by side in one figure. That's the start of a dashboard."
   },
   "ds-viz-17": {
     "title": "Figure Size",
@@ -721,7 +721,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Invoke BEFORE executing plotting routines: subsequent plot commands bind to this initialized canvas.",
       "plt.figure(figsize=(10, 4))\nprint('Figure customized.')"
     ],
-    "successStory": "Figure dimensions locked to specification."
+    "successStory": "The figure now has the standard report size."
   },
   "ds-viz-18": {
     "title": "Save Figure",
@@ -734,7 +734,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "For high fidelity: dpi=300. For transparent backgrounds: transparent=True.",
       "plt.savefig('chart.png')"
     ],
-    "successStory": "Graphic artifact exported to disk."
+    "successStory": "The chart is a file now. We can attach it to the report and send it to whoever needs it."
   },
   "ds-viz-19": {
     "title": "Annotation",
@@ -747,7 +747,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "To add a pointer arrow: arrowprops=dict(arrowstyle='->'). To offset text from the target vertex: xytext=(x2, y2).",
       "plt.annotate('Peak', xy=(2, 10))"
     ],
-    "successStory": "Critical telemetry event annotated."
+    "successStory": "The peak is marked now. Nobody will skim past it."
   },
   "ds-viz-20": {
     "title": "Log Scale",
@@ -760,7 +760,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Vital when data spans several orders of magnitude (1 to 1,000,000): on linear axes, smaller values flatten out completely.",
       "plt.yscale('log')\nplt.show()"
     ],
-    "successStory": "Logarithmic scale exposes full distribution spectrum."
+    "successStory": "On a log scale, small values don't vanish next to the big ones."
   },
   "ds-viz-21": {
     "title": "Heatmap (Seaborn)",
@@ -773,7 +773,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "After displaying the chart, index the matrix as a 2D list: matrix[row][column].",
       "sns.heatmap(matrix, annot=True, cmap='coolwarm')\nplt.show()\nprint(matrix[0][1])"
     ],
-    "successStory": "Strong feature correlations identified."
+    "successStory": "The heatmap shows which variables move together. The stronger the color, the stronger the link."
   },
   "ds-viz-22": {
     "title": "Seaborn Countplot",
@@ -786,7 +786,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "set(values) removes duplicates; sorted(...) arranges the unique categories in order.",
       "categories = sorted(set(values))\nprint(categories)"
     ],
-    "successStory": "Categorical distribution plotted."
+    "successStory": "One bar per category, counted automatically."
   },
   "ds-viz-23": {
     "title": "Seaborn Barplot",
@@ -799,7 +799,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "y.index(max(y)) returns the index position of that peak; use that index on x.",
       "largest = x[y.index(max(y))]\nprint(largest)"
     ],
-    "successStory": "Aggregated means and confidence intervals plotted."
+    "successStory": "The bars compare the categories, and the tallest one stands out."
   },
   "ds-viz-24": {
     "title": "Seaborn Histplot",
@@ -812,7 +812,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Range is the difference between maximum and minimum values.",
       "sns.histplot(data, bins=3)\nplt.show()\nprint(max(data) - min(data))"
     ],
-    "successStory": "Refined distribution histogram generated."
+    "successStory": "Three bins and the data's range. Now we know how low and how high the values go."
   },
   "ds-viz-25": {
     "title": "Seaborn Boxplot",
@@ -825,7 +825,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "With a DataFrame: sns.boxplot(data=df, x='category', y='value') generates side-by-side comparative boxplots.",
       "sns.boxplot(y=[1,2,3,4,5,100])\nplt.show()"
     ],
-    "successStory": "Quartile metrics and extreme outliers displayed."
+    "successStory": "The same boxplot, now with seaborn. The 100 is still out there on its own."
   },
   "ds-viz-26": {
     "title": "Seaborn Violinplot",
@@ -838,7 +838,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Combines boxplot statistics (quartiles at the core) with KDE (density contours along borders).",
       "sns.violinplot(y=[1,2,3,4,5])\nplt.show()"
     ],
-    "successStory": "Density profile visualized."
+    "successStory": "The violin shows where values cluster and where they thin out."
   },
   "ds-viz-27": {
     "title": "Seaborn Lineplot",
@@ -851,7 +851,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "When multiple y values exist for a single x coordinate, it calculates the mean and renders a shaded confidence interval.",
       "sns.lineplot(x=[1,2,3], y=[1,4,9])\nplt.show()"
     ],
-    "successStory": "Trend trajectory charted."
+    "successStory": "The line shows the trend: the values climb faster and faster."
   },
   "ds-viz-28": {
     "title": "Seaborn Scatterplot",
@@ -864,7 +864,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Using DataFrames: sns.scatterplot(data=df, x='col1', y='col2', hue='category').",
       "sns.scatterplot(x=[1,2,3], y=[4,5,6])\nplt.show()"
     ],
-    "successStory": "Points mapped with statistical aesthetics."
+    "successStory": "Points on the chart, with seaborn's look. Color and size can come later."
   },
   "ds-viz-29": {
     "title": "Pairplot",
@@ -877,7 +877,7 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Since df here is a dictionary, len(df) counts the keys/columns.",
       "sns.pairplot(df, hue='species')\nprint(len(df))"
     ],
-    "successStory": "Complete pairwise interaction landscape surveyed."
+    "successStory": "One call, and every pair of columns shows up side by side."
   },
   "ds-viz-30": {
     "title": "Regression (regplot)",
@@ -890,6 +890,6 @@ export const CHALLENGES_EN_DS1A: Record<string, LocalizedChallengeFields> = {
       "Use list indices: y[-1] - y[0] and x[-1] - x[0].",
       "slope = (y[-1] - y[0]) / (x[-1] - x[0])\nprint(slope)"
     ],
-    "successStory": "Linear trend trajectory fitted."
+    "successStory": "The line shows the trend, and the slope says how much y rises with each step in x."
   }
 };

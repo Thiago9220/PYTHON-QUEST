@@ -33,7 +33,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "O Validador Lógico 'if'",
       conceptExplanation: "O bloco de um if roda quando a condição é verdadeira. A indentação delimita o bloco.\n\n```python\nstock = 4\nif stock > 0:\n    print(\"Available\")\n```\n\n```text\nAvailable\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Acesso liberado. Você fez o primeiro bypass estrutural na rede.",
+      successStory: "Essa é a regra mais simples que eu uso: se a condição for verdadeira, passa. Você acabou de escrever a primeira.",
       solution: "if idade >= 18:\n    print('Acesso Permitido')",
     },
     {
@@ -56,7 +56,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Dualidade de Caminhos (if/else)",
       conceptExplanation: "if e else escolhem um dos dois blocos. Use else para cobrir o caso em que a condição falha.\n\n```python\nbattery = 15\nif battery >= 30:\n    print(\"Ready\")\nelse:\n    print(\"Charge\")\n```\n\n```text\nCharge\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Balanceamento restaurado. Seus scripts agora lidam com ambos os fluxos da matriz.",
+      successStory: "Com if e else, sempre sai uma resposta. Nenhum caso fica sem decisão.",
       solution: "if energia > 50:\n    print('Correr')\nelse:\n    print('Descansar')",
     },
     {
@@ -79,7 +79,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Múltiplas Condições (elif)",
       conceptExplanation: "elif testa uma alternativa quando as condições anteriores são falsas. Só o primeiro bloco verdadeiro roda.\n\n```python\nlevel = 2\nif level == 0:\n    print(\"Idle\")\nelif level == 2:\n    print(\"Review\")\n```\n\n```text\nReview\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Acesso médio garantido. Você agora tem permissão para visualizar os logs dos setores internos.",
+      successStory: "Cada nível de acesso caiu na faixa certa. É assim que eu separo quem vê o quê.",
       solution: "if nivel == 1:\n    print('Acesso Baixo')\nelif nivel == 2:\n    print('Acesso Medio')\nelse:\n    print('Acesso Alto')",
     },
     {
@@ -87,7 +87,7 @@ export const VALE_CONDICOES_WORLD: World = {
       worldId: "vale-condicoes",
       title: "Verificação de Duplo Fator",
       description: "Use o operador 'and' no if. Se 'has_token' for True E 'has_pass' for True, imprima 'Sistema Desbloqueado'.",
-      narrative: "Para desbloquear o Core, não basta um token; você também precisa da senha mestre. Verifique se ambos os requisitos foram atendidos.",
+      narrative: "Para abrir este portão, não basta um token; você também precisa da senha mestre. Verifique se ambos os requisitos foram atendidos.",
       difficulty: "intermediario",
       setupCode: "has_token = True\nhas_pass = True",
       expectedOutput: "Sistema Desbloqueado",
@@ -102,7 +102,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operadores Lógicos (and)",
       conceptExplanation: "and exige que as duas condições sejam verdadeiras. Se a primeira falhar, a segunda nem é avaliada.\n\n```python\nprint(6 > 0 and 6 < 10)\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Autenticação de dois fatores concluída. O bloqueio do Core foi removido.",
+      successStory: "Token e senha, os dois juntos. Com 'and', basta faltar um para barrar.",
       solution: "if has_token and has_pass:\n    print('Sistema Desbloqueado')",
     },
     {
@@ -124,7 +124,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operadores Lógicos (or)",
       conceptExplanation: "or aceita qualquer uma das condições. O Python pode parar assim que encontra um valor verdadeiro.\n\n```python\nprint(False or True)\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Redundância ativada. O tráfego foi redirecionado para o servidor B. A conexão permanece estável.",
+      successStory: "Basta um servidor de pé para a conexão continuar. Com 'or', um já resolve.",
       solution: "if servidor_a or servidor_b:\n    print('Conexão Estável')",
     },
     {
@@ -146,7 +146,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operador Lógico (not)",
       conceptExplanation: "not inverte o valor lógico da expressão. Pode virar True quando uma coleção está vazia.\n\n```python\nprint(not [])\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Varredura negativa para ameaças. O sistema está operando em modo seguro.",
+      successStory: "Sem vírus, sistema limpo. O 'not' inverte a pergunta. Uma regra invertida sem querer pode barrar a pessoa errada.",
       solution: "if not virus:\n    print('Sistema Limpo')",
     },
     {
@@ -168,7 +168,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Comparações em Cadeia",
       conceptExplanation: "Em início <= valor <= fim, o Python verifica os dois limites. <= inclui o valor da fronteira.\n\n```python\nprint(1 <= 5 <= 5)\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Porta identificada como tráfego de aplicação de usuário. Pacotes autorizados para processamento.",
+      successStory: "A porta está na faixa alta, que é de aplicações de usuário. Pode seguir.",
       solution: "if 1024 <= porta <= 65535:\n    print('Porta de Usuario')",
     },
     {
@@ -213,7 +213,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operador de Diferença (!=)",
       conceptExplanation: "!= é verdadeiro quando os valores são diferentes. Funciona com números, textos e outras estruturas.\n\n```python\nprint(\"ready\" != \"waiting\")\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Canal limpo. O receptor confirma que nenhum ruído anormal foi captado.",
+      successStory: "O sinal não é um erro, então vale. Vou guardar para análise.",
       solution: "if sinal != 'ERRO':\n    print('Transmissao Limpa')",
     },
     {
@@ -236,7 +236,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Módulo e Paridade",
       conceptExplanation: "Um inteiro é par quando o resto da divisão por 2 é zero. Use % para calcular esse resto.\n\n```python\nprint(12 % 2 == 0)\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Tráfego direcionado para o canal par. O balanceador de carga registra a operação.",
+      successStory: "Porta par, canal par. É assim que o tráfego se divide entre os dois canais.",
       solution: "if porta % 2 == 0:\n    print('Porta Par')\nelse:\n    print('Porta Impar')",
     },
     {
@@ -258,7 +258,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Comparação de Strings",
       conceptExplanation: "== compara o texto exato. Letras com capitalização diferente tornam as strings diferentes.\n\n```python\nprint(\"Core\" == \"core\")\n```\n\n```text\nFalse\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Hashes coincidem. O pacote foi assinado por uma fonte confiável.",
+      successStory: "Os dois hashes são idênticos, letra por letra. O pacote não foi alterado no caminho.",
       solution: "if hash_recebido == hash_oficial:\n    print('Integridade OK')",
     },
     {
@@ -281,7 +281,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Condicionais Aninhadas",
       conceptExplanation: "O if interno só é avaliado se o programa entrar no bloco externo. A indentação indica a dependência.\n\n```python\nready = True\nif ready:\n    if 8 > 6:\n        print(\"Proceed\")\n```\n\n```text\nProceed\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Privilégio máximo concedido. Você está dentro do núcleo do Sistema Central.",
+      successStory: "Primeiro eu confiro se a pessoa está autenticada, depois o nível. Um if dentro do outro, como dois portões seguidos.",
       solution: "if autenticado:\n    if nivel == 5:\n        print('Acesso Root')\n    else:\n        print('Acesso Limitado')",
     },
     {
@@ -438,7 +438,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operador Ternário",
       conceptExplanation: "A expressão valor_a if condição else valor_b escolhe um valor. Ela pode ir no lado direito de uma atribuição.\n\n```python\nlabel = \"low\" if 8 < 5 else \"normal\"\nprint(label)\n```\n\n```text\nnormal\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Latência baixa confirmada. O nó está online e respondendo dentro da janela aceitável.",
+      successStory: "Uma linha só decide se o nó está online ou offline.",
       solution: "status = 'Online' if ping < 100 else 'Offline'\nprint(status)",
     },
     {
@@ -460,7 +460,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Verificação de Tipo (isinstance)",
       conceptExplanation: "isinstance(valor, tipo) verifica se o objeto pertence ao tipo ou a uma de suas subclasses.\n\n```python\nprint(isinstance(\"ready\", str))\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Pacote tipado com sucesso. O dado foi encaminhado ao módulo de aritmética.",
+      successStory: "Conferi o tipo antes de usar o dado. Assim uma conta não quebra no meio.",
       solution: "if isinstance(dado, int):\n    print('Numero Inteiro')\nelse:\n    print('Tipo Desconhecido')",
     },
     {
@@ -483,7 +483,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Pattern Matching (match/case)",
       conceptExplanation: "match compara o valor com os padrões case na ordem escrita. case _ cobre os casos restantes.\n\n```python\nmatch \"scan\":\n    case \"scan\":\n        print(\"Reading\")\n    case _:\n        print(\"Unknown\")\n```\n\n```text\nReading\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Despachador operacional. O Sistema Central agora responde a todos os comandos do console com latência mínima.",
+      successStory: "Cada comando tem a sua resposta, e o que eu não conheço cai no caso padrão. Nada passa sem rótulo.",
       solution: "match comando:\n    case 'start':\n        print('Iniciando')\n    case 'stop':\n        print('Parando')\n    case 'reboot':\n        print('Reiniciando')\n    case _:\n        print('Comando Desconhecido')",
     },
     {
@@ -505,7 +505,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Truthy/Falsy",
       conceptExplanation: "Coleções vazias, zero e None têm valor lógico falso. Use a coleção diretamente na condição quando o teste for de conteúdo.\n\n```python\nqueue = [\"box\"]\nif queue:\n    print(\"Pending\")\n```\n\n```text\nPending\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Buffer confirmado vazio. O processador pode aguardar sem desperdiçar ciclos.",
+      successStory: "A fila está vazia. Em Python, uma lista vazia já vale como False, nem precisei contar.",
       solution: "fila = []\nif not fila:\n    print('Buffer Vazio')\nelse:\n    print('Buffer com Dados')",
     },
     {
@@ -527,7 +527,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operador is (Identidade)",
       conceptExplanation: "is None verifica se a referência aponta para o objeto None. Isso distingue ausência de valores válidos como zero.\n\n```python\nreading = 0\nprint(reading is None)\n```\n\n```text\nFalse\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Ausência de resposta detectada. Reagendando consulta ao sensor remoto.",
+      successStory: "O sensor não respondeu: veio None. Vou tentar de novo daqui a pouco.",
       solution: "resposta = None\nif resposta is None:\n    print('Sem Resposta')\nelse:\n    print(resposta)",
     },
     {
@@ -549,7 +549,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operador not in",
       conceptExplanation: "not in é verdadeiro quando o item está ausente da coleção. É uma expressão que retorna um booleano.\n\n```python\nprint(\"dock\" not in {\"gate\", \"relay\"})\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "IP fora da blacklist. Pacote encaminhado ao próximo módulo de validação.",
+      successStory: "Esse IP não está na lista de banidos. A conexão pode seguir.",
       solution: "banidos = ['10.0.0.7', '10.0.0.99']\nip = '10.0.0.1'\nif ip not in banidos:\n    print('Conexao Liberada')",
     },
     {
@@ -571,7 +571,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Comparação Case-Insensitive",
       conceptExplanation: "Normalize os dois textos com .`lower()` antes da comparação para ignorar diferenças simples de capitalização.\n\n```python\nprint(\"ReAdY\".lower() == \"ready\".lower())\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Comando reconhecido independente do case. A sessão será encerrada graciosamente.",
+      successStory: "Exit, EXIT ou exit: agora tudo vira o mesmo comando. A grafia não engana mais a regra.",
       solution: "comando = 'ExIt'\nif comando.lower() == 'exit':\n    print('Saindo')",
     },
     {
@@ -593,7 +593,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Função bool()",
       conceptExplanation: "`bool()` torna explícito o valor lógico que um if usaria. Uma string com conteúdo tem valor verdadeiro.\n\n```python\nprint(bool(0), bool(\"0\"))\n```\n\n```text\nFalse True\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Conversão explícita realizada. Os flags booleanos estão prontos para serialização.",
+      successStory: "Texto vazio virou False, texto preenchido virou True. É assim que eu sei se um campo veio em branco.",
       solution: "dado = ''\noutro = 'ok'\nprint(bool(dado))\nprint(bool(outro))",
     },
     {
@@ -615,7 +615,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Função any()",
       conceptExplanation: "`any()` retorna True se pelo menos um elemento for verdadeiro. Em uma coleção vazia, retorna False.\n\n```python\nprint(any([False, True, False]))\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Sensor 3 disparou. O protocolo de defesa foi acionado em todos os módulos.",
+      successStory: "Pelo menos um sensor disparou, e o any() achou. Basta um para acionar a defesa.",
       solution: "alertas = [False, False, True, False]\nif any(alertas):\n    print('Alerta Ativo')",
     },
     {
@@ -637,7 +637,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Função all()",
       conceptExplanation: "`all()` retorna True se todos os elementos forem verdadeiros. Se a lista puder estar vazia, trate esse caso quando necessário.\n\n```python\nprint(all([True, True, False]))\n```\n\n```text\nFalse\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Todos os subsistemas em verde. Autorização para a próxima fase concedida.",
+      successStory: "Todos os sistemas estão OK. Com all(), bastaria uma falha para a resposta mudar.",
       solution: "checks = [True, True, True, True]\nif all(checks):\n    print('Sistema Pronto')\nelse:\n    print('Falha Detectada')",
     },
     {
@@ -659,7 +659,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Faixas com elif Encadeado",
       conceptExplanation: "Em faixas encadeadas, a ordem das condições importa. Teste os limites exatos para evitar lacunas.\n\n```python\nscore = 60\nif score >= 80:\n    print(\"High\")\nelif score >= 60:\n    print(\"Medium\")\nelse:\n    print(\"Low\")\n```\n\n```text\nMedium\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Temperatura classificada como ALTO. Protocolo de resfriamento ativado preventivamente.",
+      successStory: "Temperatura na faixa ALTO. Ainda não é crítico, mas o resfriamento já pode começar.",
       solution: "temperatura = 65\nif temperatura > 80:\n    print('CRITICO')\nelif temperatura >= 50:\n    print('ALTO')\nelif temperatura >= 20:\n    print('NORMAL')\nelse:\n    print('BAIXO')",
     },
     {
@@ -681,7 +681,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "max/min em Decisões",
       conceptExplanation: "`max()` encontra o maior item e `min()` o menor. Compare o extremo ao limite que interessa.\n\n```python\npeak = max([6, 14, 9])\nprint(peak >= 12)\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Pico 91 isolado e classificado como perigoso. Equipe de resposta alertada.",
+      successStory: "O pico foi 91, acima do limite de 80. Alerta enviado.",
       solution: "leituras = [12, 89, 34, 67, 91, 23]\npico = max(leituras)\nif pico > 80:\n    print(f'PICO_PERIGOSO {pico}')",
     },
     {
@@ -703,7 +703,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Operador Walrus (:=)",
       conceptExplanation: ":= guarda o resultado de uma expressão e já permite usá-lo na condição. Parênteses deixam clara a ordem da avaliação.\n\n```python\nif (count := len(\"relay\")) > 3:\n    print(count)\n```\n\n```text\n5\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Atribuição em linha bem-sucedida. Código mais denso, leitura ainda clara.",
+      successStory: "O tamanho foi calculado e testado na mesma linha: 7 pacotes. Menos repetição, mesma clareza.",
       solution: "dados = [1, 2, 3, 4, 5, 6, 7]\nif (n := len(dados)) > 5:\n    print(f'Pacotes:{n}')",
     },
     {
@@ -725,7 +725,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Match com Guard",
       conceptExplanation: "A guarda if de um case roda depois que o padrão combina. O bloco só entra se a guarda também passar.\n\n```python\nmatch (\"rack\", 4):\n    case (\"rack\", slot) if slot > 0:\n        print(slot)\n```\n\n```text\n4\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Resposta 200 classificada como sucesso. O fluxo HTTP segue normalmente.",
+      successStory: "Código 200 passou pelo guard: a resposta chegou sem problema.",
       solution: "codigo = 200\nmatch codigo:\n    case n if n < 300:\n        print('OK')\n    case n if n >= 500:\n        print('ERRO_SERVIDOR')\n    case _:\n        print('OUTRO')",
     },
     {
@@ -747,7 +747,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Match com OR (|)",
       conceptExplanation: "O | dentro de case aceita padrões alternativos. A primeira alternativa que combinar leva ao mesmo bloco.\n\n```python\nmatch \"pause\":\n    case \"pause\" | \"stop\":\n        print(\"Hold\")\n```\n\n```text\nHold\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Verbo classificado como operação de escrita. Validação adicional ativada para o payload.",
+      successStory: "Esse método altera dados, então entra na família de escrita. Esses pedidos eu confiro duas vezes.",
       solution: "metodo = 'POST'\nmatch metodo:\n    case 'GET' | 'HEAD':\n        print('leitura')\n    case 'POST' | 'PUT' | 'PATCH':\n        print('escrita')\n    case _:\n        print('outro')",
     },
     {
@@ -769,7 +769,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "Short-Circuit Evaluation",
       conceptExplanation: "and deixa a segunda condição de lado quando a primeira é falsa. Ponha a checagem de None antes de chamar `len()`.\n\n```python\nlabel = None\nprint(label is not None and len(label) > 1)\n```\n\n```text\nFalse\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "Validação encadeada sem disparar exceção. Operador autenticado com proteção total.",
+      successStory: "Primeiro confirmei que o usuário existe, depois medi o nome. Se viesse None, a segunda checagem nem rodaria.",
       solution: "usuario = 'admin'\nif usuario is not None and len(usuario) > 3:\n    print(usuario)",
     },
     {
@@ -791,7 +791,7 @@ export const VALE_CONDICOES_WORLD: World = {
       concept: "startswith / endswith",
       conceptExplanation: ".`startswith()` e .`endswith()` testam prefixos e sufixos exatos. Faça a normalização antes se a capitalização puder variar.\n\n```python\nprint(\"report.CSV\".lower().endswith(\".csv\"))\n```\n\n```text\nTrue\n```",
       successNpc: "Proxy-01, Validador de Pacotes",
-      successStory: "URL classificada como segura. Pipeline criptografado ativado para essa sessão.",
+      successStory: "O endereço começa com https://, então a conexão é segura.",
       solution: "url = 'https://corphq.io/api'\nif url.startswith('https://'):\n    print('SEGURO')\nelif url.startswith('http://'):\n    print('INSEGURO')\nelse:\n    print('DESCONHECIDO')",
     },
   ],

@@ -33,7 +33,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Tendência Central",
       conceptExplanation: "A média soma os valores e divide pela contagem. A mediana olha a posição central e sofre menos com um valor extremo isolado.\n\n```python\nfrom statistics import mean, median\nreadings = [9, 10, 11, 50]\nprint(mean(readings), median(readings))\n```\n\n```text\n20 10.5\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Centro da distribuição identificado.",
+      successStory: "Média e mediana calculadas. Quando as duas ficam longe uma da outra, algum valor está puxando a conta.",
       solution: "import statistics\ndados = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(statistics.mean(dados))\nprint(statistics.median(dados))",
     },
     {
@@ -56,7 +56,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Dispersão (Variância e Desvio Padrão)",
       conceptExplanation: "A variância mede desvios quadráticos em relação à média. O desvio padrão é sua raiz e volta à unidade original.\n\n```python\nfrom statistics import pvariance, pstdev\nreadings = [10, 14]\nprint(pvariance(readings), pstdev(readings))\n```\n\n```text\n4 2.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Dispersão quantificada.",
+      successStory: "Variância e desvio dizem o quanto os dados se espalham. Média sem isso conta só metade da história.",
       solution: "import statistics\ndados = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(statistics.variance(dados))\nprint(statistics.stdev(dados))",
     },
     {
@@ -79,7 +79,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Distribuição Normal",
       conceptExplanation: "Uma normal é simétrica em torno da média. Aumentar o desvio padrão espalha a distribuição.\n\n```python\nfrom statistics import NormalDist\nmodel = NormalDist(mu=12, sigma=2)\nprint(model.cdf(12))\n```\n\n```text\n0.5\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Curva de sino mapeada.",
+      successStory: "A altura da curva normal no ponto zero. É o centro do sino.",
       solution: "from scipy import stats\nprint(stats.norm.pdf(0, loc=0, scale=1))",
     },
     {
@@ -102,7 +102,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Z-Score (Padronização)",
       conceptExplanation: "O z-score expressa a distância até a média em desvios padrão. Desvio padrão zero impede o cálculo.\n\n```python\nreading, mean, deviation = 16, 12, 2\nprint((reading - mean) / deviation)\n```\n\n```text\n2.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Valor padronizado em desvios.",
+      successStory: "z = 1,5. Esse valor está um desvio e meio acima da média.",
       solution: "valor = 85\nmedia = 70\ndesvio = 10\nz = (valor - media) / desvio\nprint(z)",
     },
     {
@@ -125,7 +125,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "PDF vs CDF",
       conceptExplanation: "A PDF mede densidade em um ponto. A CDF dá a probabilidade acumulada à esquerda, incluindo o limite.\n\n```python\nfrom statistics import NormalDist\nmodel = NormalDist()\nprint(round(model.pdf(0), 3), model.cdf(0))\n```\n\n```text\n0.399 0.5\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Probabilidade acumulada calculada.",
+      successStory: "Cerca de 97,5% dos valores ficam abaixo de 1,96. Esse número vai voltar quando falarmos de confiança.",
       solution: "from scipy import stats\nprint(stats.norm.cdf(1.96))",
     },
     {
@@ -148,7 +148,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Distribuição Binomial",
       conceptExplanation: "A binomial conta sucessos em um número fixo de tentativas independentes com a mesma chance de sucesso.\n\n```python-external\nfrom scipy.stats import binom\nprint(round(binom.pmf(2, n=3, p=0.5), 3))\n```\n\n```text\n0.375\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Probabilidade de sucessos isolada.",
+      successStory: "A chance de exatamente 3 sucessos em 10 tentativas, com 50% cada. Contas assim decidem se um padrão é real ou sorte.",
       solution: "from scipy import stats\nprint(stats.binom.pmf(k=3, n=10, p=0.5))",
     },
     {
@@ -171,7 +171,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Distribuição de Poisson",
       conceptExplanation: "A Poisson modela contagens num intervalo com taxa média constante e eventos independentes. A PMF dá a chance de uma contagem exata.\n\n```python-external\nfrom scipy.stats import poisson\nprint(round(poisson.pmf(0, mu=2), 3))\n```\n\n```text\n0.135\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Modelo de eventos raros aplicado.",
+      successStory: "Se a média é 3 por intervalo, essa é a chance de ver 5. Poisson serve para contar eventos raros.",
       solution: "from scipy import stats\nprint(stats.poisson.pmf(k=5, mu=3))",
     },
     {
@@ -194,7 +194,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Quartis, Percentis e IQR",
       conceptExplanation: "Q1 e Q3 são os percentis 25 e 75. A diferença Q3 - Q1 mede a largura dos 50% centrais dos dados.\n\n```python\nimport numpy as np\nq1, q3 = np.percentile([2, 4, 6, 8, 10], [25, 75])\nprint(q3 - q1)\n```\n\n```text\n4.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Quantil isolado.",
+      successStory: "O terceiro quartil: 75% dos dados ficam abaixo dele.",
       solution: "import numpy as np\nprint(np.percentile([1,2,3,4,5,6,7,8,9,10], 75))",
     },
     {
@@ -217,7 +217,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Correlação de Pearson",
       conceptExplanation: "Pearson mede relação linear de -1 a 1. Um valor perto de zero ainda permite uma relação não linear.\n\n```python-external\nfrom scipy.stats import pearsonr\nprint(round(pearsonr([1, 2, 3], [9, 6, 3]).statistic, 2))\n```\n\n```text\n-1.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Relação linear quantificada.",
+      successStory: "O coeficiente de Pearson mostra se as duas variáveis sobem juntas em linha reta, e com que força.",
       solution: "from scipy import stats\nr, p = stats.pearsonr([1,2,3,4,5], [2,4,6,8,10])\nprint(r)",
     },
     {
@@ -240,7 +240,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Correlação de Spearman",
       conceptExplanation: "Spearman mede se os valores sobem ou descem juntos usando a ordem das observações. A relação pode ser curva.\n\n```python-external\nfrom scipy.stats import spearmanr\nprint(round(spearmanr([1, 2, 3, 4], [1, 4, 9, 16]).statistic, 2))\n```\n\n```text\n1.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Relação monotônica capturada.",
+      successStory: "Spearman pega relações que sobem juntas mesmo sem formar uma reta.",
       solution: "from scipy import stats\nr, p = stats.spearmanr([1,2,3,4,5], [1,8,27,64,125])\nprint(r)",
     },
     {
@@ -263,7 +263,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Teste de Hipótese (H0, H1, α)",
       conceptExplanation: "Defina a hipótese nula, a alternativa e o limite alfa antes de ver os resultados. Compare o valor-p com esse limite.\n\n```python\nalpha = 0.05\np_value = 0.03\nprint(p_value <= alpha)\n```\n\n```text\nTrue\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Decisão estatística tomada.",
+      successStory: "p de 0,03, abaixo de 0,05: rejeitamos H0. Mas ainda existe uma chance de estarmos errados.",
       solution: "p_value = 0.03\nalpha = 0.05\nif p_value < alpha:\n    print('Rejeitar H0')\nelse:\n    print('Não rejeitar H0')",
     },
     {
@@ -286,7 +286,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Teste T (Uma Amostra)",
       conceptExplanation: "O teste t de uma amostra compara a média observada com um valor de referência. A estatística cresce quando a diferença é grande em relação ao erro padrão.\n\n```python-external\nfrom scipy.stats import ttest_1samp\nresult = ttest_1samp([11, 12, 13, 14, 15], popmean=10)\nprint(round(result.statistic, 2))\n```\n\n```text\n4.24\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Hipótese testada.",
+      successStory: "O p-value diz se a média da amostra é diferente de 50 ou se a diferença pode ser acaso.",
       solution: "from scipy import stats\nt, p = stats.ttest_1samp([48,50,52,53,49,51,54,50,49,52], popmean=50)\nprint(p)",
     },
     {
@@ -309,7 +309,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Teste T (Duas Amostras Independentes)",
       conceptExplanation: "Use o teste t independente para grupos sem pareamento. A versão de Welch permite que as variâncias sejam diferentes.\n\n```python-external\nfrom scipy.stats import ttest_ind\nresult = ttest_ind([9, 10, 12, 11], [6, 8, 7, 7], equal_var=False)\nprint(result.pvalue < 0.05)\n```\n\n```text\nTrue\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Diferença entre grupos comprovada.",
+      successStory: "O p-value compara os dois grupos. Agora dá para dizer se a diferença entre eles resiste a um teste.",
       solution: "from scipy import stats\nt, p = stats.ttest_ind([70,72,75,68,71], [80,82,85,78,81])\nprint(p)",
     },
     {
@@ -332,7 +332,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Teste T Pareado",
       conceptExplanation: "O teste t pareado trabalha com as diferenças entre duas medições da mesma unidade. Preserve a correspondência entre posições.\n\n```python-external\nfrom scipy.stats import ttest_rel\nbefore = [11, 9, 12, 14]\nafter = [13, 10, 16, 17]\nprint(round(ttest_rel(after, before).statistic, 2))\n```\n\n```text\n3.87\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Intervenção comprovadamente eficaz.",
+      successStory: "Mesmas pessoas, antes e depois. O teste pareado diz se a mudança foi real.",
       solution: "from scipy import stats\nt, p = stats.ttest_rel([70,72,75,68,71], [75,76,80,73,75])\nprint(p)",
     },
     {
@@ -355,7 +355,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "ANOVA (Análise de Variância)",
       conceptExplanation: "A ANOVA de um fator testa se todas as médias de grupo são iguais. Um resultado significativo pede investigação de quais grupos diferem.\n\n```python-external\nfrom scipy.stats import f_oneway\nresult = f_oneway([4, 5, 6], [5, 6, 7], [9, 10, 11])\nprint(round(result.statistic, 2))\n```\n\n```text\n21.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Variância entre grupos analisada.",
+      successStory: "Três grupos num teste só. O p-value diz se pelo menos um deles tem média diferente.",
       solution: "from scipy import stats\nf, p = stats.f_oneway([80,85,78], [70,72,68], [90,92,88])\nprint(p)",
     },
     {
@@ -378,7 +378,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Chi-quadrado (Independência)",
       conceptExplanation: "O qui-quadrado de independência compara contagens observadas e esperadas em uma tabela. Use contagens por categoria.\n\n```python-external\nfrom scipy.stats import chi2_contingency\nresult = chi2_contingency([[14, 6], [6, 14]], correction=False)\nprint(round(result.statistic, 2))\n```\n\n```text\n6.4\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Independência testada.",
+      successStory: "O teste diz se as duas categorias andam juntas ou são independentes.",
       solution: "from scipy import stats\nchi2, p, dof, esp = stats.chi2_contingency([[30,10], [20,40]])\nprint(p)",
     },
     {
@@ -401,7 +401,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Testes de Normalidade",
       conceptExplanation: "O Shapiro-Wilk testa a hipótese de distribuição normal. Um valor-p alto indica que o teste não encontrou evidência suficiente para rejeitá-la.\n\n```python-external\nfrom scipy.stats import shapiro\nresult = shapiro([8, 9, 10, 11, 12, 14])\nprint(round(result.statistic, 3))\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Distribuição verificada.",
+      successStory: "O teste de Shapiro diz se os dados parecem seguir a curva normal. Isso decide que teste usar depois.",
       solution: "from scipy import stats\nw, p = stats.shapiro([10,12,11,13,14,11,12,13])\nprint(p)",
     },
     {
@@ -424,7 +424,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Testes Não-Paramétricos",
       conceptExplanation: "Mann–Whitney usa postos para comparar amostras independentes. Interpretar o teste como diferença de medianas exige pressupostos adicionais.\n\n```python-external\nfrom scipy.stats import mannwhitneyu\nprint(mannwhitneyu([4, 5, 6], [8, 9, 10], alternative=\"two-sided\").statistic)\n```\n\n```text\n0.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Teste não-paramétrico aplicado.",
+      successStory: "Mann-Whitney compara os grupos pela posição dos valores, sem exigir curva normal.",
       solution: "from scipy import stats\nu, p = stats.mannwhitneyu([1,3,5,7], [2,4,6,8])\nprint(p)",
     },
     {
@@ -447,7 +447,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Intervalos de Confiança",
       conceptExplanation: "Um intervalo de confiança usa um procedimento cuja cobertura de longo prazo é conhecida sob os pressupostos do modelo.\n\n```python-external\nfrom scipy import stats\nvalues = [9, 10, 11, 12, 13]\nlow, high = stats.t.interval(0.95, df=4, loc=11, scale=stats.sem(values))\nprint(round(low, 2), round(high, 2))\n```\n\n```text\n9.04 12.96\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Faixa de confiança calculada.",
+      successStory: "De 46,08 a 53,92. Agora o relatório mostra a estimativa com a sua margem de incerteza.",
       solution: "media = 50\nsem = 2\nprint(media - 1.96 * sem)\nprint(media + 1.96 * sem)",
     },
     {
@@ -470,7 +470,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Erro Padrão da Média (SEM)",
       conceptExplanation: "O erro padrão da média estima quanto a média amostral varia entre novas amostras. Para observações independentes, divida o desvio amostral por raiz de n.\n\n```python-external\nfrom scipy.stats import sem\nprint(round(sem([8, 10, 12, 14]), 3))\n```\n\n```text\n1.291\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Precisão da estimativa quantificada.",
+      successStory: "Erro padrão de 2. Com mais amostras, esse número cai e a média fica mais precisa.",
       solution: "import math\nsem = 10 / math.sqrt(25)\nprint(sem)",
     },
     {
@@ -493,7 +493,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Teorema do Limite Central",
       conceptExplanation: "O teorema do limite central trata da distribuição da média de muitas amostras. Com observações independentes e variância finita, ela tende à normal quando a amostra cresce.\n\n```python\nimport numpy as np\nrng = np.random.default_rng(7)\nsamples = rng.exponential(size=(1000, 40))\nmeans = samples.mean(axis=1)\nprint(round(means.mean(), 1))\n```\n\n```text\n1.0\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Princípio fundamental compreendido.",
+      successStory: "As médias das amostras se juntam em torno de um centro. É isso que o teorema do limite central promete.",
       solution: "amostras = [[1,2,3,4,5], [2,4,6,8,10], [10,10,10,10,10]]\nmedias = [sum(a) / len(a) for a in amostras]\nmedia_geral = sum(medias) / len(medias)\nprint(round(media_geral, 1))",
     },
     {
@@ -516,7 +516,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Power Analysis e Tamanho Amostral",
       conceptExplanation: "Poder estatístico é a chance de detectar um efeito de tamanho definido quando ele existe. O cálculo amostral também precisa de alfa e do desenho do teste.\n\n```python-external\nfrom math import ceil\nfrom statsmodels.stats.power import TTestIndPower\nper_group = TTestIndPower().solve_power(effect_size=0.5, alpha=0.05, power=0.8)\nprint(ceil(per_group))\n```\n\n```text\n64\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Experimento bem-dimensionado.",
+      successStory: "São 64 por grupo. Com menos que isso, uma diferença real pode passar despercebida.",
       solution: "import math\nefeito = 0.5\nn = math.ceil(16 / efeito**2)\nprint(n)",
     },
     {
@@ -539,7 +539,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "A/B Testing",
       conceptExplanation: "Em um teste A/B, distribua unidades aleatoriamente entre variantes e defina previamente a métrica. Compare proporções quando o resultado for binário.\n\n```python-external\nfrom statsmodels.stats.proportion import proportions_ztest\nstatistic, p_value = proportions_ztest([18, 27], [100, 100])\nprint(round(p_value, 3))\n```\n\n```text\n0.128\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Decisão de produto validada.",
+      successStory: "O teste disse se a variante B é melhor ou se ainda não dá para saber. Sem p-value, seria só opinião.",
       solution: "p_value = 0.02\nif p_value < 0.05:\n    print('Variante B significativamente melhor.')\nelse:\n    print('Inconclusivo.')",
     },
     {
@@ -562,7 +562,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Bootstrap",
       conceptExplanation: "O bootstrap gera novas amostras do mesmo tamanho com reposição. Recalcular a estatística em cada uma estima sua variação.\n\n```python\nimport numpy as np\nrng = np.random.default_rng(7)\nreadings = [7, 10, 12, 15]\nmeans = rng.choice(readings, size=(2000, len(readings)), replace=True).mean(axis=1)\nprint(np.percentile(means, [2.5, 97.5]))\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Reamostragem como ferramenta universal.",
+      successStory: "Reamostrei dos próprios dados e calculei a média. Dá para medir incerteza mesmo sem fórmula pronta.",
       solution: "dados = [2, 4, 6]\nindices = [0, 0, 2]\namostra_boot = [dados[i] for i in indices]\nprint(sum(amostra_boot) / len(amostra_boot))",
     },
     {
@@ -585,7 +585,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Correção de Múltiplas Comparações",
       conceptExplanation: "Quanto mais testes, maior a chance de algum falso positivo. Bonferroni divide alfa pelo número de testes para limitar essa chance na família.\n\n```python-external\nfrom statsmodels.stats.multitest import multipletests\nreject, _, _, _ = multipletests([0.01, 0.04, 0.10], alpha=0.05, method=\"bonferroni\")\nprint(reject.tolist())\n```\n\n```text\n[True, False, False]\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Erro tipo I controlado.",
+      successStory: "Com 5 testes, o limite cai para 0,01. Quanto mais testes, mais fácil achar um falso positivo.",
       solution: "alpha = 0.05\nn_testes = 5\nprint(alpha / n_testes)",
     },
     {
@@ -608,7 +608,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Statsmodels (Inferência)",
       conceptExplanation: "O statsmodels fornece coeficientes e medidas de incerteza. Em OLS, adicione a coluna da constante quando quiser um intercepto.\n\n```python-external\nimport statsmodels.api as sm\nX = sm.add_constant([1, 2, 3, 4, 5])\nfit = sm.OLS([4, 6, 7, 10, 12], X).fit()\nprint(fit.conf_int().shape)\n```\n\n```text\n(2, 2)\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Modelo inferencial pronto.",
+      successStory: "A regressão está ajustada, com p-values e intervalos para cada coeficiente. Quem revisar pode conferir tudo.",
       solution: "import statsmodels.api as sm\nmodelo = sm.OLS(y, X).fit()",
     },
     {
@@ -631,7 +631,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "R² Ajustado",
       conceptExplanation: "O R² ajustado penaliza a inclusão de preditores conforme o tamanho da amostra. Ele pode cair quando você adiciona uma variável pouco informativa.\n\n```python-external\nimport statsmodels.api as sm\nfit = sm.OLS([5, 7, 8, 11, 13], sm.add_constant([1, 2, 3, 4, 5])).fit()\nprint(fit.rsquared_adj <= fit.rsquared)\n```\n\n```text\nTrue\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Métrica honesta calculada.",
+      successStory: "O R² ajustado desconta as colunas extras. É uma medida mais honesta do que o R² comum.",
       solution: "r2 = 0.85\nn = 100\nk = 5\nprint(1 - (1 - r2) * (n - 1) / (n - k - 1))",
     },
     {
@@ -654,7 +654,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Inferência Bayesiana",
       conceptExplanation: "A inferência bayesiana combina uma distribuição anterior com a evidência. Com uma anterior Beta e ensaios binários, some sucessos e falhas aos parâmetros correspondentes.\n\n```python-external\nfrom scipy.stats import beta\nposterior = beta(2 + 7, 2 + 3)\nprint(round(posterior.mean(), 3))\n```\n\n```text\n0.643\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Crenças atualizadas com dados.",
+      successStory: "Mesmo com teste positivo, a chance real é de só 16%. Quando o caso é raro, a maioria dos positivos é alarme falso. Foi assim que ela trancou portas.",
       solution: "prior = 0.01\nsensibilidade = 0.95\nfalso_positivo = 0.05\nposterior = (sensibilidade * prior) / (sensibilidade * prior + falso_positivo * (1 - prior))\nprint(round(posterior, 3))",
     },
     {
@@ -677,7 +677,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "t-Student",
       conceptExplanation: "A t de Student tem caudas mais pesadas que a normal para poucos graus de liberdade. Ela se aproxima da normal quando esses graus crescem.\n\n```python-external\nfrom scipy.stats import t\nprint(round(t.ppf(0.975, df=4), 3))\n```\n\n```text\n2.776\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Cauda pesada modelada.",
+      successStory: "A t de Student parece a normal, mas com caudas mais grossas. Ela é mais cuidadosa com amostras pequenas.",
       solution: "from scipy import stats\nprint(stats.t.cdf(2.0, df=10))",
     },
     {
@@ -700,7 +700,7 @@ export const CAMARA_PROBABILIDADES_WORLD: World = {
       concept: "Tipos de Erro",
       conceptExplanation: "Erro tipo I é rejeitar uma hipótese nula verdadeira. Erro tipo II é deixar de rejeitar a nula quando ela é falsa.\n\n```python\ndef classify_error(null_true, rejected):\n    if null_true and rejected:\n        return \"I\"\n    if not null_true and not rejected:\n        return \"II\"\n\nprint(classify_error(True, True), classify_error(False, False))\n```\n\n```text\nI II\n```",
       successNpc: "Estatístico Cibernético",
-      successStory: "Trade-off de erros compreendido.",
+      successStory: "Rejeitar H0 quando ela é verdadeira é erro Tipo I: um falso positivo. Cada um deles foi uma porta fechada sem motivo.",
       solution: "def classificar_erro(h0_verdadeira, rejeitou_h0):\n    if h0_verdadeira and rejeitou_h0:\n        return 'Tipo I'\n    if not h0_verdadeira and not rejeitou_h0:\n        return 'Tipo II'\n    return 'Sem erro'\n\nprint(classificar_erro(True, True))",
     },
   ],

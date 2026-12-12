@@ -33,7 +33,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Criação de Funções (def)",
       conceptExplanation: "O def dá nome a um bloco de código. O bloco só roda quando você chama a função.\n\n```python\ndef signal():\n    print(\"ready\")\n\nsignal()\n```\n\n```text\nready\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Módulo gravado com sucesso. O sistema agora pode escalar chamadas para a sub-rotina automaticamente.",
+      successStory: "A saudação virou uma função. Agora é só chamar com outro nome que a resposta muda.",
       solution: "def saudar(nome):\n    print(f'Ola, {nome}!')\n\nsaudar('Admin')",
     },
     {
@@ -56,7 +56,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Parâmetros Múltiplos",
       conceptExplanation: "Cada parâmetro recebe um argumento da chamada. Passe os valores na ordem da assinatura ou indique seus nomes.\n\n```python\ndef label(sector, port):\n    print(sector, port)\n\nlabel(\"east\", 3)\n```\n\n```text\neast 3\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Potência calculada. O sinal agora é forte o suficiente para atravessar o firewall do próximo setor.",
+      successStory: "10 vezes 5 dá 50. Com a função pronta, qualquer setor calcula o próprio sinal.",
       solution: "def sinal(base, ganho):\n    print(base * ganho)\n\nsinal(10, 5)",
     },
     {
@@ -79,7 +79,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Retorno de Valores (return)",
       conceptExplanation: "O return encerra a chamada e devolve um valor para o código que chamou a função.\n\n```python\ndef remaining(total, used):\n    return total - used\n\nleft = remaining(8, 3)\nprint(left)\n```\n\n```text\n5\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Chave mestre 700 gerada. O acesso ao Repositório Central foi totalmente desbloqueado.",
+      successStory: "A função devolveu 700 com return. Agora esse valor pode ir para o registro de acesso.",
       solution: "def gerar_chave(cod):\n    return cod * 100\n\nprint(gerar_chave(7))",
     },
     {
@@ -101,7 +101,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Parâmetros Padrão (Default Arguments)",
       conceptExplanation: "Um valor padrão entra em uso quando a chamada omite o argumento correspondente.\n\n```python\ndef connect(channel=\"radio\"):\n    return channel\n\nprint(connect(), connect(\"cable\"))\n```\n\n```text\nradio cable\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Módulo de conexão otimizado. O sistema agora assume a porta web padrão automaticamente.",
+      successStory: "Chamada só com o IP, a função usou a porta 80. Valor padrão serve para isso.",
       solution: "def conectar(ip, porta=80):\n    print(f'Conectando em {ip}:{porta}')\n\nconectar('192.168.1.1')",
     },
     {
@@ -123,7 +123,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Retorno Múltiplo",
       conceptExplanation: "Separar valores com vírgulas em um return forma uma tupla. Quem chamou pode desempacotá-la em variáveis.\n\n```python\ndef limits():\n    return 3, 8\n\nlow, high = limits()\nprint(low, high)\n```\n\n```text\n3 8\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Dados extraídos em camadas. A análise de redundância confirmou a integridade do dobro da carga.",
+      successStory: "Uma chamada, dois resultados: o número e o dobro dele.",
       solution: "def analisar(n):\n    return n, n * 2\n\nprint(analisar(50))",
     },
     {
@@ -282,7 +282,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Argumentos Variáveis (*args)",
       conceptExplanation: "O parâmetro *args reúne argumentos posicionais extras numa tupla.\n\n```python\ndef total(*values):\n    return sum(values)\n\nprint(total(2, 4, 7))\n```\n\n```text\n13\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Pacotes consolidados. O sniffer agora processa rajadas de tamanho arbitrário sem reescrever código.",
+      successStory: "Somei 10, 20, 30 e 40 com uma função só. Com *args, ela aceita quantos números vierem.",
       solution: "def somar_pacotes(*args):\n    return sum(args)\n\nprint(somar_pacotes(10, 20, 30, 40))",
     },
     {
@@ -304,7 +304,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Argumentos Nomeados Variáveis (**kwargs)",
       conceptExplanation: "O parâmetro **kwargs reúne argumentos nomeados extras num dicionário.\n\n```python\ndef configure(**options):\n    return options.get(\"channel\", 1)\n\nprint(configure(channel=4))\n```\n\n```text\n4\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Configuração dinâmica aceita. O módulo agora aceita qualquer flag que o operador inventar.",
+      successStory: "Cada configuração saiu como chave=valor. Com **kwargs, a função aceita qualquer nome que vier.",
       solution: "def config(**kwargs):\n    for chave, valor in kwargs.items():\n        print(f'{chave}={valor}')\n\nconfig(host='10.0.0.1', porta=22)",
     },
     {
@@ -326,7 +326,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Funções Lambda (Anônimas)",
       conceptExplanation: "Uma lambda cria uma função curta com uma expressão. Ela devolve o resultado dessa expressão.\n\n```python\nnames = [\"radio\", \"air\", \"dock\"]\nprint(sorted(names, key=lambda name: len(name)))\n```\n\n```text\n['air', 'dock', 'radio']\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Operação inline executada. Código mais enxuto, menos linhas para o adversário rastrear.",
+      successStory: "O dobro de 21 é 42. Para uma conta pequena assim, uma lambda resolve.",
       solution: "dobrar = lambda x: x * 2\nprint(dobrar(21))",
     },
     {
@@ -348,7 +348,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Escopo Local",
       conceptExplanation: "Uma variável atribuída dentro de uma função normalmente só existe enquanto aquela chamada está em andamento.\n\n```python\nstatus = \"offline\"\ndef check():\n    status = \"ready\"\n    return status\n\nprint(check(), status)\n```\n\n```text\nready offline\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Isolamento confirmado. A função selou seus dados, impedindo vazamento para o escopo principal.",
+      successStory: "O segredo ficou dentro da função. Lá fora, ele nem existe. Isso protege o resto do sistema.",
       solution: "def processar():\n    segredo = 42\n    print(segredo)\n\nprocessar()\ntry:\n    print(segredo)\nexcept NameError:\n    print('fora_de_escopo')",
     },
     {
@@ -370,7 +370,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Palavra-chave global",
       conceptExplanation: "Use global quando a função precisar atribuir a um nome do módulo. Ler o nome dispensa a declaração.\n\n```python\nattempts = 0\ndef mark_attempt():\n    global attempts\n    attempts += 1\n\nmark_attempt()\nprint(attempts)\n```\n\n```text\n1\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Contador global sincronizado. O sistema rastreia eventos centralizados sem ambiguidade.",
+      successStory: "Três chamadas, contador em 3. Todas as funções usam o mesmo número, mas use global com cuidado.",
       solution: "contador = 0\n\ndef incrementar():\n    global contador\n    contador += 1\n\nincrementar()\nincrementar()\nincrementar()\nprint(contador)",
     },
     {
@@ -392,7 +392,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Recursão",
       conceptExplanation: "Uma função recursiva resolve parte do problema chamando a si mesma. O caso base encerra as chamadas.\n\n```python\ndef total(n):\n    if n == 0:\n        return 0\n    return n + total(n - 1)\n\nprint(total(3))\n```\n\n```text\n6\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Fatorial 120 computado. A função desceu cinco níveis na pilha e retornou intacta.",
+      successStory: "5 fatorial é 120. A função chamou a si mesma até chegar no 1 e depois voltou multiplicando.",
       solution: "def fatorial(n):\n    if n <= 1:\n        return 1\n    return n * fatorial(n - 1)\n\nprint(fatorial(5))",
     },
     {
@@ -414,7 +414,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Recursão com Efeito Colateral",
       conceptExplanation: "Uma função recursiva pode imprimir em cada chamada. A ordem muda conforme o print vem antes ou depois da chamada recursiva.\n\n```python\ndef countdown(n):\n    if n > 0:\n        print(n)\n        countdown(n - 1)\n\ncountdown(2)\n```\n\n```text\n2\n1\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Contagem regressiva concluída. O lançamento foi executado sem desincronização entre os frames da pilha.",
+      successStory: "3, 2, 1, lançamento. Cada chamada imprimiu o seu número e passou a vez para a próxima.",
       solution: "def contagem(n):\n    if n == 0:\n        print('LANCAMENTO')\n        return\n    print(n)\n    contagem(n - 1)\n\ncontagem(3)",
     },
     {
@@ -436,7 +436,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Funções Aninhadas",
       conceptExplanation: "Uma função interna pode usar nomes definidos na função externa e ser chamada dentro dela.\n\n```python\ndef announce(sector):\n    def message():\n        return \"RADIO \" + sector\n    return message()\n\nprint(announce(\"B\"))\n```\n\n```text\nRADIO B\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Sub-rotina privada executada. O helper interno fez seu trabalho sem expor a API ao mundo exterior.",
+      successStory: "A rotina principal chamou a secundária, que só existe lá dentro. Ninguém de fora consegue usá-la.",
       solution: "def externa():\n    def interna():\n        print('rotina-secundaria')\n    print('rotina-principal')\n    interna()\n\nexterna()",
     },
     {
@@ -458,7 +458,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Closures",
       conceptExplanation: "Uma closure é uma função que continua tendo acesso às variáveis da função que a criou.\n\n```python\ndef prefixer(prefix):\n    def label(value):\n        return prefix + value\n    return label\n\nprint(prefixer(\"RX-\")(\"3\"))\n```\n\n```text\nRX-3\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Contador persistente ativo. O estado vive dentro do encapsulamento, intocável por outras partes do sistema.",
+      successStory: "1, 2, 3. O contador lembra onde parou entre uma chamada e outra, sem usar variável global.",
       solution: "def criar_contador():\n    n = 0\n    def incrementar():\n        nonlocal n\n        n += 1\n        return n\n    return incrementar\n\ncontador = criar_contador()\nprint(contador())\nprint(contador())\nprint(contador())",
     },
     {
@@ -480,7 +480,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Funções de Primeira Classe",
       conceptExplanation: "Funções são valores. Passe uma função pelo nome e deixe quem a recebe decidir quando chamá-la.\n\n```python\ndef transform(value, operation):\n    return operation(value)\n\nprint(transform(\"off\", str.upper))\n```\n\n```text\nOFF\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Callback executado com sucesso. O motor agora aceita estratégias customizadas em tempo de execução.",
+      successStory: "Passei uma função como argumento e recebi 64. Dá para trocar a estratégia sem reescrever o resto.",
       solution: "def executar(funcao, valor):\n    return funcao(valor)\n\ndef quadrado(x):\n    return x * x\n\nprint(executar(quadrado, 8))",
     },
     {
@@ -502,7 +502,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "map()",
       conceptExplanation: "O map aplica uma função a cada item e gera resultados sob demanda. Use list para materializá-los.\n\n```python\nprint(list(map(int, [\"3\", \"8\", \"12\"])))\n```\n\n```text\n[3, 8, 12]\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Transformação em lote concluída. Os 4 valores foram processados sem laço explícito.",
+      successStory: "Os quatro valores ao quadrado, sem escrever nenhum loop. O map() faz a volta por você.",
       solution: "nums = [1, 2, 3, 4]\nprint(list(map(lambda x: x ** 2, nums)))",
     },
     {
@@ -524,7 +524,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "filter()",
       conceptExplanation: "O filter mantém os itens para os quais a função retorna um valor verdadeiro.\n\n```python\nprint(list(filter(lambda n: n > 0, [-2, 4, 0, 7])))\n```\n\n```text\n[4, 7]\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Ruído eliminado. Apenas as portas relevantes seguiram para a próxima fase da varredura.",
+      successStory: "Só as portas acima de 100 ficaram. O resto era ruído.",
       solution: "portas = [22, 80, 443, 3306, 8080]\nprint(list(filter(lambda p: p > 100, portas)))",
     },
     {
@@ -547,7 +547,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Decoradores (@)",
       conceptExplanation: "Um decorador recebe a função definida e a substitui pelo valor que retorna, geralmente outra função.\n\n```python\ndef logged(fn):\n    def wrapper():\n        print(\"calling\")\n        return fn()\n    return wrapper\n\n@logged\ndef ping():\n    return \"OK\"\n\nprint(ping())\n```\n\n```text\ncalling\nOK\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Instrumentação ativa. Toda chamada de função agora deixa rastro nos logs sem poluir o código original.",
+      successStory: "Antes, executando, depois. Agora toda chamada deixa rastro, e a função original continua igual.",
       solution: "def log(func):\n    def wrapper():\n        print('antes')\n        func()\n        print('depois')\n    return wrapper\n\n@log\ndef tarefa():\n    print('executando')\n\ntarefa()",
     },
     {
@@ -569,7 +569,7 @@ export const FLORESTA_FUNCOES_WORLD: World = {
       concept: "Type Hints (PEP 484)",
       conceptExplanation: "Anotações de tipo descrevem entradas e saída para quem lê o código e para ferramentas de análise. O Python não as impõe ao chamar a função.\n\n```python\ndef active(port: int) -> bool:\n    return port > 0\n\nprint(active(3))\n```\n\n```text\nTrue\n```",
       successNpc: "SysAdmin, Monitoração de Rede",
-      successStory: "Assinatura formalmente declarada. O linter aprovou a função para integração no repositório principal.",
+      successStory: "A função diz o que recebe e o que devolve. Quem ler o código entende na hora.",
       solution: "def somar(a: int, b: int) -> int:\n    return a + b\n\nprint(somar(7, 3))",
     },
   ],

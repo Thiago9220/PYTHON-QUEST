@@ -6,9 +6,9 @@ export const CHRONOS_LOOPS_BOSS: BossChallenge = {
   title: "Reator Chronos",
   codename: "Sobrecarga de Ciclos",
   intro:
-    "AI-7 alerta sobre pico térmico no Setor de Iteração. // ALERTA: O Reator Chronos bloqueia a passagem com três bobinas sincronizadas. Você precisará de loops for, filtragem modular e acumuladores iterativos para estabilizar o núcleo sem causar loop infinito.",
+    "O Reator Chronos alimenta a varredura que renova as travas das Docas. Ele está superaquecendo, e as três bobinas precisam entrar no mesmo ritmo. AI-7: 'Some, conte e combine as leituras com loops for. Cuidado com loop que nunca termina.'",
   finalStory:
-    "NÚCLEO CHRONOS ESTABILIZADO. Os ciclos de CPU agora respondem ao seu comando e o caminho para o Repositório de Funções está aberto!",
+    "O reator estabilizou. A varredura agora roda no ritmo que você definiu, e o caminho para o Repositório de Funções está aberto.",
   unlockThreshold: 0.7,
   xpReward: 11000,
   acts: [

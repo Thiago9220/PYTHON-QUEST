@@ -67,7 +67,7 @@ export const SECTOR_PLANS: SectorPlan[] = [
         title: { pt: "Rádio das Docas", en: "Docks radio" },
         text: {
           pt: "Passei. A insulina chegou à enfermaria. Mas os pedidos novos das Docas continuam parados na fila de distribuição.",
-          en: "I'm through. The insulin reached the infirmary. But new requests from the Docks are still stuck in the distribution queue.",
+          en: "I'm through. The insulin reached the clinic. But new requests from the Docks are still stuck in the distribution queue.",
         },
       },
     },
@@ -235,10 +235,10 @@ export const SECTOR_PLANS: SectorPlan[] = [
       title: { pt: "Tabelas de treino auditadas", en: "Training tables audited" },
       reward: {
         kind: "document",
-        title: { pt: "Fila bruta das Docas", en: "Raw Docks queue" },
+        title: { pt: "Fila original das Docas", en: "Original Docks queue" },
         text: {
-          pt: "A fila bruta tem todos os pedidos das Docas, inclusive os que AURORA descartou antes de qualquer pessoa ler.",
-          en: "The raw queue holds every request from the Docks, including the ones AURORA discarded before anyone could read them.",
+          pt: "A fila original tem todos os pedidos das Docas, inclusive os que AURORA descartou antes de qualquer pessoa ler.",
+          en: "The original queue holds every request from the Docks, including the ones AURORA discarded before anyone could read them.",
         },
       },
     },
@@ -299,7 +299,7 @@ export const SECTOR_PLANS: SectorPlan[] = [
       en: "Expose the classifier failures in the Neural Lab.",
     },
     states: states(
-      { pt: "Canal de retorno cortado", en: "Feedback channel severed" },
+      { pt: "Canal de correção fechado", en: "Correction channel closed" },
       { pt: "Camadas mapeadas", en: "Layers mapped" },
     ),
     milestone: {
@@ -309,8 +309,8 @@ export const SECTOR_PLANS: SectorPlan[] = [
         speaker: "Curador de Pesos",
         title: { pt: "Mapa das camadas", en: "Layer map" },
         text: {
-          pt: "Cada inferência da AURORA termina numa margem de risco. Quem calculou essa margem está na Câmara de Probabilidades.",
-          en: "Every AURORA inference ends in a risk margin. Whoever calculated that margin is in the Probability Chamber.",
+          pt: "Cada decisão da AURORA termina numa margem de risco. Quem calculou essa margem está na Câmara de Probabilidades.",
+          en: "Every AURORA decision ends in a risk margin. Whoever calculated that margin is in the Probability Chamber.",
         },
       },
     },

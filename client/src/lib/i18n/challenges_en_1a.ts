@@ -26,7 +26,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "To display the data, pass the variable name to print() without quotes.",
         "name = 'D-04'\nprint(name)"
     ],
-    "successStory": "D-04, that's it. I want to know who ordered that gate shut. The infirmary is counting on this delivery."
+    "successStory": "D-04, that's it. I want to know who ordered that gate shut. The clinic is counting on this delivery."
 },
   "py-03": {
     "title": "Thread Synchronization",
@@ -39,7 +39,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "The result of the sum should be passed inside print().",
         "print(a + b)"
     ],
-    "successStory": "Synchronization complete! The numeric key stabilized the connection. The Primary Node is online. You are ready to advance across the network."
+    "successStory": "The sum is 15. The terminal accepted it and unlocked the next command."
 },
   "py-04": {
     "title": "Protocol Fusion",
@@ -52,7 +52,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Example: 'Cyber' + 'Punk' results in 'CyberPunk'.",
         "print(base + version)"
     ],
-    "successStory": "Fusion complete. The Python3 protocol has been loaded into your execution buffer."
+    "successStory": "Name and version are now a single command. The terminal recognized the program."
 },
   "py-05": {
     "title": "Payload Analysis",
@@ -65,7 +65,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Remember to wrap type() inside a print() call to see the output.",
         "print(type(cargo))"
     ],
-    "successStory": "Scanner finished. The data was identified as 'int'. The decoding system has been calibrated."
+    "successStory": "It's an int, a whole number. Now we know how to handle this data."
 },
   "py-06": {
     "title": "Digital Handshake",
@@ -104,7 +104,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "You cannot add a string and a number without converting first.",
         "number = int(text)\nprint(number + 10)"
     ],
-    "successStory": "Conversion successful. The value can now be processed by the Arithmetic Logic Unit."
+    "successStory": "The text is a number now. We can do math with it."
 },
   "py-09": {
     "title": "The Remainder Operator",
@@ -117,7 +117,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "17 % 3 means: what remains after dividing 17 by 3?",
         "print(17 % 3)"
     ],
-    "successStory": "Remainder isolated. This leftover 'bit' is critical for our upcoming bypass key."
+    "successStory": "That's the remainder of the division. We'll use it to build the next key."
 },
   "py-10": {
     "title": "Floor Division",
@@ -156,7 +156,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Do not confuse = (assignment) with == (comparison).",
         "print(password == 'admin123')"
     ],
-    "successStory": "Bypass complete! The firewall has fallen. You have full access to Terminal Alpha and may advance to the next sector."
+    "successStory": "The terminal answered with True or False, nothing in between. That's how it decides whether a password gets through."
 },
   "py-13": {
     "title": "Port Swap",
@@ -168,7 +168,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "In Python, you can write: a, b = b, a.",
         "Use an f-string for the final print statement."
     ],
-    "successStory": "Ports rotated. The tracker lost your trace."
+    "successStory": "Input and output swapped places. CorpHQ's tracker lost our trail."
 },
   "py-14": {
     "title": "Payload Rounding",
@@ -179,7 +179,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "The round(number, decimals) function handles rounding."
     ],
-    "successStory": "Data normalized. Telemetry stream is now clean and legible."
+    "successStory": "Reading rounded. Now the number fits the log and is easy to read."
 },
   "py-15": {
     "title": "Length Meter",
@@ -201,7 +201,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "String methods are called with a dot after the variable: text.upper()."
     ],
-    "successStory": "Signal broadcast on high-priority frequency."
+    "successStory": "Command sent in uppercase. The old server understood."
 },
   "py-17": {
     "title": "User Normalization",
@@ -212,7 +212,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "Use login.lower()."
     ],
-    "successStory": "Credential normalized. Database synchronization established."
+    "successStory": "Login in lowercase. Now the system recognizes the user however they typed it."
 },
   "py-18": {
     "title": "Dynamic Obfuscation",
@@ -223,7 +223,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "The syntax is: text.replace('old', 'new')."
     ],
-    "successStory": "IP obfuscated. Identity concealed in public logs."
+    "successStory": "The address now shows as plain text in the Docks report. Nobody will click it by mistake."
 },
   "py-19": {
     "title": "Buffer Purge",
@@ -234,7 +234,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "The .strip() method trims whitespace from the start and end of a string."
     ],
-    "successStory": "Buffer purged. The string has been sanitized."
+    "successStory": "The extra spaces at the ends are gone. The text came through clean."
 },
   "py-20": {
     "title": "Slicing: Magic Header",
@@ -245,7 +245,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "Use file_name[0:2] or simply file_name[:2]."
     ],
-    "successStory": "MZ signature detected. Flagged as a potential binary payload."
+    "successStory": "The file starts with 'MZ'. That means it's a program, not a document. Better not open it."
 },
   "py-21": {
     "title": "Slicing: Hidden Extension",
@@ -256,7 +256,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "Negative indices count backwards from the end. Use payload[-4:]."
     ],
-    "successStory": "Deception exposed! That's no image: it's an executable."
+    "successStory": "The end of the name gave the trick away. It looked like an image, but it's a program."
 },
   "py-22": {
     "title": "Frequency Analysis",
@@ -267,7 +267,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "The method log.count('word') counts occurrences of that substring."
     ],
-    "successStory": "Error spike detected. Intrusion alert triggered."
+    "successStory": "I counted how many times the error shows up in the log. Too many to be chance. Someone is flooding the system."
 },
   "py-23": {
     "title": "Signature Search",
@@ -278,7 +278,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "memory.find('root') returns the starting index of the word."
     ],
-    "successStory": "Memory address located. Target pointer updated."
+    "successStory": "I found where 'root' begins. Now we know where the admin access sits in that text."
 },
   "py-24": {
     "title": "Packet Splitting",
@@ -289,7 +289,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "You can unpack: ip, port = connection.split(':')"
     ],
-    "successStory": "Packet dissected successfully. Target IP extracted."
+    "successStory": "Address and port are split apart. Now we know where to send the connection."
 },
   "py-25": {
     "title": "Terminal Alpha Overload",
@@ -301,7 +301,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "You can chain methods: value = int(input().strip())",
         "Then simply print f'Max Load: {value * 2}'"
     ],
-    "successStory": "PARTIAL OVERLOAD SUCCESSFUL! The payload was accepted, but the firewall generated new sub-protocols. Keep moving!"
+    "successStory": "The terminal accepted the cleaned, doubled load. CorpHQ's defenses reacted, but they haven't found us yet. Keep going."
 },
   "py-26": {
     "title": "Header Decipherer",
@@ -313,7 +313,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "The number 99 lies between indices 4 and 6: packet[4:6].",
         "Use int() to convert and an f-string for the final print."
     ],
-    "successStory": "Synchronization restored. The Core is waiting for packet 100."
+    "successStory": "The next packet is number 100. If it arrives out of order, we'll notice."
 },
   "py-27": {
     "title": "Terminal Log Sanitization",
@@ -324,7 +324,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "You can chain the methods: log.strip().replace(':', ' > ').upper()"
     ],
-    "successStory": "Log sanitized. Failure severity is now clearly visible to all operators."
+    "successStory": "The log is readable now. Anyone on the crew can see how serious the failure is."
 },
   "py-28": {
     "title": "Metadata Extractor",
@@ -335,7 +335,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "pos = meta.find(':') followed by name = meta[pos+1:]"
     ],
-    "successStory": "Metadata extracted. Target 'system.exe' marked for replacement."
+    "successStory": "The file is called system.exe. I saved its name and length so we'll notice if someone swaps it."
 },
   "py-29": {
     "title": "Port Knocking",
@@ -346,19 +346,19 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "hints": [
         "ip, port = info.split(',')"
     ],
-    "successStory": "Knock sequence verified. The firewall opened a temporary passage on port 8001."
+    "successStory": "Port 8001, next in the sequence. The system opened a passage for a few seconds."
 },
   "py-30": {
-    "title": "Core Bypass: Final Protocol",
+    "title": "Terminal Alpha: Final Protocol",
     "description": "Final Challenge: input() receives ' user:ADMIN_V1 '. 1. Strip outer whitespace. 2. Split into two variables using ':'. 3. Convert value to lowercase. 4. Print: 'User: [value], ID: [value_length]'.",
-    "narrative": "You have arrived at the gate of the Core. Every skill acquired across Terminal Alpha will now be required to generate the master clearance token.",
+    "narrative": "You've reached Terminal Alpha's last lock. Every skill you learned here will now be needed to generate the final access token.",
     "concept": "Variable and String Mastery",
     "conceptExplanation": "Break parsing into steps so you can inspect intermediate values. Use `len()` on the final normalized field.\n\n```python\nrecord = \" ID=ROOM_5 \".strip()\n_, value = record.split(\"=\")\nprint(len(value.lower()))\n```\n\n```text\n6\n```",
     "hints": [
         "Combine strip(), split(':'), and lower().",
         "Remember: prefix, value = user_input.strip().split(':')"
     ],
-    "successStory": "ACCESS GRANTED. Terminal Alpha is responding again, and the route to the next sector is open."
+    "successStory": "Credential read. Terminal Alpha is responding again, and the way to the next sector is open."
 },
   "py-cond-01": {
     introStory: "Proxy-01 decides which requests get through here. He showed me the rule that blocked Lia's request. To find the flaw, first learn how he decides: with if.",
@@ -372,7 +372,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "The print call must be indented to belong to the if block.",
         "if age >= 18:\n    print('Access Granted')"
     ],
-    "successStory": "Access granted. You executed your first structural bypass on the grid."
+    "successStory": "That's the simplest rule I use: if the condition is true, it passes. You just wrote your first one."
 },
   "py-cond-02": {
     "title": "Power Management",
@@ -385,7 +385,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Ensure consistent indentation in both branches.",
         "if energy > 50:\n    print('Run')\nelse:\n    print('Rest')"
     ],
-    "successStory": "Power balance restored. Your scripts now handle both flow states of the matrix."
+    "successStory": "With if and else, there's always an answer. No case is left without a decision."
 },
   "py-cond-03": {
     "title": "Multi-Layer Access Levels",
@@ -398,12 +398,12 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "You can chain multiple elif statements between if and else.",
         "if level == 1:\n    print('Low Access')\nelif level == 2:\n    print('Medium Access')"
     ],
-    "successStory": "Medium clearance confirmed. You now possess authorization to inspect internal sector telemetry."
+    "successStory": "Each access level landed in the right tier. That's how I decide who sees what."
 },
   "py-cond-04": {
     "title": "Two-Factor Verification",
     "description": "Use the 'and' operator in an if statement. If 'has_token' is True AND 'has_pass' is True, print 'System Unlocked'.",
-    "narrative": "Unlocking the Core requires more than a security token; the master passphrase is also required. Verify that both prerequisites are fulfilled.",
+    "narrative": "Opening this gate takes more than a security token; the master passphrase is also required. Verify that both prerequisites are fulfilled.",
     "concept": "Logical Conjunction (and)",
     "conceptExplanation": "and requires both conditions to be true. If the first fails, the second is skipped.\n\n```python\nprint(6 > 0 and 6 < 10)\n```\n\n```text\nTrue\n```",
     "hints": [
@@ -411,7 +411,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Syntax: if condicao1 and condicao2:",
         "if has_token and has_pass:\n    print('System Unlocked')"
     ],
-    "successStory": "Two-factor authentication complete. The Core lockdown has been lifted."
+    "successStory": "Token and password, both together. With 'and', missing either one is enough to block."
 },
   "py-cond-05": {
     "title": "Redundancy Protocol",
@@ -423,7 +423,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "The 'or' operator returns True if AT LEAST ONE side evaluates to True.",
         "if server_a or server_b:"
     ],
-    "successStory": "Redundancy engaged. Traffic rerouted to server B. Network connection remains stable."
+    "successStory": "One server up is enough to keep the connection going. With 'or', one is all it takes."
 },
   "py-cond-06": {
     "title": "Logic Inversion",
@@ -435,7 +435,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "The 'not' operator flips boolean polarity: not True becomes False.",
         "if not virus:"
     ],
-    "successStory": "Threat scan returned negative. System operating in secure perimeter mode."
+    "successStory": "No virus, clean system. 'not' flips the question. A rule flipped by accident can block the wrong person."
 },
   "py-cond-07": {
     "title": "Port Range Scanner",
@@ -447,7 +447,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "You can combine conditions with 'and' or use chained syntax: min <= x <= max.",
         "if port >= 1024 and port <= 65535:"
     ],
-    "successStory": "Port identified as userland application traffic. Packets authorized for dispatch."
+    "successStory": "The port is in the high range, which belongs to user applications. It can go through."
 },
   "py-cond-08": {
     "title": "Access Whitelist",
@@ -472,7 +472,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "if signal != 'ERROR':",
         "if signal != 'ERROR':\n    print('Clean Transmission')"
     ],
-    "successStory": "Clean channel. Receiver confirms no anomalous line noise detected."
+    "successStory": "The signal isn't an error, so it counts. I'll keep it for analysis."
 },
   "py-cond-10": {
     "title": "Parity Analyzer",
@@ -485,7 +485,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "if port % 2 == 0:",
         "if port % 2 == 0:\n    print('Even Port')\nelse:\n    print('Odd Port')"
     ],
-    "successStory": "Traffic directed to the even channel. Load balancer logs the transaction."
+    "successStory": "Even port, even channel. That's how traffic splits between the two channels."
 },
   "py-cond-11": {
     "title": "Exact Hash Comparator",
@@ -497,7 +497,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Strings can be compared directly using '=='.",
         "if received_hash == official_hash:"
     ],
-    "successStory": "Hashes match. The packet has been authenticated by a trusted source."
+    "successStory": "The two hashes match, character for character. The packet wasn't changed on the way."
 },
   "py-cond-12": {
     "title": "Nested Permission Layers",
@@ -510,7 +510,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Each level of nesting requires another level of indentation.",
         "if authenticated:\n    if level == 5:\n        print('Root Access')\n    else:\n        print('Limited Access')"
     ],
-    "successStory": "Maximum privileges granted. You have penetrated the inner sanctum of the Central System."
+    "successStory": "First I check that the person is authenticated, then the level. One if inside another, like two gates in a row."
 },
   "py-cond-13": {
     "title": "The Barrier That Stops Lia",
@@ -668,7 +668,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "The syntax is: <true_value> if <condition> else <false_value>",
         "status = 'Online' if ping < 100 else 'Offline'"
     ],
-    "successStory": "Low latency verified. The node is online and responding within operational thresholds."
+    "successStory": "A single line decides whether the node is online or offline."
 },
   "py-cond-15": {
     "title": "Type Sniffer",
@@ -680,7 +680,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "isinstance() accepts two arguments: the variable and the expected type (int, str, list...).",
         "if isinstance(value, int):"
     ],
-    "successStory": "Packet typed successfully. Payload dispatched to arithmetic processing unit."
+    "successStory": "I checked the type before using the data. That way a calculation doesn't break halfway."
 },
   "py-cond-16": {
     "title": "Command Dispatcher",
@@ -693,7 +693,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Use 'case _:' as the fallback default handler.",
         "match command:\n    case 'start':\n        print('Starting')\n    case 'stop':\n        print('Stopping')\n    case 'reboot':\n        print('Rebooting')\n    case _:\n        print('Unknown Command')"
     ],
-    "successStory": "Dispatcher operational. The Central System responds to terminal instructions with near-zero latency."
+    "successStory": "Each command gets its own response, and anything I don't recognize falls into the default case. Nothing goes unlabeled."
 },
   "py-cond-17": {
     "title": "Empty Buffer Detector",
@@ -705,7 +705,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "An empty list [] is Falsy. Simply check 'if not queue:' to detect an empty buffer.",
         "if not queue:\n    print('Buffer Empty')\nelse:\n    print('Buffer Has Data')"
     ],
-    "successStory": "Buffer verified empty. The CPU idles cleanly without wasting processing cycles."
+    "successStory": "The queue is empty. In Python an empty list already counts as False, so no counting needed."
 },
   "py-cond-18": {
     "title": "Missing Signal Verification (is None)",
@@ -717,7 +717,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "By convention, singleton checks with None use 'is' and 'is not', never '==' or '!='.",
         "if answer is None:"
     ],
-    "successStory": "Missing signal detected. Rescheduling polling request to remote sensor."
+    "successStory": "The sensor didn't answer: it returned None. I'll try again shortly."
 },
   "py-cond-19": {
     "title": "Exclusion List (not in)",
@@ -729,7 +729,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "The 'not in' operator checks whether an item is absent from a collection.",
         "if ip not in banned_ips:"
     ],
-    "successStory": "IP not on blacklist. Packet forwarded to next verification stage."
+    "successStory": "That IP isn't on the banned list. The connection can go through."
 },
   "py-cond-20": {
     "title": "Command Normalization",
@@ -741,7 +741,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Use 'command.lower() == \"exit\"' for case-insensitive matching.",
         "if command.lower() == 'exit':"
     ],
-    "successStory": "Command identified regardless of casing. Session terminating gracefully."
+    "successStory": "Exit, EXIT or exit: they all become the same command now. Spelling can't fool the rule anymore."
 },
   "py-cond-21": {
     "title": "Boolean Conversion",
@@ -753,7 +753,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "bool('') evaluates to False; bool('text') evaluates to True following truthy/falsy rules.",
         "print(bool(value))\nprint(bool(other))"
     ],
-    "successStory": "Explicit conversion executed. Boolean flags ready for serialization."
+    "successStory": "Empty text became False, filled-in text became True. That's how I know if a field came in blank."
 },
   "py-cond-22": {
     "title": "At Least One Alert (any)",
@@ -765,7 +765,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "any(iterable) returns True if at least one item evaluates to truthy.",
         "if any(alerts):\n    print('Alert Active')"
     ],
-    "successStory": "Sensor 3 triggered. Defense protocol activated across all perimeter nodes."
+    "successStory": "At least one sensor went off, and any() caught it. One is enough to trigger the defenses."
 },
   "py-cond-23": {
     "title": "All Sensors OK (all)",
@@ -777,7 +777,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "all(iterable) returns True only if EVERY item evaluates to truthy.",
         "if all(checks):\n    print('System Ready')\nelse:\n    print('Failure Detected')"
     ],
-    "successStory": "All subsystems report green. Authorization granted for next operational phase."
+    "successStory": "Every system is OK. With all(), a single failure would change the answer."
 },
   "py-cond-24": {
     "title": "Temperature Threshold",
@@ -789,7 +789,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Remember that an elif branch only executes if previous conditions failed: chaining ranges is straightforward.",
         "if temperature > 80:\n    print('CRITICAL')\nelif temperature >= 50:\n    print('HIGH')\nelif temperature >= 20:\n    print('NORMAL')\nelse:\n    print('LOW')"
     ],
-    "successStory": "Temperature classified as HIGH. Preventative cooling protocol activated."
+    "successStory": "Temperature is in the HIGH range. Not critical yet, but cooling can start now."
 },
   "py-cond-25": {
     "title": "Telemetry Peak",
@@ -801,7 +801,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "max(list) returns the maximum value. Use this expression inside your if statement.",
         "peak = max(readings)\nif peak > 80:\n    print(f'DANGEROUS_PEAK {peak}')"
     ],
-    "successStory": "Peak 91 isolated and flagged as dangerous. Incident response team alerted."
+    "successStory": "The peak was 91, above the 80 limit. Alert sent."
 },
   "py-cond-26": {
     "title": "Inline Capture (Walrus)",
@@ -813,7 +813,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Syntax: if (variable := expression) condition:",
         "if (n := len(data)) > 5:\n    print(f'Packets:{n}')"
     ],
-    "successStory": "Inline assignment successful. Denser code with clear intent."
+    "successStory": "The size was calculated and tested in the same line: 7 packets. Less repetition, same clarity."
 },
   "py-cond-27": {
     "title": "Match with Guard Clause",
@@ -825,7 +825,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Syntax: case value if extra_condition:",
         "match status_code:\n    case n if n < 300:\n        print('OK')\n    case n if n >= 500:\n        print('SERVER_ERROR')\n    case _:\n        print('OTHER')"
     ],
-    "successStory": "Status code 200 classified as successful. HTTP flow proceeds normally."
+    "successStory": "Code 200 passed the guard: the response came through fine."
 },
   "py-cond-28": {
     "title": "Match Multiple Patterns",
@@ -837,7 +837,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "case 'A' | 'B': groups values that trigger the same execution block.",
         "match method:\n    case 'GET' | 'HEAD':\n        print('read')\n    case 'POST' | 'PUT' | 'PATCH':\n        print('write')\n    case _:\n        print('other')"
     ],
-    "successStory": "Verb classified as write operation. Enhanced payload validation enabled."
+    "successStory": "That method changes data, so it belongs to the write family. I check those requests twice."
 },
   "py-cond-29": {
     "title": "Defensive Short-Circuit",
@@ -849,7 +849,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "In 'A and B', if A is False, B is never evaluated: preventing errors in B.",
         "if user is not None and len(user) > 3:\n    print(user)"
     ],
-    "successStory": "Chained validation executed without raising an exception. Operator authenticated with full defense."
+    "successStory": "First I confirmed the user exists, then measured the name. If it were None, the second check wouldn't even run."
 },
   "py-cond-30": {
     "title": "Protocol Identifier",
@@ -861,6 +861,6 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
         "Order matters: test 'https://' BEFORE 'http://' (otherwise the latter would match first if tested improperly).",
         "if url.startswith('https://'):\n    print('SECURE')\nelif url.startswith('http://'):\n    print('INSECURE')\nelse:\n    print('UNKNOWN')"
     ],
-    "successStory": "URL classified as secure. Encrypted pipeline activated for this session."
+    "successStory": "The address starts with https://, so the connection is secure."
 },
 };

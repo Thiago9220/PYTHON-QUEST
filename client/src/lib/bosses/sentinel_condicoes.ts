@@ -4,11 +4,11 @@ export const SENTINEL_CONDICOES_BOSS: BossChallenge = {
   id: "boss-vale-condicoes",
   worldId: "vale-condicoes",
   title: "Sentinela Cerberus",
-  codename: "Bypass do Nó de Roteamento",
+  codename: "A Passagem do Nó",
   intro:
-    "AI-7 intercepta a malha de roteamento. // ALERTA: Sentinela Cerberus detectado bloqueando o gateway central. Ele opera em três camadas de decisão lógica: Triagem de Nível, Validação Booleana Composta e Despacho de Rota de Emergência. Use if, elif, else e operadores lógicos (and/or) para enganar o árbitro de pacotes.",
+    "Um guardião automático, o Sentinela Cerberus, decide para onde vai cada pacote deste nó. Ele faz três perguntas seguidas: qual é o risco, se o acesso foi autorizado e se as duas respostas combinam. Use if, elif, else, and e or para passar pelas três.",
   finalStory:
-    "ROTEAMENTO REESCRITO. O Sentinela Cerberus abriu todas as comportas lógicas do setor e redirecionou o tráfego administrativo para o seu terminal. Você domina o fluxo condicional.",
+    "O Sentinela aceitou as suas respostas e abriu passagem. O tráfego do nó agora passa pelo seu terminal, e a regra que barrava as Docas está à vista.",
   unlockThreshold: 0.7,
   xpReward: 9500,
   acts: [

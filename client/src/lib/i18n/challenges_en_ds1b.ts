@@ -52,7 +52,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Comparisons such as score >= 0.9 evaluate to True or False.",
           "score = model.score(X_test, y_test)\nprint(score >= 0.9)"
     ],
-    successStory: "R² on the test set is about 0.918, above the 0.9 threshold.",
+    successStory: "R² came out around 0.92 on data the model never saw. Above 0.9, the line is reliable.",
   },
   "ds-ml-05": {
     title: "Logistic Classification",
@@ -65,7 +65,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Same API standard: clf = LogisticRegression(); clf.fit(X, y).",
           "clf = LogisticRegression()\nclf.fit(X, y)"
     ],
-    successStory: "You practiced calling fit on logistic regression.",
+    successStory: "The logistic classifier learned to answer yes or no. A model like this is how AURORA started sorting cases.",
   },
   "ds-ml-06": {
     title: "Decision Tree",
@@ -78,7 +78,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Useful parameter: max_depth=N limits tree depth. Keeping overfitting under control.",
           "tree = DecisionTreeClassifier()\ntree.fit(X, y)"
     ],
-    successStory: "You practiced calling fit on the decision tree.",
+    successStory: "The tree is trained. Unlike other models, you can read the questions it asks.",
   },
   "ds-ml-07": {
     title: "Random Forest",
@@ -91,7 +91,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "It is 'random' because each tree trains on a RANDOM sample of records and features: driving ensemble robustness.",
           "rf = RandomForestClassifier()\nrf.fit(X, y)"
     ],
-    successStory: "You practiced calling fit on the random forest.",
+    successStory: "Many trees voting together. When one is wrong, the others make up for it.",
   },
   "ds-ml-08": {
     title: "K-Nearest Neighbors",
@@ -104,7 +104,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Small K (1-3): sensitive to noise. Large K: smooths decision boundaries. An odd K avoids voting ties.",
           "knn = KNeighborsClassifier(n_neighbors=3)\nknn.fit(X, y)"
     ],
-    successStory: "The exercise sets up KNN with three neighbors.",
+    successStory: "With three neighbors, each new case is classified by the three most similar to it.",
   },
   "ds-ml-09": {
     title: "SVM",
@@ -117,7 +117,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "The kernel parameter accepts 'linear', 'rbf' (default, non-linear), or 'poly'. C governs regularization strength.",
           "svm = SVC()\nsvm.fit(X, y)"
     ],
-    successStory: "You practiced calling fit on the SVC.",
+    successStory: "The SVM is trained. It looks for the boundary that best separates the two classes.",
   },
   "ds-ml-10": {
     title: "Naive Bayes",
@@ -130,7 +130,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Extremely fast execution. Follows the standard pattern: nb = GaussianNB(); nb.fit(X, y).",
           "nb = GaussianNB()\nnb.fit(X, y)"
     ],
-    successStory: "You practiced calling fit on GaussianNB.",
+    successStory: "Naive Bayes is trained. It picks the most likely class.",
   },
   "ds-ml-11": {
     title: "Ridge (L2)",
@@ -143,7 +143,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "alpha=0 behaves like standard linear regression. High alpha shrinks weights heavily.",
           "ridge = Ridge(alpha=1.0)\nridge.fit(X, y)"
     ],
-    successStory: "The Ridge configuration uses alpha=1.0.",
+    successStory: "Ridge with alpha 1.0. It keeps the weights in check so the model doesn't memorize the training data.",
   },
   "ds-ml-12": {
     title: "Lasso (L1)",
@@ -156,7 +156,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Identical API to Ridge, only the underlying penalty formula differs.",
           "lasso = Lasso(alpha=0.1)\nlasso.fit(X, y)"
     ],
-    successStory: "The Lasso configuration uses alpha=0.1.",
+    successStory: "Lasso with alpha 0.1. It zeroes out the weight of columns that don't help.",
   },
   "ds-ml-13": {
     title: "Gradient Boosting",
@@ -169,7 +169,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Primary hyperparameters: n_estimators, learning_rate, max_depth. For accelerated scaling, explore XGBoost and LightGBM.",
           "gb = GradientBoostingClassifier()\ngb.fit(X, y)"
     ],
-    successStory: "You practiced calling fit on Gradient Boosting.",
+    successStory: "Gradient Boosting is trained. Each new tree fixes the mistakes of the one before.",
   },
   "ds-ml-14": {
     title: "StandardScaler",
@@ -182,7 +182,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "fit_transform() combines fit() and transform() in a single call: calculating statistics and applying the shift.",
           "scaler = StandardScaler()\nscaler.fit_transform(X)"
     ],
-    successStory: "You called fit_transform on the test scaler.",
+    successStory: "The columns are on the same scale now. A big number no longer weighs more just for being big.",
   },
   "ds-ml-15": {
     title: "MinMaxScaler",
@@ -195,7 +195,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Unlike StandardScaler (mean 0, std 1), it strictly preserves the original distribution profile.",
           "scaler = MinMaxScaler()\nscaler.fit_transform(X)\nprint('Min-Max applied.') if False else None"
     ],
-    successStory: "You called fit_transform on the test MinMaxScaler.",
+    successStory: "Every value now runs from 0 to 1.",
   },
   "ds-ml-16": {
     title: "LabelEncoder",
@@ -208,7 +208,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Use ONLY on the target variable y: for input features in X, use OneHotEncoder.",
           "le = LabelEncoder()\nle.fit_transform(labels)"
     ],
-    successStory: "The test encoder returned the sample labels [0, 1, 0].",
+    successStory: "The labels became numbers: [0, 1, 0]. The model only understands numbers.",
   },
   "ds-ml-17": {
     title: "OneHotEncoder",
@@ -221,7 +221,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Designed for input features in X, not for the target y. Use this instead of LabelEncoder for feature columns.",
           "ohe = OneHotEncoder()\nohe.fit_transform([['A'],['B'],['A']])"
     ],
-    successStory: "You called fit_transform on the test encoder.",
+    successStory: "Each category became a column of 0s and 1s. That way the model doesn't think A is worth less than B.",
   },
   "ds-ml-18": {
     title: "SimpleImputer",
@@ -234,7 +234,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "For constant replacement: SimpleImputer(strategy='constant', fill_value=0). Commonly chained in pipelines.",
           "imp = SimpleImputer(strategy='mean')\nimp.fit_transform(X)"
     ],
-    successStory: "You set the mean strategy on the test imputer.",
+    successStory: "The gaps were filled with the column average. Note it down: these values are estimated, not measured.",
   },
   "ds-ml-19": {
     title: "Accuracy Score",
@@ -247,7 +247,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Returns a float between 0.0 and 1.0. Multiply by 100 to get percentage.",
           "print(accuracy_score(y_actual, y_pred))"
     ],
-    successStory: "Classification accuracy recorded.",
+    successStory: "Accuracy tells how many predictions were right overall. But it doesn't say who was hurt by the mistakes.",
   },
   "ds-ml-20": {
     title: "Confusion Matrix",
@@ -273,7 +273,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "The fastest way to gain full visibility into model performance. Pipe it straight into print().",
           "print(classification_report(y_actual, y_pred))"
     ],
-    successStory: "The example returned the report column names.",
+    successStory: "The report shows precision, recall and f1 for each class. This is where errors show up group by group.",
   },
   "ds-ml-22": {
     title: "Positive Class Precision",
@@ -299,7 +299,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "To compute RMSE (same scale as raw targets): np.sqrt(mse). For absolute linear error: mean_absolute_error.",
           "print(mean_squared_error(y_actual, y_pred))"
     ],
-    successStory: "Mean squared error calculated.",
+    successStory: "The mean squared error is calculated. The smaller it is, the closer predictions are to reality.",
   },
   "ds-ml-24": {
     title: "R² Score",
@@ -325,7 +325,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "In this simulator, steps are stored in pipe.s.",
           "pipe = Pipeline(steps=[('scaler', StandardScaler()), ('clf', LogisticRegression())])\nprint(len(pipe.s))"
     ],
-    successStory: "The test pipeline has two registered steps.",
+    successStory: "Preparation and model are now one object with two steps. Nobody forgets to scale the data first.",
   },
   "ds-ml-26": {
     title: "Cross-Validation",
@@ -351,7 +351,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "After initializing grid, access grid.param_grid['C'] to examine the list.",
           "grid = GridSearchCV(model, param_grid={'C': [0.1, 1, 10]}, cv=3)\nprint(len(grid.param_grid['C']))"
     ],
-    successStory: "You configured three values of C for the search.",
+    successStory: "The search will try three values of C and keep the best one.",
   },
   "ds-ml-28": {
     title: "KMeans (Clustering)",
@@ -364,7 +364,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Inspect discovered partition groups via kmeans.labels_.",
           "kmeans = KMeans(n_clusters=3)\nkmeans.fit(X)\nprint(kmeans.labels_)"
     ],
-    successStory: "The test model returned the sample label list.",
+    successStory: "KMeans split the points into three groups without anyone telling it what they were.",
   },
   "ds-ml-29": {
     title: "DBSCAN",
@@ -377,7 +377,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Key parameters: eps (maximum neighbor radius) and min_samples (minimum points to form a core point).",
           "dbs = DBSCAN()\ndbs.fit(X)\nprint('DBSCAN ok.')"
     ],
-    successStory: "You practiced calling fit on DBSCAN.",
+    successStory: "DBSCAN groups what's close together. It finds clusters of any shape.",
   },
   "ds-ml-30": {
     title: "PCA",
@@ -390,7 +390,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Access the initial sample row at reduced[0].",
           "pca = PCA(n_components=2)\nreduced = pca.fit_transform(X)\nprint(reduced[0])"
     ],
-    successStory: "The test PCA returned a row with two sample values.",
+    successStory: "Each row now has just two columns, and almost all the information is still there.",
   },
   "ds-dl-01": {
     introStory: "Layer upon layer of artificial neurons: AURORA's deep brain. Don't be scared of the scale. Deep down, each layer is just math you already know how to do.",
@@ -404,7 +404,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Access dictionary elements using key indexing: config['tensors'].",
           "config = {'hidden_layers': 3, 'tensors': 128}\nprint(config['tensors'])"
     ],
-    successStory: "Synaptic pathways activated.",
+    successStory: "The network has 3 hidden layers and 128 tensors. This is where I look after the weights.",
   },
   "ds-dl-02": {
     title: "Sequential and Dense",
@@ -417,7 +417,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "In this simulation environment, layers are stored in model.l.",
           "model = Sequential([Dense(64), Dense(10)])\nprint(len(model.l))"
     ],
-    successStory: "Two layers registered on the test model.",
+    successStory: "Two layers stacked. The network passes data from one to the next, in order.",
   },
   "ds-dl-03": {
     title: "Model Compilation",
@@ -430,7 +430,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Once compiled, read the configured loss via model.loss.",
           "model.compile(optimizer='adam', loss='mse')\nprint(model.loss)"
     ],
-    successStory: "The test model recorded adam and mse.",
+    successStory: "Optimizer adam, loss mse. The network now knows how to measure its error and how to correct it.",
   },
   "ds-dl-04": {
     title: "Training (fit)",
@@ -443,7 +443,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Use epochs=5 and read the recorded setting from model.epochs.",
           "model.fit(X, y, epochs=5)\nprint(model.epochs)"
     ],
-    successStory: "Five epochs recorded in the simulated call.",
+    successStory: "Five epochs: the network will go over the same data five times.",
   },
   "ds-dl-05": {
     title: "Activation: ReLU",
@@ -456,7 +456,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "ReLU = max(0, x): maps negatives to zero while passing positive values straight through.",
           "layer = Dense(64, activation='relu')\nprint('ReLU activated.')"
     ],
-    successStory: "The test layer recorded ReLU as its activation.",
+    successStory: "ReLU on the layer. Negative values become zero, and the rest go through.",
   },
   "ds-dl-06": {
     title: "Activation: Sigmoid",
@@ -469,7 +469,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Pair with loss='binary_crossentropy' inside compile().",
           "output_layer = Dense(1, activation='sigmoid')\nprint('Sigmoid ready.')"
     ],
-    successStory: "The test layer recorded sigmoid for the binary output.",
+    successStory: "Sigmoid on the output. The answer becomes a probability between 0 and 1.",
   },
   "ds-dl-07": {
     title: "Activation: Softmax",
@@ -482,7 +482,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Configure Dense(N_CLASSES, activation='softmax') and pair with categorical_crossentropy.",
           "output_layer = Dense(10, activation='softmax')\nprint('Softmax configured.')"
     ],
-    successStory: "The test layer recorded softmax as its activation.",
+    successStory: "Softmax with 10 outputs. Each class gets a probability, and they all add up to 1.",
   },
   "ds-dl-08": {
     title: "Input Shape",
@@ -495,7 +495,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "For flattened 28x28 images: (784,). Do NOT include the dynamic batch dimension.",
           "input_layer = Dense(64, input_shape=(784,))\nprint('Input defined.')"
     ],
-    successStory: "The recorded input shape is (784,).",
+    successStory: "The first layer expects 784 input values. Without that, it doesn't know what's coming.",
   },
   "ds-dl-09": {
     title: "Dropout",
@@ -508,7 +508,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "A rate of 0.5 is standard: 50% of units are silenced randomly per batch DURING TRAINING (all stay active during inference).",
           "drop = Dropout(0.5)\nprint('Dropout active.')"
     ],
-    successStory: "The configured dropout rate is 0.5.",
+    successStory: "Dropout of 0.5: half the neurons switch off at each step. That keeps the network from memorizing examples.",
   },
   "ds-dl-10": {
     title: "Batch Normalization",
@@ -521,7 +521,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Standardizes layer activations (mean 0, variance 1) across batches: stabilizing internal representations.",
           "bn = BatchNormalization()\nprint('BatchNorm.')"
     ],
-    successStory: "You instantiated the test normalization layer.",
+    successStory: "Normalization keeps each batch's values in the same range. Training gets more stable.",
   },
   "ds-dl-11": {
     title: "Flatten",
@@ -534,7 +534,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "It requires no arguments: it simply reshapes tensor dimensions.",
           "f = Flatten()\nprint('Flatten ok.')"
     ],
-    successStory: "You instantiated the test Flatten layer.",
+    successStory: "Flatten squashes the grid into a single row so the next layer can read it.",
   },
   "ds-dl-12": {
     title: "Convolutional 2D",
@@ -547,7 +547,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "kernel_size=(3,3) represents the classic standard filter size for image recognition.",
           "conv = Conv2D(32, kernel_size=(3,3), activation='relu')\nprint('Conv2D ready.')"
     ],
-    successStory: "You practiced configuring a 2D convolution.",
+    successStory: "A convolution with 32 3 × 3 filters. Each filter looks for a small pattern in the image.",
   },
   "ds-dl-13": {
     title: "MaxPooling 2D",
@@ -560,7 +560,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "It always goes after Conv2D, in the usual pattern Conv → ReLU → Pool.",
           "pool = MaxPooling2D(pool_size=(2,2))\nprint('Pool ok.')"
     ],
-    successStory: "You practiced setting up pooling with a 2 × 2 window.",
+    successStory: "2 × 2 pooling: out of every four values, the largest stays. The image shrinks and what matters remains.",
   },
   "ds-dl-14": {
     title: "LSTM",
@@ -573,7 +573,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Maintains an internal 'state' across sequence steps: bridging short-term and long-term memory.",
           "lstm = LSTM(64)\nprint('LSTM active.')"
     ],
-    successStory: "You instantiated the test LSTM layer.",
+    successStory: "The LSTM reads a sequence and remembers what came before. That's what we need to read the sweep's passes.",
   },
   "ds-dl-15": {
     title: "Embedding (NLP)",
@@ -586,7 +586,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "First layer in NLP models: inputs are token index integers, outputs are dense continuous vectors.",
           "emb = Embedding(input_dim=10000, output_dim=128)\nprint('Embedding created.')"
     ],
-    successStory: "You practiced setting the embedding dimensions.",
+    successStory: "Each of the 10,000 words becomes a vector of 128 numbers. That's how text gets into a network.",
   },
   "ds-dl-16": {
     title: "Predict",
@@ -599,7 +599,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Access row zero, column zero using pred[0][0].",
           "pred = model.predict(X)\nprint(pred[0][0])"
     ],
-    successStory: "You read the sample value 0.8 from predict’s return value.",
+    successStory: "The network predicted 0.8 for the first case. That's a probability, not a certainty.",
   },
   "ds-dl-17": {
     title: "Evaluate",
@@ -612,7 +612,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "In this setup, accuracy is located at index 1.",
           "metric_values = model.evaluate(X_test, y_test)\nprint(metric_values[1])"
     ],
-    successStory: "You read the sample accuracy, 0.95, from the second position.",
+    successStory: "Accuracy of 0.95 on the test data. It's a good number, but I still want to see who it gets wrong.",
   },
   "ds-dl-18": {
     title: "Summary",
@@ -625,7 +625,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Invoke it right after defining the model to verify layer shapes align properly.",
           "model.summary()"
     ],
-    successStory: "You called summary on the test model.",
+    successStory: "The summary shows every layer and how many weights it has. I check that before any training.",
   },
   "ds-dl-19": {
     title: "Early Stopping",
@@ -638,7 +638,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "patience=5 allows 5 epochs without improvement before triggering early termination.",
           "es = EarlyStopping(patience=5)\nprint('Callback configured.')"
     ],
-    successStory: "You practiced configuring EarlyStopping with patience=5.",
+    successStory: "If the network goes five epochs without improving, training stops on its own.",
   },
   "ds-dl-20": {
     title: "Model Checkpoint",
@@ -651,7 +651,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Monitors val_loss by default: pass monitor='val_accuracy' to track classification accuracy.",
           "mc = ModelCheckpoint('best.h5', save_best_only=True)\nprint('Checkpoint armed.')"
     ],
-    successStory: "You configured the checkpoint call to save the best version.",
+    successStory: "The checkpoint saves only the best version of the network. If the next one gets worse, the good one stays saved.",
   },
   "ds-dl-21": {
     title: "Learning Rate",
@@ -664,7 +664,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Typical values: 0.001 (standard Adam default), 0.01, 0.0001. Too high causes divergence; too low stalls training.",
           "opt = Adam(learning_rate=0.001)\nprint('LR configured.')"
     ],
-    successStory: "You passed 0.001 as the learning rate to the test optimizer.",
+    successStory: "Learning rate of 0.001. Small steps: the network learns slower but doesn't overshoot.",
   },
   "ds-dl-22": {
     title: "Save Model",
@@ -677,7 +677,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Modern standard format: 'model.keras' (SavedModel) replacing legacy .h5.",
           "model.save('network.h5')"
     ],
-    successStory: "You called save with the path network.h5 in the simulation.",
+    successStory: "The network was saved to a file. Nobody has to train it all over again.",
   },
   "ds-dl-23": {
     title: "Load Model",
@@ -690,7 +690,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Once loaded, the model is instantly primed for .predict() without reconstructing layer definitions.",
           "model = load_model('network.h5')"
     ],
-    successStory: "You called load_model with the path network.h5 in the simulation.",
+    successStory: "The network came back from the file with the same weights as before.",
   },
   "ds-dl-24": {
     title: "PyTorch Tensor",
@@ -703,7 +703,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "torch.tensor(list) parallels NumPy's np.array(), backed by hardware acceleration features.",
           "t = torch.tensor([1, 2, 3])\nprint(t)"
     ],
-    successStory: "The exercise displayed the sample tensor representation.",
+    successStory: "The first tensor in PyTorch: 1, 2 and 3. It's a list the network knows how to use.",
   },
   "ds-dl-25": {
     title: "nn.Linear",
@@ -716,7 +716,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Unlike Keras (which infers inputs dynamically), PyTorch explicitly requires in_features and out_features.",
           "linear = nn.Linear(in_features=10, out_features=5)\nprint('Linear ready.')"
     ],
-    successStory: "You practiced configuring a linear layer from 10 to 5.",
+    successStory: "A linear layer that takes 10 values and returns 5.",
   },
   "ds-dl-26": {
     title: "nn.Module",
@@ -729,7 +729,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Define layers inside __init__ and data flow in forward(self, x). Here, just define the class skeleton.",
           "class MyNetwork(nn.Module): pass\nprint('Module created.')"
     ],
-    successStory: "You declared a subclass of the test module.",
+    successStory: "The network is a class now. In PyTorch, that's how you build your own network.",
   },
   "ds-dl-27": {
     title: "Autograd",
@@ -742,7 +742,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Subsequently calling .backward() computes gradients with respect to this tensor.",
           "t = torch.tensor(2.0, requires_grad=True)\nprint('Gradient enabled.')"
     ],
-    successStory: "You passed requires_grad=True to the test function.",
+    successStory: "With requires_grad, PyTorch tracks every calculation done with this value. That shows how much it moves the output.",
   },
   "ds-dl-28": {
     title: "Adam Optimizer",
@@ -755,7 +755,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Standard training loop: optimizer.zero_grad(), then loss.backward(), followed by optimizer.step().",
           "opt = optim.Adam(parameters, lr=0.001)\nprint('Optim Adam created.')"
     ],
-    successStory: "You practiced calling the Adam constructor.",
+    successStory: "Adam will adjust the weights at every step, at a rate of 0.001.",
   },
   "ds-dl-29": {
     title: "GPU with .cuda()",
@@ -768,7 +768,7 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Store the return value of t.cuda() before printing its device attribute.",
           "t = Tensor()\nt_gpu = t.cuda()\nprint(t_gpu.device)"
     ],
-    successStory: "The test object now carries the cuda device label.",
+    successStory: "The tensor is on the GPU. That's where big networks train in reasonable time.",
   },
   "ds-dl-30": {
     title: "Transfer Learning",
@@ -781,6 +781,6 @@ export const CHALLENGES_EN_DS1B: Record<string, LocalizedChallengeFields> = {
           "Pass weights='imagenet' when instantiating ResNet50.",
           "base = ResNet50(weights='imagenet')\nprint(base.weights)"
     ],
-    successStory: "You passed imagenet as the weight option to the test model.",
+    successStory: "The network starts with weights learned on ImageNet. No need to train from scratch.",
   },
 };

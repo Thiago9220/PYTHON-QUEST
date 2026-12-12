@@ -33,7 +33,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Criação de Listas",
       conceptExplanation: "Uma lista guarda itens em ordem. Use colchetes e separe os itens por vírgulas.\n\n```python\nprint([\"gate\", \"lift\", \"relay\"])\n```\n\n```text\n['gate', 'lift', 'relay']\n```",
       successNpc: "AI-7",
-      successStory: "Inventário de servidores registrado. O buffer está pronto para indexação.",
+      successStory: "Os três servidores estão guardados numa lista. Agora dá para consultar cada um pela posição.",
       solution: "servidores = ['Nginx', 'Apache', 'IIS']\nprint(servidores)",
     },
     {
@@ -56,7 +56,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Indexação de Listas",
       conceptExplanation: "Em uma lista, o índice 0 indica o primeiro item e -1 indica o último. Confira se a lista contém algum item antes de acessá-los.\n\n```python\nlabels = [\"gate\", \"lift\", \"relay\"]\nprint(labels[0], labels[-1])\n```\n\n```text\ngate relay\n```",
       successNpc: "AI-7",
-      successStory: "Extremidades da rede identificadas. O perímetro está mapeado.",
+      successStory: "O primeiro e o último da lista: o portão principal e o reserva. Já sabemos as duas pontas da rede.",
       solution: "print(ips[0])\nprint(ips[-1])",
     },
     {
@@ -79,7 +79,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Fatiamento (Slicing)",
       conceptExplanation: "Uma fatia [início:fim] cria uma lista com os itens na faixa. O limite final fica de fora.\n\n```python\nprint([2, 4, 6, 8][1:3])\n```\n\n```text\n[4, 6]\n```",
       successNpc: "AI-7",
-      successStory: "Cabeçalho extraído. O tipo de arquivo foi identificado como JPEG criptografado.",
+      successStory: "Os três primeiros itens bastam para saber que tipo de arquivo é esse. Não precisamos ler o resto.",
       solution: "print(dados[:3])",
     },
     {
@@ -101,7 +101,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Função len()",
       conceptExplanation: "`len()` conta itens de uma lista. Em uma lista de listas, conta apenas os itens do nível mais externo.\n\n```python\nprint(len([[1, 2], [3, 4]]))\n```\n\n```text\n2\n```",
       successNpc: "AI-7",
-      successStory: "Carga de rede calculada. 5 sessões ativas detectadas.",
+      successStory: "São 5 conexões ativas agora. Com esse número, o sistema divide a banda entre elas.",
       solution: "print(len(conexoes))",
     },
     {
@@ -124,7 +124,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método append()",
       conceptExplanation: ".append(item) adiciona um único item ao fim da lista existente. Leia a lista depois da chamada.\n\n```python\nqueue = [\"gauze\"]\nqueue.append(\"water\")\nprint(queue)\n```\n\n```text\n['gauze', 'water']\n```",
       successNpc: "AI-7",
-      successStory: "IP bloqueado. O sistema de defesa foi atualizado.",
+      successStory: "O IP suspeito entrou no fim da lista de bloqueio. Ele não passa mais.",
       solution: "blacklist.append('10.0.0.1')\nprint(blacklist)",
     },
     {
@@ -133,7 +133,7 @@ export const NINHO_LISTAS_WORLD: World = {
       challengeType: "troubleshooting",
       title: "O pedido que nunca sai da fila",
       description: "Investigue por que o pedido de insulina das Docas não sai da fila. Leia as evidências, responda à análise e corrija o despachante para que os pedidos saiam na ordem em que chegaram.",
-      narrative: "A Central despacha um pedido a cada cinco minutos. Os outros setores estão sendo atendidos, mas o pedido de insulina que a Lia fez antes das 06:00 continua parado. A AI-7 separou o código do ciclo e o histórico dos últimos despachos.",
+      narrative: "A Central despacha um pedido a cada cinco minutos. Os outros setores estão sendo atendidos, mas o pedido de insulina que a Lia fez antes das 06:00 continua parado. O AI-7 separou o código do ciclo e o histórico dos últimos despachos.",
       difficulty: "iniciante",
       setupCode: "fila = ['Docas-insulina']\nnovo_pedido = 'Energia-turbina'",
       expectedOutput: "Despachado: Docas-insulina\nNa fila: ['Energia-turbina']",
@@ -316,7 +316,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método sort()",
       conceptExplanation: ".`sort()` altera a ordem da lista existente. Imprima a variável depois de chamar o método.\n\n```python\ntimes = [9, 1, 4]\ntimes.sort()\nprint(times)\n```\n\n```text\n[1, 4, 9]\n```",
       successNpc: "AI-7",
-      successStory: "Vetor de ataque organizado. Começaremos pela porta FTP (21).",
+      successStory: "Portas em ordem crescente. Agora dá para conferir uma por uma, começando pela menor.",
       solution: "portas.sort()\nprint(portas)",
     },
     {
@@ -337,7 +337,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Funções min() e max()",
       conceptExplanation: "`min()` e `max()` recuperam os extremos sem ordenar nem alterar a lista. A sequência precisa ter ao menos um item.\n\n```python\ntimes = [9, 2, 14]\nprint(min(times), max(times))\n```\n\n```text\n2 14\n```",
       successNpc: "AI-7",
-      successStory: "Servidor de 5ms selecionado como host primário.",
+      successStory: "Achei o servidor mais rápido e o mais lento. Vamos trabalhar pelo mais rápido.",
       solution: "print(min(pings))\nprint(max(pings))",
     },
     {
@@ -358,7 +358,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Função sum()",
       conceptExplanation: "`sum()` soma os itens numéricos de um iterável. Uma lista vazia produz zero com o valor inicial padrão.\n\n```python\nprint(sum([12, 3, 5]))\n```\n\n```text\n20\n```",
       successNpc: "AI-7",
-      successStory: "960KB prontos para transferência. Iniciando upload criptografado.",
+      successStory: "A carga soma 960 KB. Sabendo o tamanho, dá para copiar tudo sem perder nada no caminho.",
       solution: "print(sum(pacotes))",
     },
     {
@@ -380,7 +380,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Operador in",
       conceptExplanation: "in testa se a lista contém um item igual ao procurado. A resposta é True ou False.\n\n```python\nprint(\"pump\" in [\"lift\", \"pump\"])\n```\n\n```text\nTrue\n```",
       successNpc: "AI-7",
-      successStory: "Acesso negado. O invasor foi redirecionado para um honeypot.",
+      successStory: "Esse IP não está na lista de permitidos, então o pedido fica de fora.",
       solution: "print('192.168.1.50' in permitidos)",
     },
     {
@@ -388,7 +388,7 @@ export const NINHO_LISTAS_WORLD: World = {
       worldId: "ninho-listas",
       title: "Matriz de Dados",
       description: "Dada a matriz 3x3 'grid', acesse e imprima o elemento central (o número 5).",
-      narrative: "O Core usa proteção em camadas (matrizes). Para acessar o núcleo, você deve indexar a coordenada central da grade de segurança.",
+      narrative: "A grade de segurança deste setor é uma matriz em camadas. Para chegar ao centro dela, indexe a coordenada do meio.",
       difficulty: "avancado",
       setupCode: "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
       expectedOutput: "5",
@@ -403,7 +403,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Listas Aninhadas (Matrizes)",
       conceptExplanation: "Em uma matriz representada por listas, acesse a linha com o primeiro índice e a coluna com o segundo.\n\n```python\ngrid = [[7, 8], [9, 10]]\nprint(grid[1][0])\n```\n\n```text\n9\n```",
       successNpc: "AI-7",
-      successStory: "Núcleo acessado! A grade de segurança foi perfurada exatamente no centro.",
+      successStory: "Linha do meio, coluna do meio: o 5. Numa lista de listas, são dois índices para chegar ao centro.",
       solution: "print(grid[1][1])",
     },
     {
@@ -426,7 +426,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Troca de Valores (Swap)",
       conceptExplanation: "Uma atribuição em pares avalia os itens à direita antes de gravar nas posições à esquerda.\n\n```python\nitems = [\"a\", \"b\", \"c\"]\nitems[0], items[2] = items[2], items[0]\nprint(items)\n```\n\n```text\n['c', 'b', 'a']\n```",
       successNpc: "AI-7",
-      successStory: "Handshake invertido. O firewall foi enganado, e o setor de armazenamento em lote está aberto.",
+      successStory: "As duas chaves trocaram de lugar. O sistema leu na ordem que esperava e abriu a próxima área.",
       solution: "chaves[0], chaves[1] = chaves[1], chaves[0]\nprint(chaves)",
     },
     {
@@ -449,7 +449,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método insert()",
       conceptExplanation: ".insert(índice, item) coloca o item antes da posição indicada e desloca o restante da lista.\n\n```python\nqueue = [\"red\", \"blue\"]\nqueue.insert(1, \"green\")\nprint(queue)\n```\n\n```text\n['red', 'green', 'blue']\n```",
       successNpc: "AI-7",
-      successStory: "IP prioritário posicionado. O firewall agora checa esse alvo antes de qualquer outro.",
+      successStory: "O IP entrou na posição 0, no topo da lista. Ele vai ser conferido antes de todos.",
       solution: "blacklist.insert(0, '0.0.0.0')\nprint(blacklist)",
     },
     {
@@ -471,7 +471,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método remove()",
       conceptExplanation: ".remove(valor) retira a primeira ocorrência igual ao valor. Se o item estiver ausente, a chamada levanta ValueError.\n\n```python\nitems = [\"a\", \"b\", \"a\"]\nitems.remove(\"a\")\nprint(items)\n```\n\n```text\n['b', 'a']\n```",
       successNpc: "AI-7",
-      successStory: "Nó comprometido isolado. O cluster volta a operar em condições limpas.",
+      successStory: "O nó comprometido saiu da lista. Os outros continuam funcionando sem ele.",
       solution: "cluster.remove('COMPROMETIDO')\nprint(cluster)",
     },
     {
@@ -493,7 +493,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método index()",
       conceptExplanation: ".index(valor) devolve o índice da primeira ocorrência. Se o valor não existir, levanta ValueError.\n\n```python\nprint([\"open\", \"hold\", \"open\"].index(\"hold\"))\n```\n\n```text\n1\n```",
       successNpc: "AI-7",
-      successStory: "Posição triangulada. O timestamp do invasor já foi correlacionado com a câmera de segurança.",
+      successStory: "Achei a posição do IP nos registros. Com ela, dá para saber em que momento ele apareceu.",
       solution: "print(rastreio.index('172.16.0.5'))",
     },
     {
@@ -515,7 +515,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método count()",
       conceptExplanation: ".count(valor) conta quantos elementos são iguais ao valor dado. Um valor ausente produz zero.\n\n```python\nprint([4, 2, 4, 4].count(4))\n```\n\n```text\n3\n```",
       successNpc: "AI-7",
-      successStory: "Frequência confirmada: 3 tentativas em poucos segundos. Alerta de força bruta acionado.",
+      successStory: "O mesmo IP tentou 3 vezes em poucos segundos. Isso não é engano, é alguém forçando a entrada.",
       solution: "print(tentativas.count('5.5.5.5'))",
     },
     {
@@ -537,7 +537,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método extend()",
       conceptExplanation: ".extend(iterável) adiciona cada elemento do iterável à lista existente. A lista ganha vários itens.\n\n```python\nqueue = [\"gauze\"]\nqueue.extend([\"water\", \"ice\"])\nprint(queue)\n```\n\n```text\n['gauze', 'water', 'ice']\n```",
       successNpc: "AI-7",
-      successStory: "Buffers unificados. Cinco alvos prontos para ataque coordenado em paralelo.",
+      successStory: "As duas listas viraram uma só. Agora temos todos os endereços no mesmo lugar.",
       solution: "alvos.extend(novos_alvos)\nprint(alvos)",
     },
     {
@@ -559,7 +559,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Slicing Reverso",
       conceptExplanation: "Uma fatia com passo -1 percorre a sequência do fim ao começo e cria uma nova lista.\n\n```python\nprint([10, 20, 30][::-1])\n```\n\n```text\n[30, 20, 10]\n```",
       successNpc: "AI-7",
-      successStory: "Mensagem decifrada. O payload original foi reconstituído byte a byte.",
+      successStory: "A mensagem estava de trás para frente. Invertida, ela voltou a fazer sentido.",
       solution: "print(codigo[::-1])",
     },
     {
@@ -581,7 +581,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "List Comprehension",
       conceptExplanation: "Uma compreensão aplica a expressão no início dos colchetes a cada item do iterável.\n\n```python\nprint([n + 1 for n in [2, 5]])\n```\n\n```text\n[3, 6]\n```",
       successNpc: "AI-7",
-      successStory: "Transformação em massa concluída. Todos os pacotes passaram pela validação simultaneamente.",
+      successStory: "Cada valor dobrou em uma linha só. Todos os pacotes passaram pela nova checagem.",
       solution: "dobrados = [n * 2 for n in numeros]\nprint(dobrados)",
     },
     {
@@ -603,7 +603,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Função sorted() com reverse",
       conceptExplanation: "`sorted()` cria uma lista ordenada. reverse=True inverte o sentido da ordenação.\n\n```python\nprint(sorted([8, 3, 5], reverse=True))\n```\n\n```text\n[8, 5, 3]\n```",
       successNpc: "AI-7",
-      successStory: "Ranking de ameaças finalizado. A defesa neutralizará o IP de score 92 primeiro.",
+      successStory: "Ranking pronto, do maior risco para o menor. O primeiro da lista é o primeiro a ser tratado.",
       solution: "ranking = sorted(ameacas, reverse=True)\nprint(ranking)",
     },
     {
@@ -625,7 +625,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método join()",
       conceptExplanation: "Chame .`join()` sobre o separador. Os elementos a juntar precisam ser strings.\n\n```python\nprint(\"-\".join([\"dock\", \"gate\", \"7\"]))\n```\n\n```text\ndock-gate-7\n```",
       successNpc: "AI-7",
-      successStory: "Path reconstruído. O endereço completo está pronto para acesso direto.",
+      successStory: "As partes viraram um caminho completo, separado por barras. Agora sabemos onde o arquivo está.",
       solution: "partes = ['etc', 'opt', 'corphq', 'config']\nprint('/'.join(partes))",
     },
     {
@@ -647,7 +647,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método split()",
       conceptExplanation: ".`split()` separa um texto em uma lista. Um separador explícito mantém campos vazios entre separadores consecutivos.\n\n```python\nprint(\"red;;blue\".split(\";\"))\n```\n\n```text\n['red', '', 'blue']\n```",
       successNpc: "AI-7",
-      successStory: "Header fragmentado em 4 campos. O parser pode processar cada coluna individualmente.",
+      successStory: "A linha virou uma lista de campos. Dá para ler cada coluna separada.",
       solution: "csv = 'id,nome,nivel,acesso'\ntokens = csv.split(',')\nprint(tokens)",
     },
     {
@@ -669,7 +669,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "List Comprehension com Filtro",
       conceptExplanation: "O if no fim da compreensão decide quais itens entram na nova lista.\n\n```python\nprint([n for n in [1, 4, 6] if n > 3])\n```\n\n```text\n[4, 6]\n```",
       successNpc: "AI-7",
-      successStory: "Filtro aplicado. Apenas os pacotes pares seguiram para a próxima etapa do pipeline.",
+      successStory: "Só os números pares ficaram. Os ímpares saíram numa única expressão.",
       solution: "numeros = [1, 2, 3, 4, 5, 6, 7, 8]\npares = [n for n in numeros if n % 2 == 0]\nprint(pares)",
     },
     {
@@ -691,7 +691,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Método clear()",
       conceptExplanation: ".`clear()` remove todos os itens da lista existente. Outros nomes que apontam para a mesma lista também veem a mudança.\n\n```python\nitems = [1, 2]\nalias = items\nitems.clear()\nprint(alias)\n```\n\n```text\n[]\n```",
       successNpc: "AI-7",
-      successStory: "Cache totalmente expurgado. A auditoria encontrará apenas um buffer limpo.",
+      successStory: "O cache está vazio. Os dados sensíveis não vão parar no backup.",
       solution: "cache = ['tmp1', 'tmp2', 'tmp3']\ncache.clear()\nprint(cache)",
     },
     {
@@ -713,7 +713,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Cópia vs Referência",
       conceptExplanation: ".`copy()` cria uma lista externa independente. Objetos aninhados ainda são compartilhados em uma cópia rasa.\n\n```python\nfirst = [1, 2]\nsecond = first.copy()\nsecond.append(3)\nprint(first, second)\n```\n\n```text\n[1, 2] [1, 2, 3]\n```",
       successNpc: "AI-7",
-      successStory: "Backup isolado. As mutações experimentais não contaminaram o dataset principal.",
+      successStory: "A cópia ganhou um item novo, e a original não mudou. Agora dá para testar sem estragar os dados.",
       solution: "original = ['A', 'B', 'C']\nbackup = original.copy()\nbackup.append('NOVO')\nprint(original)",
     },
     {
@@ -735,7 +735,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Concatenação com +",
       conceptExplanation: "Somar duas listas com + cria outra lista com os itens da esquerda seguidos pelos da direita.\n\n```python\nprint([\"start\"] + [\"middle\", \"end\"])\n```\n\n```text\n['start', 'middle', 'end']\n```",
       successNpc: "AI-7",
-      successStory: "Pacote montado preservando os buffers originais. Pronto para transmissão.",
+      successStory: "O pacote novo junta as duas listas, e as originais continuam intactas. Vamos precisar delas de novo.",
       solution: "header = ['SOF', 'LEN']\npayload = ['D1', 'D2', 'D3']\npacote = header + payload\nprint(pacote)",
     },
     {
@@ -757,7 +757,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Operador * em Listas",
       conceptExplanation: "O operador * repete os elementos de uma lista. Se o item for mutável, as repetições apontam para o mesmo objeto.\n\n```python\nprint([\"idle\"] * 3)\n```\n\n```text\n['idle', 'idle', 'idle']\n```",
       successNpc: "AI-7",
-      successStory: "Buffer de 5 slots inicializado em zero. Pronto para ingestão de telemetria.",
+      successStory: "Cinco espaços zerados, prontos para a próxima leitura do sensor.",
       solution: "padrao = [0] * 5\nprint(padrao)",
     },
     {
@@ -779,7 +779,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Unpacking (Desempacotamento)",
       conceptExplanation: "Em atribuição por desempacotamento, a ordem dos nomes acompanha a ordem dos itens. Sem *, as quantidades devem coincidir.\n\n```python\nitem, status = [\"relay\", \"ready\"]\nprint(status)\n```\n\n```text\nready\n```",
       successNpc: "AI-7",
-      successStory: "Coordenadas extraídas em paralelo. As três dimensões estão prontas para cálculo vetorial.",
+      successStory: "Cada coordenada foi para a sua variável numa linha só: x, y e z.",
       solution: "coord = [10, 20, 30]\nx, y, z = coord\nprint(x)\nprint(y)\nprint(z)",
     },
     {
@@ -801,7 +801,7 @@ export const NINHO_LISTAS_WORLD: World = {
       concept: "Starred Unpacking",
       conceptExplanation: "Um nome precedido por * recebe a lista dos itens que sobram no desempacotamento. Também pode aparecer no meio.\n\n```python\nfirst, *middle, last = [1, 2, 3, 4]\nprint(middle)\n```\n\n```text\n[2, 3]\n```",
       successNpc: "AI-7",
-      successStory: "Header isolado em uma operação. O payload está pronto para descriptografia em bloco.",
+      successStory: "O primeiro item é o cabeçalho, o resto é o conteúdo. O asterisco separou os dois de uma vez.",
       solution: "pacote = ['SOF', 'D1', 'D2', 'D3', 'D4']\nheader, *corpo = pacote\nprint(header)\nprint(corpo)",
     },
     {

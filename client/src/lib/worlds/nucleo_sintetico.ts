@@ -33,7 +33,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Frameworks de Deep Learning",
       conceptExplanation: "Frameworks de deep learning oferecem tensores, camadas e cálculo de gradientes. Um dicionário Python pode guardar as escolhas antes de criar a rede.\n\n```python\narchitecture = {\"layers\": 2, \"width\": 32}\nprint(architecture[\"layers\"])\n```\n\n```text\n2\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Sinapses acesas.",
+      successStory: "A rede tem 3 camadas ocultas e 128 tensores. É daqui que eu cuido dos pesos.",
       solution: "config = {'camadas_ocultas': 3, 'tensores': 128}\nprint(config['tensores'])",
     },
     {
@@ -57,7 +57,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "API Sequential e Dense",
       conceptExplanation: "O Sequential liga camadas em ordem. Dense calcula uma combinação aprendida das entradas para cada unidade.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((3,)), layers.Dense(8), layers.Dense(1)])\nprint(model.output_shape)\n```\n\n```text\n(None, 1)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Duas camadas registradas no modelo de teste.",
+      successStory: "Duas camadas empilhadas. A rede passa os dados de uma para a outra, em ordem.",
       solution: "modelo = Sequential([Dense(64), Dense(10)])\nprint(len(modelo.l))",
     },
     {
@@ -81,7 +81,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Compilação (Optimizer e Loss)",
       conceptExplanation: "O compile associa o otimizador, a função de perda e as métricas usadas no treino e na avaliação.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\", metrics=[\"mae\"])\n```",
       successNpc: "Curador de Pesos",
-      successStory: "O modelo de teste registrou adam e mse.",
+      successStory: "Otimizador adam, perda mse. A rede já sabe medir o próprio erro e como corrigi-lo.",
       solution: "modelo.compile(optimizer='adam', loss='mse')\nprint(modelo.loss)",
     },
     {
@@ -106,7 +106,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       conceptExplanation: "Uma época passa pelo conjunto de treino. O batch é o grupo de exemplos usado em uma etapa de atualização.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nhistory = model.fit(X, y, epochs=3, batch_size=2, verbose=0)\nprint(len(history.history[\"loss\"]))\n```\n\n```text\n3\n```",
       successNpc: "Curador de Pesos",
       successDisplay: "note",
-      successStory: "Cinco épocas registradas na chamada simulada.",
+      successStory: "Cinco épocas: a rede vai passar cinco vezes pelos mesmos dados.",
       solution: "modelo.fit(X, y, epochs=5)\nprint(modelo.epochs)",
     },
     {
@@ -130,7 +130,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Funções de Ativação",
       conceptExplanation: "Uma ativação não linear permite que camadas encadeadas representem relações não lineares. A ReLU zera entradas negativas.\n\n```python-external\nimport keras\nvalues = keras.ops.convert_to_tensor([-2.0, 0.0, 3.0])\nprint(keras.ops.convert_to_numpy(keras.activations.relu(values)).tolist())\n```\n\n```text\n[0.0, 0.0, 3.0]\n```",
       successNpc: "Curador de Pesos",
-      successStory: "A camada de teste registrou ReLU como ativação.",
+      successStory: "ReLU na camada. Valores negativos viram zero, e o resto passa.",
       solution: "camada = Dense(64, activation='relu')\nprint('ReLU ativada.')",
     },
     {
@@ -154,7 +154,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Sigmoid (Saída Binária)",
       conceptExplanation: "A sigmoide transforma um número em um valor entre zero e um. Uma unidade sigmoide pode representar a probabilidade da classe positiva.\n\n```python-external\nimport keras\nprint(float(keras.activations.sigmoid(keras.ops.convert_to_tensor(0.0))))\n```\n\n```text\n0.5\n```",
       successNpc: "Curador de Pesos",
-      successStory: "A camada de teste registrou sigmoid para a saída binária.",
+      successStory: "Sigmoid na saída. A resposta vira uma probabilidade entre 0 e 1.",
       solution: "saida = Dense(1, activation='sigmoid')\nprint('Sigmoid pronta.')",
     },
     {
@@ -178,7 +178,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Softmax (Multi-classe)",
       conceptExplanation: "O softmax transforma os escores de classes mutuamente exclusivas em valores que somam um no eixo das classes.\n\n```python-external\nimport keras\nvalues = keras.activations.softmax(keras.ops.convert_to_tensor([1.0, 1.0]))\nprint(keras.ops.convert_to_numpy(values).tolist())\n```\n\n```text\n[0.5, 0.5]\n```",
       successNpc: "Curador de Pesos",
-      successStory: "A camada de teste registrou softmax como ativação.",
+      successStory: "Softmax com 10 saídas. Cada classe recebe uma probabilidade, e todas somam 1.",
       solution: "saida = Dense(10, activation='softmax')\nprint('Softmax configurada.')",
     },
     {
@@ -202,7 +202,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Input Shape",
       conceptExplanation: "O formato de entrada descreve um exemplo. A dimensão do lote fica de fora de Input(shape=...).\n\n```python-external\nimport keras\nfrom keras import layers\ninputs = keras.Input(shape=(8, 3))\nprint(inputs.shape)\n```\n\n```text\n(None, 8, 3)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "O formato de entrada registrado foi (784,).",
+      successStory: "A primeira camada espera 784 valores de entrada. Sem isso, ela não sabe o que vai receber.",
       solution: "entrada = Dense(64, input_shape=(784,))\nprint('Input definido.')",
     },
     {
@@ -226,7 +226,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Dropout",
       conceptExplanation: "O dropout zera aleatoriamente parte das ativações durante o treino. Por padrão, ele é desativado na inferência.\n\n```python-external\nimport keras\nfrom keras import layers\nblock = keras.Sequential([layers.Input((4,)), layers.Dense(8), layers.Dropout(0.2)])\nprint(block.output_shape)\n```\n\n```text\n(None, 8)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "A taxa de dropout configurada foi 0,5.",
+      successStory: "Dropout de 0,5: metade dos neurônios desliga em cada passo. Assim a rede não decora os exemplos.",
       solution: "drop = Dropout(0.5)\nprint('Dropout ativo.')",
     },
     {
@@ -250,7 +250,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Batch Normalization",
       conceptExplanation: "Batch normalization usa estatísticas dos lotes no treino e estatísticas acumuladas na inferência. Ela também aprende escala e deslocamento.\n\n```python-external\nimport keras\nfrom keras import layers\nblock = keras.Sequential([layers.Input((4,)), layers.BatchNormalization()])\nprint(block.output_shape)\n```\n\n```text\n(None, 4)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você instanciou a camada de normalização de teste.",
+      successStory: "A normalização deixa os valores de cada lote na mesma faixa. O treino fica mais estável.",
       solution: "bn = BatchNormalization()\nprint('BatchNorm.')",
     },
     {
@@ -274,7 +274,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Flatten",
       conceptExplanation: "O Flatten combina as dimensões de cada exemplo em um vetor. A dimensão do lote permanece separada.\n\n```python-external\nimport keras\nfrom keras import layers\nx = keras.ops.zeros((2, 3, 4))\nprint(layers.Flatten()(x).shape)\n```\n\n```text\n(2, 12)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você instanciou a camada Flatten de teste.",
+      successStory: "O Flatten achata a grade numa linha só, para a próxima camada conseguir ler.",
       solution: "f = Flatten()\nprint('Flatten ok.')",
     },
     {
@@ -298,7 +298,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Convolutional Neural Networks",
       conceptExplanation: "Uma Conv2D desliza filtros sobre as dimensões espaciais. Cada filtro aprende a detectar um padrão local.\n\n```python-external\nimport keras\nfrom keras import layers\nimage = keras.ops.zeros((1, 8, 8, 1))\nprint(layers.Conv2D(4, 3, padding=\"same\")(image).shape)\n```\n\n```text\n(1, 8, 8, 4)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você praticou a configuração de uma convolução 2D.",
+      successStory: "Uma convolução com 32 filtros 3 × 3. Cada filtro procura um padrão pequeno na imagem.",
       solution: "conv = Conv2D(32, kernel_size=(3,3), activation='relu')\nprint('Conv2D pronta.')",
     },
     {
@@ -322,7 +322,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Pooling",
       conceptExplanation: "O max pooling resume cada região pelo maior valor. Isso reduz a resolução espacial sem aprender pesos.\n\n```python-external\nimport keras\nfrom keras import layers\nimage = keras.ops.zeros((1, 8, 8, 4))\nprint(layers.MaxPooling2D(pool_size=2)(image).shape)\n```\n\n```text\n(1, 4, 4, 4)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você praticou a configuração de pooling com janela 2 × 2.",
+      successStory: "Pooling 2 × 2: de cada quatro valores, fica o maior. A imagem encolhe e o importante continua lá.",
       solution: "pool = MaxPooling2D(pool_size=(2,2))\nprint('Pool ok.')",
     },
     {
@@ -346,7 +346,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Recurrent Neural Networks (LSTM)",
       conceptExplanation: "Uma LSTM processa sequências com um estado que carrega informação entre passos. A entrada tem lote, tempo e variáveis.\n\n```python-external\nimport keras\nfrom keras import layers\nsequence = keras.ops.zeros((2, 5, 3))\nprint(layers.LSTM(4)(sequence).shape)\n```\n\n```text\n(2, 4)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você instanciou a camada LSTM de teste.",
+      successStory: "A LSTM lê uma sequência e lembra do que veio antes. É disso que precisamos para ler as passagens da varredura.",
       solution: "lstm = LSTM(64)\nprint('LSTM ativa.')",
     },
     {
@@ -370,7 +370,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Embeddings",
       conceptExplanation: "Embedding transforma cada ID inteiro em um vetor aprendido. O ID deve estar entre zero e input_dim - 1.\n\n```python-external\nimport keras\nfrom keras import layers\ntokens = keras.ops.convert_to_tensor([[2, 7, 1]])\nprint(layers.Embedding(input_dim=16, output_dim=4)(tokens).shape)\n```\n\n```text\n(1, 3, 4)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você praticou a configuração das dimensões de um embedding.",
+      successStory: "Cada uma das 10 mil palavras vira um vetor de 128 números. É assim que texto entra numa rede.",
       solution: "emb = Embedding(input_dim=10000, output_dim=128)\nprint('Embedding criado.')",
     },
     {
@@ -394,7 +394,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Inferência em Keras",
       conceptExplanation: "O predict produz uma saída para cada entrada sem atualizar pesos. Mantenha o mesmo pré-processamento usado no treino.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nmodel.fit(X, y, epochs=1, verbose=0)\nprint(model.predict(X[:2], verbose=0).shape)\n```\n\n```text\n(2, 1)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você leu o valor de exemplo 0,8 no retorno de predict.",
+      successStory: "A rede previu 0,8 para o primeiro caso. É uma probabilidade, não uma certeza.",
       solution: "pred = modelo.predict(X)\nprint(pred[0][0])",
     },
     {
@@ -418,7 +418,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Evaluate",
       conceptExplanation: "O evaluate compara previsões e alvos com a perda e as métricas configuradas em compile. return_dict identifica cada valor pelo nome.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nmodel.fit(X, y, epochs=1, verbose=0)\nmetrics = model.evaluate(X, y, verbose=0, return_dict=True)\nprint(sorted(metrics))\n```\n\n```text\n['loss']\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você leu a acurácia de exemplo, 0,95, na segunda posição.",
+      successStory: "Acurácia de 0,95 nos dados de teste. É um bom número, mas ainda quero ver em quem ela erra.",
       solution: "metricas = modelo.evaluate(X_test, y_test)\nprint(metricas[1])",
     },
     {
@@ -442,7 +442,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Model Summary",
       conceptExplanation: "O summary inspeciona as camadas, formatos e contagens de parâmetros de um modelo construído.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.summary()\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você chamou summary no modelo de teste.",
+      successStory: "O resumo mostra cada camada e quantos pesos ela tem. Eu confiro isso antes de qualquer treino.",
       solution: "modelo.summary()",
     },
     {
@@ -466,7 +466,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Callbacks (Early Stopping)",
       conceptExplanation: "O EarlyStopping monitora uma métrica por época. Com val_loss, forneça dados de validação ao fit.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\nstop = keras.callbacks.EarlyStopping(monitor=\"val_loss\", patience=2, restore_best_weights=True)\nmodel.fit(X, y, epochs=12, validation_split=0.25, callbacks=[stop], verbose=0)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você praticou a configuração de EarlyStopping com patience=5.",
+      successStory: "Se a rede passar cinco épocas sem melhorar, o treino para sozinho.",
       solution: "from tensorflow.keras.callbacks import EarlyStopping\nes = EarlyStopping(patience=5)\nprint('Callback configurado.')",
     },
     {
@@ -490,7 +490,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Model Checkpoint",
       conceptExplanation: "O ModelCheckpoint pode gravar só o modelo com a melhor métrica observada até então. Ele recebe a métrica durante o fit.\n\n```python-external\nimport keras\nfrom keras import layers\nimport numpy as np\n\nX = np.array([[0, 1], [1, 0], [1, 1], [2, 1]], dtype=\"float32\")\ny = np.array([[1], [2], [3], [5]], dtype=\"float32\")\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.compile(optimizer=\"adam\", loss=\"mse\")\ncheckpoint = keras.callbacks.ModelCheckpoint(\"best.keras\", monitor=\"val_loss\", save_best_only=True)\nmodel.fit(X, y, epochs=3, validation_split=0.25, callbacks=[checkpoint], verbose=0)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você configurou a chamada de checkpoint para salvar a melhor versão.",
+      successStory: "O checkpoint guarda só a melhor versão da rede. Se a próxima piorar, a boa continua salva.",
       solution: "from tensorflow.keras.callbacks import ModelCheckpoint\nmc = ModelCheckpoint('best.h5', save_best_only=True)\nprint('Checkpoint armado.')",
     },
     {
@@ -514,7 +514,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Learning Rate",
       conceptExplanation: "A taxa de aprendizado controla a escala das atualizações do otimizador. Um valor alto demais pode dificultar a convergência.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\noptimizer = keras.optimizers.Adam(learning_rate=0.0003)\nmodel.compile(optimizer=optimizer, loss=\"mse\")\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você passou 0,001 como taxa de aprendizado ao otimizador de teste.",
+      successStory: "Taxa de aprendizado de 0,001. Passos pequenos: a rede aprende mais devagar, mas não passa do ponto.",
       solution: "from tensorflow.keras.optimizers import Adam\nopt = Adam(learning_rate=0.001)\nprint('LR configurado.')",
     },
     {
@@ -538,7 +538,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Persistência de Modelo",
       conceptExplanation: "O formato .keras preserva a configuração e os pesos. Um modelo compilado também pode incluir o estado do otimizador.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.save(\"radio.keras\")\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você chamou save com o caminho rede.h5 na simulação.",
+      successStory: "A rede foi salva em arquivo. Ninguém precisa treinar tudo de novo.",
       solution: "modelo.save('rede.h5')",
     },
     {
@@ -562,7 +562,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Load Model",
       conceptExplanation: "Carregue um modelo salvo para reutilizar sua arquitetura e seus pesos. Para prever, aplique às entradas as mesmas transformações do treino.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((2,)), layers.Dense(1)])\nmodel.save(\"radio.keras\")\nrestored = keras.models.load_model(\"radio.keras\")\nprint(restored.output_shape)\n```\n\n```text\n(None, 1)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você chamou load_model com o caminho rede.h5 na simulação.",
+      successStory: "A rede voltou do arquivo, com os mesmos pesos de antes.",
       solution: "from tensorflow.keras.models import load_model\nmodelo = load_model('rede.h5')",
     },
     {
@@ -586,7 +586,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "PyTorch Tensors",
       conceptExplanation: "Um tensor tem formato, tipo e dispositivo. Escolha o tipo de acordo com o cálculo que será feito.\n\n```python-external\nimport torch\nreadings = torch.tensor([[11, 12], [10, 14]], dtype=torch.float32)\nprint(readings.shape)\n```\n\n```text\ntorch.Size([2, 2])\n```",
       successNpc: "Curador de Pesos",
-      successStory: "O exercício exibiu a representação de exemplo do tensor.",
+      successStory: "O primeiro tensor no PyTorch: 1, 2 e 3. É uma lista que a rede sabe usar.",
       solution: "import torch\nt = torch.tensor([1, 2, 3])\nprint(t)",
     },
     {
@@ -610,7 +610,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Camadas PyTorch (nn.Linear)",
       conceptExplanation: "O nn.Linear transforma a última dimensão da entrada. in_features é seu tamanho de entrada e out_features é o de saída.\n\n```python-external\nimport torch\nfrom torch import nn\nlayer = nn.Linear(4, 2)\nprint(layer(torch.zeros(3, 4)).shape)\n```\n\n```text\ntorch.Size([3, 2])\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você praticou a configuração de uma camada linear de 10 para 5.",
+      successStory: "Uma camada linear que recebe 10 valores e devolve 5.",
       solution: "import torch.nn as nn\nlinear = nn.Linear(in_features=10, out_features=5)\nprint('Linear pronta.')",
     },
     {
@@ -634,7 +634,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "nn.Module",
       conceptExplanation: "Uma subclasse de nn.Module registra as camadas atribuídas após `super()`.`__init__()`. O forward define como a entrada passa por elas.\n\n```python-external\nfrom torch import nn\n\nclass RadioModel(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.output = nn.Linear(4, 1)\n\n    def forward(self, readings):\n        return self.output(readings)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você declarou uma subclasse do módulo de teste.",
+      successStory: "A rede agora é uma classe. No PyTorch, é assim que se monta uma rede própria.",
       solution: "import torch.nn as nn\nclass MinhaRede(nn.Module): pass\nprint('Módulo criado.')",
     },
     {
@@ -658,7 +658,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Autograd (Diferenciação Automática)",
       conceptExplanation: "O autograd rastreia operações sobre tensores marcados. backward calcula o gradiente da saída em relação a esses tensores.\n\n```python-external\nimport torch\nx = torch.tensor(3.0, requires_grad=True)\ny = x ** 2\ny.backward()\nprint(x.grad.item())\n```\n\n```text\n6.0\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você passou requires_grad=True à função de teste.",
+      successStory: "Com requires_grad, o PyTorch acompanha cada conta feita com esse valor. Assim dá para saber o quanto ele mexe na saída.",
       solution: "import torch\nt = torch.tensor(2.0, requires_grad=True)\nprint('Gradiente ativado.')",
     },
     {
@@ -682,7 +682,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Otimizadores PyTorch",
       conceptExplanation: "O otimizador mantém referências aos parâmetros. Limpe gradientes, execute backward e depois chame step para atualizá-los.\n\n```python-external\nimport torch\nfrom torch import nn\nmodel = nn.Linear(1, 1)\noptimizer = torch.optim.Adam(model.parameters(), lr=0.001)\noptimizer.zero_grad()\nloss = (model(torch.tensor([[2.0]])) - 5).square().mean()\nloss.backward()\noptimizer.step()\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você praticou a chamada ao construtor do Adam.",
+      successStory: "O Adam vai ajustar os pesos a cada passo, com taxa de 0,001.",
       solution: "import torch.optim as optim\nopt = optim.Adam(parametros, lr=0.001)\nprint('Optim Adam criado.')",
     },
     {
@@ -706,7 +706,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "GPU em PyTorch",
       conceptExplanation: "Modelo e entradas precisam estar no mesmo dispositivo. Escolha CUDA quando disponível ou use CPU.\n\n```python-external\nimport torch\ndevice = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\nreadings = torch.tensor([11.0, 12.0], device=device)\nprint(readings.device)\n```",
       successNpc: "Curador de Pesos",
-      successStory: "O objeto de teste agora tem o rótulo de dispositivo cuda.",
+      successStory: "O tensor está na GPU. É lá que redes grandes treinam em tempo razoável.",
       solution: "t = Tensor()\nt_gpu = t.cuda()\nprint(t_gpu.device)",
     },
     {
@@ -730,7 +730,7 @@ export const NUCLEO_SINTETICO_WORLD: World = {
       concept: "Transfer Learning",
       conceptExplanation: "Transfer learning reaproveita pesos de uma tarefa anterior. Você pode congelar a base e treinar uma nova saída.\n\n```python-external\nimport keras\nfrom keras import layers\nbase = keras.applications.MobileNetV2(weights=\"imagenet\", include_top=False, pooling=\"avg\")\nbase.trainable = False\nmodel = keras.Sequential([base, layers.Dense(2)])\n```",
       successNpc: "Curador de Pesos",
-      successStory: "Você passou imagenet como opção de pesos ao modelo de teste.",
+      successStory: "A rede começa com pesos aprendidos no ImageNet. Não precisamos treinar do zero.",
       solution: "base = ResNet50(weights='imagenet')\nprint(base.weights)",
     },
   ],

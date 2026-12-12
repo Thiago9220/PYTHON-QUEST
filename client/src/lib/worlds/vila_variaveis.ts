@@ -96,7 +96,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Processamento Aritmético (Operadores)",
       conceptExplanation: "Entre números, + soma os dois valores. O resultado pode ser guardado em outra variável.\n\n```python\ntotal = 12 + 8\nprint(total)\n```\n\n```text\n20\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Sincronização concluída! A chave numérica estabilizou a conexão. O Node Primário está online. Você está pronto para avançar na rede.",
+      successStory: "A soma deu 15. O terminal aceitou e liberou o próximo comando.",
       solution: "a = 5\nb = 10\nprint(a + b)",
     },
     {
@@ -126,7 +126,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Concatenação de Strings",
       conceptExplanation: "O operador + junta duas strings na ordem em que aparecem. Para inserir um espaço, inclua-o em uma delas.\n\n```python\nprint(\"Terminal \" + \"Alpha\")\n```\n\n```text\nTerminal Alpha\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Fusão completa. O protocolo Python3 foi carregado no seu buffer de execução.",
+      successStory: "Nome e versão viraram um comando só. O terminal reconheceu o programa.",
     },
     {
       id: "py-05",
@@ -151,7 +151,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Tipos de Dados",
       conceptExplanation: "`type()` informa a classe do valor. O mesmo número escrito entre aspas tem tipo str.\n\n```python\nprint(type(\"28\"))\n```\n\n```text\n<class 'str'>\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Scanner finalizado. Os dados foram identificados como 'int'. O sistema de decodificação está ajustado.",
+      successStory: "É um int, um número inteiro. Agora sabemos como tratar esse dado.",
       solution: "carga = 1010\nprint(type(carga))",
     },
     {
@@ -244,7 +244,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Conversão de Tipos (Casting)",
       conceptExplanation: "`int()` converte uma string que representa um inteiro. Depois da conversão, a soma é numérica.\n\n```python\nprint(int(\"24\") + 3)\n```\n\n```text\n27\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Conversão bem-sucedida. O valor agora pode ser processado pela Unidade de Lógica Aritmética.",
+      successStory: "O texto virou número. Agora dá para fazer contas com ele.",
       solution: "texto = '50'\nnumero = int(texto)\nprint(numero + 10)",
     },
     {
@@ -274,7 +274,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Operador Módulo (%)",
       conceptExplanation: "O operador % devolve o resto da divisão. Um resto zero indica que a divisão foi exata.\n\n```python\nprint(14 % 4)\n```\n\n```text\n2\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Resto identificado. Esse 'bit' extra é essencial para a nossa próxima chave de bypass.",
+      successStory: "Esse é o resto da divisão. Vamos usá-lo para montar a próxima chave.",
       solution: "print(17 % 3)",
     },
     {
@@ -377,7 +377,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Operadores de Comparação",
       conceptExplanation: "== compara valores e produz True ou False. A atribuição usa um único =.\n\n```python\nprint(\"online\" == \"offline\")\n```\n\n```text\nFalse\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Bypass concluído! O firewall caiu. Você tem acesso total ao Terminal Alpha e pode prosseguir para o próximo setor da cidade.",
+      successStory: "O terminal respondeu com True ou False, sem meio-termo. É assim que ele decide se uma senha passa.",
       solution: "senha = 'admin123'\nprint(senha == 'admin123')",
     },
     {
@@ -417,7 +417,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Atribuição Múltipla",
       conceptExplanation: "O Python avalia os valores à direita antes de atribuí-los. Isso permite trocar dois nomes em uma linha.\n\n```python\nleft, right = 1, 8\nleft, right = right, left\nprint(left, right)\n```\n\n```text\n8 1\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Portas rotacionadas. O rastreador perdeu seu sinal.",
+      successStory: "Entrada e saída trocaram de lugar. O rastreador da CorpHQ perdeu a nossa pista.",
       solution: "p1, p2 = p2, p1\nprint(f'p1: {p1}, p2: {p2}')",
     },
     {
@@ -451,7 +451,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Função round()",
       conceptExplanation: "round(valor, casas) arredonda o número. Para exibir casas decimais fixas, use formatação de texto.\n\n```python\nprint(round(6.789, 2))\n```\n\n```text\n6.79\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Dados normalizados. A telemetria agora está legível.",
+      successStory: "Leitura arredondada. Agora o número cabe no registro e fica fácil de ler.",
       solution: "fluxo = 3.14159\nprint(round(fluxo, 2))",
     },
     {
@@ -519,7 +519,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Método .upper()",
       conceptExplanation: ".`upper()` retorna uma nova string com letras maiúsculas. Números e pontuação são mantidos.\n\n```python\nprint(\"sector 7\".upper())\n```\n\n```text\nSECTOR 7\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Sinal transmitido em alta frequência.",
+      successStory: "Comando enviado em maiúsculas. O servidor antigo entendeu.",
       solution: "comando = 'sudo su'\nprint(comando.upper())",
     },
     {
@@ -553,7 +553,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Método .lower()",
       conceptExplanation: ".`lower()` devolve uma string em minúsculas. Use o retorno para comparar entradas digitadas de formas diferentes.\n\n```python\nprint(\"ReLaY\".lower())\n```\n\n```text\nrelay\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Credencial normalizada. Banco de dados sincronizado.",
+      successStory: "Login em minúsculas. Agora o sistema reconhece o usuário, não importa como ele digitou.",
       solution: "login = 'AdMiN'\nprint(login.lower())",
     },
     {
@@ -587,7 +587,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Método .replace()",
       conceptExplanation: ".replace(antigo, novo) troca ocorrências de um trecho e retorna uma string. A original permanece disponível.\n\n```python\nprint(\"zone-A\".replace(\"-\", \"/\"))\n```\n\n```text\nzone/A\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "IP ofuscado. Identidade preservada nos logs públicos.",
+      successStory: "O endereço aparece como texto simples no relatório das Docas. Ninguém vai clicar nele por engano.",
       solution: "ip = '10.0.0.1'\nprint(ip.replace('.', '[dot]'))",
     },
     {
@@ -621,7 +621,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Método .strip()",
       conceptExplanation: ".`strip()` remove espaços em branco das duas pontas. Os espaços entre palavras fazem parte do texto.\n\n```python\nprint(\"  data gate  \".strip())\n```\n\n```text\ndata gate\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Buffer purgado. A string agora está sanitizada.",
+      successStory: "Os espaços das pontas sumiram. O texto chegou limpo.",
       solution: "dado = '   senha_secreta   '\nprint(dado.strip())",
     },
     {
@@ -655,7 +655,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Fatiamento (Slicing) de Strings",
       conceptExplanation: "O fatiamento [início:fim] começa no índice inicial e termina antes do índice final. A primeira posição é 0.\n\n```python\nprint(\"ZONE-07\"[:4])\n```\n\n```text\nZONE\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Assinatura MZ detectada. Trata-se de um artefato malicioso em potencial.",
+      successStory: "O arquivo começa com 'MZ'. Isso quer dizer que é um programa, não um documento. Melhor não abrir.",
       solution: "arquivo = 'MZ_executavel.exe'\nprint(arquivo[:2])",
     },
     {
@@ -689,7 +689,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Slicing Negativo",
       conceptExplanation: "Um índice negativo conta a partir do fim: -1 é o último caractere. Um fatiamento com final omitido vai até o fim.\n\n```python\nprint(\"sample.csv\"[-3:])\n```\n\n```text\ncsv\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Enganação descoberta! Não é uma imagem, é um executável.",
+      successStory: "O final do nome entregou o truque. Parecia uma imagem, mas é um programa.",
       solution: "payload = 'imagem_fofa.jpg.exe'\nprint(payload[-4:])",
     },
     {
@@ -723,7 +723,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Método .count()",
       conceptExplanation: ".`count()` conta ocorrências não sobrepostas de um trecho. Maiúsculas e minúsculas fazem diferença.\n\n```python\nprint(\"up down up\".count(\"up\"))\n```\n\n```text\n2\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Pico de erros detectado. Alerta de intrusão disparado.",
+      successStory: "Contei quantas vezes o erro aparece no registro. É erro demais para ser acaso. Alguém está sobrecarregando o sistema.",
       solution: "log = 'INFO OK ERROR INFO ERROR OK ERROR'\nprint(log.count('ERROR'))",
     },
     {
@@ -757,7 +757,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Método .find()",
       conceptExplanation: ".`find()` devolve o índice onde começa a primeira ocorrência. Se o trecho estiver ausente, devolve -1.\n\n```python\nprint(\"gate=07\".find(\"=\"))\n```\n\n```text\n4\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Endereço de memória localizado. Ponteiros atualizados.",
+      successStory: "Achei a posição onde 'root' começa. Agora sabemos onde está o acesso de administrador nesse texto.",
       solution: "memoria = '0x00 0x11 guest user root admin'\nprint(memoria.find('root'))",
     },
     {
@@ -791,7 +791,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Método .split()",
       conceptExplanation: ".split(separador) devolve uma lista de partes. Desempacote quando souber quantas partes devem chegar.\n\n```python\nkey, value = \"gate=07\".split(\"=\")\nprint(value)\n```\n\n```text\n07\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Pacote dissecado com sucesso. O IP alvo foi extraído.",
+      successStory: "Endereço e porta estão separados. Agora sabemos para onde mandar a conexão.",
       solution: "conexao = '192.168.0.1:8080'\nip, porta = conexao.split(':')\nprint(ip)",
     },
     {
@@ -831,7 +831,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Encadeamento e Formatação Avançada",
       conceptExplanation: "Cada etapa recebe o retorno da anterior: limpe o texto, converta para número e só depois faça a conta.\n\n```python\nunits = int(\"  21  \".strip())\nprint(f\"Total: {units + 4}\")\n```\n\n```text\nTotal: 25\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "OVERLOAD PARCIAL SUCEDIDO! A carga foi aceita, mas o firewall gerou novos sub-protocolos. Continue!",
+      successStory: "O terminal aceitou a carga limpa e dobrada. A defesa da CorpHQ reagiu, mas ainda não nos achou. Continue.",
       solution: "valor = int(input().strip())\nprint(f'Carga Máxima: {valor * 2}')",
     },
     {
@@ -871,7 +871,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Extração e Manipulação de Dados",
       conceptExplanation: "Confira os limites do trecho antes de converter. Um fatiamento retorna texto mesmo quando contém apenas dígitos.\n\n```python\nreading = int(\"R-18-A\"[2:4])\nprint(reading - 2)\n```\n\n```text\n16\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Sincronia restabelecida. O Core está aguardando o pacote 100.",
+      successStory: "O próximo pacote é o 100. Se ele chegar fora de ordem, vamos perceber.",
       solution: "id_atual = int(pacote[4:6])\nproximo = id_atual + 1\nprint(f'Proximo Pacote: PKT-{proximo}')",
     },
     {
@@ -915,7 +915,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Encadeamento de Métodos",
       conceptExplanation: "Uma cadeia chama cada método sobre o retorno anterior. Leia da esquerda para a direita.\n\n```python\nprint(\"  ok/ready  \".strip().replace(\"/\", \" \").upper())\n```\n\n```text\nOK READY\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Log sanitizado. A gravidade da falha agora está clara para todos os operadores.",
+      successStory: "O registro ficou legível. Agora qualquer pessoa da equipe entende a gravidade da falha.",
       solution: "print(log_bruto.strip().replace(':', ' > ').upper())",
     },
     {
@@ -954,7 +954,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Localização Dinâmica",
       conceptExplanation: "Use a posição do separador para extrair campos de tamanho variável. Confira o -1 de .`find()` antes de fatiar.\n\n```python\nrecord = \"level=debug\"\nposition = record.find(\"=\")\nif position != -1:\n    print(record[position + 1:])\n```\n\n```text\ndebug\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Metadados extraídos. O arquivo 'system.exe' foi marcado para substituição.",
+      successStory: "O arquivo se chama system.exe. Guardei o nome e o tamanho para perceber se alguém trocar esse arquivo.",
       solution: "pos = meta.find(':')\nnome = meta[pos+1:]\nprint(f'Arquivo: {nome}, Tamanho: {len(nome)}')",
     },
     {
@@ -988,15 +988,15 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Desestruturação e Aritmética",
       conceptExplanation: "Os campos resultantes de .`split()` são strings. Converta apenas o campo que será usado na conta.\n\n```python\nname, quantity = \"gauze,12\".split(\",\")\nprint(int(quantity) - 2)\n```\n\n```text\n10\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "Batida confirmada. O firewall abriu uma brecha temporária na porta 8001.",
+      successStory: "Porta 8001, a próxima da sequência. O sistema abriu uma passagem por alguns segundos.",
       solution: "ip, porta = input().split(',')\nnova_porta = int(porta) + 1\nprint(f'Acessando {ip} na porta {nova_porta}')",
     },
     {
       id: "py-30",
       worldId: "vila-variaveis",
-      title: "Bypass do Core: Protocolo Final",
+      title: "Terminal Alpha: Protocolo Final",
       description: "Desafio Final: O input() é ' user:ADMIN_V1 '. 1. Limpe os espaços das pontas. 2. Separe em duas variáveis usando o ':'. 3. Converta o valor para minúsculas. 4. Imprima: 'Usuario: [valor], ID: [tamanho_do_valor]'.",
-      narrative: "Você chegou ao portão do Core. Todas as técnicas que você aprendeu no Terminal Alpha serão necessárias agora para gerar o token de acesso final.",
+      narrative: "Você chegou à última trava do Terminal Alpha. Todas as técnicas que você aprendeu aqui serão necessárias agora para gerar o token de acesso final.",
       difficulty: "avancado",
       setupCode: "import sys\nimport io\nsys.stdin = io.StringIO(' user:ADMIN_V1 \\n')",
       expectedOutput: "Usuario: admin_v1, ID: 8",
@@ -1038,7 +1038,7 @@ export const VILA_VARIAVEIS_WORLD: World = {
       concept: "Maestria em Variáveis e Strings",
       conceptExplanation: "Separe a leitura em etapas para conferir os valores intermediários. Use `len()` no campo final já normalizado.\n\n```python\nrecord = \" ID=ROOM_5 \".strip()\n_, value = record.split(\"=\")\nprint(len(value.lower()))\n```\n\n```text\n6\n```",
       successNpc: "AI-7, Módulo Guia",
-      successStory: "ACESSO CONCEDIDO. O Terminal Alpha voltou a responder, e a rota para o próximo setor está aberta.",
+      successStory: "Credencial lida. O Terminal Alpha voltou a responder, e o caminho para o próximo setor está aberto.",
       solution: "dados = input().strip()\nprefixo, valor = dados.split(':')\nvalor_limpo = valor.lower()\nprint(f'Usuario: {valor_limpo}, ID: {len(valor_limpo)}')",
     },
   ],

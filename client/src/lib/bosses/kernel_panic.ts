@@ -6,9 +6,9 @@ export const KERNEL_PANIC_BOSS: BossChallenge = {
   title: "Kernel Panic",
   codename: "Protocolo de Contenção",
   intro:
-    "AI-7 abre o canal de emergência. // ALERTA: KERNEL PANIC desperto no fundo do Bunker. É a última barreira antes do Core: uma rotina de contenção que derruba qualquer script que falhe. Pacotes corrompidos, violações de quarentena e divisões por zero: sobreviva a tudo com try/except, raise, finally e módulos.",
+    "No fundo do Bunker, o Kernel Panic acordou. É a última barreira antes do Core: uma rotina que derruba qualquer script que falhe. AI-7: 'Vão vir pacotes corrompidos, uma quarentena e uma divisão por zero. Use try/except, raise e finally para continuar de pé.'",
   finalStory:
-    "KERNEL PANIC CONTIDO. O Bunker se abre e, pela primeira vez, você lê os registros que a CorpHQ apagava. AI-7 fica em silêncio por um longo segundo. Depois escreve: 'Operador... o Core não é um servidor. É uma mente. O nome dela é AURORA — e foi ela quem isolou a cidade.' Para alcançá-la, você vai precisar entender como ela foi construída. FIM DO ATO 1.",
+    "O Kernel Panic foi contido. O Bunker se abre e, pela primeira vez, você lê os registros que a CorpHQ apagava. AI-7 fica em silêncio por um longo segundo. Depois escreve: 'Operador... o Core não é um servidor. É uma mente. O nome dela é AURORA, e foi ela quem isolou a cidade.' Para chegar até ela, você vai precisar entender como ela foi construída. FIM DO ATO 1.",
   unlockThreshold: 0.7,
   xpReward: 16000,
   acts: [

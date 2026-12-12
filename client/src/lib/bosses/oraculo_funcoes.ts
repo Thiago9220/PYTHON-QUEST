@@ -4,11 +4,11 @@ export const ORACULO_FUNCOES_BOSS: BossChallenge = {
   id: "boss-floresta-funcoes",
   worldId: "floresta-funcoes",
   title: "Arquiteto Modular",
-  codename: "Compilação de Sub-rotinas",
+  codename: "Rotinas Compartilhadas",
   intro:
-    "AI-7 estabelece túnel com o Repositório Central. // ALERTA: O Arquiteto Modular só aceita código encapsulado em funções puras com retorno explícito (`return`). Construa uma biblioteca de 3 funções interdependentes para decifrar a assinatura do setor.",
+    "O Arquiteto Modular guarda as rotinas que a cidade inteira usa. Ele só aceita código organizado em funções com return. AI-7: 'Escreva três funções que trabalham juntas. A última usa a primeira para gerar a assinatura do setor.'",
   finalStory:
-    "SUB-ROTINAS VALIDADAS. O Arquiteto Modular incorporou suas funções ao Kernel do Mainframe. Você domina a abstração procedural.",
+    "O Arquiteto aceitou as suas funções e liberou o registro das chamadas. Agora dá para seguir a ordem de bloqueio até a origem.",
   unlockThreshold: 0.7,
   xpReward: 12000,
   acts: [

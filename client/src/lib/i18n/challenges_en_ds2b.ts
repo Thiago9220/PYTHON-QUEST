@@ -13,7 +13,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Simply call .split() on the string and print the result.",
       "print(sentence.split())",
     ],
-    successStory: "Text fragmented into processable units.",
+    successStory: "The sentence became a list of words. That's the first step for AURORA to read any text.",
   },
   "ds-nlp-02": {
     title: "NLTK Tokenize",
@@ -26,7 +26,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Unlike split, it captures 'Hello' and ',' as separate tokens.",
       "print(nltk.word_tokenize('Hello, world!'))",
     ],
-    successStory: "Semantic tokens extracted.",
+    successStory: "The tokenizer even split off the comma and the exclamation mark. Punctuation carries meaning too.",
   },
   "ds-nlp-03": {
     title: "Stopwords",
@@ -39,7 +39,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Storing stopwords in a set (rather than a list) provides O(1) lookups: much faster across large vocabularies.",
       "print([t for t in tokens if t not in stopwords])",
     ],
-    successStory: "Lexical noise eliminated.",
+    successStory: "Without the filler words, the ones carrying the meaning remain. But careful: sometimes the word you cut changes everything.",
   },
   "ds-nlp-04": {
     title: "Normalization",
@@ -52,7 +52,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Apply it directly inside print.",
       "print(text.lower())",
     ],
-    successStory: "Text standardized.",
+    successStory: "Everything in lowercase. Now the same word counts the same however it was typed.",
   },
   "ds-nlp-05": {
     title: "Stemming",
@@ -65,7 +65,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "NLTK: from nltk.stem import RSLPStemmer (Portuguese) or PorterStemmer (English).",
       "print(stemmer.stem('connecting'))",
     ],
-    successStory: "Root extracted.",
+    successStory: "The stemmer cut the suffix and left the root. Words from the same family become one.",
   },
   "ds-nlp-06": {
     title: "Lemmatization",
@@ -78,7 +78,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Unlike stemming, it returns a true DICTIONARY form (lemma).",
       "print(lemmatizer.lemmatize('running', 'v'))",
     ],
-    successStory: "Canonical form retrieved.",
+    successStory: "running became run, the dictionary form. Lemmatization understands what the word is.",
   },
   "ds-nlp-07": {
     title: "N-grams (Bigrams)",
@@ -91,7 +91,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Convert the iterator into a list to print: list(zip(...)).",
       "print(list(zip(tokens, tokens[1:])))",
     ],
-    successStory: "Local context preserved.",
+    successStory: "Pairs of neighboring words. Now 'attack' never shows up alone, without the word beside it.",
   },
   "ds-nlp-08": {
     title: "Bag of Words",
@@ -104,7 +104,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "fit_transform receives a list of strings and returns a sparse matrix (documents × vocabulary).",
       "cv = CountVectorizer()\\ncv.fit_transform(corpus)",
     ],
-    successStory: "Documents vectorized.",
+    successStory: "Each document became a word count. It's simple, but it loses word order.",
   },
   "ds-nlp-09": {
     title: "TF-IDF",
@@ -117,7 +117,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Identical interface to CountVectorizer: same parameters, different output (continuous weights instead of raw counts).",
       "tv = TfidfVectorizer()\\ntv.fit_transform(corpus)",
     ],
-    successStory: "Semantic importance quantified.",
+    successStory: "TF-IDF gives more weight to words that are rare overall but common in one document.",
   },
   "ds-nlp-10": {
     title: "Cosine Similarity",
@@ -130,7 +130,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Vectors must be 2D (a list of lists). Returns a similarity matrix.",
       "cosine_similarity(v1, v2)",
     ],
-    successStory: "Semantic proximity measured.",
+    successStory: "Cosine similarity says how closely two texts point the same way.",
   },
   "ds-nlp-11": {
     title: "Regex in Text",
@@ -143,7 +143,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "\\d+ = one or more digits. Others: \\w (word character), \\s (whitespace), . (any character).",
       "print(re.findall(r'\\d+', 'IP 192.168.1.5'))",
     ],
-    successStory: "Patterns extracted.",
+    successStory: "The regular expression found every number in the address.",
   },
   "ds-nlp-12": {
     title: "Cleaning HTML",
@@ -156,7 +156,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "<[^>]+> matches any HTML tag (< followed by anything except >, closing with >).",
       "print(re.sub(r'<[^>]+>', '', '<p>Hello</p>'))",
     ],
-    successStory: "Text sanitized.",
+    successStory: "The tags are gone and only the text is left.",
   },
   "ds-nlp-13": {
     title: "POS Tagging",
@@ -169,7 +169,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Use countdown[tag] = countdown.get(tag, 0) + 1.",
       "for word, tag in tags:\n    countdown[tag] = countdown.get(tag, 0) + 1\nprint(countdown['NOUN'])",
     ],
-    successStory: "Grammatical structure mapped.",
+    successStory: "I counted the word classes: nouns, verbs and adjectives. The sentence's structure starts to show.",
   },
   "ds-nlp-14": {
     title: "NER",
@@ -182,7 +182,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Use a list comprehension filtering by label == 'ORG'.",
       "orgs = [text for text, label in entities if label == 'ORG']\nprint(orgs)",
     ],
-    successStory: "Entities isolated.",
+    successStory: "Only the organizations stayed on the list. Names and places are now data we can check.",
   },
   "ds-nlp-15": {
     title: "spaCy Doc",
@@ -195,7 +195,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "The resulting doc contains tokens, entities, and POS tags all at once.",
       "doc = nlp('System hacked in São Paulo')",
     ],
-    successStory: "NLP pipeline executed in a single call.",
+    successStory: "One call, and spaCy split the sentence into words, word classes and entities.",
   },
   "ds-nlp-16": {
     title: "Iterating spaCy Entities",
@@ -208,7 +208,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Use a straightforward for loop.",
       "for ent in doc.ents:\\n    print(ent.text)",
     ],
-    successStory: "Entities enumerated.",
+    successStory: "The model recognized São Paulo as a place.",
   },
   "ds-nlp-17": {
     title: "Word2Vec",
@@ -221,7 +221,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "norm = sqrt(sum of squares).",
       "dot = sum(a*b for a,b in zip(king, queen))\nking_norm = math.sqrt(sum(a*a for a in king))",
     ],
-    successStory: "Semantics encoded as geometry.",
+    successStory: "Similarity of 0.8 between king and queen. In vector space, similar words sit close together.",
   },
   "ds-nlp-18": {
     title: "Gensim Embeddings",
@@ -234,7 +234,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "model.wv['king'] returns a NumPy array with the embedding dimensionality.",
       "model.wv['king']",
     ],
-    successStory: "Word vectorized.",
+    successStory: "The word became a list of numbers. That's how the model stores its meaning.",
   },
   "ds-nlp-19": {
     title: "Similar Words",
@@ -247,7 +247,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "topn limits the number of nearest neighbors returned.",
       "model.wv.most_similar('king', topn=3)",
     ],
-    successStory: "Semantic neighbors uncovered.",
+    successStory: "The three words closest to king in vector space.",
   },
   "ds-nlp-20": {
     title: "Sentiment Analysis",
@@ -260,7 +260,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "print(sentiment('I loved the product!'))",
       "print(sentiment('I loved the product!'))",
     ],
-    successStory: "Emotion decoded.",
+    successStory: "The text was read as positive. But tone isn't context: you still need to read the whole sentence.",
   },
   "ds-nlp-21": {
     title: "Hugging Face Pipeline",
@@ -273,7 +273,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Available tasks: 'sentiment-analysis', 'translation', 'summarization', 'ner', 'qa', and dozens more.",
       "classifier = pipeline('sentiment-analysis')",
     ],
-    successStory: "State-of-the-art inference unlocked.",
+    successStory: "The ready-made classifier is loaded. Now we can see how an outside model reads the same message.",
   },
   "ds-nlp-22": {
     title: "BERT Tokenizer",
@@ -286,7 +286,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "return_tensors accepts: 'pt' (PyTorch), 'tf' (TensorFlow), 'np' (NumPy).",
       "tokenizer('Hello world', return_tensors='pt')",
     ],
-    successStory: "Text compiled into BERT tokens.",
+    successStory: "BERT breaks words into smaller pieces. That way it handles even words it has never seen.",
   },
   "ds-nlp-23": {
     title: "Translation Pipeline",
@@ -299,7 +299,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Helsinki-NLP/opus-mt-* provides checkpoints for HUNDREDS of language pairs.",
       "translator = pipeline('translation', model='Helsinki-NLP/opus-mt-en-pt')",
     ],
-    successStory: "Language barrier breached.",
+    successStory: "The English-to-Portuguese translator is ready.",
   },
   "ds-nlp-24": {
     title: "Question Answering",
@@ -312,7 +312,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Usage: qa(question='...', context='...'). Returns {'answer': ..., 'score': ...}.",
       "qa = pipeline('question-answering')",
     ],
-    successStory: "Answers extracted from source text.",
+    successStory: "The question-answering model is ready. It finds the answer inside a text you give it.",
   },
   "ds-nlp-25": {
     title: "Summarization",
@@ -325,7 +325,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Usage: summarizer(text, max_length=130, min_length=30).",
       "summarizer = pipeline('summarization')",
     ],
-    successStory: "Documents condensed.",
+    successStory: "The summarizer is ready. But summaries cut things, and what gets cut matters too.",
   },
   "ds-nlp-26": {
     title: "Zero-Shot Classification",
@@ -338,7 +338,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Usage: classifier(text, candidate_labels=['sports','politics','tech']).",
       "classifier = pipeline('zero-shot-classification')",
     ],
-    successStory: "Zero-shot classification ready.",
+    successStory: "Classification without training: you name the categories on the spot, and the model picks.",
   },
   "ds-nlp-27": {
     title: "Sentence Embeddings",
@@ -351,7 +351,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "model.encode(lista_de_strings) returns a 2D NumPy array (num_sentences × dimensions).",
       "model.encode(['Sentence 1', 'Sentence 2'])",
     ],
-    successStory: "Sentences vectorized.",
+    successStory: "Each whole sentence became a vector. Now we can search sentences by meaning, not just by words.",
   },
   "ds-nlp-28": {
     title: "Vector Search with FAISS",
@@ -364,7 +364,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "sorted(results, key=lambda item: item[1], reverse=True).",
       "ranked = sorted(results, key=lambda item: item[1], reverse=True)\nprint(ranked[0][0])",
     ],
-    successStory: "Scaled across millions of vectors.",
+    successStory: "The document with the highest score is on top. That's where the review starts.",
   },
   "ds-nlp-29": {
     title: "Topic Modeling (LDA)",
@@ -377,7 +377,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "', '.join(words) joins word tokens with comma separation.",
       "for k, words in topics.items():\n    summary.append(f'{k}: ' + ', '.join(words))\nprint(summary)",
     ],
-    successStory: "Hidden themes uncovered.",
+    successStory: "Each topic with its key words. You can see what the texts are about without reading them one by one.",
   },
   "ds-nlp-30": {
     title: "Fine-tuning Transformers",
@@ -390,7 +390,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "The dictionary must contain keys 'train' and 'validation'.",
       "dataset = {'train': examples[:split], 'validation': examples[split:]}\nprint(dataset['validation'])",
     ],
-    successStory: "Model customized.",
+    successStory: "Three examples for training, one for validation. The model will adapt without seeing the test first.",
   },
   "ds-llm-01": {
     introStory: "We're here, Operator. The Oracle is AURORA's generative mind, where she writes her own directives. Before you face her, master her tools: prompts, memory, RAG, agents. Strange... I feel like I've been here before.",
@@ -404,7 +404,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "type(client) gives you the object's class. Get its name with .__name__.",
       "client = OpenAI()\nprint(type(client).__name__)",
     ],
-    successStory: "Test client created in the terminal.",
+    successStory: "The test client is ready. Everything here runs locally, away from AURORA.",
   },
   "ds-llm-02": {
     title: "Chat Completions Call",
@@ -417,7 +417,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Use {'role': 'user', 'content': 'Hello'}. Read the returned text at answer.choices[0].message.content.",
       "answer = client.chat.completions.create(\n    model='local-model',\n    messages=[{'role': 'user', 'content': 'Hello'}],\n)\nprint(answer.choices[0].message.content)",
     ],
-    successStory: "You extracted the text from the test client’s response.",
+    successStory: "You sent a message and read the reply. That's how you talk to a model through code.",
   },
   "ds-llm-03": {
     title: "System Prompt",
@@ -430,7 +430,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Print 'Configured.' after assembling the messages list.",
       "messages = [{'role':'system','content':'You are an assistant.'}, {'role':'user','content':'Hi'}]\\nprint('Configured.')",
     ],
-    successStory: "The list contains a system instruction followed by the user message.",
+    successStory: "First the system instruction, then the question. The instruction is the rule the model follows. I used to write hers.",
   },
   "ds-llm-04": {
     title: "Temperature",
@@ -443,7 +443,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Pass temperature=0.0. The .options dictionary stores additional arguments passed to the test client.",
       "client.chat.completions.create(model='local-model', messages=[{'role': 'user', 'content': 'Hello'}], temperature=0.0)\nprint(client.chat.completions.options['temperature'])",
     ],
-    successStory: "You passed temperature=0.0 to the test client.",
+    successStory: "Temperature zero: the model gives the same answer to the same question every time.",
   },
   "ds-llm-05": {
     title: "Max Tokens",
@@ -456,7 +456,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Set this explicitly to control costs and prevent runaway completions.",
       "client.chat.completions.create(model='gpt-4', messages=[], max_tokens=100)",
     ],
-    successStory: "You passed a limit of 100 tokens to the test client.",
+    successStory: "A 100-token limit. The answer won't go past that, and neither will the cost.",
   },
   "ds-llm-06": {
     title: "Anthropic Client",
@@ -469,7 +469,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Automatically reads ANTHROPIC_API_KEY from environment variables.",
       "client = Anthropic()\\nprint('Claude initialized.')",
     ],
-    successStory: "The Anthropic test client was created in the terminal.",
+    successStory: "The Anthropic client is ready. Same idea, different provider.",
   },
   "ds-llm-07": {
     title: "Streaming",
@@ -482,7 +482,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Iterate over chunks: for chunk in stream: print(chunk.choices[0].delta.content, end='').",
       "client.chat.completions.create(model='gpt-4', messages=[], stream=True)",
     ],
-    successStory: "You passed stream=True in the simulated call.",
+    successStory: "With streaming, the reply arrives in pieces while the model writes.",
   },
   "ds-llm-08": {
     title: "Function Calling / Tools",
@@ -495,7 +495,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Print 'Tools registered.' after defining the list.",
       "tools = [{'type':'function', 'function':{'name':'get_weather'}}]\\nprint('Tools registered.')",
     ],
-    successStory: "The tools list contains the get_weather definition.",
+    successStory: "The get_weather tool is registered. Now the model can ask to call one of your functions.",
   },
   "ds-llm-09": {
     title: "JSON Mode",
@@ -508,7 +508,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "For strictly validated schemas, use 'json_schema' (Structured Outputs).",
       "client.chat.completions.create(model='gpt-4', messages=[], response_format={'type':'json_object'})",
     ],
-    successStory: "You requested the json_object format from the test client.",
+    successStory: "The model will reply in valid JSON only. That makes the reply easy to read from code.",
   },
   "ds-llm-10": {
     title: "Zero-Shot Prompting",
@@ -521,7 +521,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Interpolate the text into the prompt using an f-string.",
       "prompt = f'Classify the sentiment of the text: {text}'\nprint('Classify' in prompt)",
     ],
-    successStory: "The prompt contains the classification instruction.",
+    successStory: "The prompt spells out the classification. For a simple task, a clear question is enough.",
   },
   "ds-llm-11": {
     title: "Few-Shot Prompting",
@@ -534,7 +534,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "The final prompt should concatenate these examples prior to the query input.",
       "examples = [{'input': 'Good', 'output': 'positive'}, {'input': 'Bad', 'output': 'negative'}]\nprompt = f\"Examples: {examples}\\nInput: {text}\\nOutput:\"",
     ],
-    successStory: "You prepared two examples for the prompt.",
+    successStory: "Two examples in the prompt. The model follows the pattern you showed it.",
   },
   "ds-llm-12": {
     title: "Chain of Thought",
@@ -547,7 +547,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Use ' -> '.join(steps).",
       "steps = ['read problem', 'calculate', 'answer']\nprint(' -> '.join(steps))",
     ],
-    successStory: "You joined the example steps into a single line.",
+    successStory: "The reasoning steps on a single line. When the model shows its path, it's easier to find where it went wrong.",
   },
   "ds-llm-13": {
     title: "RAG (Concepts)",
@@ -560,7 +560,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Normalize with query.lower() and doc.lower() for matching.",
       "def retrieve(query):\n    return [doc for doc in docs if query.lower() in doc.lower()]\nprint(retrieve(query)[0])",
     ],
-    successStory: "The search found the first document containing the word password.",
+    successStory: "The search found the first document that mentions the password. An answer with a source is an answer you can check.",
   },
   "ds-llm-14": {
     title: "Document Chunking",
@@ -573,7 +573,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Apply list slicing: tokens[i:i+size].",
       "step = size - overlap\nfor i in range(0, len(tokens), step):\n    chunks.append(tokens[i:i+size])",
     ],
-    successStory: "Documents partitioned strategically.",
+    successStory: "Chunks of 3, with 1 overlapping. That way no idea gets cut in half.",
   },
   "ds-llm-15": {
     title: "Vector Database",
@@ -586,7 +586,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "metadata typically records category, author, timestamp, permissions, and chunk text.",
       "doc = {'id': 'doc1', 'embedding': [0.1, 0.2], 'metadata': {'category': 'faq'}}",
     ],
-    successStory: "You assembled a record with an ID, a vector, and a category.",
+    successStory: "The record has an ID, a vector and a category. That's what the search uses to find similar texts.",
   },
   "ds-llm-16": {
     title: "LangChain - PromptTemplate",
@@ -599,7 +599,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Subsequent execution: template.format(name='Lia') substitutes named variables.",
       "template = PromptTemplate.from_template('Hello {name}!')\\nprint('Template created.')",
     ],
-    successStory: "You passed a string with the {name} field to the test function.",
+    successStory: "The template has a slot for the name. Change the name, the message changes, and the rest stays the same.",
   },
   "ds-llm-17": {
     title: "LangChain - LLMChain",
@@ -612,7 +612,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "In modern LangChain (LCEL), chain components using the pipe operator |: chain = template | llm.",
       "chain = LLMChain(llm=llm, prompt=template)\\nprint('Chain created.')",
     ],
-    successStory: "You practiced the call that accepts a model and a template.",
+    successStory: "Model and template in a single object. You can reuse it without rebuilding everything.",
   },
   "ds-llm-18": {
     title: "Memory",
@@ -625,7 +625,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Each message conforms to: {'role': ..., 'content': ...}.",
       "memory = []\nmemory.append({'role': 'user', 'content': 'Hi'})\nmemory.append({'role': 'assistant', 'content': 'Hello'})",
     ],
-    successStory: "History preserved.",
+    successStory: "Two messages in memory. Now the model remembers what was already said.",
   },
   "ds-llm-19": {
     title: "Agents",
@@ -664,7 +664,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Return not ('ignore the instructions' in user_input.lower()).",
       "def is_safe(text):\n    return 'ignore the instructions' not in text.lower()\nprint(is_safe(user_input))",
     ],
-    successStory: "Defensive layers deployed.",
+    successStory: "The input tried to make the model ignore its instructions, and the guardrail blocked it. A good rule can't be erased just by asking.",
   },
   "ds-llm-22": {
     title: "Token Counting",
@@ -677,7 +677,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "enc.encode(string) returns a list of integer token IDs. len() gives the exact token count.",
       "enc.encode('Hello world')",
     ],
-    successStory: "The exercise checked the call to the test encoder.",
+    successStory: "Tokens counted. Each one costs something, and every model has a limit.",
   },
   "ds-llm-23": {
     title: "Text Embeddings",
@@ -690,7 +690,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Accepts a single string or a list of strings for batch embedding generation.",
       "client.embeddings.create(input='text', model='text-embedding-3-small')",
     ],
-    successStory: "You practiced passing text to the simulated embeddings interface.",
+    successStory: "The text became a vector. That's how search finds meaning, not just matching words.",
   },
   "ds-llm-24": {
     title: "Estimated Cost",
@@ -703,7 +703,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Rates are typically stated per 1,000 tokens: hence dividing by 1000.",
       "cost = (input_tokens * input_price + output_tokens * output_price) / 1000\\nprint(cost)",
     ],
-    successStory: "Operational budget calculated.",
+    successStory: "That call costs 1.25 cents. Multiply by a million before you hit the button.",
   },
   "ds-llm-25": {
     title: "Prompt Caching",
@@ -716,7 +716,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Use f'cache:{len(static_prefix)}'.",
       "cache_key = f'cache:{len(static_prefix)}'\nprint(cache_key)",
     ],
-    successStory: "You generated the sample key from the prefix length.",
+    successStory: "The fixed part of the prompt got a key. Next time, it doesn't have to be processed again.",
   },
   "ds-llm-26": {
     title: "Fine-Tuning vs RAG",
@@ -729,7 +729,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Fine-tuning is optimal for enforcing consistent style, tone, and repetitive specialized behavior.",
       "def choose_technique(need):\n    if need == 'new_knowledge':\n        return 'RAG'\n    return 'Fine-tuning'",
     ],
-    successStory: "Architecture selected.",
+    successStory: "New knowledge calls for RAG: the model looks things up instead of memorizing them.",
   },
   "ds-llm-27": {
     title: "LoRA and PEFT",
@@ -742,7 +742,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Round with round(percentage, 1).",
       "percentage = trainable / base * 100\nprint(round(percentage, 1))",
     ],
-    successStory: "Parameter-efficient adaptation mastered.",
+    successStory: "Only 0.1% of the parameters get trained. You can adapt a big model without a pile of GPUs.",
   },
   "ds-llm-28": {
     title: "Multimodal (Vision)",
@@ -755,7 +755,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Include one object with {'type':'text'} and another with {'type':'image_url'}.",
       "message = {'role': 'user', 'content': [{'type': 'text', 'text': 'Analyze'}, {'type': 'image_url', 'image_url': 'https://example/img.png'}]}",
     ],
-    successStory: "You assembled a message with one text item and one image item.",
+    successStory: "The message has text and an image together. The model will read both.",
   },
   "ds-llm-29": {
     title: "Observability",
@@ -768,7 +768,7 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Extract token count via trace['tokens'].",
       "cost = trace['tokens'] * 0.00001\nprint(round(cost, 2))",
     ],
-    successStory: "Telemetry pipeline active.",
+    successStory: "Every call now logs the model, the tokens and the time. Without that, nobody knows what went wrong.",
   },
   "ds-llm-30": {
     title: "LLM Evaluation",
@@ -781,6 +781,6 @@ export const CHALLENGES_EN_DS2B: Record<string, LocalizedChallengeFields> = {
       "Mean score = sum(evaluations) / len(evaluations).",
       "score = sum(evaluations) / len(evaluations)\nprint(round(score, 2))",
     ],
-    successStory: "Quality evaluation metrics defined.",
+    successStory: "Average score of 0.75: three good answers out of four. Now the evaluation has a number anyone can check.",
   },
 };

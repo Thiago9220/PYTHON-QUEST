@@ -4,11 +4,11 @@ export const HYDRA_LISTAS_BOSS: BossChallenge = {
   id: "boss-ninho-listas",
   worldId: "ninho-listas",
   title: "Hidra de Buffers",
-  codename: "Expurgo em Lote",
+  codename: "A Fila Tomada",
   intro:
-    "AI-7 detecta múltiplas cabeças de memória alocadas em paralelo. // ALERTA: A Hidra de Buffers corrompeu a fila de pacotes do Ninho das Listas. Use slicing, métodos de lista (.append, .remove, sorted) e list comprehension para cortar cada cabeça de dados antes que o buffer transborde.",
+    "A Hidra de Buffers tomou conta da fila do Ninho. Cada vez que você corta uma parte, outra cresce no lugar. AI-7: 'Separe o meio da fila, tire as leituras ruins e some o que sobrar. Fatias, sorted e list comprehension dão conta.'",
   finalStory:
-    "BUFFERS SINCRONIZADOS. As três cabeças da Hidra foram reduzidas a vetores ordenados e limpos. O fluxo em lote do Core agora pertence a você.",
+    "A fila está limpa e em ordem. Os pedidos voltaram a sair na ordem em que chegaram, inclusive os das Docas.",
   unlockThreshold: 0.7,
   xpReward: 10500,
   acts: [

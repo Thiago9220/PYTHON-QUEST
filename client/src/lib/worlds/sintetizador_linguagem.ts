@@ -33,7 +33,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Tokenização",
       conceptExplanation: "Tokenizar é dividir o texto em unidades. Uma divisão por espaços mantém a pontuação grudada nas palavras.\n\n```python\nmessage = \"Gate closed. Radio ready.\"\nprint(message.split())\n```\n\n```text\n['Gate', 'closed.', 'Radio', 'ready.']\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Texto fragmentado em unidades processáveis.",
+      successStory: "A frase virou uma lista de palavras. É o primeiro passo para a AURORA ler qualquer texto.",
       solution: "frase = 'O sistema foi invadido'\nprint(frase.split())",
     },
     {
@@ -56,7 +56,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "NLTK Tokenizer",
       conceptExplanation: "O wordpunct_tokenize do NLTK separa palavras e pontuação sem baixar um modelo de idioma.\n\n```python-external\nfrom nltk.tokenize import wordpunct_tokenize\nprint(wordpunct_tokenize(\"Gate closed!\"))\n```\n\n```text\n['Gate', 'closed', '!']\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Tokens semânticos extraídos.",
+      successStory: "O tokenizador separou até a vírgula e a exclamação. Pontuação também carrega sentido.",
       solution: "import nltk\nprint(nltk.word_tokenize('Olá, mundo!'))",
     },
     {
@@ -79,7 +79,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Remoção de Stopwords",
       conceptExplanation: "Stopwords são palavras comuns que podem ser filtradas dependendo da tarefa. Para sentimento, preserve termos de negação.\n\n```python\ntokens = [\"the\", \"gate\", \"is\", \"not\", \"open\"]\nstop = {\"the\", \"is\"}\nprint([word for word in tokens if word not in stop])\n```\n\n```text\n['gate', 'not', 'open']\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Ruído lexical removido.",
+      successStory: "Sem as palavras vazias, sobram as que carregam o sentido. Mas cuidado: às vezes a palavra cortada muda tudo.",
       solution: "tokens = ['o', 'sistema', 'foi', 'invadido']\nstopwords = {'o', 'foi', 'a', 'de'}\nprint([t for t in tokens if t not in stopwords])",
     },
     {
@@ -102,7 +102,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Normalização (Case Folding)",
       conceptExplanation: "O casefold normaliza diferenças de maiúsculas e minúsculas para comparação, inclusive alguns casos além do lower.\n\n```python\nprint(\"STRAẞE\".casefold() == \"strasse\")\n```\n\n```text\nTrue\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Texto padronizado.",
+      successStory: "Tudo em minúsculas. Agora a mesma palavra conta igual, como quer que tenha sido escrita.",
       solution: "texto = 'SISTEMA INVADIDO'\nprint(texto.lower())",
     },
     {
@@ -125,7 +125,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Stemming",
       conceptExplanation: "Um stemmer reduz variantes de palavras a um radical aproximado. O resultado pode não ser uma palavra de dicionário.\n\n```python-external\nfrom nltk.stem import PorterStemmer\nstemmer = PorterStemmer()\nprint([stemmer.stem(word) for word in [\"repair\", \"repaired\", \"repairing\"]])\n```\n\n```text\n['repair', 'repair', 'repair']\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Raiz extraída.",
+      successStory: "O stemmer cortou o sufixo e deixou a raiz. Palavras da mesma família viram uma só.",
       solution: "print(stemmer.stem('correndo'))",
     },
     {
@@ -148,7 +148,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Lematização",
       conceptExplanation: "Lematizar é recuperar a forma de dicionário. Informar a classe gramatical ajuda a escolher a forma correta.\n\n```python-external\nfrom nltk.stem import WordNetLemmatizer\n# Requires the WordNet corpus.\nprint(WordNetLemmatizer().lemmatize(\"went\", pos=\"v\"))\n```\n\n```text\ngo\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Forma canônica obtida.",
+      successStory: "running virou run, a forma do dicionário. A lematização entende o que a palavra é.",
       solution: "print(lemmatizer.lemmatize('running', 'v'))",
     },
     {
@@ -171,7 +171,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "N-grams",
       conceptExplanation: "Um n-grama agrupa n tokens consecutivos e preserva a ordem local. Bigramas agrupam dois.\n\n```python\nwords = \"north gate closed\".split()\nprint(list(zip(words, words[1:])))\n```\n\n```text\n[('north', 'gate'), ('gate', 'closed')]\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Contexto local preservado.",
+      successStory: "Pares de palavras vizinhas. Assim 'ataque' nunca mais aparece sozinho, sem a palavra do lado.",
       solution: "tokens = ['o', 'sistema', 'foi', 'invadido']\nprint(list(zip(tokens, tokens[1:])))",
     },
     {
@@ -194,7 +194,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Bag of Words",
       conceptExplanation: "Bag of words representa cada documento por contagens de termos em um vocabulário comum. A ordem das palavras fica de fora.\n\n```python-external\nfrom sklearn.feature_extraction.text import CountVectorizer\nvectorizer = CountVectorizer()\nrows = vectorizer.fit_transform([\"gate gate open\", \"radio open\"])\nprint(vectorizer.get_feature_names_out().tolist())\nprint(rows.toarray().tolist())\n```\n\n```text\n['gate', 'open', 'radio']\n[[2, 1, 0], [0, 1, 1]]\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Documentos vetorizados.",
+      successStory: "Cada documento virou uma contagem de palavras. É simples, mas perde a ordem delas.",
       solution: "from sklearn.feature_extraction.text import CountVectorizer\ncv = CountVectorizer()\ncv.fit_transform(corpus)",
     },
     {
@@ -217,7 +217,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "TF-IDF",
       conceptExplanation: "O TF-IDF dá mais peso a termos frequentes no documento e raros no conjunto. Aprenda o vocabulário no conjunto de treino.\n\n```python-external\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nvectorizer = TfidfVectorizer()\nrows = vectorizer.fit_transform([\"gate open\", \"radio open\"])\nprint(rows[0, vectorizer.vocabulary_[\"gate\"]] > rows[0, vectorizer.vocabulary_[\"open\"]])\n```\n\n```text\nTrue\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Importância semântica quantificada.",
+      successStory: "O TF-IDF dá mais peso às palavras que são raras no geral e comuns num documento.",
       solution: "from sklearn.feature_extraction.text import TfidfVectorizer\ntv = TfidfVectorizer()\ntv.fit_transform(corpus)",
     },
     {
@@ -240,7 +240,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Similaridade de Cossenos",
       conceptExplanation: "A similaridade de cossenos mede o alinhamento entre vetores. Multiplicar um vetor por um escalar positivo não muda sua direção.\n\n```python-external\nfrom sklearn.metrics.pairwise import cosine_similarity\nprint(cosine_similarity([[2, 0]], [[8, 0], [0, 3]]).tolist())\n```\n\n```text\n[[1.0, 0.0]]\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Proximidade semântica medida.",
+      successStory: "A similaridade de cosseno diz o quanto dois textos apontam para o mesmo lado.",
       solution: "from sklearn.metrics.pairwise import cosine_similarity\ncosine_similarity([[1,0,1]], [[1,1,0]])",
     },
     {
@@ -263,7 +263,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Regex em NLP",
       conceptExplanation: "Uma expressão regular descreve padrões de texto. Use uma string crua para que as barras invertidas cheguem ao regex.\n\n```python\nimport re\nprint(re.findall(r\"\\b[A-Z]{2}-\\d{2}\\b\", \"checked RX-12 and TX-09\"))\n```\n\n```text\n['RX-12', 'TX-09']\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Padrões extraídos.",
+      successStory: "A expressão regular achou todos os números do endereço.",
       solution: "import re\nprint(re.findall(r'\\d+', 'IP 192.168.1.5'))",
     },
     {
@@ -286,7 +286,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Limpeza de Texto",
       conceptExplanation: "Limpe só o ruído que atrapalha a tarefa. Normalizar espaços preserva pontuação e palavras.\n\n```python\nmessage = \"  Gate\\tclosed.\\n Check radio. \"\nprint(\" \".join(message.split()))\n```\n\n```text\nGate closed. Check radio.\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Texto saneado.",
+      successStory: "As tags sumiram e sobrou só o texto.",
       solution: "import re\nprint(re.sub(r'<[^>]+>', '', '<p>Olá</p>'))",
     },
     {
@@ -309,7 +309,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "POS Tagging",
       conceptExplanation: "POS tagging atribui classes gramaticais a tokens de acordo com o contexto. A mesma palavra pode ser verbo ou substantivo.\n\n```python-external\nimport spacy\nnlp = spacy.load(\"en_core_web_sm\")\nfor token in nlp(\"We record each repair in the record.\"):\n    if token.text == \"record\":\n        print(token.pos_)\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Estrutura gramatical mapeada.",
+      successStory: "Contei as classes de palavras: substantivos, verbos e adjetivos. A estrutura da frase começa a aparecer.",
       solution: "tags = [('sistema', 'NOUN'), ('invadiu', 'VERB'), ('critico', 'ADJ')]\ncontagem = {}\nfor palavra, tag in tags:\n    contagem[tag] = contagem.get(tag, 0) + 1\nprint(contagem['NOUN'])",
     },
     {
@@ -332,7 +332,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Named Entity Recognition",
       conceptExplanation: "O reconhecimento de entidades procura trechos como nomes, locais e datas. O resultado inclui o tipo atribuído pelo modelo.\n\n```python-external\nimport spacy\nnlp = spacy.load(\"en_core_web_sm\")\ndoc = nlp(\"Lia sent the report to London on Monday.\")\nprint([(span.text, span.label_) for span in doc.ents])\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Entidades isoladas.",
+      successStory: "Só as organizações ficaram na lista. Nomes e lugares agora são dados que dá para conferir.",
       solution: "entidades = [('OpenAI', 'ORG'), ('Brasil', 'LOC'), ('Ana', 'PER')]\norgs = [texto for texto, label in entidades if label == 'ORG']\nprint(orgs)",
     },
     {
@@ -355,7 +355,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "spaCy Pipeline",
       conceptExplanation: "Um pipeline spaCy tokeniza o texto e executa componentes definidos pelo modelo. Confira pipe_names para saber quais estão ativos.\n\n```python-external\nimport spacy\nnlp = spacy.blank(\"en\")\nprint([token.text for token in nlp(\"Radio ready.\")])\n```\n\n```text\n['Radio', 'ready', '.']\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Pipeline NLP em uma chamada.",
+      successStory: "Uma chamada, e o spaCy separou as palavras, as classes e as entidades da frase.",
       solution: "import spacy\nnlp = spacy.load('pt_core_news_sm')\ndoc = nlp('Sistema invadido em São Paulo')",
     },
     {
@@ -378,7 +378,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Acessando Entidades",
       conceptExplanation: "As entidades de Doc.ents são trechos com texto, classe e posições. Os offsets permitem recuperar a mesma parte da string original.\n\n```python-external\nimport spacy\nnlp = spacy.blank(\"en\")\nruler = nlp.add_pipe(\"entity_ruler\")\nruler.add_patterns([{\"label\": \"SITE\", \"pattern\": \"North Docks\"}])\ndoc = nlp(\"Power is back at North Docks.\")\nspan = doc.ents[0]\nprint(doc.text[span.start_char:span.end_char], span.label_)\n```\n\n```text\nNorth Docks SITE\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Entidades enumeradas.",
+      successStory: "O modelo reconheceu São Paulo como um lugar.",
       solution: "for ent in doc.ents:\n    print(ent.text)",
     },
     {
@@ -401,7 +401,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Word Embeddings",
       conceptExplanation: "Um embedding representa um token por um vetor denso. O significado de suas coordenadas vem do treinamento.\n\n```python\nvectors = {\"gate\": [0.8, 0.1], \"radio\": [0.2, 0.9]}\nprint(len(vectors[\"gate\"]))\n```\n\n```text\n2\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Semântica como geometria.",
+      successStory: "Similaridade de 0,8 entre rei e rainha. No espaço dos vetores, palavras parecidas ficam perto.",
       solution: "import math\nrei = [1, 0]\nrainha = [0.8, 0.6]\ndot = sum(a * b for a, b in zip(rei, rainha))\nnorma_rei = math.sqrt(sum(a * a for a in rei))\nnorma_rainha = math.sqrt(sum(b * b for b in rainha))\nsim = dot / (norma_rei * norma_rainha)\nprint(round(sim, 2))",
     },
     {
@@ -424,7 +424,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Gensim e KeyedVectors",
       conceptExplanation: "O KeyedVectors guarda vetores associados a chaves. Você pode comparar palavras sem carregar o modelo completo que as treinou.\n\n```python-external\nfrom gensim.models import KeyedVectors\nvectors = KeyedVectors(vector_size=2)\nvectors.add_vectors([\"gate\", \"door\", \"radio\"], [[1, 0], [0.9, 0.1], [0, 1]])\nprint(vectors.most_similar(\"gate\", topn=1)[0][0])\n```\n\n```text\ndoor\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Palavra vetorizada.",
+      successStory: "A palavra virou uma lista de números. É assim que o modelo guarda o sentido dela.",
       solution: "model.wv['rei']",
     },
     {
@@ -447,7 +447,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Busca Semântica em Embeddings",
       conceptExplanation: "A busca semântica ordena candidatos pela proximidade ao vetor da consulta. Use o mesmo modelo para representar consultas e documentos.\n\n```python-external\nfrom sklearn.metrics.pairwise import cosine_similarity\nlabels = [\"gate repair\", \"radio tuning\"]\nscores = cosine_similarity([[1, 0]], [[0.9, 0.1], [0, 1]])[0]\nprint(labels[scores.argmax()])\n```\n\n```text\ngate repair\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Vizinhos semânticos descobertos.",
+      successStory: "As três palavras mais próximas de rei no espaço dos vetores.",
       solution: "model.wv.most_similar('rei', topn=3)",
     },
     {
@@ -470,7 +470,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Análise de Sentimento",
       conceptExplanation: "Um classificador de sentimento associa texto a rótulos definidos no treino. Negação, ironia e vocabulário do domínio podem alterar o resultado.\n\n```python-external\nfrom transformers import pipeline\nsentiment = pipeline(\"sentiment-analysis\", model=\"distilbert/distilbert-base-uncased-finetuned-sst-2-english\")\nfor result in sentiment([\"It works.\", \"It does not work.\"]):\n    print(result[\"label\"])\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Emoção decodificada.",
+      successStory: "O texto foi lido como positivo. Mas tom não é contexto: ainda é preciso ler a frase inteira.",
       solution: "print(sentiment('Adorei o produto!'))",
     },
     {
@@ -493,7 +493,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Hugging Face Transformers",
       conceptExplanation: "O pipeline da Hugging Face reúne processamento de entrada, modelo e tratamento da saída. Escolha um modelo compatível com a tarefa.\n\n```python-external\nfrom transformers import pipeline\nfill = pipeline(\"fill-mask\", model=\"distilbert/distilbert-base-uncased\")\nprint(fill(\"The gate is [MASK].\", top_k=2))\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Acesso a estado da arte conquistado.",
+      successStory: "O classificador pronto está carregado. Agora dá para ver como um modelo de fora lê a mesma mensagem.",
       solution: "from transformers import pipeline\nclassifier = pipeline('sentiment-analysis')",
     },
     {
@@ -516,7 +516,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Tokenizers Modernos",
       conceptExplanation: "Tokenizadores modernos podem quebrar palavras em partes do vocabulário. IDs e tokens especiais dependem do modelo.\n\n```python-external\nfrom transformers import AutoTokenizer\ntokenizer = AutoTokenizer.from_pretrained(\"distilbert/distilbert-base-uncased\")\nprint(tokenizer.tokenize(\"reconfiguration\"))\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Texto convertido em tokens BERT.",
+      successStory: "O BERT quebra palavras em pedaços menores. Assim ele entende até palavras que nunca viu.",
       solution: "tokenizer('Olá mundo', return_tensors='pt')",
     },
     {
@@ -539,7 +539,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Tradução Automática",
       conceptExplanation: "Tradução automática gera texto no idioma de destino. Use um modelo que suporte o par de idiomas desejado.\n\n```python-external\nfrom transformers import pipeline\ntranslate = pipeline(\"translation\", model=\"Helsinki-NLP/opus-mt-en-es\")\nprint(translate(\"The north gate is open.\")[0][\"translation_text\"])\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Barreira linguística rompida.",
+      successStory: "O tradutor de inglês para português está pronto.",
       solution: "from transformers import pipeline\ntradutor = pipeline('translation', model='Helsinki-NLP/opus-mt-en-pt')",
     },
     {
@@ -562,7 +562,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Question Answering Extrativo",
       conceptExplanation: "Na pergunta e resposta extrativa, o modelo escolhe um trecho do contexto fornecido. Ele também devolve posições para localizar a resposta.\n\n```python-external\nfrom transformers import pipeline\nanswer = pipeline(\"question-answering\", model=\"distilbert/distilbert-base-cased-distilled-squad\")\nresult = answer(question=\"Which gate reopened?\", context=\"The north gate reopened after the repair.\")\nprint(result[\"answer\"])\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Respostas extraídas de texto.",
+      successStory: "O modelo de perguntas e respostas está pronto. Ele acha a resposta dentro de um texto que você der.",
       solution: "from transformers import pipeline\nqa = pipeline('question-answering')",
     },
     {
@@ -585,7 +585,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Sumarização Automática",
       conceptExplanation: "Sumarização abstrativa gera uma nova versão curta. Compare com a fonte para conferir detalhes como números, nomes e datas.\n\n```python-external\nfrom transformers import pipeline\nsummarize = pipeline(\"summarization\", model=\"sshleifer/distilbart-cnn-12-6\")\nreport = \"The north gate reopened after the crew repaired its relay. The south gate remains closed until the morning inspection.\"\nprint(summarize(report, max_new_tokens=24, min_new_tokens=8)[0][\"summary_text\"])\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Documentos comprimidos.",
+      successStory: "O resumidor está pronto. Mas resumo corta coisas, e o que foi cortado também importa.",
       solution: "from transformers import pipeline\nsummarizer = pipeline('summarization')",
     },
     {
@@ -608,7 +608,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Zero-Shot Classification",
       conceptExplanation: "Na classificação zero-shot, os rótulos candidatos vão junto da entrada. Nomes específicos ajudam a tornar a comparação interpretável.\n\n```python-external\nfrom transformers import pipeline\nclassify = pipeline(\"zero-shot-classification\", model=\"facebook/bart-large-mnli\")\nresult = classify(\"The crew replaced a broken relay.\", [\"equipment repair\", \"food delivery\"])\nprint(result[\"labels\"][0])\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Classificação sem treino.",
+      successStory: "Classificação sem treino: você diz as categorias na hora, e o modelo escolhe.",
       solution: "from transformers import pipeline\nclassifier = pipeline('zero-shot-classification')",
     },
     {
@@ -631,7 +631,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Sentence Embeddings",
       conceptExplanation: "Um sentence embedding representa um texto inteiro como vetor. O modelo gera vetores de mesmo tamanho para textos de comprimentos diferentes.\n\n```python-external\nfrom sentence_transformers import SentenceTransformer\nmodel = SentenceTransformer(\"sentence-transformers/all-MiniLM-L6-v2\")\nvectors = model.encode([\"Gate closed.\", \"The north gate is offline.\"])\nprint(vectors.shape[0])\n```\n\n```text\n2\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Sentenças vetorizadas.",
+      successStory: "Cada frase inteira virou um vetor. Agora dá para buscar frases pelo sentido, não só pelas palavras.",
       solution: "from sentence_transformers import SentenceTransformer\nmodel = SentenceTransformer('all-MiniLM-L6-v2')\nmodel.encode(['Frase 1', 'Frase 2'])",
     },
     {
@@ -654,7 +654,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Vector Search (FAISS, ANN)",
       conceptExplanation: "Um índice vetorial localiza vizinhos por distância. IndexFlatL2 é exato e pode servir de referência ao avaliar busca aproximada.\n\n```python-external\nimport faiss\nimport numpy as np\nindex = faiss.IndexFlatL2(2)\nindex.add(np.array([[0, 1], [1, 0]], dtype=\"float32\"))\ndistances, ids = index.search(np.array([[0.9, 0.1]], dtype=\"float32\"), 1)\nprint(ids.tolist())\n```\n\n```text\n[[1]]\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Escala para milhões.",
+      successStory: "O documento com a maior nota está no topo. É por ele que a revisão começa.",
       solution: "resultados = [('doc1', 0.91), ('doc2', 0.72), ('doc3', 0.88)]\nrankeados = sorted(resultados, key=lambda item: item[1], reverse=True)\nprint(rankeados[0][0])",
     },
     {
@@ -677,7 +677,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Topic Modeling",
       conceptExplanation: "A modelagem de tópicos encontra grupos de termos que tendem a aparecer juntos. Inspecione os pesos para interpretar cada tópico.\n\n```python-external\nfrom sklearn.decomposition import LatentDirichletAllocation\nfrom sklearn.feature_extraction.text import CountVectorizer\ntexts = [\"gate relay repaired\", \"relay failed again\", \"food supplies arrived\", \"food delivered today\"]\ncounts = CountVectorizer().fit_transform(texts)\nmodel = LatentDirichletAllocation(n_components=2, random_state=7).fit(counts)\nprint(len(model.components_))\n```\n\n```text\n2\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Temas ocultos revelados.",
+      successStory: "Cada tema com as suas palavras principais. Dá para ver do que os textos falam sem ler um por um.",
       solution: "topicos = {0: ['seguranca', 'rede'], 1: ['modelo', 'token']}\nresumo = []\nfor k, palavras in topicos.items():\n    resumo.append(f'{k}: ' + ', '.join(palavras))\nprint(resumo)",
     },
     {
@@ -700,7 +700,7 @@ export const SINTETIZADOR_LINGUAGEM_WORLD: World = {
       concept: "Fine-Tuning de Transformers",
       conceptExplanation: "Fine-tuning atualiza um modelo pré-treinado com exemplos da tarefa. Separe exemplos de avaliação antes de ajustar os pesos.\n\n```python-external\nfrom transformers import AutoModelForSequenceClassification, TrainingArguments\nmodel = AutoModelForSequenceClassification.from_pretrained(\"distilbert/distilbert-base-uncased\", num_labels=2)\nsettings = TrainingArguments(output_dir=\"radio-classifier\", num_train_epochs=2)\n```",
       successNpc: "Linguista Quântico",
-      successStory: "Modelo customizado.",
+      successStory: "Três exemplos para treino, um para validação. O modelo vai se adaptar sem ver a prova antes.",
       solution: "exemplos = ['a', 'b', 'c', 'd']\nsplit = 3\ndataset = {'train': exemplos[:split], 'validation': exemplos[split:]}\nprint(dataset['validation'])",
     },
   ],

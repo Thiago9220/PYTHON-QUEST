@@ -33,7 +33,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "pd.to_datetime",
       conceptExplanation: "O to_datetime converte strings em datas. Informe format quando o texto seguir um formato conhecido e possivelmente ambíguo.\n\n```python\nimport pandas as pd\nstamp = pd.to_datetime(\"03/06/2026\", format=\"%d/%m/%Y\")\nprint(stamp.date())\n```\n\n```text\n2026-06-03\n```",
       successNpc: "Cronomante",
-      successStory: "Data parseada com sucesso.",
+      successStory: "A data virou um Timestamp. Agora o Python entende que é uma data, não só um texto.",
       solution: "import pandas as pd\nprint(pd.to_datetime('2024-03-15'))",
     },
     {
@@ -56,7 +56,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "date_range",
       conceptExplanation: "O date_range gera datas espaçadas por uma frequência. Defina uma data inicial e a quantidade de períodos.\n\n```python\nimport pandas as pd\nprint(pd.date_range(\"2026-01-01\", periods=3, freq=\"2D\").day.tolist())\n```\n\n```text\n[1, 3, 5]\n```",
       successNpc: "Cronomante",
-      successStory: "Sequência temporal gerada.",
+      successStory: "Cinco dias seguidos, a partir de 1º de janeiro. Toda série começa com datas em ordem.",
       solution: "import pandas as pd\ndatas = pd.date_range('2024-01-01', periods=5, freq='D')\nprint(datas)",
     },
     {
@@ -79,7 +79,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Atributos de Datetime",
       conceptExplanation: "Depois de converter uma Series em datas, use .dt para extrair atributos como mês e dia da semana.\n\n```python\nimport pandas as pd\nstamps = pd.Series(pd.to_datetime([\"2026-02-01\", \"2026-04-01\"]))\nprint(stamps.dt.month.tolist())\n```\n\n```text\n[2, 4]\n```",
       successNpc: "Cronomante",
-      successStory: "Componentes extraídos.",
+      successStory: "Ano e mês separados, sem cortar texto. A data já sabe se dividir.",
       solution: "import pandas as pd\ndt = pd.to_datetime('2024-03-15')\nprint(dt.year)\nprint(dt.month)",
     },
     {
@@ -102,7 +102,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Resampling (Downsampling)",
       conceptExplanation: "O resample agrupa dados em intervalos de tempo. Escolha soma para contagens acumuladas ou média para medições comparáveis.\n\n```python\nimport pandas as pd\ndays = pd.date_range(\"2026-06-01\", periods=8, freq=\"D\")\nseries = pd.Series([11, 12, 13, 14, 16, 17, 18, 19], index=days)\nprint(series.resample(\"2D\").sum().tolist())\n```\n\n```text\n[23, 27, 33, 37]\n```",
       successNpc: "Cronomante",
-      successStory: "Granularidade agregada.",
+      successStory: "Os dias viraram meses. Somando por mês, o padrão maior aparece.",
       solution: "serie.resample('M').sum()\nprint('Resample OK.')",
     },
     {
@@ -125,7 +125,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Rolling Windows",
       conceptExplanation: "Uma janela móvel recalcula a estatística a cada posição. Por padrão, uma janela inteira precisa estar disponível para produzir um valor.\n\n```python\nimport pandas as pd\ndays = pd.date_range(\"2026-06-01\", periods=8, freq=\"D\")\nseries = pd.Series([11, 12, 13, 14, 16, 17, 18, 19], index=days)\nprint(series.rolling(2).mean().iloc[1:4].tolist())\n```\n\n```text\n[11.5, 12.5, 13.5]\n```",
       successNpc: "Cronomante",
-      successStory: "Ruído suavizado.",
+      successStory: "Média móvel de 7 dias. O sobe e desce diário some, e a tendência aparece.",
       solution: "serie.rolling(window=7).mean()\nprint('Rolling OK.')",
     },
     {
@@ -148,7 +148,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Diferenciação",
       conceptExplanation: "O diff subtrai o valor anterior do atual. A variação da primeira linha fica ausente porque ela não tem antecessora.\n\n```python\nimport pandas as pd\ndays = pd.date_range(\"2026-06-01\", periods=8, freq=\"D\")\nseries = pd.Series([11, 12, 13, 14, 16, 17, 18, 19], index=days)\nprint(series.diff().dropna().astype(int).tolist())\n```\n\n```text\n[1, 1, 1, 2, 1, 1, 1]\n```",
       successNpc: "Cronomante",
-      successStory: "Tendência removida.",
+      successStory: "Cada valor menos o anterior. Agora vemos só o quanto mudou de um dia para o outro.",
       solution: "serie.diff()",
     },
     {
@@ -171,7 +171,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Shift / Lag",
       conceptExplanation: "O shift desloca os valores sem mover o índice quando chamado sem freq. Use-o para alinhar uma leitura anterior à atual.\n\n```python\nimport pandas as pd\ndays = pd.date_range(\"2026-06-01\", periods=8, freq=\"D\")\nseries = pd.Series([11, 12, 13, 14, 16, 17, 18, 19], index=days)\nprior = series.shift(1)\nprint(prior.iloc[1:3].astype(int).tolist())\n```\n\n```text\n[11, 12]\n```",
       successNpc: "Cronomante",
-      successStory: "Memória de passado armada.",
+      successStory: "Cada linha agora carrega o valor do dia anterior. O modelo pode olhar para trás.",
       solution: "serie.shift(1)",
     },
     {
@@ -194,7 +194,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Decomposição de Séries Temporais",
       conceptExplanation: "A decomposição separa tendência, sazonalidade e resíduo. Informe o período sazonal e forneça ao menos dois ciclos completos.\n\n```python-external\nfrom statsmodels.tsa.seasonal import seasonal_decompose\nvalues = [8, 12, 9, 13, 10, 14, 11, 15]\nparts = seasonal_decompose(values, period=2)\nprint(parts.seasonal[:2].tolist())\n```\n\n```text\n[-1.75, 1.75]\n```",
       successNpc: "Cronomante",
-      successStory: "Componentes isolados.",
+      successStory: "A série foi separada em tendência, ciclo e ruído. Cada parte conta uma história diferente.",
       solution: "from statsmodels.tsa.seasonal import seasonal_decompose\nseasonal_decompose(serie, period=12)\nprint('Decomposta.')",
     },
     {
@@ -217,7 +217,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "ACF / Autocorrelação",
       conceptExplanation: "A autocorrelação compara a série com versões de si mesma deslocadas no tempo. Observe se a tendência está influenciando as correlações.\n\n```python-external\nfrom statsmodels.tsa.stattools import acf\nvalues = [3, 5, 3, 5, 3, 5]\nprint(round(acf(values, nlags=1)[1], 2))\n```\n\n```text\n-0.83\n```",
       successNpc: "Cronomante",
-      successStory: "Memória da série revelada.",
+      successStory: "O gráfico mostra o quanto cada valor se parece com os anteriores. A série tem memória.",
       solution: "from statsmodels.graphics.tsaplots import plot_acf\nplot_acf(serie)\nprint('ACF plotada.')",
     },
     {
@@ -240,7 +240,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "PACF / Autocorrelação Parcial",
       conceptExplanation: "A PACF mede a associação num atraso depois de considerar atrasos menores. Ela ajuda a sugerir termos autorregressivos.\n\n```python-external\nfrom statsmodels.tsa.stattools import pacf\nvalues = [3, 4, 6, 4, 3, 5, 7, 6, 4, 5]\nprint(pacf(values, nlags=2, method=\"ywm\").round(2))\n```",
       successNpc: "Cronomante",
-      successStory: "Correlação direta isolada.",
+      successStory: "A PACF mostra a ligação direta com cada atraso, sem o efeito dos que ficam no meio.",
       solution: "from statsmodels.graphics.tsaplots import plot_pacf\nplot_pacf(serie)\nprint('PACF plotada.')",
     },
     {
@@ -263,7 +263,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Estacionariedade e ADF Test",
       conceptExplanation: "O ADF testa a hipótese de raiz unitária. Um valor-p baixo dá evidência contra essa hipótese. Use o teste junto com a inspeção da série.\n\n```python-external\nfrom statsmodels.tsa.stattools import adfuller\nvalues = [5, 8, 5, 3, 6, 4, 5, 6, 9, 5, 6, 4]\np_value = adfuller(values, maxlag=1, autolag=None)[1]\nprint(round(p_value, 3))\n```",
       successNpc: "Cronomante",
-      successStory: "Estacionariedade verificada.",
+      successStory: "O p-value diz se a série é estável o bastante para o ARIMA. Sem isso, a previsão engana.",
       solution: "from statsmodels.tsa.stattools import adfuller\nresultado = adfuller(serie)\nprint(resultado[1])",
     },
     {
@@ -286,7 +286,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "ARIMA",
       conceptExplanation: "Em ARIMA(p, d, q), o termo d controla a diferenciação usada para estabilizar o nível da série. Avalie as previsões em períodos posteriores ao treino.\n\n```python-external\nfrom statsmodels.tsa.arima.model import ARIMA\nvalues = [11, 12, 10, 14, 13, 15, 14, 17, 16, 15, 17, 18]\nfit = ARIMA(values, order=(1, 1, 0)).fit()\nprint(len(fit.forecast(steps=2)))\n```\n\n```text\n2\n```",
       successNpc: "Cronomante",
-      successStory: "Trindade do ARIMA compreendida.",
+      successStory: "(1, 1, 1): quanto do passado olhar, quantas diferenças tirar e quanto do erro anterior usar.",
       solution: "params = {'p': 1, 'd': 1, 'q': 1}\nprint((params['p'], params['d'], params['q']))",
     },
     {
@@ -309,7 +309,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Ajuste de ARIMA",
       conceptExplanation: "Ajustar o ARIMA estima os parâmetros e guarda os resíduos. Inspecione se sobrou estrutura temporal nesses erros.\n\n```python-external\nfrom statsmodels.tsa.arima.model import ARIMA\nvalues = [11, 12, 10, 14, 13, 15, 14, 17, 16, 15, 17, 18]\nfit = ARIMA(values, order=(1, 0, 0)).fit()\nprint(len(fit.resid))\n```\n\n```text\n12\n```",
       successNpc: "Cronomante",
-      successStory: "Modelo histórico calibrado.",
+      successStory: "O ARIMA aprendeu com o histórico. Agora temos uma previsão para comparar com o que aconteceu de verdade.",
       solution: "from statsmodels.tsa.arima.model import ARIMA\nmodelo = ARIMA(serie, order=(1,1,1)).fit()\nprint('ARIMA treinado.')",
     },
     {
@@ -332,7 +332,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Forecast",
       conceptExplanation: "A previsão usa passos além do fim do treino. get_forecast dá acesso às estimativas e aos intervalos do modelo.\n\n```python-external\nfrom statsmodels.tsa.arima.model import ARIMA\nvalues = [11, 12, 10, 14, 13, 15, 14, 17, 16, 15, 17, 18]\nfit = ARIMA(values, order=(1, 0, 0)).fit()\nresult = fit.get_forecast(steps=3)\nprint(result.conf_int().shape)\n```\n\n```text\n(3, 2)\n```",
       successNpc: "Cronomante",
-      successStory: "Futuro projetado.",
+      successStory: "Cinco passos à frente. Uma previsão, não uma ordem.",
       solution: "modelo.forecast(steps=5)",
     },
     {
@@ -355,7 +355,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "SARIMA",
       conceptExplanation: "No SARIMA, a ordem sazonal adiciona termos em múltiplos do período. Dados mensais com ciclo anual usam período 12.\n\n```python-external\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nmodel = SARIMAX([5, 9, 6, 10, 6, 9, 5, 11], order=(0, 0, 0), seasonal_order=(1, 0, 0, 2))\nprint(model.seasonal_order)\n```\n\n```text\n(1, 0, 0, 2)\n```",
       successNpc: "Cronomante",
-      successStory: "Sazonalidade modelada.",
+      successStory: "s = 12: o padrão se repete a cada 12 períodos, como os meses de um ano.",
       solution: "seasonal_order = (1, 1, 1, 12)\nprint(seasonal_order[-1])",
     },
     {
@@ -378,7 +378,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Facebook Prophet",
       conceptExplanation: "O Prophet espera datas em ds e observações em y. Gere datas futuras e use predict na tabela gerada.\n\n```python-external\nimport pandas as pd\nfrom prophet import Prophet\nhistory = pd.DataFrame({\"ds\": pd.date_range(\"2026-01-01\", periods=8), \"y\": [8, 9, 10, 10, 11, 11, 12, 13]})\nmodel = Prophet().fit(history)\nforecast = model.predict(model.make_future_dataframe(periods=2))\nprint(len(forecast))\n```\n\n```text\n10\n```",
       successNpc: "Cronomante",
-      successStory: "Profeta corporativo invocado.",
+      successStory: "O Prophet está pronto. Ele lida bem com tendência e sazonalidade sem muito ajuste.",
       solution: "from prophet import Prophet\nmodelo = Prophet()\nprint('Prophet inicializado.')",
     },
     {
@@ -401,7 +401,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Feriados no Prophet",
       conceptExplanation: "Eventos conhecidos podem ter seu próprio efeito no Prophet. Informe o nome e as datas em um DataFrame de feriados.\n\n```python-external\nimport pandas as pd\nfrom prophet import Prophet\nclosures = pd.DataFrame({\"holiday\": [\"dock_maintenance\"], \"ds\": [pd.Timestamp(\"2026-06-03\")]})\nmodel = Prophet(holidays=closures)\n```",
       successNpc: "Cronomante",
-      successStory: "Eventos especiais declarados.",
+      successStory: "Os feriados agora estão marcados. Um dia fora do comum não vai ser confundido com o padrão.",
       solution: "from prophet import Prophet\nmodelo = Prophet(holidays=feriados)\nprint('Feriados configurados.')",
     },
     {
@@ -424,7 +424,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Exponential Smoothing (Holt-Winters)",
       conceptExplanation: "A suavização exponencial dá mais peso a observações recentes. Holt-Winters pode representar nível, tendência e sazonalidade.\n\n```python-external\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nvalues = [8, 12, 9, 13, 10, 14, 11, 15]\nfit = ExponentialSmoothing(values, trend=\"add\", seasonal=\"add\", seasonal_periods=2).fit()\nprint(len(fit.forecast(2)))\n```\n\n```text\n2\n```",
       successNpc: "Cronomante",
-      successStory: "Suavização exponencial explicada.",
+      successStory: "Ciclo de 12 períodos, com tendência e sazonalidade somadas. Os dados recentes pesam mais.",
       solution: "config = {'trend': 'add', 'seasonal': 'add', 'seasonal_periods': 12}\nprint(config['seasonal_periods'])",
     },
     {
@@ -447,7 +447,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "RMSE",
       conceptExplanation: "O RMSE é a raiz da média dos erros quadráticos. Ele volta à unidade do alvo, mantendo uma penalidade maior para erros grandes.\n\n```python\nfrom math import sqrt\nerrors = [3, 4]\nprint(round(sqrt(sum(e ** 2 for e in errors) / len(errors)), 2))\n```\n\n```text\n3.54\n```",
       successNpc: "Cronomante",
-      successStory: "Erro de previsão mensurado.",
+      successStory: "O RMSE diz, na mesma unidade dos dados, o quanto a previsão erra em média.",
       solution: "import numpy as np\ny_real = np.array([100, 102, 105])\ny_pred = np.array([101, 100, 107])\nprint(np.sqrt(np.mean((y_real - y_pred)**2)))",
     },
     {
@@ -470,7 +470,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "MAPE",
       conceptExplanation: "O MAPE mede erro absoluto relativo ao valor real. Zeros tornam a fórmula indefinida e valores perto de zero podem dominá-la.\n\n```python\nactual, forecast = [10, 20], [9, 24]\nerrors = [abs((a - f) / a) for a, f in zip(actual, forecast)]\nprint(100 * round(sum(errors) / len(errors), 2))\n```\n\n```text\n15.0\n```",
       successNpc: "Cronomante",
-      successStory: "Erro percentual reportado.",
+      successStory: "Erro médio de 10%. Em porcentagem, dá para comparar séries de tamanhos diferentes.",
       solution: "import numpy as np\ny_real = np.array([100, 200])\ny_pred = np.array([110, 180])\nprint(np.mean(np.abs((y_real - y_pred) / y_real)) * 100)",
     },
     {
@@ -493,7 +493,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Divisão Cronológica",
       conceptExplanation: "Corte a série em ordem temporal. O treino termina antes do teste, como ocorreria numa previsão real.\n\n```python\nimport pandas as pd\ndays = pd.date_range(\"2026-06-01\", periods=8, freq=\"D\")\nseries = pd.Series([11, 12, 13, 14, 16, 17, 18, 19], index=days)\ntrain, test = series.iloc[:5], series.iloc[5:]\nprint(train.index.max() < test.index.min())\n```\n\n```text\nTrue\n```",
       successNpc: "Cronomante",
-      successStory: "Divisão temporal correta.",
+      successStory: "Os primeiros 80% para treino, o resto para teste, sem embaralhar. A previsão não pode olhar o futuro.",
       solution: "serie = list(range(100))\nsplit = int(len(serie) * 0.8)\ntrain = serie[:split]\nprint(len(train))",
     },
     {
@@ -516,7 +516,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Walk-Forward Validation",
       conceptExplanation: "Walk-forward repete a avaliação avançando o corte temporal. Cada rodada usa apenas dados disponíveis antes do alvo.\n\n```python\nimport pandas as pd\ndays = pd.date_range(\"2026-06-01\", periods=8, freq=\"D\")\nseries = pd.Series([11, 12, 13, 14, 16, 17, 18, 19], index=days)\nfor end in range(4, 7):\n    history = series.iloc[:end]\n    actual = series.iloc[end]\n    print(actual - history.iloc[-1])\n```\n\n```text\n2\n1\n1\n```",
       successNpc: "Cronomante",
-      successStory: "Validação honesta planejada.",
+      successStory: "Cada previsão usou só o que já tinha acontecido antes. É assim que se testa de forma honesta.",
       solution: "serie = [10, 12, 13, 15]\nprevisoes = []\nfor i in range(2, len(serie)):\n    previsoes.append(serie[i - 1])\nprint(previsoes)",
     },
     {
@@ -539,7 +539,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Datetime Features",
       conceptExplanation: "Atributos de data podem virar variáveis do modelo. Calcule-os a partir da data que você conhece no instante da previsão.\n\n```python\nimport pandas as pd\ndates = pd.date_range(\"2026-06-05\", periods=3, freq=\"D\")\nprint((dates.dayofweek >= 5).tolist())\n```\n\n```text\n[False, True, True]\n```",
       successNpc: "Cronomante",
-      successStory: "Features temporais extraídas.",
+      successStory: "Cada data agora diz o dia da semana. Segunda e sábado costumam ter movimentos bem diferentes.",
       solution: "df['dia_semana'] = df['data'].dt.dayofweek",
     },
     {
@@ -562,7 +562,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Encoding Circular",
       conceptExplanation: "Seno e cosseno transformam uma variável cíclica em coordenadas. Assim, 23 h fica perto de 0 h.\n\n```python\nfrom math import cos, sin, tau\nhour = 23\nangle = tau * hour / 24\nprint(round(sin(angle), 2), round(cos(angle), 2))\n```\n\n```text\n-0.26 0.97\n```",
       successNpc: "Cronomante",
-      successStory: "Ciclos preservados em features.",
+      successStory: "Seno e cosseno colocam a hora num círculo. Assim, 23h fica perto da meia-noite, como na vida real.",
       solution: "import math\nhora = 23\nperiodo = 24\nangulo = 2 * math.pi * hora / periodo\nhora_sin = math.sin(angulo)\nhora_cos = math.cos(angulo)\nprint(round(hora_sin, 3))\nprint(round(hora_cos, 3))",
     },
     {
@@ -585,7 +585,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Anomaly Detection em Séries",
       conceptExplanation: "Compare cada medida com uma referência recente calculada só com o passado. Um limite fora do padrão marca um ponto para investigação.\n\n```python\nimport pandas as pd\nreadings = pd.Series([11, 12, 11, 28])\nbaseline = readings.shift(1).rolling(3).median()\nprint(((readings - baseline).abs() > 5).tolist())\n```\n\n```text\n[False, False, False, True]\n```",
       successNpc: "Cronomante",
-      successStory: "Outlier temporal isolado.",
+      successStory: "85 está a mais de três desvios da média. Isso é uma anomalia, e merece um olhar humano.",
       solution: "x = 85\nmedia = 50\nstd = 10\nif abs(x - media) > 3 * std:\n    print('Anomalia')",
     },
     {
@@ -608,7 +608,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Variação Percentual",
       conceptExplanation: "O pct_change devolve uma variação em fração em relação ao período anterior. Multiplique por 100 para ler em porcentagem.\n\n```python\nimport pandas as pd\nvalues = pd.Series([10, 12, 9])\nprint(values.pct_change().mul(100).dropna().round(1).tolist())\n```\n\n```text\n[20.0, -25.0]\n```",
       successNpc: "Cronomante",
-      successStory: "Retornos extraídos.",
+      successStory: "A variação em porcentagem de um período para o outro. Ela mostra o ritmo da mudança.",
       solution: "serie.pct_change()",
     },
     {
@@ -631,7 +631,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "LSTM para Forecasting",
       conceptExplanation: "Para previsão por LSTM, cada entrada é uma sequência de observações conhecidas e o alvo vem depois dessa janela.\n\n```python-external\nimport keras\nfrom keras import layers\nmodel = keras.Sequential([layers.Input((4, 1)), layers.LSTM(8), layers.Dense(1)])\nprint(model.output_shape)\n```\n\n```text\n(None, 1)\n```",
       successNpc: "Cronomante",
-      successStory: "Deep learning temporal invocado.",
+      successStory: "Cada janela tem 3 valores, e o alvo é o próximo. É assim que a LSTM aprende a seguir uma sequência.",
       solution: "serie = [1, 2, 3, 4, 5]\njanela = 3\nX = []\ny = []\nfor i in range(len(serie) - janela):\n    X.append(serie[i:i+janela])\n    y.append(serie[i+janela])\nprint(X)\nprint(y)",
     },
     {
@@ -654,7 +654,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Janelas Deslizantes (Windowing)",
       conceptExplanation: "Uma janela deslizante usa os últimos k valores para prever o seguinte. Avance um passo para montar o próximo par de treino.\n\n```python\nvalues = [8, 9, 11, 12, 14]\nwidth = 3\npairs = [(values[i:i+width], values[i+width]) for i in range(len(values) - width)]\nprint(pairs)\n```\n\n```text\n[([8, 9, 11], 12), ([9, 11, 12], 14)]\n```",
       successNpc: "Cronomante",
-      successStory: "Janelas preparadas.",
+      successStory: "São 95 janelas de 5 valores. Cada uma liga o que já se sabia ao que veio depois.",
       solution: "tamanho = 100\njanela = 5\nprint(tamanho - janela)",
     },
     {
@@ -677,7 +677,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Concept Drift",
       conceptExplanation: "Concept drift ocorre quando muda a relação entre as entradas e o alvo. Um erro crescente no tempo indica quando investigar essa hipótese.\n\n```python\nearly_errors = [1, 2, 1]\nrecent_errors = [5, 4, 6]\nprint(sum(recent_errors) / len(recent_errors) > 2 * sum(early_errors) / len(early_errors))\n```\n\n```text\nTrue\n```",
       successNpc: "Cronomante",
-      successStory: "Necessidade de retreino reconhecida.",
+      successStory: "O último erro passou de 1,5 vez a média dos anteriores. O modelo envelheceu e precisa ser treinado de novo.",
       solution: "erros = [4, 5, 7, 12]\nmedia = sum(erros[:-1]) / len(erros[:-1])\ndrift = erros[-1] > media * 1.5\nprint(drift)",
     },
     {
@@ -700,7 +700,7 @@ export const CRONOGRAMA_TEMPORAL_WORLD: World = {
       concept: "Hierarchical Forecasting",
       conceptExplanation: "Na previsão hierárquica, os níveis devem fechar entre si. Somar as previsões dos setores é uma forma de obter um total coerente.\n\n```python\nsector_forecasts = {\"east\": [8, 9], \"west\": [4, 5]}\ncity_forecast = [sum(period) for period in zip(*sector_forecasts.values())]\nprint(city_forecast)\n```\n\n```text\n[12, 14]\n```",
       successNpc: "Cronomante",
-      successStory: "Previsões coerentes em níveis.",
+      successStory: "Norte e sul somados dão o total. As previsões por região e a geral contam a mesma história.",
       solution: "vendas = {'norte': [100, 120], 'sul': [80, 90]}\nforecast_total = sum(regiao[-1] for regiao in vendas.values())\nprint(forecast_total)",
     },
   ],

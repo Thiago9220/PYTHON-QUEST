@@ -4,11 +4,11 @@ export const BLACKBOX_ALPHA_BOSS: BossChallenge = {
   id: "boss-vila-variaveis",
   worldId: "vila-variaveis",
   title: "Operação BlackBox",
-  codename: "Infiltração no Core",
+  codename: "O Registro do D-04",
   intro:
-    "AI-7 entra em transmissão criptografada. // ALERTA: Operação BlackBox AUTORIZADA. Você foi selecionado para infiltrar o Core da CorpHQ e extrair o token de acesso administrativo. Cinco atos. Sem segunda chance de reconhecimento. Cada técnica que você aprendeu no Terminal Alpha será necessária: variáveis, casting, slicing, métodos de string, f-strings. Confirme: pronto para o handshake final?",
+    "O Terminal Alpha guarda o registro do portão D-04, mas uma trava da CorpHQ protege o arquivo. AI-7: 'Para abrir, precisamos de um token de acesso. Vamos limpar o sinal, separar a credencial, calcular o token e esconder de onde estamos vindo. Use tudo o que você aprendeu aqui: variáveis, conversão de tipos, fatias de texto e f-strings.'",
   finalStory:
-    "ACESSO TOTAL CONCEDIDO. O firewall caiu, o token foi entregue, e seu rastro digital foi apagado. A CorpHQ ainda não sabe que perdeu. Você acaba de provar que domina os fundamentos. AI-7 fora.",
+    "A trava caiu, e o registro do portão D-04 está nas suas mãos. A CorpHQ ainda não percebeu que alguém entrou. AI-7: 'Bom trabalho, Operador. Agora vamos ler de onde veio a ordem.'",
   unlockThreshold: 0.7,
   xpReward: 8000,
   acts: [

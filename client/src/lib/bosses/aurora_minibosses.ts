@@ -24,7 +24,7 @@ const MISSIONS: Record<string, MiniBossMission> = {
     pt: {
       title: "Filtro de Descarte",
       codename: "Fila das Docas",
-      intro: "AURORA: 'Pedidos sem carimbo serão expurgados.' O Engenheiro de Dados segura a fila aberta. Você tem uma cópia bruta para trabalhar.",
+      intro: "AURORA: 'Pedidos sem carimbo serão apagados.' O Engenheiro de Dados segura a fila aberta. Você tem uma cópia da fila original para trabalhar.",
       finalStory: "O Engenheiro de Dados deixou a fila de emergência ativa. O primeiro pedido recuperado é o de Lia. O registro traz o horário exato em que a carga foi barrada.",
       actTitle: "Recuperar a fila",
       narrative: "Cada item de `registros` é uma tupla (setor, pedido). Escreva `recuperar_pedidos(registros, setor)` para devolver, em ordem, os pedidos do setor indicado, sem espaços nas pontas. Descarte pedidos vazios e imprima o resultado para 'Docas'.",
@@ -34,7 +34,7 @@ const MISSIONS: Record<string, MiniBossMission> = {
     en: {
       title: "Discard Filter",
       codename: "Docks Queue",
-      intro: "AURORA: 'Unstamped requests will be purged.' The Data Engineer holds the queue open. You have a raw copy to work with.",
+      intro: "AURORA: 'Unstamped requests will be purged.' The Data Engineer holds the queue open. You have a copy of the original queue to work with.",
       finalStory: "The Data Engineer kept the emergency queue online. The first recovered request is Lia's. The record shows exactly when the delivery was stopped.",
       actTitle: "Recover the queue",
       narrative: "Each item in `records` is a (sector, request) tuple. Write `recover_requests(records, sector)` to return requests for the given sector in order, with surrounding whitespace removed. Drop empty requests and print the result for 'Docks'.",

@@ -13,7 +13,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Separate items with commas.",
       "servers = ['Nginx', 'Apache', 'IIS']\nprint(servers)"
     ],
-    "successStory": "Server inventory recorded. The buffer is ready for indexing."
+    "successStory": "The three servers are stored in a list. Now we can look up each one by position."
   },
   "li-02": {
     "title": "Priority Target",
@@ -26,7 +26,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The index of the last element can be -1: items[-1].",
       "print(ips[0])\nprint(ips[-1])"
     ],
-    "successStory": "Network endpoints identified. The perimeter is mapped."
+    "successStory": "The first and last in the list: the main gateway and the backup. We know both ends of the network now."
   },
   "li-03": {
     "title": "Buffer Slicing",
@@ -39,7 +39,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The item at the 'end' index is excluded. Use :3 to get 0, 1, and 2.",
       "print(data[:3])"
     ],
-    "successStory": "Header extracted. File type identified as an encrypted JPEG."
+    "successStory": "The first three items are enough to tell what kind of file this is. No need to read the rest."
   },
   "li-04": {
     "title": "Host Count",
@@ -51,7 +51,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The len(items) function returns the number of items.",
       "print(len(connections))"
     ],
-    "successStory": "Network load calculated. 5 active sessions detected."
+    "successStory": "There are 5 active connections right now. With that number, the system can split the bandwidth between them."
   },
   "li-05": {
     "title": "Packet Injection",
@@ -64,7 +64,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Note that append() mutates the original list in-place; no '=' assignment is needed.",
       "blacklist.append('10.0.0.1')\nprint(blacklist)"
     ],
-    "successStory": "IP blocked. Defense systems updated."
+    "successStory": "The suspicious IP went to the end of the blocklist. It won't get through anymore."
   },
   "li-06": {
     "title": "The Order That Never Leaves the Queue",
@@ -292,7 +292,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The items.sort() method organizes the list in-place (mutating the variable itself).",
       "ports.sort()\nprint(ports)"
     ],
-    "successStory": "Attack vector aligned. Initiating sequence at the FTP port (21)."
+    "successStory": "Ports in ascending order. Now we can check them one by one, starting from the lowest."
   },
   "li-08": {
     "title": "Latency Analysis",
@@ -303,7 +303,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "Use min(items) for the lowest value and max(items) for the highest."
     ],
-    "successStory": "5ms server selected as primary host."
+    "successStory": "I found the fastest and the slowest server. We'll work through the fastest one."
   },
   "li-09": {
     "title": "Total Data Payload",
@@ -314,7 +314,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
     "hints": [
       "The sum(items) function automatically sums all numbers in the list."
     ],
-    "successStory": "960KB primed for transfer. Initiating encrypted upload."
+    "successStory": "The load adds up to 960 KB. Knowing the size, we can copy all of it without losing anything on the way."
   },
   "li-10": {
     "title": "Intruder Filter",
@@ -326,12 +326,12 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Use the syntax: item in items.",
       "This returns a boolean value (True or False)."
     ],
-    "successStory": "Access denied. The intruder was rerouted into a honeypot."
+    "successStory": "That IP isn't on the allowed list, so the request stays out."
   },
   "li-11": {
     "title": "Data Matrix",
     "description": "Given the 3x3 matrix 'grid', access and print the center element (the number 5).",
-    "narrative": "The Core relies on layered matrix protection. To penetrate the core, index the center coordinate of the security grid.",
+    "narrative": "This sector's security grid is a layered matrix. To reach its center, index the middle coordinate.",
     "concept": "Nested Lists (Matrices)",
     "conceptExplanation": "In a matrix represented by lists, the first index selects a row and the second selects a column.\n\n```python\ngrid = [[7, 8], [9, 10]]\nprint(grid[1][0])\n```\n\n```text\n9\n```",
     "hints": [
@@ -339,7 +339,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Remember: indices start at 0. The center element is at row 1, column 1.",
       "print(grid[1][1])"
     ],
-    "successStory": "Core breached! The security grid was pierced dead center."
+    "successStory": "Middle row, middle column: the 5. In a list of lists, it takes two indexes to reach the center."
   },
   "li-12": {
     "title": "Final Challenge: Key Swap",
@@ -352,7 +352,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Multiple assignment: a, b = b, a",
       "keys[0], keys[1] = keys[1], keys[0]\nprint(keys)"
     ],
-    "successStory": "Handshake inverted. The firewall was tricked, and the batch storage sector is open."
+    "successStory": "The two keys swapped places. The system read them in the order it expected and opened the next area."
   },
   "li-13": {
     "title": "Strategic Insertion",
@@ -365,7 +365,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Elements from that index onward are shifted one position forward.",
       "blacklist.insert(0, '0.0.0.0')\nprint(blacklist)"
     ],
-    "successStory": "Priority IP in place. The firewall now scrutinizes this target ahead of all others."
+    "successStory": "The IP went into position 0, at the top of the list. It will be checked before all the others."
   },
   "li-14": {
     "title": "Selective Quarantine",
@@ -377,7 +377,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "items.remove(value) removes the first occurrence of the specified value.",
       "cluster.remove('COMPROMISED')"
     ],
-    "successStory": "Compromised node isolated. The cluster is operating under clean conditions once again."
+    "successStory": "The compromised node is out of the list. The others keep working without it."
   },
   "li-15": {
     "title": "Target Triangulation",
@@ -389,7 +389,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "items.index(value) returns the index of the first occurrence of the value.",
       "print(tracking.index('172.16.0.5'))"
     ],
-    "successStory": "Position triangulated. The intruder's timestamp has been matched with surveillance feeds."
+    "successStory": "I found the IP's position in the logs. With it, we can tell when it showed up."
   },
   "li-16": {
     "title": "Frequency Analysis",
@@ -401,7 +401,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "items.count(value) returns how many times the value appears in the list.",
       "print(attempts.count('5.5.5.5'))"
     ],
-    "successStory": "Frequency confirmed: 3 attempts in mere seconds. Brute force alert triggered."
+    "successStory": "The same IP tried 3 times in a few seconds. That's no accident; someone is trying to force their way in."
   },
   "li-17": {
     "title": "Buffer Fusion",
@@ -413,7 +413,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "lista_a.extend(lista_b) adds ALL elements of lista_b to the end of lista_a.",
       "Caution: append(lista_b) would add the entire list as a SINGLE nested item. Use extend() to unpack."
     ],
-    "successStory": "Buffers merged. Five targets primed for a parallel coordinated strike."
+    "successStory": "The two lists are now one. We have every address in the same place."
   },
   "li-18": {
     "title": "Reverse Decipher",
@@ -425,7 +425,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "In slicing, the third parameter is the step. Using -1 reverses the sequence.",
       "items[::-1] creates a new reversed list without mutating the original."
     ],
-    "successStory": "Message decrypted. Original payload reconstructed byte by byte."
+    "successStory": "The message was backwards. Reversed, it makes sense again."
   },
   "li-19": {
     "title": "Batch Compiler",
@@ -437,7 +437,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: [expression for item in items]",
       "doubled = [n * 2 for n in numbers]"
     ],
-    "successStory": "Batch transformation complete. All packets cleared validation simultaneously."
+    "successStory": "Every value doubled in a single line. All the packets passed the new check."
   },
   "li-20": {
     "title": "Threat Ranking",
@@ -449,7 +449,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "sorted() returns a NEW sorted list (does not mutate the original like sort()).",
       "ranking = sorted(threats, reverse=True)"
     ],
-    "successStory": "Threat ranking established. Countermeasures will neutralize the 92-score IP first."
+    "successStory": "Ranking ready, from highest risk to lowest. The first on the list gets handled first."
   },
   "li-21": {
     "title": "Path Assembly",
@@ -461,7 +461,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: separator.join(items), the method belongs to the string, not the list.",
       "print('/'.join(parts))"
     ],
-    "successStory": "Path reconstructed. The full address is ready for direct access."
+    "successStory": "The pieces became a full path, separated by slashes. Now we know where the file is."
   },
   "li-22": {
     "title": "Header Fragmentation",
@@ -473,7 +473,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "string.split(separator) returns a list with the pieces.",
       "tokens = csv.split(',')"
     ],
-    "successStory": "Header fragmented into 4 fields. The parser can now process each column individually."
+    "successStory": "The line became a list of fields. We can read each column on its own."
   },
   "li-23": {
     "title": "Compact Filter (Comprehension with if)",
@@ -485,7 +485,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: [expression for item in items if condition]",
       "pairs = [n for n in numbers if n % 2 == 0]"
     ],
-    "successStory": "Filter applied. Only even packets moved down the pipeline."
+    "successStory": "Only the even numbers stayed. The odd ones were dropped in a single expression."
   },
   "li-24": {
     "title": "Total Purge (clear)",
@@ -497,7 +497,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "items.clear() removes ALL items without destroying the variable reference.",
       "cache.clear()\nprint(cache)"
     ],
-    "successStory": "Cache fully expunged. The audit will encounter nothing but a clean buffer."
+    "successStory": "The cache is empty. The sensitive data won't end up in the backup."
   },
   "li-25": {
     "title": "Independent Backup (copy)",
@@ -509,7 +509,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Without copy(), 'backup = original' would only create an alias: changes would affect both!",
       "backup = original.copy()\nbackup.append('NEW')\nprint(original)"
     ],
-    "successStory": "Backup isolated. Experimental mutations did not contaminate the primary dataset."
+    "successStory": "The copy got a new item, and the original didn't change. We can test without ruining the data."
   },
   "li-26": {
     "title": "Buffer Concatenation (+)",
@@ -521,7 +521,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The '+' operator on lists creates a NEW concatenated list (leaving originals untouched).",
       "packet = header + payload\nprint(packet)"
     ],
-    "successStory": "Packet assembled while preserving original buffers. Ready for transmission."
+    "successStory": "The new packet combines both lists, and the originals are untouched. We'll need them again."
   },
   "li-27": {
     "title": "Pattern Replication (*)",
@@ -533,7 +533,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "[item] * n creates a list with the item repeated n times.",
       "pattern = [0] * 5\nprint(pattern)"
     ],
-    "successStory": "5-slot zeroed buffer initialized. Ready for telemetry ingestion."
+    "successStory": "Five slots set to zero, ready for the sensor's next reading."
   },
   "li-28": {
     "title": "Coordinate Unpacking",
@@ -545,7 +545,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Multiple assignment: a, b, c = items. Works if variable count matches length.",
       "x, y, z = coord\nprint(x)\nprint(y)\nprint(z)"
     ],
-    "successStory": "Coordinates extracted in parallel. All three axes ready for vector calculation."
+    "successStory": "Each coordinate went into its own variable in a single line: x, y and z."
   },
   "li-29": {
     "title": "Head and Tail (Starred Unpacking)",
@@ -557,7 +557,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: a, *rest = items (a becomes first item, rest becomes list of remaining items).",
       "header, *body = packet\nprint(header)\nprint(body)"
     ],
-    "successStory": "Header isolated in one operation. Payload primed for block decryption."
+    "successStory": "The first item is the header, the rest is the content. The star split them in one go."
   },
   "li-30": {
     "title": "Sorting by Length (key)",
@@ -583,7 +583,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The print(i) statement must be indented inside the for loop.",
       "for i in range(5):\n    print(i)"
     ],
-    "successStory": "Sweep complete. The processing loop stabilized the sector's ingress ports."
+    "successStory": "Five passes, from 0 to 4. Every port got checked without anyone typing the command five times."
   },
   "py-loop-02": {
     "title": "Security Countdown",
@@ -595,7 +595,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The range(5, 0, -1) function starts at 5, stops before 0 (exclusive), and decrements by 1 each step.",
       "for i in range(5, 0, -1):"
     ],
-    "successStory": "Timer synchronized. Self-destruct protocol successfully aborted."
+    "successStory": "5, 4, 3, 2, 1. The cancel signal arrived in time. Nothing was destroyed."
   },
   "py-loop-03": {
     "title": "Data Accumulator",
@@ -607,7 +607,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Create a total variable starting at 0 and add each load to it inside the loop.",
       "for c in loads:\n    total = total + c"
     ],
-    "successStory": "Sum calculated. The 100-byte file was reassembled and is ready for analysis."
+    "successStory": "I added up every load: 100 bytes. The file is whole again."
   },
   "py-loop-04": {
     "title": "Maintenance 'while' Loop",
@@ -620,7 +620,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Don't forget to decrement the counter: attempts = attempts - 1",
       "while attempts > 0:\n    print(attempts)\n    attempts -= 1"
     ],
-    "successStory": "Cipher cracked on the final cycle. Sector access sustained."
+    "successStory": "The while loop ran until the attempts ran out and stopped on its own at zero. Not one extra pass."
   },
   "py-loop-05": {
     "title": "Intruder Scanner",
@@ -632,7 +632,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Use if inside the for loop to check the IP.",
       "The break statement terminates the loop immediately."
     ],
-    "successStory": "Intruder located and quarantined. Scanner aborted to conserve defense resources."
+    "successStory": "I found the suspicious IP and stopped right there. With break, I don't need to read the rest of the list."
   },
   "py-loop-06": {
     "title": "Empty Packet Filter",
@@ -644,7 +644,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The continue statement jumps to the next cycle without running the statements beneath it.",
       "if value == 0:\n    continue"
     ],
-    "successStory": "Noise filtered. Only actionable data processed, saving 40% of network throughput."
+    "successStory": "I skipped the zeros with continue. Only the real values got processed."
   },
   "py-loop-07": {
     "title": "Direct Collection Iteration",
@@ -668,7 +668,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "for i, value in enumerate(items): yields both index and value simultaneously.",
       "Use an f-string to format: f'{i}: {value}'"
     ],
-    "successStory": "Report rendered. The loader verified the exact slot of every system component."
+    "successStory": "Each module came out with its position beside it. enumerate() does the counting for me."
   },
   "py-loop-09": {
     "title": "Matrix Sweep",
@@ -680,7 +680,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The outer for loop traverses the rows (sublists). The inner for loop visits each value in the row.",
       "for line in grid:\n    for value in line:\n        print(value)"
     ],
-    "successStory": "Grid exhaustively scanned. Not a single matrix node escaped detection."
+    "successStory": "One loop inside another: each row, then each column. No cell was left out."
   },
   "py-loop-10": {
     "title": "Surveillance Loop",
@@ -693,7 +693,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Print first, then decrement, then test the break condition.",
       "while True:\n    print(energy)\n    energy -= 25\n    if energy < 25:\n        break"
     ],
-    "successStory": "Battery critical. Surveillance node entered deep sleep, safeguarding captured telemetry."
+    "successStory": "Power dropped below 25 and the loop stopped. A while True always needs a way out."
   },
   "py-loop-11": {
     "title": "Character Dissector",
@@ -705,7 +705,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Strings are iterable in Python. You can write 'for char in string:' directly.",
       "for c in token:\n    print(c)"
     ],
-    "successStory": "Token dissected character by character. Dictionary attack initiated."
+    "successStory": "The token came out one character at a time. Now each one can be analyzed."
   },
   "py-loop-12": {
     "title": "Selective Cataloger",
@@ -717,7 +717,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Use 'if v % 2 == 0:' inside the loop to identify even numbers.",
       "Add 1 to the counter for each even number discovered."
     ],
-    "successStory": "Four even packets confirmed. Collector catalog updated."
+    "successStory": "Four even numbers in the list. I counted each one as it went by."
   },
   "py-loop-13": {
     "title": "Stream Synchronizer",
@@ -729,7 +729,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "for ip, p in zip(ips, ports): provides a pair on each iteration.",
       "Use an f-string: f'{ip}:{p}'"
     ],
-    "successStory": "Streams locked in sync. Full socket endpoints assembled without frame drops."
+    "successStory": "Each IP found its port. zip() walked both lists at the same time."
   },
   "py-loop-14": {
     "title": "One-Line Compiler",
@@ -741,7 +741,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: [expression for item in iterable]",
       "squares = [n ** 2 for n in numbers]"
     ],
-    "successStory": "Mass compilation achieved in a single cycle. The Iteration Sector acknowledges your mastery over CPU clock cycles."
+    "successStory": "Every square in a single line. Less code, same result."
   },
   "py-loop-15": {
     "title": "Bounded Range",
@@ -753,7 +753,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "range(start, stop) includes the start but EXCLUDES the stop.",
       "for i in range(2, 7):\n    print(i)"
     ],
-    "successStory": "Port range scanned. The 5 intermediate ingress points have been logged."
+    "successStory": "From 2 to 6. range stops before 7, just as I wanted."
   },
   "py-loop-16": {
     "title": "Custom Stride",
@@ -765,7 +765,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: range(start, stop, step)",
       "for i in range(0, 21, 5):\n    print(i)"
     ],
-    "successStory": "Aligned blocks swept. Every base address was audited without burning surplus cycles."
+    "successStory": "0, 5, 10, 15, 20. With a step of 5, I jumped straight from one block to the next."
   },
   "py-loop-17": {
     "title": "Stream Reversal",
@@ -777,7 +777,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "reversed(iterable) returns an iterator in reverse order without constructing a new list.",
       "for ev in reversed(stack):\n    print(ev)"
     ],
-    "successStory": "Events processed in reverse order. Incident triage resolved the latest intrusion first."
+    "successStory": "From newest to oldest. The latest incident got handled first."
   },
   "py-loop-18": {
     "title": "The for-else Construct",
@@ -789,7 +789,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "The loop's else block only fires if the loop terminates NATURALLY without hitting break.",
       "for t in attempts:\n    if t == 'SUCCESS':\n        print('found_it')\n        break\nelse:\n    print('failure')"
     ],
-    "successStory": "Scan completed with zero hits. System logged the failure for administrative escalation."
+    "successStory": "None of the attempts worked, so the for's else ran and logged the failure."
   },
   "py-loop-19": {
     "title": "The Sweep That Skips Gates",
@@ -915,7 +915,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Iterating directly over a dict iterates over its keys.",
       "for key in system:\n    print(key)"
     ],
-    "successStory": "Field catalog generated. System architecture mapped."
+    "successStory": "I listed every field name. Now we know what this system stores."
   },
   "py-loop-21": {
     "title": "Synchronized Iteration with .items()",
@@ -927,7 +927,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       ".items() yields (key, value) pairs — unpack them into two loop variables.",
       "for k, v in config.items():\n    print(f'{k}={v}')"
     ],
-    "successStory": ".env configuration file generated. Parameters primed for deployment."
+    "successStory": "Each setting came out as key=value, ready for the server's file."
   },
   "py-loop-22": {
     "title": "Filtered List Comprehension",
@@ -939,7 +939,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: [expr for item in iter if condition]",
       "pairs = [v for v in values if v % 2 == 0]"
     ],
-    "successStory": "Dense filter applied. Only even elements traversed the pipeline."
+    "successStory": "Only the even numbers, in a single expression."
   },
   "py-loop-23": {
     "title": "Generator Expression in sum()",
@@ -951,7 +951,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Generator expressions use parentheses (rather than brackets): zero buffer overhead.",
       "print(sum(n for n in numbers if n > 10))"
     ],
-    "successStory": "Streaming reduction completed. Zero RAM wasted on transient lists."
+    "successStory": "I added only the packets bigger than 10, without building a list along the way."
   },
   "py-loop-24": {
     "title": "Accumulated Product (Factorial)",
@@ -963,7 +963,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Initialize result=1 (not 0, otherwise multiplication zeros everything).",
       "for i in range(1, 7):\n    result *= i"
     ],
-    "successStory": "Factorial key 720 generated. Cryptographic engine primed for handshake."
+    "successStory": "6 factorial is 720. The key is ready."
   },
   "py-loop-25": {
     "title": "Fibonacci Sequence",
@@ -975,7 +975,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Use multiple assignment 'a, b = b, a + b' to update both without temporary variables.",
       "a, b = 0, 1\ncount = 0\nwhile count < 7:\n    print(a)\n    a, b = b, a + b\n    count += 1"
     ],
-    "successStory": "Fractal sequence fed to decoy generator. Honeytokens will exhibit organic traffic signatures."
+    "successStory": "Seven Fibonacci terms, each one the sum of the two before it. That pattern makes the decoy data look like real traffic."
   },
   "py-loop-26": {
     "title": "Search with Flag",
@@ -987,7 +987,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Create 'found = False'. Inside the for loop, if matched, set 'found = True'.",
       "After the for loop, use if found: print('found_it') else: print('not_found')."
     ],
-    "successStory": "Backdoor spotted and logged. Scanner maintained inspection across subsequent blocks."
+    "successStory": "I found the BACKDOOR and marked it in the flag. The sweep kept going to the end instead of stopping at the first match."
   },
   "py-loop-27": {
     "title": "Dict Comprehension",
@@ -999,7 +999,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Syntax: {key: value for item in iter}",
       "table = {n: n**3 for n in range(1, 4)}\nprint(table)"
     ],
-    "successStory": "Precalculated lookup table assembled. Runtime queries will resolve in O(1) time."
+    "successStory": "The cube table is ready in one expression. To look one up, just ask for the key."
   },
   "py-loop-28": {
     "title": "Set Comprehension",
@@ -1011,7 +1011,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "Set comprehension uses curly braces {} without a ':': expression only.",
       "unique_values = {x for x in logs}\nprint(len(unique_values))"
     ],
-    "successStory": "Unique adversaries tallied: 4. Incident response will isolate the discrete IPs."
+    "successStory": "I removed the repeats: 4 different IPs. Those are the ones that matter."
   },
   "py-loop-29": {
     "title": "Reverse Range Iteration",
@@ -1023,7 +1023,7 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "To stop at 2 inclusive: step towards 0 (exclusive) using step -2.",
       "for i in range(10, 0, -2):\n    print(i)"
     ],
-    "successStory": "Countdown locked to cycle. Safe shutdown executed on the designated clock tick."
+    "successStory": "10, 8, 6, 4, 2. The countdown went down by 2, in step with the clock."
   },
   "py-loop-30": {
     "title": "Cycle Master: Transposed Matrix",
@@ -1035,6 +1035,6 @@ export const CHALLENGES_EN_1B: Record<string, LocalizedChallengeFields> = {
       "You need two 'for' clauses. The outer one iterates over column indices; the inner one takes the element from each row.",
       "transposed = [[line[i] for line in matrix] for i in range(len(matrix[0]))]"
     ],
-    "successStory": "Transposed matrix generated in a single expression. The Iteration Sector registers you as Cycle Master."
+    "successStory": "Rows became columns, in a single expression. You've mastered this sector's loops."
   }
 };

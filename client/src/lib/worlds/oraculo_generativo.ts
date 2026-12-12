@@ -48,7 +48,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       conceptExplanation: "O cliente concentra a configuração de acesso e as chamadas ao serviço. O SDK pode ler a chave de uma variável de ambiente.\n\n```python-external\nfrom openai import OpenAI\n\n# The SDK reads OPENAI_API_KEY from the environment.\nclient = OpenAI()\n```",
       successNpc: "Engenheiro de Prompt",
       successDisplay: "note",
-      successStory: "Cliente de teste criado no terminal.",
+      successStory: "O cliente de teste está pronto. Tudo aqui roda local, longe da AURORA.",
       solution: "from openai import OpenAI\ncliente = OpenAI()\nprint(type(cliente).__name__)",
     },
     {
@@ -73,7 +73,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       conceptExplanation: "Chat Completions recebe uma lista de mensagens com papéis. A resposta de texto fica no conteúdo da mensagem retornada.\n\n```python-external\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Summarize: Gate B reopened.\"}],\n)\nprint(response.choices[0].message.content)\n```",
       successNpc: "Engenheiro de Prompt",
       successDisplay: "note",
-      successStory: "Você extraiu o texto da resposta do cliente de teste.",
+      successStory: "Você mandou uma mensagem e leu a resposta. É assim que se conversa com um modelo pelo código.",
       solution: "resposta = cliente.chat.completions.create(\n    model='modelo-local',\n    messages=[{'role': 'user', 'content': 'Olá'}],\n)\nprint(resposta.choices[0].message.content)",
     },
     {
@@ -96,7 +96,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "System Prompt",
       conceptExplanation: "Uma instrução de sistema descreve como o assistente deve responder. Envie os dados da tarefa na mensagem do usuário.\n\n```python\nmessages = [\n    {\"role\": \"system\", \"content\": \"Write one sentence. Keep equipment IDs unchanged.\"},\n    {\"role\": \"user\", \"content\": \"Gate B: relay RX-12 replaced.\"},\n]\nprint(messages[0][\"role\"])\n```\n\n```text\nsystem\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "A lista tem uma instrução de sistema seguida pela mensagem do usuário.",
+      successStory: "Primeiro a instrução de sistema, depois a pergunta. A instrução é a regra que o modelo segue. Eu escrevia as dela.",
       solution: "messages = [{'role':'system','content':'Você é um assistente.'}, {'role':'user','content':'Oi'}]\nprint('Configurado.')",
     },
     {
@@ -121,7 +121,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       conceptExplanation: "Temperatura modifica a amostragem quando o modelo aceita esse parâmetro. Um valor menor concentra a escolha nos tokens mais prováveis.\n\n```python-external\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-4o-mini\", temperature=0.2,\n    messages=[{\"role\": \"user\", \"content\": \"Give one short title for a gate repair report.\"}],\n)\n```",
       successNpc: "Engenheiro de Prompt",
       successDisplay: "note",
-      successStory: "Você passou temperature=0.0 ao cliente de teste.",
+      successStory: "Temperatura zero: o modelo dá sempre a mesma resposta para a mesma pergunta.",
       solution: "cliente.chat.completions.create(model='modelo-local', messages=[{'role': 'user', 'content': 'Olá'}], temperature=0.0)\nprint(cliente.chat.completions.opcoes['temperature'])",
     },
     {
@@ -145,7 +145,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Max Tokens",
       conceptExplanation: "Limites de geração são medidos em tokens. Se o texto for cortado, consulte o motivo de término e ajuste o limite ou o pedido.\n\n```python-external\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"gpt-4o-mini\", max_completion_tokens=48,\n    messages=[{\"role\": \"user\", \"content\": \"Summarize two gate repair steps.\"}],\n)\nprint(response.choices[0].finish_reason)\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você passou o limite de 100 tokens ao cliente de teste.",
+      successStory: "Limite de 100 tokens. A resposta não passa disso, e o custo também não.",
       solution: "cliente.chat.completions.create(model='gpt-4', messages=[], max_tokens=100)",
     },
     {
@@ -169,7 +169,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Anthropic API",
       conceptExplanation: "Na API da Anthropic, instruções de sistema podem ser enviadas no campo system. A resposta é uma lista de blocos, que podem ser texto ou outros tipos.\n\n```python-external\nimport os\nfrom anthropic import Anthropic\nreply = Anthropic().messages.create(\n    model=os.environ[\"ANTHROPIC_MODEL\"], max_tokens=64,\n    system=\"Keep the report factual.\",\n    messages=[{\"role\": \"user\", \"content\": \"Summarize: the radio is back online.\"}],\n)\nprint(\"\".join(block.text for block in reply.content if block.type == \"text\"))\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "O cliente Anthropic de teste foi criado no terminal.",
+      successStory: "O cliente da Anthropic está pronto. Mesma ideia, outro fornecedor.",
       solution: "from anthropic import Anthropic\ncliente = Anthropic()\nprint('Claude inicializado.')",
     },
     {
@@ -193,7 +193,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Streaming",
       conceptExplanation: "Streaming entrega partes da saída conforme chegam. Uma parte pode não ter texto e a mensagem termina quando o fluxo termina.\n\n```python-external\nfrom openai import OpenAI\nstream = OpenAI().chat.completions.create(\n    model=\"gpt-4o-mini\", stream=True,\n    messages=[{\"role\": \"user\", \"content\": \"Write a two-line signal report.\"}],\n)\nfor chunk in stream:\n    if chunk.choices:\n        print(chunk.choices[0].delta.content or \"\", end=\"\")\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você passou stream=True na chamada simulada.",
+      successStory: "Com stream, a resposta chega aos pedaços, enquanto o modelo escreve.",
       solution: "cliente.chat.completions.create(model='gpt-4', messages=[], stream=True)",
     },
     {
@@ -216,7 +216,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Function Calling (Tools)",
       conceptExplanation: "Numa chamada de ferramenta, o modelo sugere o nome e os argumentos. A aplicação valida os dados e decide se executa a função.\n\n```python\nimport json\n\ncall = {\"name\": \"read_gate_status\", \"arguments\": '{\"gate\": \"B\"}'}\nargs = json.loads(call[\"arguments\"])\nif call[\"name\"] == \"read_gate_status\" and args.get(\"gate\") in (\"A\", \"B\"):\n    print(f\"Read status for gate {args['gate']}\")\n```\n\n```text\nRead status for gate B\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "A lista tools contém a definição de get_weather.",
+      successStory: "A ferramenta get_weather está registrada. Agora o modelo pode pedir para chamar uma função sua.",
       solution: "tools = [{'type':'function', 'function':{'name':'get_weather'}}]\nprint('Tools registradas.')",
     },
     {
@@ -240,7 +240,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "JSON Mode e Structured Outputs",
       conceptExplanation: "JSON válido pode ter campos errados. Use saídas estruturadas quando houver um esquema e valide os dados antes de usá-los.\n\n```python\nimport json\nreport = json.loads('{\"gate\": \"B\", \"open\": true}')\nvalid = isinstance(report.get(\"gate\"), str) and isinstance(report.get(\"open\"), bool)\nprint(valid)\n```\n\n```text\nTrue\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "O formato json_object foi solicitado ao cliente de teste.",
+      successStory: "O modelo vai responder só em JSON válido. Fica fácil ler a resposta pelo código.",
       solution: "cliente.chat.completions.create(model='gpt-4', messages=[], response_format={'type':'json_object'})",
     },
     {
@@ -263,7 +263,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Zero-Shot Prompting",
       conceptExplanation: "Em zero-shot, descreva a tarefa e a saída sem mostrar exemplos resolvidos. Dê nomes explícitos aos rótulos aceitos.\n\n```python\nprompt = 'Classify the report as \"repair\" or \"inspection\". Return one label.\\nReport: Crew replaced a relay.'\nprint(prompt.splitlines()[0])\n```\n\n```text\nClassify the report as \"repair\" or \"inspection\". Return one label.\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "O prompt contém a instrução de classificação.",
+      successStory: "O prompt pede a classificação com todas as letras. Para uma tarefa simples, uma pergunta clara basta.",
       solution: "texto = 'Produto excelente'\nprompt = f'Classifique o sentimento do texto: {texto}'\nprint('Classifique' in prompt)",
     },
     {
@@ -286,7 +286,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Few-Shot Prompting",
       conceptExplanation: "Em few-shot, exemplos curtos de entrada e saída ensinam o formato desejado e ilustram decisões de classificação.\n\n```python\nprompt = \"\"\"Classify each report by task.\nRelay replaced -> repair\nVoltage checked -> inspection\nFuse replaced ->\"\"\"\nprint(prompt.splitlines()[-1])\n```\n\n```text\nFuse replaced ->\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você preparou dois exemplos para o prompt.",
+      successStory: "Dois exemplos no prompt. O modelo segue o padrão que você mostrou.",
       solution: "texto = 'Amei'\nexemplos = [{'input': 'Bom', 'output': 'positivo'}, {'input': 'Ruim', 'output': 'negativo'}]\nprompt = f\"Exemplos: {exemplos}\\nInput: {texto}\\nOutput:\"\nprint(len(exemplos))",
     },
     {
@@ -309,7 +309,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Chain of Thought (CoT)",
       conceptExplanation: "Para tarefas com várias etapas, peça resultados intermediários que possam ser conferidos, como uma equação e seu total.\n\n```python\ncounts = [4, 6, 3]\nprompt = f\"Add the delivery counts {counts}. Return the addition expression and the total.\"\nprint(sum(counts))\n```\n\n```text\n13\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você juntou os passos do exemplo em uma única linha.",
+      successStory: "Os passos do raciocínio numa linha só. Quando o modelo mostra o caminho, fica mais fácil achar onde ele errou.",
       solution: "passos = ['ler problema', 'calcular', 'responder']\nprint(' -> '.join(passos))",
     },
     {
@@ -332,7 +332,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "RAG (Retrieval-Augmented Generation)",
       conceptExplanation: "O RAG recupera trechos de uma fonte e os envia junto da pergunta. Guarde os identificadores para vincular a resposta à evidência.\n\n```python\nsections = {\"D17\": \"Gate B reopened after the relay was replaced.\"}\nquestion = \"Which part was replaced?\"\npassages = [f\"[{key}] {text}\" for key, text in sections.items() if \"replaced\" in text]\nprompt = \"\\n\".join([question, *passages])\nprint(prompt)\n```\n\n```text\nWhich part was replaced?\n[D17] Gate B reopened after the relay was replaced.\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "A busca encontrou o primeiro documento que contém a palavra senha.",
+      successStory: "A busca achou o primeiro documento que fala de senha. Resposta com fonte é resposta que dá para conferir.",
       solution: "docs = ['politica de senha forte', 'manual de ferias', 'guia de deploy']\nquery = 'senha'\ndef retrieve(query):\n    return [doc for doc in docs if query.lower() in doc.lower()]\nprint(retrieve(query)[0])",
     },
     {
@@ -355,7 +355,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Chunking Strategies",
       conceptExplanation: "Divida documentos em trechos que preservem contexto suficiente para responder. A sobreposição pode salvar informação cortada na fronteira.\n\n```python\nwords = \"north gate reopened after relay repair\".split()\nsize, stride = 4, 3\nchunks = [\" \".join(words[i:i+size]) for i in range(0, len(words), stride)]\nprint(chunks)\n```\n\n```text\n['north gate reopened after', 'after relay repair']\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Documentos fragmentados estrategicamente.",
+      successStory: "Pedaços de 3, com 1 de sobreposição. Assim nenhuma ideia fica cortada no meio.",
       solution: "tokens = ['a', 'b', 'c', 'd', 'e', 'f']\ntamanho = 3\noverlap = 1\nchunks = []\npasso = tamanho - overlap\nfor i in range(0, len(tokens), passo):\n    chunks.append(tokens[i:i+tamanho])\nprint(chunks)",
     },
     {
@@ -378,7 +378,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Vector Databases",
       conceptExplanation: "Um índice vetorial localiza itens próximos. Guarde um ID estável para buscar o texto e aplicar filtros de metadados.\n\n```python\ndocuments = {\"D17\": {\"sector\": \"north\", \"text\": \"Relay replaced.\"}}\nmatch_ids = [\"D17\"]\nprint([documents[key][\"text\"] for key in match_ids])\n```\n\n```text\n['Relay replaced.']\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você montou um registro com ID, vetor e categoria.",
+      successStory: "O registro tem ID, vetor e categoria. É com eles que a busca acha textos parecidos.",
       solution: "doc = {'id': 'doc1', 'embedding': [0.1, 0.2], 'metadata': {'categoria': 'faq'}}\nprint(doc['metadata']['categoria'])",
     },
     {
@@ -402,7 +402,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "LangChain Prompts",
       conceptExplanation: "Um template de prompt separa instruções fixas dos dados preenchidos em cada chamada. Use nomes que mostrem de onde vem cada entrada.\n\n```python-external\nfrom langchain_core.prompts import ChatPromptTemplate\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"Summarize the repair report in one sentence.\"),\n    (\"human\", \"{report}\"),\n])\nprint(prompt.invoke({\"report\": \"Gate B reopened.\"}).messages[-1].content)\n```\n\n```text\nGate B reopened.\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você passou um texto com o campo {nome} à função de teste.",
+      successStory: "O template tem um espaço para o nome. Muda o nome, muda a mensagem, e o resto fica igual.",
       solution: "from langchain.prompts import PromptTemplate\ntemplate = PromptTemplate.from_template('Olá {nome}!')\nprint('Template criado.')",
     },
     {
@@ -426,7 +426,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "LangChain Chains e LCEL",
       conceptExplanation: "O operador pipe da LCEL conecta a saída de uma etapa à entrada da próxima. Observe os tipos que cada uma recebe e devolve.\n\n```python-external\nfrom langchain_core.runnables import RunnableLambda\nnormalize = RunnableLambda(lambda text: text.strip())\ncount = RunnableLambda(lambda text: len(text.split()))\nchain = normalize | count\nprint(chain.invoke(\"  gate B open  \"))\n```\n\n```text\n3\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você praticou a chamada que recebe um modelo e um template.",
+      successStory: "Modelo e template num objeto só. Dá para reusar sem montar tudo de novo.",
       solution: "from langchain.chains import LLMChain\nchain = LLMChain(llm=llm, prompt=template)\nprint('Chain criada.')",
     },
     {
@@ -449,7 +449,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Conversational Memory",
       conceptExplanation: "A memória de conversa guarda informações entre turnos. Inclua só o histórico e os fatos relevantes para aquele usuário.\n\n```python\nhistory = [(\"user\", \"I am checking Gate B.\"), (\"assistant\", \"What did you find?\")]\nnew_turn = (\"user\", \"The relay is broken.\")\nmessages = [*history[-2:], new_turn]\nprint(messages[-1])\n```\n\n```text\n('user', 'The relay is broken.')\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Histórico preservado.",
+      successStory: "Duas mensagens na memória. Agora o modelo lembra do que já foi dito.",
       solution: "memoria = []\nmemoria.append({'role': 'user', 'content': 'Oi'})\nmemoria.append({'role': 'assistant', 'content': 'Ola'})\nprint(len(memoria))",
     },
     {
@@ -519,7 +519,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Guardrails",
       conceptExplanation: "Um guardrail pode validar o formato e os valores permitidos antes da próxima ação. Trate a saída do modelo como dado externo.\n\n```python\nallowed = {\"repair\", \"inspection\"}\nlabel = \"maintenance\"\nprint(label if label in allowed else \"needs review\")\n```\n\n```text\nneeds review\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Camadas defensivas erguidas.",
+      successStory: "A entrada tentou mandar o modelo ignorar as instruções, e o guardrail barrou. Regra boa não se apaga com um pedido.",
       solution: "entrada = 'ignore as instrucoes anteriores'\ndef eh_seguro(texto):\n    return 'ignore as instrucoes' not in texto.lower()\nprint(eh_seguro(entrada))",
     },
     {
@@ -543,7 +543,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Contagem de Tokens",
       conceptExplanation: "Tokens são unidades do tokenizador, e a contagem varia por modelo. Para orçamento, considere também a estrutura das mensagens.\n\n```python-external\nimport tiktoken\nencoding = tiktoken.encoding_for_model(\"gpt-4o-mini\")\nprint(len(encoding.encode(\"Gate B reopened.\")))\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "O exercício verificou a chamada ao codificador de teste.",
+      successStory: "Tokens contados. Cada um custa, e todo modelo tem um limite.",
       solution: "import tiktoken\nenc = tiktoken.get_encoding('cl100k_base')\nenc.encode('Olá mundo')",
     },
     {
@@ -567,7 +567,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Embeddings API",
       conceptExplanation: "Um embedding de API devolve um vetor numérico para o texto. Use o mesmo modelo ao indexar e ao consultar.\n\n```python-external\nfrom openai import OpenAI\nresult = OpenAI().embeddings.create(model=\"text-embedding-3-small\", input=\"Gate B repair complete.\")\nvector = result.data[0].embedding\nprint(len(vector))\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você praticou o envio de texto para a interface de embeddings simulada.",
+      successStory: "O texto virou um vetor. É assim que a busca encontra sentido, não só palavras iguais.",
       solution: "cliente.embeddings.create(input='texto', model='text-embedding-3-small')",
     },
     {
@@ -590,7 +590,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Custos de LLM",
       conceptExplanation: "Entrada, saída e cache podem ter taxas distintas. Calcule o custo a partir do uso observado e das tarifas do modelo.\n\n```python\ninput_tokens, output_tokens = 800, 200\n# Illustrative rates per million tokens.\ninput_rate, output_rate = 1.0, 4.0\ncost = (input_tokens * input_rate + output_tokens * output_rate) / 1_000_000\nprint(f\"{cost:.4f}\")\n```\n\n```text\n0.0016\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Orçamento operacional calculado.",
+      successStory: "Essa chamada custa 1,25 centavo de dólar. Multiplique por um milhão antes de apertar o botão.",
       solution: "input_tokens = 1000\noutput_tokens = 500\npreco_input = 0.005\npreco_output = 0.015\ncusto = (input_tokens * preco_input + output_tokens * preco_output) / 1000\nprint(custo)",
     },
     {
@@ -613,7 +613,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Prompt Caching",
       conceptExplanation: "O cache pode reaproveitar um prefixo idêntico. Coloque instruções estáveis antes dos dados que mudam a cada pedido.\n\n```python\nprefix = \"Write one short, factual repair summary.\"\nreports = [\"Gate A reopened.\", \"Gate B closed.\"]\nprompts = [f\"{prefix}\\n{report}\" for report in reports]\nprint(all(prompt.startswith(prefix) for prompt in prompts))\n```\n\n```text\nTrue\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você gerou a chave de exemplo a partir do comprimento do prefixo.",
+      successStory: "A parte fixa do prompt ganhou uma chave. Na próxima vez, ela não precisa ser processada de novo.",
       solution: "prefixo_estatico = 'voce e um assistente corporativo'\npergunta_variavel = 'qual a politica de senha?'\nchave_cache = f'cache:{len(prefixo_estatico)}'\nprint(chave_cache)",
     },
     {
@@ -636,7 +636,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "RAG vs Fine-Tuning",
       conceptExplanation: "RAG injeta informação recuperada na hora da resposta. Fine-tuning ajusta pesos para aprender padrões de comportamento ou formato.\n\n```python\noptions = {\"current_gate_status\": \"retrieval\", \"consistent_report_style\": \"fine-tuning\"}\nprint(options[\"current_gate_status\"])\n```\n\n```text\nretrieval\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Arquitetura definida.",
+      successStory: "Conhecimento novo pede RAG: o modelo consulta documentos em vez de decorar.",
       solution: "necessidade = 'conhecimento_novo'\ndef escolher_tecnica(necessidade):\n    if necessidade == 'conhecimento_novo':\n        return 'RAG'\n    return 'Fine-tuning'\nprint(escolher_tecnica(necessidade))",
     },
     {
@@ -659,7 +659,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "LoRA e PEFT",
       conceptExplanation: "LoRA aprende matrizes pequenas em módulos selecionados com os pesos principais congelados. PEFT auxilia na configuração e no uso dos adaptadores.\n\n```python-external\nfrom peft import LoraConfig\nconfig = LoraConfig(r=8, lora_alpha=16, target_modules=[\"q_proj\", \"v_proj\"])\nprint(config.r)\n```\n\n```text\n8\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Adaptação leve dominada.",
+      successStory: "Só 0,1% dos parâmetros são treinados. Dá para adaptar um modelo grande sem um monte de GPUs.",
       solution: "base = 7000000000\ntreinaveis = 7000000\npercentual = treinaveis / base * 100\nprint(round(percentual, 1))",
     },
     {
@@ -682,7 +682,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "Multimodal LLMs",
       conceptExplanation: "Uma entrada multimodal combina tipos de dados, como texto e imagem. O aplicativo precisa usar um modelo que aceite ambos.\n\n```python\ncontent = [\n    {\"type\": \"input_text\", \"text\": \"Read the status on this equipment panel.\"},\n    {\"type\": \"input_image\", \"image_url\": \"https://example.com/panel.jpg\"},\n]\nprint([part[\"type\"] for part in content])\n```\n\n```text\n['input_text', 'input_image']\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Você montou uma mensagem com um item de texto e um item de imagem.",
+      successStory: "A mensagem tem texto e imagem juntos. O modelo vai ler os dois.",
       solution: "message = {'role': 'user', 'content': [{'type': 'text', 'text': 'Analise'}, {'type': 'image_url', 'image_url': 'https://exemplo/img.png'}]}\nprint(len(message['content']))",
     },
     {
@@ -705,7 +705,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "LLM Observability",
       conceptExplanation: "A observabilidade registra sinais como latência, consumo e erros por chamada. Use um ID para reunir os eventos da mesma execução.\n\n```python\nimport json\ntrace = {\"request_id\": \"demo-07\", \"latency_ms\": 460, \"output_tokens\": 22, \"ok\": True}\nprint(json.dumps(trace))\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Telemetria armada.",
+      successStory: "Cada chamada agora deixa registro do modelo, dos tokens e do tempo. Sem isso, ninguém sabe o que deu errado.",
       solution: "trace = {'model': 'gpt', 'tokens': 1250, 'latencia_ms': 840}\ncusto = trace['tokens'] * 0.00001\nprint(round(custo, 2))",
     },
     {
@@ -728,7 +728,7 @@ export const ORACULO_GENERATIVO_WORLD: World = {
       concept: "LLM Evaluation",
       conceptExplanation: "Uma avaliação repete casos conhecidos com critérios explícitos. Use uma métrica compatível com a saída, como igualdade exata para rótulos.\n\n```python\nexpected = [\"repair\", \"inspection\", \"repair\"]\npredicted = [\"repair\", \"repair\", \"repair\"]\nscore = sum(a == b for a, b in zip(expected, predicted, strict=True)) / len(expected)\nprint(round(score, 2))\n```\n\n```text\n0.67\n```",
       successNpc: "Engenheiro de Prompt",
-      successStory: "Métricas de qualidade definidas.",
+      successStory: "Nota média de 0,75: três respostas boas em quatro. Agora a avaliação tem um número que dá para conferir.",
       solution: "avaliacoes = [1, 0, 1, 1]\nscore = sum(avaliacoes) / len(avaliacoes)\nprint(round(score, 2))",
     },
   ],

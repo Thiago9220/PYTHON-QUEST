@@ -1,0 +1,11 @@
+.archive-preview { min-height: 100vh; background: #081113; color: #e2e2d5; font-family: "Segoe UI", sans-serif; }
+.archive-preview__scene { position: fixed; inset: 0; background: linear-gradient(90deg, #06101266, transparent), linear-gradient(0deg, #06101280, transparent 40%), url('/assets/images/mainframe.webp') center / cover; }
+.archive-preview__hud { position: relative; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px 32px; border-bottom: 1px solid #acbba32e; color: #d7e7db; font: 10px/1.4 Consolas, monospace; letter-spacing: .13em; }
+.archive-preview__controls { position: relative; margin: 5vh 4vw 300px auto; width: min(400px, 86vw); padding: 25px; background: #0a1319e8; border-left: 1px solid #b09a65; }
+.archive-preview__controls h1 { margin: 14px 0; font: 600 42px/1.05 "Quest Archive", sans-serif; }
+.archive-preview__controls p { font-size: 12px; line-height: 1.7; color: #b8c8c0; }
+.archive-preview__controls p:first-child { color: #d2b67c; font: 9px/1.5 Consolas, monospace; letter-spacing: .09em; }
+.archive-preview__controls button, .archive-preview__controls select { margin: 7px 7px 0 0; border: 1px solid #536058; color: #e1e4d9; background: #101c20; padding: 8px 10px; font-size: 11px; cursor: pointer; }
+.archive-preview__controls button:hover { border-color: #d2b67c; }
+.archive-preview__controls label { font-size: 11px; }
+.archive-preview__crosshair { position: absolute; left: 50%; top: 50%; color: #d9ecd780; font: 20px Consolas, monospace; }

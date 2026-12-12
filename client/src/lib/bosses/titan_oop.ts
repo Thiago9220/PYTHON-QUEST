@@ -4,11 +4,11 @@ export const TITAN_OOP_BOSS: BossChallenge = {
   id: "boss-fortaleza-oop",
   worldId: "fortaleza-oop",
   title: "Colosso OOP",
-  codename: "Arquitetura de Classes",
+  codename: "A Linha de Montagem",
   intro:
-    "AI-7 ativa o protocolo de engenharia orientada a objetos. // ALERTA: O Colosso OOP só pode ser derrotado por uma classe bem estruturada com construtor (`__init__`), atributos de instância e métodos próprios.",
+    "O Colosso OOP comanda a linha de montagem dos guardas dos portões. Para enfrentá-lo, monte o seu próprio autômato: uma classe com __init__, atributos e um método que muda o estado dele.",
   finalStory:
-    "FORTALEZA CONQUISTADA. Seu objeto instanciado superou as defesas do Colosso OOP e assumiu o controle da fábrica de autômatos!",
+    "O seu autômato superou o Colosso. A linha de montagem agora responde a você, e os guardas dos portões voltam a seguir as mesmas regras.",
   unlockThreshold: 0.7,
   xpReward: 15000,
   acts: [

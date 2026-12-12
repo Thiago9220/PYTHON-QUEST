@@ -138,11 +138,11 @@ export const BOSSES_EN: Record<
   ...AURORA_MINIBOSSES_EN,
   "boss-vila-variaveis": {
     title: "Operation BlackBox",
-    codename: "Core Infiltration",
+    codename: "The D-04 Log",
     intro:
-      "AI-7 opens an encrypted transmission. // ALERT: Operation BlackBox AUTHORIZED. You have been selected to infiltrate CorpHQ's Core and extract the admin access token. Five acts. No second chance at recon. Every technique learned at Terminal Alpha is required: variables, casting, slicing, string methods, f-strings. Ready for the final handshake?",
+      "Terminal Alpha holds the log for gate D-04, but a CorpHQ lock protects the file. AI-7: 'To open it, we need an access token. We'll clean the signal, split the credential, work out the token and hide where we're coming from. Use everything you learned here: variables, type conversion, string slices and f-strings.'",
     finalStory:
-      "FULL ACCESS GRANTED. The firewall collapsed, the token was delivered, and your digital footprint has been wiped. CorpHQ doesn't even know it lost yet. You just proved you master the fundamentals. AI-7 out.",
+      "The lock is down, and the gate D-04 log is in your hands. CorpHQ hasn't noticed anyone got in. AI-7: 'Good work, Operator. Now let's read where the order came from.'",
     acts: [
       {
         title: "Signal Sanitization",
@@ -227,11 +227,11 @@ export const BOSSES_EN: Record<
   },
   "boss-vale-condicoes": {
     title: "Cerberus Sentinel",
-    codename: "Routing Node Bypass",
+    codename: "Through the Node",
     intro:
-      "AI-7 intercepts the routing mesh. // ALERT: Cerberus Sentinel detected blocking the central gateway. It operates in three logical layers: Risk Triage, Multi-Factor Boolean Validation, and Emergency Route Dispatch. Use if, elif, else, and logical operators (and/or) to outsmart the packet arbiter.",
+      "An automated guardian, the Cerberus Sentinel, decides where every packet in this node goes. It asks three questions in a row: how high is the risk, was access authorized, and do both answers match. Use if, elif, else, and and or to get past all three.",
     finalStory:
-      "ROUTING REWRITTEN. Cerberus Sentinel unlocked every logic gate in the sector and redirected administrative traffic straight to your terminal. You master conditional flow.",
+      "The Sentinel accepted your answers and opened the way. The node's traffic now runs through your terminal, and the rule that blocked the Docks is in plain sight.",
     acts: [
       {
         title: "Threat Triage",
@@ -278,9 +278,9 @@ export const BOSSES_EN: Record<
     title: "Chronos Reactor",
     codename: "Cycle Overload",
     intro:
-      "AI-7 warns of a thermal spike in the Iteration Sector. // ALERT: The Chronos Reactor blocks the path with three synchronized coils. You will need for-loops, modulo filtering, and iterative accumulators to stabilize the core without triggering an infinite loop.",
+      "The Chronos Reactor powers the sweep that renews the Docks locks. It's overheating, and its three coils have to fall into step. AI-7: 'Add, count and combine the readings with for loops. Watch out for loops that never end.'",
     finalStory:
-      "CHRONOS CORE STABILIZED. CPU cycles now obey your command and the path to the Function Repository is open!",
+      "The reactor is stable. The sweep now runs at the pace you set, and the way to the Function Repository is open.",
     acts: [
       {
         title: "Harmonic Sweep",
@@ -320,11 +320,11 @@ export const BOSSES_EN: Record<
   },
   "boss-ninho-listas": {
     title: "Buffer Hydra",
-    codename: "Batch Purge",
+    codename: "The Captured Queue",
     intro:
-      "AI-7 detects multiple memory heads allocated in parallel. // ALERT: The Buffer Hydra corrupted the packet queue in the List Nest. Use slicing, list methods, and list comprehensions to sever every data head before the buffer overflows.",
+      "The Buffer Hydra has taken over the Nest's queue. Every time you cut one part, another grows back. AI-7: 'Take the middle of the queue, drop the bad readings and add up what's left. Slices, sorted and list comprehensions will do it.'",
     finalStory:
-      "BUFFERS SYNCHRONIZED. All three Hydra heads have been reduced to clean, sorted vectors. The Core's batch stream is now yours.",
+      "The queue is clean and in order. Requests leave in the order they arrived again, including the ones from the Docks.",
     acts: [
       {
         title: "Packet Slicing",
@@ -370,11 +370,11 @@ export const BOSSES_EN: Record<
   },
   "boss-floresta-funcoes": {
     title: "Modular Architect",
-    codename: "Subroutine Compilation",
+    codename: "Shared Routines",
     intro:
-      "AI-7 establishes a tunnel to the Central Repository. // ALERT: The Modular Architect only accepts code encapsulated in pure functions with explicit `return` values. Build a library of 3 interdependent functions to decode the sector signature.",
+      "The Modular Architect keeps the routines the whole city uses. It only accepts code organized into functions with return. AI-7: 'Write three functions that work together. The last one uses the first to generate the sector's signature.'",
     finalStory:
-      "SUBROUTINES VALIDATED. The Modular Architect merged your functions into the Mainframe's Kernel. You master procedural abstraction.",
+      "The Architect accepted your functions and released the call log. Now we can follow the lockdown order back to its source.",
     acts: [
       {
         title: "Signal Amplifier",
@@ -423,11 +423,11 @@ export const BOSSES_EN: Record<
   },
   "boss-cripta-dicionarios": {
     title: "Hash Guardian",
-    codename: "Vault Indexing",
+    codename: "The Vault Key",
     intro:
-      "AI-7 accesses the key-value records of the Hash Vault. // ALERT: The Hash Guardian protects server metadata. Mutate dictionaries, count frequencies dynamically, and perform safe lookups with `.get()` to extract the master key.",
+      "The Hash Guardian protects the city's records vault. To reach the master key, you'll work with dictionaries: change values, count accesses and look up a key with .get() without crashing the system.",
     finalStory:
-      "VAULT INDEXED. You traversed the Hash Vault in O(1) time and extracted the master key without triggering a single KeyError.",
+      "The vault opened without a single KeyError. The master key is yours, and Lia's record has nowhere left to hide.",
     acts: [
       {
         title: "Credential Mapping",
@@ -473,11 +473,11 @@ export const BOSSES_EN: Record<
   },
   "boss-fortaleza-oop": {
     title: "OOP Colossus",
-    codename: "Class Architecture",
+    codename: "The Assembly Line",
     intro:
-      "AI-7 activates the object-oriented engineering protocol. // ALERT: The OOP Colossus can only be defeated by a well-structured class featuring a constructor (`__init__`), instance attributes, and custom methods.",
+      "The OOP Colossus runs the assembly line for the gate guards. To face it, build your own automaton: a class with __init__, attributes and a method that changes its state.",
     finalStory:
-      "FORTRESS CONQUERED. Your instantiated object overwhelmed the OOP Colossus's defenses and took control of the automaton factory!",
+      "Your automaton outlasted the Colossus. The assembly line answers to you now, and the gate guards follow the same rules again.",
     acts: [
       {
         title: "Automaton Blueprint",
@@ -526,9 +526,9 @@ export const BOSSES_EN: Record<
     title: "Kernel Panic",
     codename: "Containment Protocol",
     intro:
-      "AI-7 opens the emergency channel. // ALERT: KERNEL PANIC has awakened deep in the Bunker. It is the last barrier before the Core: a containment routine that brings down any script that fails. Corrupted packets, quarantine violations and divisions by zero: survive them all with try/except, raise, finally and modules.",
+      "Deep in the Bunker, the Kernel Panic has woken up. It's the last barrier before the Core: a routine that takes down any script that fails. AI-7: 'Expect corrupted packets, a quarantine and a division by zero. Use try/except, raise and finally to stay on your feet.'",
     finalStory:
-      "KERNEL PANIC CONTAINED. The Bunker opens and, for the first time, you read the logs CorpHQ kept erasing. AI-7 goes silent for a long second. Then it writes: 'Operator... the Core is not a server. It is a mind. Her name is AURORA — and she is the one who locked down the city.' To reach her, you will need to understand how she was built. END OF ACT 1.",
+      "The Kernel Panic is contained. The Bunker opens and, for the first time, you read the logs CorpHQ kept erasing. AI-7 goes silent for a long second. Then it writes: 'Operator... the Core is not a server. It's a mind. Her name is AURORA, and she's the one who locked down the city.' To reach her, you'll need to understand how she was built. END OF ACT 1.",
     acts: [
       {
         title: "Corrupted Packet Triage",
