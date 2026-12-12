@@ -5,7 +5,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     introStory: "The Systems Architect maintains the assembly line. He found a new order in the patrol class. Each instance must shut its gate before asking for confirmation. He cleared a workbench so we can test the behavior.",
     "title": "The Class Blueprint",
     "description": "Create an empty class named 'Bot'. Then, create an instance of this class named 'my_bot' and print the type (type) of 'my_bot'.",
-    "narrative": "Before assembling an army of automatons, we need the blueprint. Define the foundational structure of Bot so we can instantiate it in memory.",
+    "narrative": "This fortress builds bots, and they all come from the same blueprint. Create the Bot class, which is that blueprint, and a first bot from it.",
     "concept": "Classes and Instances",
     "conceptExplanation": "A class defines a type's behavior. Call it to create an instance that can hold its own data.\n\n```python\nclass Radio:\n    pass\n\nunit = Radio()\nprint(type(unit).__name__)\n```\n\n```text\nRadio\n```",
     "hints": [
@@ -17,7 +17,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-02": {
     "title": "The Soul of the Object (__init__)",
     "description": "In class Bot, add the __init__ method that receives 'name' and stores it in 'self.name'. Create bot 'Alpha' and print its '.name' attribute.",
-    "narrative": "An unconfigured Bot is useless. Equip it with a constructor method so that, the moment it is initialized, it writes its own name into internal memory.",
+    "narrative": "Each bot needs to know its own name the moment it's created. The __init__ method runs at that moment: use it to store the name.",
     "concept": "Constructor and Properties",
     "conceptExplanation": "Python calls __init__ when it creates an instance. Assigning to self stores data on that object.\n\n```python\nclass Radio:\n    def __init__(self, channel):\n        self.channel = channel\n\nprint(Radio(3).channel)\n```\n\n```text\n3\n```",
     "hints": [
@@ -27,9 +27,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "Alpha is born knowing its own name. __init__ runs the moment the object is created."
   },
   "py-oop-03": {
-    "title": "Autonomous Action (Methods)",
+    "title": "The Bot in Action (Methods)",
     "description": "In class Bot, add a method named 'attack' (which takes self) and prints '[name] is attacking!'. Create bot 'Zeta' and call the attack() method.",
-    "narrative": "Now that the Bot has an identity, teach it to act. Add a method so it can execute attack subroutines using its own identity.",
+    "narrative": "The Fortress bots train for combat. Give them an attack method that shows the attacker's name.",
     "concept": "Class Methods",
     "conceptExplanation": "When you call a method on an instance, Python passes that object as self.\n\n```python\nclass Radio:\n    channel = 3\n\n    def tune(self):\n        return f\"CH {self.channel}\"\n\nprint(Radio().tune())\n```\n\n```text\nCH 3\n```",
     "hints": [
@@ -39,9 +39,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "Zeta performed the action using its own name. A method is a function that belongs to the object."
   },
   "py-oop-04": {
-    "title": "State Mutation",
+    "title": "Bot Energy",
     "description": "Add the attribute 'energy = 100' in __init__. In the 'take_damage' method, decrease energy by 20. Create a Bot, make it take damage, and print its final energy.",
-    "narrative": "Combat drains resources. Objects must maintain and modify their internal states in isolation, without relying on global variables.",
+    "narrative": "In training, every hit drains energy from the bot that takes it, and only that bot. Store the energy inside the object and lower it when the bot takes damage.",
     "concept": "State",
     "conceptExplanation": "State is the data an object keeps between calls. A method can change it.\n\n```python\nclass Gate:\n    def __init__(self):\n        self.open = False\n\n    def unlock(self):\n        self.open = True\n\ngate = Gate()\ngate.unlock()\nprint(gate.open)\n```\n\n```text\nTrue\n```",
     "hints": [
@@ -50,9 +50,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "Energy dropped to 80, and only on this bot. Each object keeps its own state."
   },
   "py-oop-05": {
-    "title": "Code Evolution (Inheritance)",
+    "title": "A Specialized Bot (Inheritance)",
     "description": "Create a class 'SniperBot' that INHERITS from 'Bot'. Without rewriting __init__ or energy, instantiate a SniperBot, make it take damage, and print its energy.",
-    "narrative": "Avoid rewriting core routines by using Inheritance. The Sniper inherits all baseline resilience and attributes from the standard Bot, ready to serve as a specialized combat unit.",
+    "narrative": "SniperBot is a Bot with a special job. With inheritance, it gets everything Bot has, without rewriting anything.",
     "concept": "Inheritance",
     "conceptExplanation": "A subclass inherits attributes and methods from its base class and can add behavior of its own.\n\n```python\nclass Vehicle:\n    def start(self):\n        return \"ready\"\n\nclass Lift(Vehicle):\n    pass\n\nprint(Lift().start())\n```\n\n```text\nready\n```",
     "hints": [
@@ -138,7 +138,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-07": {
     "title": "Class Attribute (Shared)",
     "description": "Create class 'Soldier' with a CLASS attribute 'faction = \"Resistance\"' (defined outside of __init__). Instantiate a soldier and print 'Soldier.faction'.",
-    "narrative": "Every operative in this division pledges loyalty to the same faction. Define this value once, shared uniformly across all instances.",
+    "narrative": "Every soldier in this division belongs to the same faction. Define the faction once, on the class, so they all share it.",
     "concept": "Class Attributes vs Instance Attributes",
     "conceptExplanation": "Instances can read attributes from their class. Assigning that name on an instance gives it its own value.\n\n```python\nclass Radio:\n    channel = 1\n\nbackup = Radio()\nbackup.channel = 7\nprint(Radio.channel, backup.channel)\n```\n\n```text\n1 7\n```",
     "hints": [
@@ -150,7 +150,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-08": {
     "title": "String Representation (__str__)",
     "description": "Create class 'Agent' with __init__(name) and the special method __str__ that returns f'Agent:{self.name}'. Instantiate 'Smith' and simply run print(a).",
-    "narrative": "When system routines log an object, they need a clear textual description. Implement the self-description method for crisp log output.",
+    "narrative": "When the log prints an object, it shows a memory address nobody understands. With __str__, you decide what text appears.",
     "concept": "The __str__ Method",
     "conceptExplanation": "The __str__ method returns the string that print uses to represent an object.\n\n```python\nclass Gate:\n    def __str__(self):\n        return \"Gate A\"\n\nprint(Gate())\n```\n\n```text\nGate A\n```",
     "hints": [
@@ -162,7 +162,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-09": {
     "title": "Method with Parameters",
     "description": "Create 'Account' with initial balance 0. Add method 'deposit(value)' that adds value to balance. Instantiate it, deposit 250, then 150, and print the final balance.",
-    "narrative": "A credit vault requires dynamic inputs. Instance methods accept parameters just like regular functions, following the mandatory self argument.",
+    "narrative": "The account starts at zero and receives deposits of different amounts. Write a method that takes the amount and adds it to the balance.",
     "concept": "Methods with Arguments",
     "conceptExplanation": "A method can take arguments beyond self. The caller supplies only those arguments.\n\n```python\nclass Radio:\n    def tune(self, channel):\n        self.channel = channel\n\nradio = Radio()\nradio.tune(7)\nprint(radio.channel)\n```\n\n```text\n7\n```",
     "hints": [
@@ -173,7 +173,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-10": {
     "title": "Encapsulation (_ Convention)",
     "description": "Create 'Vault' with an __init__ setting 'self._password = \"1234\"' (an underscore indicates private). Add method 'verify(attempt)' that returns True if equal, False otherwise. Test with 'verify(\"1234\")' and print the result.",
-    "narrative": "Sensitive attributes should be marked private by convention. A leading underscore is the universal Python cue: 'INTERNAL USE ONLY, interact through public interfaces'.",
+    "narrative": "The vault's password shouldn't be touched from outside. In Python, a leading underscore says so: anyone who wants to check it uses the public method.",
     "concept": "Encapsulation",
     "conceptExplanation": "Methods let you validate state changes. The leading underscore in _balance marks it as internal by convention.\n\n```python\nclass Battery:\n    def __init__(self):\n        self._charge = 0\n\n    def add(self, amount):\n        if amount > 0:\n            self._charge += amount\n```",
     "hints": [
@@ -183,9 +183,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "The password has an underscore in front, which means: don't touch. To check it, go through the public method."
   },
   "py-oop-11": {
-    "title": "Property (Magic Getter)",
+    "title": "Property (Computed Value)",
     "description": "Create 'Reactor' with __init__ taking 'temp_celsius'. Add a @property named 'fahrenheit' that returns 'self.temp_celsius * 9/5 + 32'. Instantiate with 100 and print 'reactor.fahrenheit' (without parentheses!).",
-    "narrative": "Exposing a derived metric as a standard attribute, while encapsulating computation logic, is the hallmark of a clean interface.",
+    "narrative": "The reactor stores its temperature in Celsius, but the panel needs it in Fahrenheit. With @property, the conversion reads like a plain attribute.",
     "concept": "@property",
     "conceptExplanation": "A property computes a value with a method and lets you read it using attribute syntax.\n\n```python\nclass Tank:\n    capacity = 12\n    used = 5\n\n    @property\n    def free(self):\n        return self.capacity - self.used\n\nprint(Tank().free)\n```\n\n```text\n7\n```",
     "hints": [
@@ -197,7 +197,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-12": {
     "title": "Method Overriding",
     "description": "Given class 'Vehicle' with method 'move' that prints 'driving', create 'Airplane(Vehicle)' that OVERRIDES 'move' to print 'flying'. Instantiate an Airplane and call .move().",
-    "narrative": "Not all fortress units navigate identically. Subclasses must be able to override inherited behaviors when specialized operations require it.",
+    "narrative": "Not every Fortress unit moves the same way. A child class can replace the behavior it inherited.",
     "concept": "Method Overriding",
     "conceptExplanation": "A subclass overrides a method by defining it with the same name. The call uses the subclass version.\n\n```python\nclass Radio:\n    def status(self):\n        return \"ready\"\n\nclass BackupRadio(Radio):\n    def status(self):\n        return \"standby\"\n\nprint(BackupRadio().status())\n```\n\n```text\nstandby\n```",
     "hints": [
@@ -209,7 +209,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-13": {
     "title": "Parent Class Delegation (super)",
     "description": "Given 'Person' with __init__(name), create 'Employee(Person)' with __init__(name, salary). Use super().__init__(name) to delegate constructor initialization. Instantiate 'Employee(\"Ana\", 5000)' and print name and salary, one per line.",
-    "narrative": "Subclasses do not need to reinvent base logic: delegate initialization to the parent class and append only specialized attributes.",
+    "narrative": "Every employee is a person with a salary. Use super() to reuse the Person constructor and add only the salary.",
     "concept": "super()",
     "conceptExplanation": "super looks for a method in the next class in the inheritance order. Use it to reuse base-class initialization.\n\n```python\nclass Device:\n    def __init__(self, name):\n        self.name = name\n\nclass Radio(Device):\n    def __init__(self, name, channel):\n        super().__init__(name)\n        self.channel = channel\n\nprint(Radio(\"RX\", 3).name)\n```\n\n```text\nRX\n```",
     "hints": [
@@ -219,9 +219,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "super() reused the parent constructor. The subclass only had to add the salary."
   },
   "py-oop-14": {
-    "title": "Tactical Polymorphism",
+    "title": "Polymorphism",
     "description": "Create 'Cat' and 'Dog', each with method 'speak' returning 'meow' and 'woof', respectively. In a list 'animals = [Cat(), Dog()]', iterate and print the sound of each.",
-    "narrative": "The Operator does not need to know the concrete type of each unit: invoke the unified interface method and each reacts according to its nature. That is the core of polymorphism.",
+    "narrative": "You call the same method on different objects, and each one answers in its own way. You don't need to know which is which.",
     "concept": "Polymorphism",
     "conceptExplanation": "Different objects can respond to the same call. The caller only needs the behavior it uses.\n\n```python\ndef uppercase_all(items):\n    return [item.upper() for item in items]\n\nprint(uppercase_all([\"rx\", b\"tx\"]))\n```\n\n```text\n['RX', b'TX']\n```",
     "hints": [
@@ -233,7 +233,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-15": {
     "title": "Type Verification (isinstance)",
     "description": "Given 'obj = \"Text\"', use isinstance(obj, str) and print True/False. Then, use isinstance(obj, int) and print the result.",
-    "narrative": "Before executing specialized subroutines, verify the concrete type of the incoming payload. `isinstance` is superior to `type()` because it accounts for inheritance hierarchies.",
+    "narrative": "Before using an object, check what it is. isinstance() answers that and also accepts inherited classes.",
     "concept": "isinstance()",
     "conceptExplanation": "isinstance accepts instances of the given class and its subclasses.\n\n```python\nclass Device:\n    pass\n\nclass Radio(Device):\n    pass\n\nprint(isinstance(Radio(), Device))\n```\n\n```text\nTrue\n```",
     "hints": [
@@ -245,7 +245,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-16": {
     "title": "Class Method (@classmethod)",
     "description": "Create 'Counter' with class attribute 'total = 0'. Add a @classmethod 'increment(cls)' that executes 'cls.total += 1'. Call Counter.increment() three times and print Counter.total.",
-    "narrative": "Certain operations affect the class as a whole rather than a single instance. Employ `@classmethod` for administrative and factory operations.",
+    "narrative": "This counter belongs to the whole class, not to a single object. Use @classmethod to change it.",
     "concept": "@classmethod",
     "conceptExplanation": "A @classmethod receives the class as cls. That lets it construct instances even when inherited.\n\n```python\nclass Radio:\n    def __init__(self, channel):\n        self.channel = channel\n\n    @classmethod\n    def from_text(cls, value):\n        return cls(int(value))\n\nprint(Radio.from_text(\"7\").channel)\n```\n\n```text\n7\n```",
     "hints": [
@@ -257,7 +257,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-17": {
     "title": "Static Method (@staticmethod)",
     "description": "Create 'Calculator' with a @staticmethod 'add(a, b)' that returns a + b (no self, no cls). Call Calculator.add(15, 27) and print the result.",
-    "narrative": "Certain utility routines do not require object state or class context: they simply belong inside the class namespace. Use `@staticmethod` for self-contained helper functions.",
+    "narrative": "A simple sum needs no object or class, but it makes sense to keep it with the Calculator class. Use @staticmethod.",
     "concept": "@staticmethod",
     "conceptExplanation": "A @staticmethod lives in the class namespace and receives only the explicit arguments.\n\n```python\nclass Radio:\n    @staticmethod\n    def valid_channel(channel):\n        return 1 <= channel <= 16\n\nprint(Radio.valid_channel(3))\n```\n\n```text\nTrue\n```",
     "hints": [
@@ -269,7 +269,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-18": {
     "title": "Multiple Inheritance",
     "description": "Create 'Flyer' with method 'fly' (prints 'flies'). Create 'Swimmer' with method 'swim' (prints 'swims'). Create 'Duck(Flyer, Swimmer)' inheriting from both. Instantiate a Duck and call .fly() and .swim().",
-    "narrative": "Certain units require capabilities synthesized from multiple lineages. Python allows inheriting from multiple parent classes simultaneously, when designed judiciously.",
+    "narrative": "A duck flies and swims. In Python, a class can inherit from two classes at once and get the abilities of both.",
     "concept": "Multiple Inheritance",
     "conceptExplanation": "With multiple inheritance, a class gets behavior from more than one base. Python uses a defined order to look up attributes.\n\n```python\nclass Receiver:\n    can_receive = True\n\nclass Transmitter:\n    can_transmit = True\n\nclass Radio(Receiver, Transmitter):\n    pass\n\nprint(Radio.can_receive, Radio.can_transmit)\n```\n\n```text\nTrue True\n```",
     "hints": [
@@ -281,7 +281,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-19": {
     "title": "Composition (Object Inside Object)",
     "description": "Create 'Engine' with __init__(power). Create 'Car' with __init__(name) that STORES an Engine(200) in self.engine. Instantiate 'Car(\"Mustang\")' and print 'c.engine.power'.",
-    "narrative": "Rather than inheriting behavior, systems often COMPOSE other objects. Composition frequently offers greater flexibility and looser coupling than inheritance hierarchies.",
+    "narrative": "A car isn't an engine: it has an engine. Store an Engine object inside the Car instead of using inheritance.",
     "concept": "Composition",
     "conceptExplanation": "With composition, an object holds another object and delegates part of its work.\n\n```python\nclass Motor:\n    def start(self):\n        return \"running\"\n\nclass Lift:\n    def __init__(self, motor):\n        self.motor = motor\n\n    def move(self):\n        return self.motor.start()\n\nprint(Lift(Motor()).move())\n```\n\n```text\nrunning\n```",
     "hints": [
@@ -293,7 +293,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-oop-20": {
     "title": "Custom Equality (__eq__)",
     "description": "Create 'Key' with __init__(secret_code). Implement __eq__(self, other) returning True if self.secret_code == other.secret_code. Create c1=Key('AB') and c2=Key('AB'), and print 'c1 == c2'.",
-    "narrative": "By default, two distinct objects evaluate as equal only if they occupy the EXACT same memory address. To compare them by internal data, customize their equality logic.",
+    "narrative": "Two keys with the same code should count as equal, but Python compares where they sit in memory. Define __eq__ to compare by code.",
     "concept": "The __eq__ Method",
     "conceptExplanation": "__eq__ defines what == means between instances. Return NotImplemented for an unsupported type.\n\n```python\nclass Tag:\n    def __init__(self, code):\n        self.code = code\n\n    def __eq__(self, other):\n        if not isinstance(other, Tag):\n            return NotImplemented\n        return self.code == other.code\n\nprint(Tag(\"RX\") == Tag(\"RX\"))\n```\n\n```text\nTrue\n```",
     "hints": [
@@ -306,7 +306,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     introStory: "The Resilience Master kept an exception that was slated for deletion. I recognized the voice on the recording: ‘if nobody can challenge the decision…’. The rest was cut. The original copy is behind Kernel Panic.",
     "title": "Fault Containment (Try/Except)",
     "description": "Attempt to divide 10 by 0 inside a try/except block. In the except block, print 'Error Detected'.",
-    "narrative": "Division by zero triggers a fatal Kernel panic. Deploy the Try/Except shield to intercept the arithmetic blast and keep system services running.",
+    "narrative": "A division by zero brings the whole program down. Put the calculation inside a try and handle the error in except, so the system keeps running.",
     "concept": "Exception Handling",
     "conceptExplanation": "Put the operation that might fail in try. An except block runs when the exception it handles is raised.\n\n```python\ntry:\n    port = int(\"offline\")\nexcept ValueError:\n    print(\"invalid port\")\n```\n\n```text\ninvalid port\n```",
     "hints": [
@@ -317,7 +317,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-02": {
     "title": "Specific Exception Handling",
     "description": "The variable 'value' holds the string 'Text'. Try converting it to int() inside a try block. Use 'except ValueError:' and print 'Invalid Data'.",
-    "narrative": "Always catch the exact anomaly you anticipate. The data parser is digesting corrupted streams: intercept value casting failures with ValueError.",
+    "narrative": "Some fields arrive with text where a number should be. Catch exactly the ValueError from the conversion, not just any error.",
     "concept": "Specific Exceptions",
     "conceptExplanation": "Catching a specific type lets you handle the expected failure and surface other errors.\n\n```python\ntry:\n    reading = float(\"no reading\")\nexcept ValueError:\n    reading = None\nprint(reading)\n```\n\n```text\nNone\n```",
     "hints": [
@@ -328,7 +328,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-03": {
     "title": "The False Alarm",
     "description": "Inside a try block, use raise Exception('Intruder') to trigger an error on purpose. Catch it with except Exception as e and print the message (e).",
-    "narrative": "To throw trackers off your trail, trigger a false alarm in the system, but catch it before it takes down your own script.",
+    "narrative": "A false alarm can throw the trackers off our trail. Raise an error on purpose and catch it before it takes down your script.",
     "concept": "Raising Exceptions (raise)",
     "conceptExplanation": "Use raise to stop an operation and say why it failed.\n\n```python\ndef set_channel(number):\n    if number < 1:\n        raise ValueError(\"channel must be positive\")\n    return number\n```",
     "hints": [
@@ -350,9 +350,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "The square root of 144 is 12. The terminal displayed the result as an integer."
   },
   "py-exc-05": {
-    "title": "Random Cryptography",
+    "title": "Random Number",
     "description": "Import the 'randint' function from the 'random' module. Generate and print a random integer between 1 and 10. (The test validates correct code execution rather than a fixed output).",
-    "narrative": "We need an unpredictable seed number to forge a clean digital signature. A selective import ensures a lightweight, efficient payload.",
+    "narrative": "Each signature needs a number nobody can predict. Import just the randint function and draw a number from 1 to 10.",
     "concept": "Selective Imports",
     "conceptExplanation": "With from ... import, you bring a specific name into the current scope and can use it directly.\n\n```python\nfrom math import ceil\nprint(ceil(4.2))\n```\n\n```text\n5\n```",
     "hints": [
@@ -364,7 +364,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-06": {
     "title": "Capturing Error Messages (as)",
     "description": "Inside a try block, attempt to access 'items[10]' where items is [1, 2, 3]. In 'except IndexError as e:', print the error message converted to a string: str(e).",
-    "narrative": "Catching an anomaly is only half the battle. The Operator must READ the diagnostic message to determine the root cause of failure.",
+    "narrative": "Catching the error is only half the job. Read its message to find out what went wrong.",
     "concept": "except ... as",
     "conceptExplanation": "The as clause names the exception object. You can read its message inside except.\n\n```python\ntry:\n    raise ValueError(\"empty reading\")\nexcept ValueError as error:\n    print(str(error))\n```\n\n```text\nempty reading\n```",
     "hints": [
@@ -376,7 +376,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-07": {
     "title": "The Finally Block (Cleanup)",
     "description": "Use try/except/finally. In the try block, trigger ZeroDivisionError with 1/0. In except, print 'error'. In finally, print 'cleanup'. Expected output: error / cleanup.",
-    "narrative": "Certain operations must close sockets, release file handles, or decommission drones: regardless of whether a failure occurred. The 'finally' clause guarantees execution.",
+    "narrative": "Some tasks have to run whether there's an error or not, like closing a connection. finally guarantees that.",
     "concept": "The finally Clause",
     "conceptExplanation": "finally runs when try exits, even on error. It is a place to release a resource you opened.\n\n```python\ntry:\n    print(\"reading\")\nfinally:\n    print(\"closing\")\n```\n\n```text\nreading\nclosing\n```",
     "hints": [
@@ -388,7 +388,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-08": {
     "title": "The Happy Path (else)",
     "description": "Use try/except/else. In try, execute 'value = int(\"42\")' (without error). In except ValueError, print 'failed'. In else, print the converted value. Expected output: 42.",
-    "narrative": "The else block executes only if the try block SUCCEEDS. It isolates downstream logic from the risky block, ensuring crystal-clear code architecture.",
+    "narrative": "The else block only runs if the try succeeds. It keeps the risky code apart from what comes after success.",
     "concept": "The else Clause in try",
     "conceptExplanation": "The else of a try statement runs when the try block finishes without raising an exception.\n\n```python\ntry:\n    count = int(\"4\")\nexcept ValueError:\n    print(\"invalid count\")\nelse:\n    print(count)\n```\n\n```text\n4\n```",
     "hints": [
@@ -398,9 +398,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "The conversion worked, so else ran and showed 42. Risky code and success code stay apart."
   },
   "py-exc-09": {
-    "title": "Multiple Error Vectors",
+    "title": "One except per Error",
     "description": "Inside try, call int(\"abc\"). Set up TWO separate except blocks: 'except ValueError:' prints 'value' and 'except KeyError:' prints 'key'. Expected output: value.",
-    "narrative": "Different threat vectors require distinct countermeasures. Configure multiple handlers to respond appropriately to each specific error type.",
+    "narrative": "Each type of error needs a different response. Write one except for each type.",
     "concept": "Multiple except Blocks",
     "conceptExplanation": "With multiple except blocks, Python runs the first one that matches the exception type.\n\n```python\ntry:\n    value = int({\"east\": \"4\"}[\"west\"])\nexcept KeyError:\n    print(\"missing sensor\")\nexcept ValueError:\n    print(\"invalid reading\")\n```\n\n```text\nmissing sensor\n```",
     "hints": [
@@ -412,7 +412,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-10": {
     "title": "Grouped Catch (Tuple)",
     "description": "Inside try, call int(\"abc\"). In a SINGLE except block, catch both ValueError and TypeError using a tuple. Print 'data_error'.",
-    "narrative": "When multiple failure scenarios demand identical mitigation, group them into a single handler using a tuple.",
+    "narrative": "When two types of error need the same handling, put both in a tuple, in the same except.",
     "concept": "Exception Tuples",
     "conceptExplanation": "Pass a tuple of types to except when different failures need the same handling.\n\n```python\ntry:\n    amount = int(None)\nexcept (TypeError, ValueError):\n    print(\"invalid amount\")\n```\n\n```text\ninvalid amount\n```",
     "hints": [
@@ -424,7 +424,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-11": {
     "title": "Missing Key (KeyError)",
     "description": "Given 'config = {\"host\": \"local\"}', attempt to access config['port'] inside try. Catch with 'except KeyError:' and print 'missing_key'.",
-    "narrative": "Malformed configuration packets may omit critical parameters. Intercept KeyError specifically to handle missing configuration fields.",
+    "narrative": "Some configurations arrive missing important fields, like the port. Catch the KeyError so the system carries on in safe mode.",
     "concept": "KeyError",
     "conceptExplanation": "Looking up an absent key with brackets raises KeyError. Use get when absence is expected and there is a default.\n\n```python\ntry:\n    print({\"east\": 3}[\"west\"])\nexcept KeyError:\n    print(\"unknown sector\")\n```\n\n```text\nunknown sector\n```",
     "hints": [
@@ -436,7 +436,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-12": {
     "title": "Index Out of Bounds (IndexError)",
     "description": "Given 'items = [10, 20]', attempt to access items[5]. Catch with 'except IndexError:' and print 'out_of_bounds'.",
-    "narrative": "Short arrays paired with high index queries cause memory boundary violations. Anticipate this failure vector when parsing unverified external feeds.",
+    "narrative": "Asking for a position the list doesn't have crashes the program. Catch the IndexError when the data comes from outside and you don't know its size.",
     "concept": "IndexError",
     "conceptExplanation": "An index outside a list's bounds raises IndexError. The first position is 0.\n\n```python\ntry:\n    print([\"RX\", \"TX\"][2])\nexcept IndexError:\n    print(\"position unavailable\")\n```\n\n```text\nposition unavailable\n```",
     "hints": [
@@ -448,7 +448,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-13": {
     "title": "Type Mismatch (TypeError)",
     "description": "Inside try, attempt 'len(5)' (len does not accept int). Catch with 'except TypeError:' and print 'invalid_type'.",
-    "narrative": "Incompatible types in operational pipelines cause immediate runtime termination. Trap them before failures cascade.",
+    "narrative": "Using a function with the wrong type of data is one of the most common failures. Catch the TypeError before it spreads.",
     "concept": "TypeError",
     "conceptExplanation": "A TypeError means the operation got an incompatible type, such as trying to add an integer to a string.\n\n```python\ntry:\n    print(3 + \"4\")\nexcept TypeError:\n    print(\"number expected\")\n```\n\n```text\nnumber expected\n```",
     "hints": [
@@ -458,9 +458,9 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
     "successStory": "len() doesn't work on a number. The TypeError was caught before it could spread."
   },
   "py-exc-14": {
-    "title": "Invalid Arithmetic Division",
+    "title": "The Program Keeps Going",
     "description": "Inside try, execute 100/0. Catch with 'except ZeroDivisionError:' and print 'div_zero'. Immediately after the try block, print 'continued': to prove the script kept running.",
-    "narrative": "Demonstrate that the runtime survives arithmetic collapse and continues processing subsequent instructions.",
+    "narrative": "The Resilience Master wants proof: after a handled division by zero, the program moves on to the next step.",
     "concept": "ZeroDivisionError",
     "conceptExplanation": "Dividing by zero with /, //, or % raises ZeroDivisionError for Python's regular numeric types.\n\n```python\ntry:\n    print(12 / 0)\nexcept ZeroDivisionError:\n    print(\"rate unavailable\")\n```\n\n```text\nrate unavailable\n```",
     "hints": [
@@ -471,7 +471,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-15": {
     "title": "Custom Exception",
     "description": "Create a class 'AccessDeniedError' that inherits from Exception. In try, execute 'raise AccessDeniedError(\"no permission\")'. Catch it and print its message using str(e).",
-    "narrative": "Generic exceptions fail to express domain-level failure states. Define custom exception types tailored to your application logic: access control, business rules, and security policies.",
+    "narrative": "A generic error doesn't say what happened. Create your own error type for access denied, with a clear name.",
     "concept": "Custom Exceptions",
     "conceptExplanation": "Create a custom exception when the caller needs to distinguish a failure specific to your domain. It can inherit from Exception.\n\n```python\nclass GateOffline(Exception):\n    pass\n\ntry:\n    raise GateOffline(\"no signal\")\nexcept GateOffline as error:\n    print(error)\n```\n\n```text\nno signal\n```",
     "hints": [
@@ -483,7 +483,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-16": {
     "title": "Re-raising After Logging (raise)",
     "description": "Inside an outer try, create another try that calls int('xyz'). In the inner except, print 'logged_in' and THEN use raise (with no arguments) to pass the error on. In the outer except, catch the re-raised error and print 'escalated'.",
-    "narrative": "Sometimes you need to log an incident without swallowing the exception. A bare 'raise' re-dispatches the active exception up the stack while preserving the full traceback.",
+    "narrative": "Sometimes you want to log the failure and still let another part of the program deal with it. A bare raise passes the original error up.",
     "concept": "Re-raising Exceptions",
     "conceptExplanation": "A bare raise inside except propagates the same exception and preserves the traceback.\n\n```python\ntry:\n    int(\"offline\")\nexcept ValueError:\n    print(\"conversion failed\")\n    raise\n```",
     "hints": [
@@ -495,7 +495,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-17": {
     "title": "System Timestamp (datetime)",
     "description": "Import 'datetime' from the 'datetime' module. Call datetime.now() and store it in 'current_time'. Print type(current_time): it should display datetime.datetime.",
-    "narrative": "Every operational payload requires an immutable timestamp. Use the standard library module to read the current system time.",
+    "narrative": "Every log entry needs the time it happened. Use the datetime module to get the current time.",
     "concept": "The datetime Module",
     "conceptExplanation": "The datetime module represents dates and times. Subtracting two dates gives a timedelta.\n\n```python\nfrom datetime import date\nelapsed = date(2026, 2, 8) - date(2026, 2, 3)\nprint(elapsed.days)\n```\n\n```text\n5\n```",
     "hints": [
@@ -507,7 +507,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-18": {
     "title": "Random Choice (random.choice)",
     "description": "Import 'choice' from the 'random' module. Use choice(['a', 'b', 'c']) to select an item from the list and print it. (The test verifies valid syntax and execution, not the specific picked element).",
-    "narrative": "Select a random exfiltration route from the available escape vectors. To prevent predictable surveillance patterns, delegate selection to entropy.",
+    "narrative": "If we always take the same path, we're easy to track. Let random pick the route from the list.",
     "concept": "random.choice",
     "conceptExplanation": "random.choice selects one item from a nonempty sequence. The result can change each run.\n\n```python\nimport random\nprint(random.choice([\"north\", \"south\"]))\n```",
     "hints": [
@@ -519,7 +519,7 @@ export const CHALLENGES_EN_2B: Record<string, LocalizedChallengeFields> = {
   "py-exc-19": {
     "title": "Module Aliasing (import as)",
     "description": "Import 'math' under the alias 'm' (import math as m). Use m.pi to print the value of pi.",
-    "narrative": "To shorten verbose namespaces or avoid identifier collisions, apply import aliases. This keeps imports concise and expressive.",
+    "narrative": "Long module names make code heavy. Import math with the alias m.",
     "concept": "Import Aliases",
     "conceptExplanation": "Use as to assign a local name to an imported module. Its functions still come from the original module.\n\n```python\nimport statistics as stats\nprint(stats.mean([2, 4, 6]))\n```\n\n```text\n4\n```",
     "hints": [
