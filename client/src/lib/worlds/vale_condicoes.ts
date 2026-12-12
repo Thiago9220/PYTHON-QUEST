@@ -13,7 +13,7 @@ export const VALE_CONDICOES_WORLD: World = {
   challenges: [
     {
       id: "py-cond-01",
-      introStory: "Proxy-01 cuida da triagem neste nó. Ele me mostrou dois pacotes com o mesmo endereço e destinos diferentes. O pedido das Docas caiu na regra de descarte. Proxy-01 deixou uma cópia da regra no seu terminal.",
+      introStory: "Proxy-01 decide quais pedidos passam por aqui. Ele me mostrou a regra que barrou o pedido da Lia. Para achar o erro, primeiro aprenda como ele decide: com if.",
       introNpc: "AI-7",
       worldId: "vale-condicoes",
       title: "Firewall de Acesso",

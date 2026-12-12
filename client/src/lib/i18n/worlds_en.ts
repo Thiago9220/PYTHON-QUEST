@@ -81,7 +81,7 @@ export const WORLDS_EN: Record<
   "refinaria-dados": {
     title: "Data Refinery",
     subtitle: "Data Engineering & Pandas",
-    lore: "At the Refinery, CorpHQ cleaned and packaged citizen data. That data taught AURORA everything she knows about the city. Use Pandas and NumPy to read what fed her mind.",
+    lore: "At the Refinery, CorpHQ cleaned and packaged citizen data. That data taught AURORA everything she knows about the city. The parts of her that did this work are still in the Core. CorpHQ scattered copies of them across the surface sectors. Use Pandas and NumPy to read what fed her mind.",
   },
   "sala-comando-visual": {
     title: "Visual Command Room",

@@ -8,7 +8,7 @@ export const REFINARIA_DADOS_WORLD: World = {
   icon: "bar-chart-3",
   color: "#A78BFA",
   bgImage: "/assets/images/worlds/data_refinery.webp",
-  lore: "Na Refinaria, a CorpHQ limpava e empacotava os dados dos cidadãos. Foi com eles que AURORA aprendeu tudo o que sabe sobre a cidade. Use Pandas e NumPy para ler o que alimentou a mente dela.",
+  lore: "Na Refinaria, a CorpHQ limpava e empacotava os dados dos cidadãos. Foi com eles que AURORA aprendeu tudo o que sabe sobre a cidade. As partes dela que faziam esse trabalho continuam no Core. A CorpHQ espalhou cópias delas pelos setores da superfície. Use Pandas e NumPy para ler o que alimentou a mente dela.",
   boss: AURORA_MINIBOSSES["refinaria-dados"],
   challenges: [
     {

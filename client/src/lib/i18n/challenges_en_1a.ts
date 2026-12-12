@@ -361,7 +361,7 @@ export const CHALLENGES_EN_1A: Record<string, LocalizedChallengeFields> = {
     "successStory": "ACCESS GRANTED. Terminal Alpha is responding again, and the route to the next sector is open."
 },
   "py-cond-01": {
-    introStory: "Proxy-01 handles triage at this node. He showed me two packets with the same address and different destinations. The request from the Docks hit the discard rule. Proxy-01 left a copy of that rule in your terminal.",
+    introStory: "Proxy-01 decides which requests get through here. He showed me the rule that blocked Lia's request. To find the flaw, first learn how he decides: with if.",
     "title": "Access Firewall",
     "description": "Use an if statement to check if age is greater than or equal to 18. If so, print 'Access Granted'.",
     "narrative": "A primary firewall protects internal server clusters. Only connections carrying a valid 'Access Age' token may pass. Construct the validation script.",
