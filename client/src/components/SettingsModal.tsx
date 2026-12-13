@@ -71,11 +71,11 @@ export function SettingsModal({ isOpen, onClose }: Props) {
       onKeyDown={(event) => {
         if (event.key !== "F11") event.stopPropagation();
       }}
-      className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl backdrop:bg-slate-950/80"
+      className="ops-theme m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto border border-ops-line bg-ops-panel text-ops-ink backdrop:bg-[#0a0d0d]/80"
     >
       <div>
         <header className="flex items-center justify-between gap-4 border-b border-slate-700 px-5 py-3 sm:px-6">
-          <h2 id={id + "-title"} className="text-lg font-semibold">
+          <h2 id={id + "-title"} className="font-archive text-[20px] uppercase leading-none tracking-[0.08em]">
             {t("settingsTitle")}
           </h2>
           <Button

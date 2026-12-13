@@ -64,6 +64,12 @@ export function getSectorGrid(
   });
 }
 
+/** Rede da cidade: um segmento por setor, na ordem das placas do mapa (S-01…S-08, C-01…C-08). */
+export function getCityGrid(restoredIds: Iterable<string>): GridSegment[] {
+  const restored = new Set(restoredIds);
+  return [...SURFACE_IDS, ...CORE_IDS].map((id) => (restored.has(id) ? "done" : "open"));
+}
+
 const STRINGS = {
   pt: {
     surface: "Superfície",
@@ -83,6 +89,7 @@ const STRINGS = {
     technique: "Técnica",
     sectorFile: "Arquivo visual do setor",
     achievements: "Conquistas",
+    operatorFile: "Ficha do operador",
   },
   en: {
     surface: "Surface",
@@ -102,6 +109,7 @@ const STRINGS = {
     technique: "Technique",
     sectorFile: "Sector visual file",
     achievements: "Achievements",
+    operatorFile: "Operator file",
   },
 };
 

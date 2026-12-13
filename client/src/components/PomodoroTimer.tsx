@@ -40,8 +40,8 @@ export function PomodoroTimer() {
   return (
     <>
       <div
-        className={`rounded-md border p-1 ${
-          justCompleted ? "border-emerald-500/50 bg-emerald-950/95" : "border-slate-700 bg-slate-950/95"
+        className={`border p-1 ${
+          justCompleted ? "border-ops-signal/60 bg-ops-panel" : "border-ops-line bg-ops-bar"
         }`}
       >
         <button
@@ -52,15 +52,15 @@ export function PomodoroTimer() {
           aria-controls="pomodoro-panel"
           aria-label={triggerTitle}
           title={triggerTitle}
-          className={`flex items-center gap-1 rounded-full px-2 py-1 font-mono text-[10px] font-bold transition-colors ${
+          className={`flex items-center gap-1 px-2 py-1 font-mono text-[10px] font-bold transition-colors ${
             justCompleted
-              ? "text-emerald-300 animate-pulse"
+              ? "text-ops-signal animate-pulse"
               : isOpen
-                ? "bg-white/10 text-white"
-                : "text-slate-300 hover:bg-white/10 hover:text-white"
+                ? "bg-white/[0.08] text-ops-ink"
+                : "text-ops-muted hover:bg-white/[0.06] hover:text-ops-ink"
           }`}
         >
-          <Timer className={`h-3 w-3 ${justCompleted ? "" : "text-sky-400"}`} aria-hidden="true" />
+          <Timer className={`h-3 w-3 ${justCompleted ? "" : isRunning ? "text-ops-sodium" : "text-ops-graphite"}`} aria-hidden="true" />
           {(isRunning || justCompleted) && (
             <span className="tabular-nums">
               {justCompleted ? t("pomodoroRestLabel") : formatPomodoroTime(secondsLeft)}
@@ -76,21 +76,21 @@ export function PomodoroTimer() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-[3.75rem] right-4 w-72 rounded-3xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-xl"
+            className="fixed bottom-[3.75rem] right-4 w-72 border border-ops-line bg-ops-panel p-5 text-ops-text"
           >
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className={`p-1.5 rounded-lg ${mode === "focus" ? "bg-sky-500/10 text-sky-400" : "bg-emerald-500/10 text-emerald-400"}`}>
+                <div className={`border border-ops-line p-1.5 ${mode === "focus" ? "text-ops-copper" : "text-ops-signal"}`}>
                   <ModeIcon className="h-4 w-4" />
                 </div>
-                <span className="text-xs font-semibold text-white">
+                <span className="font-archive text-[14px] uppercase leading-none tracking-[0.12em] text-ops-ink">
                   Pomodoro
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-slate-500 hover:text-white transition-colors"
+                className="text-ops-graphite transition-colors hover:text-ops-ink"
                 title={t("pomodoroCloseTooltip")}
               >
                 <X className="h-4 w-4" />
@@ -101,13 +101,13 @@ export function PomodoroTimer() {
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="mb-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5 text-center"
+                className="mb-4 border border-ops-signal/30 border-l-2 border-l-ops-signal bg-ops-deep p-5 text-center"
               >
-                <Trophy className="mx-auto mb-3 h-8 w-8 text-emerald-400 drop-" />
-                <p className="mb-1 text-base font-semibold text-white tracking-tight">
+                <Trophy className="mx-auto mb-3 h-7 w-7 text-ops-signal" aria-hidden="true" />
+                <p className="mb-1 text-base font-semibold tracking-tight text-ops-ink">
                   {t("pomodoroSessionDoneTitle")}
                 </p>
-                <p className="text-[10px] font-medium text-slate-400 leading-relaxed">
+                <p className="text-[11px] font-medium leading-relaxed text-ops-muted">
                   {isBreak
                     ? t("pomodoroBreakDoneMsg")
                     : t("pomodoroFocusDoneMsg")}
@@ -115,23 +115,23 @@ export function PomodoroTimer() {
                 <button
                   type="button"
                   onClick={dismissCompletion}
-                  className="mt-4 w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-xs font-semibold text-white transition-all shadow-lg shadow-emerald-900/20"
+                  className="mt-4 w-full bg-ops-ink py-2.5 text-xs font-semibold text-ops-panel transition-colors hover:bg-white"
                 >
                   {t("pomodoroContinue")}
                 </button>
               </motion.div>
             ) : (
               <>
-                <div className="mb-4 flex gap-1 rounded-xl border border-white/5 bg-slate-950/50 p-1">
+                <div className="mb-4 flex gap-0.5 border border-ops-line bg-ops-deep p-0.5">
                   {(Object.keys(POMODORO_DURATIONS) as PomodoroMode[]).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => switchMode(m)}
-                      className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
+                      className={`flex-1 px-2 py-1.5 text-xs font-semibold transition-colors ${
                         mode === m
-                          ? "bg-white/10 text-white shadow-inner"
-                          : "text-slate-500 hover:text-slate-300"
+                          ? "bg-ops-line text-ops-ink"
+                          : "text-ops-graphite hover:text-ops-text"
                       }`}
                     >
                       {modeLabels[m]}
@@ -141,16 +141,16 @@ export function PomodoroTimer() {
 
                 <div className="mb-5 text-center">
                   <div
-                    className={`font-mono text-5xl font-semibold tracking-tighter mb-2 ${
-                      mode === "focus" ? "text-sky-400" : "text-emerald-400"
+                    className={`mb-2 font-mono text-5xl font-semibold tabular-nums tracking-tighter ${
+                      mode === "focus" ? "text-ops-ink" : "text-ops-signal"
                     }`}
                   >
                     {formatPomodoroTime(secondsLeft)}
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5 border border-white/5">
+                  <div className="h-1 w-full overflow-hidden bg-ops-rule">
                     <motion.div
                       className={`h-full transition-all duration-500 ${
-                        mode === "focus" ? "bg-sky-500" : "bg-emerald-500"
+                        mode === "focus" ? "bg-ops-sodium" : "bg-ops-signal"
                       }`}
                       animate={{ width: `${progress * 100}%` }}
                     />
@@ -161,10 +161,10 @@ export function PomodoroTimer() {
                   <button
                     type="button"
                     onClick={toggleRun}
-                    className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-xs font-semibold transition-all ${
+                    className={`flex flex-1 items-center justify-center gap-2 py-3 text-xs font-semibold transition-colors ${
                       isRunning
-                        ? "border border-white/10 bg-white/5 text-white hover:bg-white/10"
-                        : "bg-sky-600 text-white hover:bg-sky-500 shadow-lg shadow-sky-900/40"
+                        ? "border border-ops-line text-ops-ink hover:bg-white/[0.06]"
+                        : "bg-ops-ink text-ops-panel hover:bg-white"
                     }`}
                   >
                     {isRunning ? (
@@ -180,7 +180,7 @@ export function PomodoroTimer() {
                   <button
                     type="button"
                     onClick={reset}
-                    className="flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 text-slate-400 hover:text-white hover:border-white/20 transition-all"
+                    className="flex items-center justify-center border border-ops-line px-4 text-ops-muted transition-colors hover:bg-white/[0.06] hover:text-ops-ink"
                     title={t("pomodoroResetTooltip")}
                   >
                     <RotateCcw className="h-4 w-4" />
@@ -189,9 +189,9 @@ export function PomodoroTimer() {
               </>
             )}
 
-            <div className="flex items-center justify-between border-t border-white/5 pt-3">
-              <span className="text-xs font-semibold text-slate-500">{t("pomodoroFocusSessions")}</span>
-              <span className="text-[10px] font-semibold text-sky-400 font-mono">{completedFocus}</span>
+            <div className="flex items-center justify-between border-t border-ops-rule pt-3">
+              <span className="text-xs font-semibold text-ops-graphite">{t("pomodoroFocusSessions")}</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums text-ops-sodium">{completedFocus}</span>
             </div>
           </motion.div>
         )}

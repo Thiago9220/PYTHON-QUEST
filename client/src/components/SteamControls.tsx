@@ -21,13 +21,13 @@ export function SteamControls({ onOpenPause }: { onOpenPause?: () => void }) {
   return (
     <>
       {/* Posicionada pela barra do sistema no App, ao lado do Pomodoro. */}
-      <div className="flex items-center gap-0.5 rounded-md border border-slate-700 bg-slate-950/95 px-1 py-1">
+      <div className="flex items-center gap-0.5 border border-ops-line bg-ops-bar px-1 py-1">
         <button
           onClick={toggleLang}
           title="Idioma / Language (PT-BR / EN-US)"
-          className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+          className="flex items-center gap-1 px-2 py-1 font-mono text-[10px] text-ops-muted transition-colors hover:bg-white/[0.06] hover:text-ops-ink font-bold"
         >
-          <Globe className="w-3 h-3 text-emerald-400" />
+          <Globe className="w-3 h-3 text-ops-graphite" />
           <span>{lang.toUpperCase()}</span>
         </button>
 
@@ -35,7 +35,7 @@ export function SteamControls({ onOpenPause }: { onOpenPause?: () => void }) {
           <button
             onClick={onOpenPause}
             title={lang === "en" ? "Pause Menu (ESC)" : "Menu de Pausa (ESC)"}
-            className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="flex items-center gap-1 px-2 py-1 font-mono text-[10px] text-ops-muted transition-colors hover:bg-white/[0.06] hover:text-ops-ink font-bold"
           >
             <span>ESC</span>
           </button>
@@ -44,20 +44,20 @@ export function SteamControls({ onOpenPause }: { onOpenPause?: () => void }) {
         <button
           onClick={() => setShowSettings(true)}
           title={t("settingsTooltip")}
-          className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+          className="flex items-center gap-1 px-2 py-1 font-mono text-[10px] text-ops-muted transition-colors hover:bg-white/[0.06] hover:text-ops-ink"
         >
-          <Settings className="w-3 h-3 text-amber-400" />
+          <Settings className="w-3 h-3 text-ops-graphite" />
         </button>
 
         <button
           onClick={handleToggleFullscreen}
           title="Alternar Tela Cheia (F11)"
-          className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+          className="flex items-center gap-1 px-2 py-1 font-mono text-[10px] text-ops-muted transition-colors hover:bg-white/[0.06] hover:text-ops-ink"
         >
           {isFullscreen ? (
-            <Minimize2 className="w-3 h-3 text-sky-400" />
+            <Minimize2 className="w-3 h-3 text-ops-graphite" />
           ) : (
-            <Maximize2 className="w-3 h-3 text-sky-400" />
+            <Maximize2 className="w-3 h-3 text-ops-graphite" />
           )}
           <span className="hidden sm:inline">F11</span>
         </button>
@@ -66,7 +66,7 @@ export function SteamControls({ onOpenPause }: { onOpenPause?: () => void }) {
           <button
             onClick={() => setShowQuitModal(true)}
             title={t("quitConfirm")}
-            className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono text-rose-400 hover:text-rose-200 hover:bg-rose-500/20 transition-colors"
+            className="flex items-center gap-1 px-2 py-1 font-mono text-[10px] text-[#e2937a] transition-colors hover:bg-ops-oxide/15 hover:text-ops-ink"
           >
             <Power className="w-3 h-3" />
           </button>

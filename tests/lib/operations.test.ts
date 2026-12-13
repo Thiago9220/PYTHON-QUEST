@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { WORLDS } from "../../client/src/lib/challenges";
 import { getLocalizedChallenge } from "../../client/src/lib/i18n/localize";
 import {
+  getCityGrid,
   getOperationCode,
   getOperationLog,
   getOperationState,
@@ -66,6 +67,14 @@ describe("malha do setor", () => {
     expect(grid.filter((s) => s === "done" || s === "new")).toHaveLength(main.done);
     expect(grid[4]).toBe("new");
     expect(grid.filter((s) => s === "next")).toHaveLength(getMissionType(ids[5]) === "main" ? 1 : 0);
+  });
+
+  it("a rede da cidade tem um segmento por setor, na ordem das placas", () => {
+    const grid = getCityGrid(["ninho-listas", "refinaria-dados"]);
+    expect(grid).toHaveLength(WORLDS.length);
+    expect(grid.filter((s) => s === "done")).toHaveLength(2);
+    expect(grid[2]).toBe("done"); // S-03
+    expect(grid[8]).toBe("done"); // C-01
   });
 });
 

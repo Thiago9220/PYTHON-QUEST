@@ -15,6 +15,11 @@ import { SettingsModal } from "@/components/SettingsModal";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { soundManager } from "@/lib/sounds";
 
+// Linhas do menu no estilo do mapa: superfície fosca, divisória grafite, foco em cobre.
+const ROW =
+  "flex min-h-11 items-center gap-3 border-b border-ops-rule last:border-b-0 px-4 py-2 text-sm font-medium text-ops-text transition-colors hover:bg-white/[0.04] hover:text-ops-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ops-copper";
+const ROW_ICON = "h-4 w-4 text-ops-graphite";
+
 type PauseMenuModalProps = {
   isOpen: boolean;
   onClose: () => void;
@@ -84,7 +89,7 @@ export function PauseMenuModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[9992] flex items-center justify-center bg-slate-950/85 p-4 select-none"
+            className="ops-theme fixed inset-0 z-[9992] flex items-center justify-center bg-ops-base/85 p-4 select-none"
           >
             <motion.div
               role="dialog"
@@ -94,25 +99,25 @@ export function PauseMenuModal({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl"
+              className="w-full max-w-sm border border-ops-line bg-ops-panel text-ops-text"
             >
-              <div className="mb-4 flex items-baseline justify-between gap-3">
-                <h2 id="pause-title" className="text-lg font-semibold text-white">
+              <div className="flex items-baseline justify-between gap-3 border-b border-ops-line bg-ops-deep px-5 py-3.5">
+                <h2 id="pause-title" className="font-archive text-[20px] uppercase leading-none tracking-[0.08em] text-ops-ink">
                   {isEn ? "Paused" : "Jogo pausado"}
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-ops-muted">
                   {isEn ? "Esc to resume" : "Esc para continuar"}
                 </p>
               </div>
 
-              <div className="flex flex-col">
+              <div className="flex flex-col p-3">
                 <button
                   type="button"
                   onClick={() => {
                     soundManager.playClick();
                     onClose();
                   }}
-                  className="mb-2 flex min-h-11 items-center gap-3 rounded-md bg-[#f5e5c5] px-4 py-2 text-sm font-semibold text-[#16120b] transition-colors hover:bg-[#fff1d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5e5c5]"
+                  className="mb-2 flex min-h-11 items-center gap-3 bg-ops-ink px-4 py-2 text-sm font-semibold text-ops-panel transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ops-copper"
                 >
                   <Play className="h-4 w-4" aria-hidden="true" />
                   {isEn ? "Resume" : "Continuar"}
@@ -126,9 +131,9 @@ export function PauseMenuModal({
                       onClose();
                       onGoToMap();
                     }}
-                    className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+                    className={ROW}
                   >
-                    <Map className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    <Map className={ROW_ICON} aria-hidden="true" />
                     {isEn ? "Campaign map" : "Mapa da campanha"}
                   </button>
                 )}
@@ -139,9 +144,9 @@ export function PauseMenuModal({
                     soundManager.playClick();
                     setShowAchievements(true);
                   }}
-                  className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+                  className={ROW}
                 >
-                  <AchievementIcon className="h-4 w-4 text-slate-400" />
+                  <AchievementIcon className={ROW_ICON} />
                   {isEn ? "Achievements" : "Conquistas"}
                 </button>
 
@@ -151,9 +156,9 @@ export function PauseMenuModal({
                     soundManager.playClick();
                     setShowSettings(true);
                   }}
-                  className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+                  className={ROW}
                 >
-                  <Settings className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <Settings className={ROW_ICON} aria-hidden="true" />
                   {isEn ? "Settings" : "Configurações"}
                 </button>
 
@@ -163,13 +168,13 @@ export function PauseMenuModal({
                     soundManager.playClick();
                     void toggleDesktopFullscreen();
                   }}
-                  className="flex items-center justify-between min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+                  className={`${ROW} justify-between`}
                 >
                   <span className="flex items-center gap-3">
-                    <Maximize2 className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    <Maximize2 className={ROW_ICON} aria-hidden="true" />
                     {isEn ? "Fullscreen / window" : "Tela cheia / janela"}
                   </span>
-                  <span className="text-xs text-slate-400">F11</span>
+                  <kbd className="border border-ops-line px-1.5 py-0.5 font-mono text-[11px] leading-none text-ops-muted">F11</kbd>
                 </button>
 
                 {onGoToMainMenu && (
@@ -180,9 +185,9 @@ export function PauseMenuModal({
                       onClose();
                       onGoToMainMenu();
                     }}
-                    className="flex items-center gap-3 min-h-11 border-b border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+                    className={ROW}
                   >
-                    <Home className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    <Home className={ROW_ICON} aria-hidden="true" />
                     {isEn ? "Main menu" : "Menu principal"}
                   </button>
                 )}
@@ -194,7 +199,7 @@ export function PauseMenuModal({
                       soundManager.playClick();
                       void quitDesktopGame();
                     }}
-                    className="flex min-h-11 items-center gap-3 px-4 py-2 text-sm font-medium text-rose-300 transition-colors hover:bg-rose-500/10 focus-visible:outline-2 focus-visible:outline-sky-400"
+                    className="flex min-h-11 items-center gap-3 px-4 py-2 text-sm font-medium text-[#e2937a] transition-colors hover:bg-ops-oxide/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ops-copper"
                   >
                     <Power className="h-4 w-4" aria-hidden="true" />
                     {isEn ? "Quit to desktop" : "Sair para a área de trabalho"}

@@ -68,12 +68,12 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
       onKeyDown={(event) => {
         if (event.key !== "F11") event.stopPropagation();
       }}
-      className="m-auto w-[calc(100%_-_2rem)] max-w-4xl overflow-hidden rounded-xl border border-slate-700 bg-slate-900 text-slate-100 shadow-xl backdrop:bg-slate-950/80"
+      className="ops-theme m-auto w-[calc(100%_-_2rem)] max-w-4xl overflow-hidden border border-ops-line bg-ops-panel text-ops-ink backdrop:bg-[#0a0d0d]/80"
     >
       <div className="flex max-h-[calc(100dvh_-_3rem)] flex-col">
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-700 px-5 py-4 sm:px-7">
           <div>
-            <h2 id={id} className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+            <h2 id={id} className="flex items-center gap-2 font-archive text-[22px] uppercase leading-none tracking-[0.08em]">
               <AchievementIcon className="text-amber-200" />
               {t("achTitle")}
             </h2>
@@ -86,13 +86,13 @@ export function AchievementsModal({ isOpen, onClose }: Props) {
           </Button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 [scrollbar-color:#64748b_#0f172a] sm:px-7">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 [scrollbar-color:#3c443d_#0e1312] sm:px-7">
           {groups.map((group) => {
             const rows = listed.filter((achievement) => achievement.group === group.id);
             if (rows.length === 0) return null;
             return (
               <section key={group.id} className="border-b border-slate-700 py-4 last:border-0" aria-labelledby={`${id}-${group.id}`}>
-                <h3 id={`${id}-${group.id}`} className="text-sm font-semibold text-slate-300">{t(group.label)}</h3>
+                <h3 id={`${id}-${group.id}`} className="font-archive text-[13px] uppercase tracking-[0.14em] text-ops-muted">{t(group.label)}</h3>
                 <ul className="mt-1 divide-y divide-slate-800">
                   {rows.map((rawAchievement) => {
                     const achievement = getLocalizedAchievement(rawAchievement, lang);

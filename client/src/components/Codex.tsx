@@ -382,7 +382,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 md:p-8"
+          className="ops-theme fixed inset-0 bg-ops-base/85 z-[100] flex items-center justify-center p-4 md:p-8"
           onClick={onClose}
         >
           <motion.div
@@ -393,12 +393,12 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="codex-title"
-            className="w-full max-w-[1200px] h-[85vh] bg-[#0d1117] border border-slate-700 rounded-xl shadow-2xl flex flex-col md:flex-row overflow-hidden"
+            className="w-full max-w-[1200px] h-[85vh] bg-ops-panel border border-ops-line flex flex-col md:flex-row overflow-hidden"
           >
             {/* Sidebar */}
-            <div className="w-full md:w-80 bg-[#080b0f] border-b md:border-b-0 md:border-r border-white/5 flex flex-col shrink-0">
+            <div className="w-full md:w-80 bg-ops-deep border-b md:border-b-0 md:border-r border-ops-line flex flex-col shrink-0">
               <div className="px-6 pt-6 pb-4">
-                <h2 id="codex-title" className="text-xl font-semibold text-white">
+                <h2 id="codex-title" className="font-archive text-[24px] uppercase leading-none tracking-[0.08em] text-ops-ink">
                   {lang === "en" ? "Python guide" : "Guia Python"}
                 </h2>
               </div>
@@ -428,9 +428,9 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
             </div>
 
             {/* Content Area */}
-            <div className="flex-1 flex flex-col relative bg-[#0f172a]/20">
-              <div className="px-8 py-5 flex justify-between items-center border-b border-white/5 shrink-0">
-                <h3 className="text-2xl font-semibold text-white">
+            <div className="flex-1 flex flex-col relative bg-ops-base">
+              <div className="px-8 py-5 flex justify-between items-center border-b border-ops-line bg-ops-deep shrink-0">
+                <h3 className="font-archive text-[26px] uppercase leading-none tracking-[0.06em] text-ops-ink">
                   {TABS.find(t => t.id === activeTab)?.title}
                 </h3>
                 <Button variant="ghost" size="icon" onClick={onClose} aria-label={t("codexCloseWindow")} className="rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
@@ -448,7 +448,7 @@ export function Codex({ isOpen, onClose, onSendToEditor }: Props) {
                 </div>
               </div>
               
-              <div className="px-8 py-4 border-t border-white/5 flex justify-end shrink-0 bg-[#080b0f]">
+              <div className="px-8 py-4 border-t border-ops-line flex justify-end shrink-0 bg-ops-deep">
                 <Button 
                   onClick={onClose}
                   className="h-10 rounded-lg bg-slate-100 px-5 font-semibold text-slate-950 hover:bg-white"

@@ -36,11 +36,11 @@ export function QuitGameDialog({ isOpen, onClose }: Props) {
       onKeyDown={(event) => {
         if (event.key !== "F11") event.stopPropagation();
       }}
-      className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-lg border border-slate-700 bg-[#0d1721] text-slate-100 shadow-xl backdrop:bg-[#050a12]/65"
+      className="ops-theme m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto border border-ops-line bg-ops-panel text-ops-ink backdrop:bg-[#0a0d0d]/75"
     >
       <div className="px-5 py-5 sm:px-6">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 id={id + "-title"} className="text-lg font-semibold">{t("quitTitle")}</h2>
+          <h2 id={id + "-title"} className="font-archive text-[20px] uppercase leading-none tracking-[0.08em]">{t("quitTitle")}</h2>
           <kbd className="rounded-sm border border-slate-700 px-1.5 py-0.5 font-mono text-xs text-slate-400">Esc</kbd>
         </div>
         <p id={id + "-description"} className="mt-2 text-sm leading-relaxed text-slate-300">{t("quitDesc")}</p>
@@ -50,7 +50,7 @@ export function QuitGameDialog({ isOpen, onClose }: Props) {
           type="button"
           autoFocus
           onClick={onClose}
-          className="h-10 rounded-md bg-[#f5e5c5] font-semibold text-[#16120b] hover:bg-[#fff1d4] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5e5c5]"
+          className="h-10 bg-ops-ink font-semibold text-ops-panel hover:bg-white focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ops-copper"
         >
           {t("quitResume")}
         </Button>
