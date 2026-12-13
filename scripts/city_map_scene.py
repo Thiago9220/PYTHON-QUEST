@@ -472,11 +472,31 @@ class PilotMaterials:
         glass = next(node for node in self.glass.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
         glass.inputs["Roughness"].default_value = 0.67
         if polish:
+            self.formwork = weathered_mat(
+                "quay_formwork", (0.28, 0.253, 0.208), (0.145, 0.133, 0.11),
+                0.88, scale=0.84, runoff=True,
+            )
+            self.tarmac = weathered_mat(
+                "quay_aggregate", (0.086, 0.084, 0.076), (0.158, 0.14, 0.108),
+                0.92, scale=0.56,
+            )
+            self.zinc = weathered_mat(
+                "rolled_zinc", (0.21, 0.24, 0.218), (0.135, 0.152, 0.142),
+                0.62, scale=1.65, metal=0.44,
+            )
+            self.iron = weathered_mat(
+                "quay_riveted_iron", (0.105, 0.117, 0.111), (0.265, 0.115, 0.059),
+                0.74, scale=1.35, metal=0.42, runoff=True,
+            )
+            self.skylight = lamp_mat("freight_wired_glass", (0.69, 0.49, 0.30), 0.29, off=0.015)
             self.finish_surfaces()
 
     def finish_surfaces(self):
         """Relaciona a rugosidade ao desgaste e usa grão direcional no aço."""
-        for material in (self.concrete, self.steel, self.green, self.ochre, self.copper, self.asphalt):
+        for material in (
+            self.concrete, self.steel, self.green, self.ochre, self.copper, self.asphalt,
+            self.formwork, self.tarmac, self.zinc, self.iron,
+        ):
             k = Kit(material.node_tree)
             surface = next(node for node in k.n if node.type == "BSDF_PRINCIPLED")
             wear = next(node for node in k.n if node.type == "TEX_NOISE")
@@ -488,6 +508,27 @@ class PilotMaterials:
             finish.inputs["To Max"].default_value = min(0.98, roughness.default_value + 0.08)
             k.feed(finish.inputs["Value"], wear.outputs["Fac"])
             k.feed(roughness, finish.outputs["Result"])
+
+        # O relevo fino tem uma escala própria, além das manchas grandes de uso.
+        for material, scale, strength, direction in (
+            (self.formwork, 8.0, 0.19, (1.0, 1.0, 2.5)),
+            (self.tarmac, 13.0, 0.25, (1.0, 1.0, 1.0)),
+            (self.zinc, 10.0, 0.16, (0.45, 4.0, 2.0)),
+            (self.iron, 7.0, 0.22, (1.0, 1.0, 0.55)),
+        ):
+            k = Kit(material.node_tree)
+            surface = next(node for node in k.n if node.type == "BSDF_PRINCIPLED")
+            position = k.node("ShaderNodeNewGeometry").outputs["Position"]
+            noise = k.node("ShaderNodeTexNoise")
+            noise.inputs["Scale"].default_value = scale
+            k.feed(noise.inputs["Vector"], k.vmath("MULTIPLY", position, direction))
+            grain = k.node("ShaderNodeBump")
+            grain.inputs["Strength"].default_value = strength
+            grain.inputs["Distance"].default_value = 0.045
+            k.feed(grain.inputs["Height"], noise.outputs["Fac"])
+            k.feed(grain.inputs["Normal"], surface.inputs["Normal"].links[0].from_socket)
+            k.feed(surface.inputs["Normal"], grain.outputs["Normal"])
+
         k = Kit(self.steel.node_tree)
         surface = next(node for node in k.n if node.type == "BSDF_PRINCIPLED")
         brush = k.node("ShaderNodeTexNoise")
@@ -1572,14 +1613,52 @@ def place_switchgear(city, arm, did):
     city.fbox(arm, 10.73, 3.41, 1.39, 3.17, 0.13, 0.16, p.ochre, did).name = "Barra de proteção"
 
 
+def dock_cargo_hall(city, f, did):
+    """Galpão antigo de tijolo, ampliado com três claraboias em serra."""
+    p = city.m.pilot
+    u, v, eave = -5.55, -8.0, 5.18
+    city.fbox(f, u, v, 0.13, 8.0, 11.8, 0.54, p.formwork, did)
+    city.fbox(f, u, v, 0.67, 8.0, 11.8, eave - 0.67, p.brick, did)
+    city.fbox(f, u, -13.92, 3.13, 8.2, 0.32, 0.42, p.formwork, did)
+    for x in (-9.08, -6.71, -4.35, -1.98):
+        city.fbox(f, x, -13.98, 0.67, 0.42, 0.55, 4.35, p.formwork, did)
+    for x in (-7.90, -5.53, -3.16):
+        city.fbox(f, x, -14.01, 0.22, 1.76, 0.26, 2.92, p.iron, did)
+        city.fbox(f, x, -14.06, 3.88, 1.62, 0.17, 0.52, p.glass, did)
+
+    for bay in (-12.04, -8.0, -3.96):
+        city.fadd(f, city.wedge, u, bay, eave, (4.04, 8.48, 2.42), p.iron, did, -math.pi / 2)
+        high = bay - 2.02
+        city.fbox(f, u, high - 0.065, eave + 0.62, 7.64, 0.17, 1.29, p.skylight, did)
+        for x in (-9.32, -7.46, -5.55, -3.64, -1.78):
+            city.fbox(f, x, high - 0.17, eave + 0.18, 0.15, 0.20, 2.14, p.formwork, did)
+        city.fbox(f, u, high, eave + 2.39, 8.58, 0.29, 0.16, p.zinc, did)
+        for x in (-8.75, -6.65, -4.45, -2.35):
+            city.beam(f.at(x, high + 0.13, eave + 2.36), f.at(x, bay + 1.90, eave + 0.12), 0.13, 0.12, p.zinc, did)
+
+    # Dutos de exaustão na empena, ligados à casa de máquinas do galpão.
+    for dv, height in ((-10.6, 7.1), (-7.9, 8.2)):
+        foot = f.at(-1.37, dv)
+        city.cylinder(foot.x, foot.y, 0.17, 0.33, height - 0.17, p.zinc, did, city.cyl8)
+        city.cylinder(foot.x, foot.y, height, 0.54, 0.28, p.iron, did, city.cyl8)
+        city.rod(f.at(-1.37, dv, 4.7), f.at(-2.24, dv, 4.7), 0.28, p.zinc, did)
+        city.fbox(f, -1.39, dv, 2.44, 0.94, 0.22, 0.22, p.iron, did)
+    city.fbox(f, u, -14.37, 3.49, 8.05, 1.12, 0.22, p.iron, did)
+    pilot_sign(city, f, "CARGA", u, -14.01, 4.66, 0.65, did)
+    for x in (-7.90, -3.16):
+        city.fbox(f, x, -14.33, 3.34, 0.82, 0.34, 0.14, p.glass, did)
+        city.light(f.at(x, -14.58, 3.19), WARM, 410, did, cutoff=7.6, radius=0.38, shadow=True)
+
+
 def alpha_radio_hall(city, f, did):
     """Casa de rádio reaproveitada, com galeria de manutenção e conduítes externos."""
     p = city.m.pilot
-    city.fbox(f, 6.5, 1.35, 0.13, 13.2, 10.9, 0.68, p.concrete, did)
+    city.fbox(f, 6.5, 1.35, 0.13, 13.2, 10.9, 0.68, p.formwork if city.polish else p.concrete, did)
     city.fbox(f, 5.7, 2, 0.81, 11.6, 9.0, 5.4, p.brick, did)
     city.fbox(f, 5.7, 2, 6.21, 12, 9.4, 0.5, p.concrete, did)
     # Cobertura de chapa com lanternim sobre a sala de transmissão.
-    gable_roof(city, f, 5.7, 2, 6.71, True, 12, 9.5, 2.05, p.steel, did)
+    roof = p.zinc if city.polish else p.steel
+    gable_roof(city, f, 5.7, 2, 6.71, True, 12, 9.5, 2.05, roof, did)
     city.fbox(f, 5.15, 1.8, 8.25, 7.7, 2.55, 1.35, p.green, did)
     city.fbox(f, 5.15, 0.48, 8.62, 7.0, 0.14, 0.57, p.glass, did)
     city.fbox(f, 5.15, 1.8, 9.6, 8.05, 2.85, 0.25, p.steel, did)
@@ -1606,8 +1685,15 @@ def alpha_radio_hall(city, f, did):
     city.light(f.at(6.4, -3.75, 4.35), FLUOR, 560, did, cutoff=10, radius=0.75, shadow=True)
     if city.polish:
         ventilation_module(city, f, 7.65, 2.0, 9.85, did)
-        for u in (0.7, 4.6, 8.5):
-            city.fbox(f, u, 4.55, 6.75, 0.085, 4.65, 0.15, p.steel, did)
+        for u in (0.7, 2.7, 4.7, 6.7, 8.7, 10.7):
+            city.beam(f.at(u, 0.38, 8.14), f.at(u, -2.70, 6.81), 0.13, 0.11, p.iron, did)
+            city.beam(f.at(u, 3.62, 8.14), f.at(u, 6.70, 6.81), 0.13, 0.11, p.iron, did)
+        # Antena direcional de curto alcance no lanternim, ligada ao rádio.
+        city.fbox(f, 2.65, 1.82, 9.86, 0.77, 0.73, 0.24, p.iron, did)
+        city.rod(f.at(2.65, 1.82, 10.03), f.at(2.65, 1.82, 12.54), 0.115, p.iron, did)
+        city.rod(f.at(0.70, 1.82, 12.43), f.at(4.62, 1.82, 12.43), 0.10, p.zinc, did)
+        for u, spread in ((0.85, 0.92), (1.75, 1.07), (2.80, 1.32), (4.46, 1.56)):
+            city.rod(f.at(u, 1.82 - spread, 12.43), f.at(u, 1.82 + spread, 12.43), 0.071, p.iron, did)
         # Iluminação de tarefa sob a cobertura, com carcaça opaca.
         city.fbox(f, 6.4, -3.4, 4.37, 1.12, 0.34, 0.14, p.ochre, did)
         city.fbox(f, 6.4, -3.4, 4.34, 0.84, 0.25, 0.035, p.glass, did)
@@ -1623,8 +1709,8 @@ def lm_terminal_alpha(city, f, did, rng):
     """
     m = city.m
     p = m.pilot
-    city.fbox(f, -1.0, -0.5, 0.0, 34.0, 29.0, 0.12, p.asphalt, did)
-    city.fbox(f, -16.35, -0.5, 0.09, 2.7, 29, 0.26, p.concrete, did)
+    city.fbox(f, -1.0, -0.5, 0.0, 34.0, 29.0, 0.12, p.tarmac if city.polish else p.asphalt, did)
+    city.fbox(f, -16.35, -0.5, 0.09, 2.7, 29, 0.26, p.formwork if city.polish else p.concrete, did)
     for dv in (-13.5, -7, 0, 6.5, 12):
         bollard = f.at(-17.4, dv)
         city.cylinder(bollard.x, bollard.y, 0.33, 0.35, 0.47, p.steel, did, city.cyl8)
@@ -1665,12 +1751,17 @@ def lm_terminal_alpha(city, f, did, rng):
         city.claim(foot.x, foot.y, 3.6)
     for u in (-16.55, -12.45):
         city.fbox(f, u, -1, 0.34, 0.16, 26.5, 0.08, p.steel, did)
-    # Terminal de cargas e torre de controle do porto
-    city.fbox(f, -5.55, -8.0, 0.13, 8.0, 11.8, 4.3, p.brick, did)
-    gable_roof(city, f, -5.55, -8.0, 4.43, False, 12.25, 8.45, 1.7, p.green, did)
-    for u in (-7.95, -5.55, -3.15):
-        city.fbox(f, u, -13.94, 0.14, 1.9, 0.27, 2.75, p.steel, did)
-    city.fbox(f, -5.55, -14.4, 2.88, 7.65, 1.2, 0.2, p.ochre, did)
+    # As ocupações do cais ficam nos mesmos lotes em todos os estados da cena.
+    if city.polish:
+        dock_cargo_hall(city, f, did)
+        city.fbox(f, 4.45, -9.08, 0.123, 8.5, 2.3, 0.023, p.asphalt, did)
+        city.fbox(f, -3.0, 6.5, 0.125, 7.0, 3.3, 0.025, p.asphalt, did)
+    else:
+        city.fbox(f, -5.55, -8.0, 0.13, 8.0, 11.8, 4.3, p.brick, did)
+        gable_roof(city, f, -5.55, -8.0, 4.43, False, 12.25, 8.45, 1.7, p.green, did)
+        for u in (-7.95, -5.55, -3.15):
+            city.fbox(f, u, -13.94, 0.14, 1.9, 0.27, 2.75, p.steel, did)
+        city.fbox(f, -5.55, -14.4, 2.88, 7.65, 1.2, 0.2, p.ochre, did)
     alpha_radio_hall(city, f, did)
     # Estação de comunicação: o mastro é a voz das Docas na rede da cidade
     mp = f.at(12.8, 9.15)
@@ -1703,7 +1794,6 @@ def lm_terminal_alpha(city, f, did, rng):
     city.light(f.at(2.95, gv - 0.9, 3.65), WARM, 670, did, cutoff=10, radius=0.52, shadow=True)
     if city.polish:
         quay_service_marks(city, f, did)
-        city.light(f.at(-5.55, -14.72, 2.79), WARM, 590, did, cutoff=11, radius=0.8, shadow=True)
     if city.service_additions:
         place_loading_canopy(city, f, did)
         city.light(f.at(-10.72, -8.5, 3.47), WARM, 370, did, cutoff=7.0, radius=0.42, shadow=True)
@@ -1728,13 +1818,54 @@ def lm_terminal_alpha(city, f, did, rng):
     return Vector((mp.x, mp.y, top.z + 4.0))
 
 
+def routing_switchhouse(city, arm, degrees, did):
+    """Três volumes diferentes nos terminais dos barramentos da rotatória."""
+    p = city.m.pilot
+    city.fbox(arm, 10.65, 0, 0.12, 4.0, 4.05, 0.5, p.formwork, did)
+    if degrees == 0:
+        # Casa de ventilação: paredes altas de concreto e banco de aletas.
+        city.fbox(arm, 10.7, 0, 0.62, 3.35, 3.25, 2.84, p.formwork, did)
+        city.fbox(arm, 10.65, -1.69, 1.06, 2.58, 0.16, 1.95, p.iron, did)
+        for z in (1.23, 1.57, 1.91, 2.25, 2.59, 2.93):
+            city.fbox(arm, 10.65, -1.83, z, 2.57, 0.29, 0.13, p.zinc, did)
+        city.fbox(arm, 10.7, 0, 3.46, 3.61, 3.53, 0.28, p.zinc, did)
+        for y in (-0.76, 0.76):
+            fan = arm.at(11.74, y)
+            city.cylinder(fan.x, fan.y, 3.74, 0.61, 1.39, p.iron, did, city.cyl8)
+            city.cylinder(fan.x, fan.y, 5.13, 0.73, 0.24, p.zinc, did, city.cyl8)
+            city.cylinder(fan.x, fan.y, 5.37, 0.48, 0.09, p.steel, did, city.cyl8)
+        return 3.78
+    if degrees == 120:
+        # Sala de relés: bloco escalonado, veneziana lateral e gabinete mais alto.
+        city.fbox(arm, 10.68, 0, 0.62, 3.45, 3.22, 2.58, p.iron, did)
+        city.fbox(arm, 11.03, 0.49, 3.2, 2.55, 2.15, 1.5, p.brick, did)
+        city.fbox(arm, 11.03, 0.49, 4.7, 2.78, 2.39, 0.22, p.zinc, did)
+        city.fbox(arm, 10.15, -1.65, 0.86, 1.76, 0.27, 2.12, p.green, did)
+        city.fbox(arm, 11.82, -1.65, 1.91, 0.83, 0.28, 0.72, p.glass, did)
+        ventilation_module(city, arm, 10.35, -0.91, 3.2, did)
+        return 3.58
+
+    # Abrigo do seccionador: duas águas de chapa e acesso destacado do armário.
+    city.fbox(arm, 10.7, 0, 0.62, 3.28, 3.12, 2.60, p.green, did)
+    city.fbox(arm, 10.7, 0, 3.22, 3.50, 3.34, 0.18, p.iron, did)
+    gable_roof(city, arm, 10.7, 0, 3.4, True, 3.5, 3.57, 1.13, p.zinc, did)
+    city.fbox(arm, 10.7, 0, 4.49, 3.61, 0.24, 0.16, p.iron, did)
+    city.fbox(arm, 10.25, -1.60, 0.81, 1.65, 0.23, 2.15, p.iron, did)
+    city.fbox(arm, 11.69, -1.60, 1.97, 0.59, 0.23, 0.62, p.glass, did)
+    city.fbox(arm, 10.7, -1.91, 2.97, 3.01, 0.73, 0.19, p.iron, did)
+    city.light(arm.at(10.25, -2.15, 2.92), WARM, 310, did, cutoff=6.8, radius=0.32, shadow=True)
+    return 4.12
+
+
 def lm_routing(city, f, did, rng):
     """Central de distribuição: três ramais entre as saídas da rotatória."""
     m = city.m
     p = m.pilot
     c = f.c
-    city.add(mk_annulus("roundabout", 4.6, 8.2, 0.05), (c.x, c.y, 0), mat=p.asphalt, did=did)
-    city.cylinder(c.x, c.y, 0, 4.6, 0.4, p.concrete, did)
+    road_mat = p.tarmac if city.polish else p.asphalt
+    concrete = p.formwork if city.polish else p.concrete
+    city.add(mk_annulus("roundabout", 4.6, 8.2, 0.05), (c.x, c.y, 0), mat=road_mat, did=did)
+    city.cylinder(c.x, c.y, 0, 4.6, 0.4, concrete, did)
     city.flat_ring(c.x, c.y, 0.075, 6.6, 0.14, p.paint, did)
     for deg in (180, 60, 300):  # 180 = entrada, virada para o anel
         r = math.radians(deg)
@@ -1742,7 +1873,7 @@ def lm_routing(city, f, did, rng):
         b = f.at(15.0 * math.cos(r), 15.0 * math.sin(r))
         mid = (a + b) / 2
         ang = math.atan2(b.y - a.y, b.x - a.x)
-        city.box(mid.x, mid.y, 0.05, 7.0, 3.6, 0.05, p.asphalt, did, ang)
+        city.box(mid.x, mid.y, 0.05, 7.0, 3.6, 0.05, road_mat, did, ang)
         city.segments.append(((a.x, a.y), (b.x, b.y), 1.8))
         g = f.at(10.5 * math.cos(r), 10.5 * math.sin(r))
         side = Vector((-math.sin(ang), math.cos(ang), 0.0))
@@ -1753,11 +1884,12 @@ def lm_routing(city, f, did, rng):
         arm = g + side * 0.4
         city.box(arm.x, arm.y, 1.0, 0.16, 3.4, 0.16, m.barrier, did, ang)
     # Núcleo de concreto original, anel de inspeção e coroa de relés em cobre.
-    city.cylinder(c.x, c.y, 0.4, 2.45, 8.2, p.concrete, did, city.cyl8)
+    city.cylinder(c.x, c.y, 0.4, 2.45, 8.2, concrete, did, city.cyl8)
     city.cylinder(c.x, c.y, 8.6, 3.3, 0.67, p.steel, did, city.cyl8)
     city.cylinder(c.x, c.y, 9.27, 2.65, 2.3, p.glass, did, city.cyl8)
     city.cylinder(c.x, c.y, 11.57, 3.18, 0.55, p.steel, did, city.cyl8)
-    city.cylinder(c.x, c.y, 12.12, 1.78, 4.8, p.copper, did, city.cyl8)
+    relay = p.iron if city.polish else p.copper
+    city.cylinder(c.x, c.y, 12.12, 1.78, 4.8, relay, did, city.cyl8)
     city.cylinder(c.x, c.y, 16.92, 2.05, 0.54, p.steel, did, city.cyl8)
     city.cylinder(c.x, c.y, 17.46, 0.16, 2.25, p.steel, did, city.cyl8)
     city.beacon(c.x, c.y, 19.75, did, signal=did)
@@ -1767,6 +1899,13 @@ def lm_routing(city, f, did, rng):
         city.fbox(frame, 2.51, 0, 9.2, 0.3, 0.32, 2.5, p.steel, did)
         city.fbox(frame, 2.31, 0, 0.45, 0.52, 0.75, 6.7, p.steel, did)
         city.fbox(frame, 1.7, 0, 12.3, 0.42, 0.42, 4.55, p.steel, did)
+        if city.polish:
+            city.fbox(frame, 1.80, 0.29, 12.56, 0.22, 0.23, 3.99, p.copper, did)
+            if k % 2 == 0:
+                city.fadd(frame, city.wedge, 3.07, 0, 0.46, (1.55, 1.02, 4.75), p.formwork, did, math.pi)
+    if city.polish:
+        city.cylinder(c.x, c.y, 12.18, 2.11, 0.30, p.zinc, did, city.cyl8)
+        city.cylinder(c.x, c.y, 16.66, 2.03, 0.20, p.zinc, did, city.cyl8)
     front = Frame(c, Vector((1, 0, 0)))
     city.fbox(front, 0, -2.34, 1.0, 2.4, 0.95, 2.65, p.green, did)
     city.fbox(front, 0, -2.55, 4.2, 3.1, 0.5, 0.83, p.steel, did)
@@ -1777,20 +1916,22 @@ def lm_routing(city, f, did, rng):
         angle = f.rz + math.radians(degrees)
         arm = Frame(c, Vector((math.cos(angle), math.sin(angle), 0)))
         # Travessia sobre o anel e subestação baixa do lado de fora.
-        city.fbox(arm, 10.65, 0, 0.12, 4.0, 4.05, 0.5, p.concrete, did)
-        city.fbox(arm, 10.7, 0, 0.62, 3.25, 3.15, 2.2, p.green, did)
-        city.fbox(arm, 10.7, 0, 2.82, 3.55, 3.48, 0.35, p.steel, did)
-        city.fbox(arm, 10.45, -1.63, 1.96, 2.22, 0.16, 0.38, p.glass, did)
-        if city.polish and degrees != 120:
-            ventilation_module(city, arm, 10.35, 0.12, 3.17, did)
+        if city.polish:
+            roof = routing_switchhouse(city, arm, degrees, did)
+        else:
+            city.fbox(arm, 10.65, 0, 0.12, 4.0, 4.05, 0.5, p.concrete, did)
+            city.fbox(arm, 10.7, 0, 0.62, 3.25, 3.15, 2.2, p.green, did)
+            city.fbox(arm, 10.7, 0, 2.82, 3.55, 3.48, 0.35, p.steel, did)
+            city.fbox(arm, 10.45, -1.63, 1.96, 2.22, 0.16, 0.38, p.glass, did)
+            roof = 3.2
         for side in (-1, 1):
             y = side * 0.86
             city.beam(arm.at(2.72, y, 8.65), arm.at(10.7, y, 7.4), 0.26, 0.44, p.steel, did)
             city.rod(arm.at(1.92, y, 13.55), arm.at(3.35, y, 9.0), 0.205, p.copper, did)
             city.rod(arm.at(3.35, y, 9.0), arm.at(10.7, y, 7.75), 0.24, p.copper, did)
-            city.rod(arm.at(10.7, y, 7.75), arm.at(10.7, y, 3.2), 0.22, p.copper, did)
-            city.beam(arm.at(9.4, y, 2.95), arm.at(10.7, y, 7.55), 0.31, 0.32, p.steel, did)
-            city.beam(arm.at(12.15, y, 2.95), arm.at(10.7, y, 7.55), 0.31, 0.32, p.steel, did)
+            city.rod(arm.at(10.7, y, 7.75), arm.at(10.7, y, roof), 0.22, p.copper, did)
+            city.beam(arm.at(9.4, y, roof - 0.25), arm.at(10.7, y, 7.55), 0.31, 0.32, p.steel, did)
+            city.beam(arm.at(12.15, y, roof - 0.25), arm.at(10.7, y, 7.55), 0.31, 0.32, p.steel, did)
         if city.service_additions and degrees == 240:
             place_switchgear(city, arm, did)
         city.light(arm.at(8.7, 0, 7.05), WARM, 630, did, cutoff=12, radius=0.65, shadow=True)
@@ -2505,21 +2646,57 @@ def blk_port(city, f, bw, bd, did, rng, *, polish=False):
     """Armazém do porto, telhado de chapa, e o pátio de contêineres."""
     m = city.m
     p = m.pilot
-    blk_pad(city, f, bw, bd, did, p.asphalt)
+    blk_pad(city, f, bw, bd, did, p.tarmac if polish else p.asphalt)
     wv = bd * rng.uniform(0.5, 0.62)
     dv = bd / 2 - 0.6 - wv / 2
     h = rng.uniform(4.2, 5.8)
     width = bw - 1.2
-    city.fbox(f, 0, dv, 0.13, width, wv, 0.55, p.concrete, did)
-    city.fbox(f, 0, dv, 0.68, width, wv, h - 0.68, p.brick, did)
+    footing = p.formwork if polish else p.concrete
+    stepped = polish and bd >= 7.5 and bw < 11.5
+    barrel = polish and bd >= 7.5 and bw >= 11.5
+    if stepped:
+        h += 0.9
+    city.fbox(f, 0, dv, 0.13, width, wv, 0.55, footing, did)
+    city.fbox(f, 0, dv, 0.68, width, wv, h - 0.68, footing if stepped else p.brick, did)
     roof = rng.choice((p.green, p.ochre, p.steel))
-    gable_roof(city, f, 0, dv, h, True, width + 0.2, wv + 0.22, 1.4, roof, did)
+    if barrel:
+        # Armazém de expedição abobadado, com costelas externas de aço.
+        arch = mk_prism("dock_barrel_roof", [
+            (-0.5, 0), (-0.44, 0.46), (-0.28, 0.82), (0, 1),
+            (0.28, 0.82), (0.44, 0.46), (0.5, 0),
+        ])
+        city.fadd(f, arch, 0, dv, h, (wv + 0.23, width + 0.31, 2.28), p.zinc, did, math.pi / 2)
+        for fraction in (-0.45, -0.225, 0.0, 0.225, 0.45):
+            city.fadd(f, arch, width * fraction, dv, h, (wv + 0.31, 0.14, 2.38), p.iron, did, math.pi / 2)
+    elif stepped:
+        # Oficina de máquinas com corpo alto para o duto da exaustão.
+        city.fbox(f, 0, dv, h, width + 0.19, wv + 0.21, 0.22, p.iron, did)
+        city.fbox(f, -width * 0.21, dv, h + 0.22, width * 0.46, wv * 0.83, 1.95, p.formwork, did)
+        city.fbox(f, -width * 0.21, dv, h + 2.17, width * 0.49, wv * 0.89, 0.22, p.zinc, did)
+        city.fbox(f, -width * 0.21, dv - wv * 0.43, h + 1.08, width * 0.37, 0.16, 0.73, p.glass, did)
+        ventilation_module(city, f, width * 0.24, dv, h + 0.22, did)
+        duct = f.at(width * 0.24, dv)
+        city.cylinder(duct.x, duct.y, h + 1.30, 0.37, 1.17, p.iron, did, city.cyl8)
+        city.cylinder(duct.x, duct.y, h + 2.47, 0.55, 0.17, p.zinc, did, city.cyl8)
+    else:
+        gable_roof(city, f, 0, dv, h, True, width + 0.2, wv + 0.22, 1.4, roof, did)
+        # Na saída da rotatória, a cumeeira fica rente para deixar a rota visível.
+        if polish and f.c.y < -30.0:
+            city.fbox(f, 0, dv, h + 1.36, width + 0.25, 0.20, 0.14, p.iron, did)
+            for u in (-width * 0.35, 0.0, width * 0.35):
+                for side in (-1, 1):
+                    city.beam(f.at(u, dv, h + 1.48), f.at(u, dv + side * (wv + 0.12) / 2, h + 0.12), 0.095, 0.09, p.zinc, did)
     south = dv - wv / 2
     if width >= 4.5:
         city.fbox(f, -width / 4, south - 0.08, 0.68, width * 0.36, 0.22, 2.5, p.steel, did)
         city.fbox(f, width / 4, south - 0.07, 2.55, width * 0.28, 0.16, 0.68, p.glass, did)
         city.fbox(f, -width / 4, south - 0.43, 3.22, width * 0.45, 0.93, 0.19, p.ochre, did)
-    if width >= 8.5 and wv >= 3.0:
+        if polish:
+            for u in (-width * 0.46, 0, width * 0.46):
+                city.fbox(f, u, south - 0.12, 0.31, 0.30, 0.45, h - 0.4, footing, did)
+            if stepped or barrel:
+                city.light(f.at(-width / 4, south - 0.65, 3.23), WARM, 320, did, cutoff=7, radius=0.4, shadow=True)
+    if not (stepped or barrel) and width >= 8.5 and wv >= 3.0:
         city.fbox(f, width * 0.18, dv, h + 0.9, width * 0.48, 1.55, 1.15, p.concrete, did)
         city.fbox(f, width * 0.18, dv - 0.8, h + 1.42, width * 0.41, 0.12, 0.42, p.glass, did)
         city.fbox(f, width * 0.18, dv, h + 2.05, width * 0.5, 1.75, 0.22, p.steel, did)
