@@ -1,6 +1,6 @@
 # Piloto de arte do mapa territorial
 
-[Comparação de modelos e vistas do painel](../screenshots/city-pilot-comparison.jpg)
+[Comparação de modelos e vistas do painel](../screenshots/city-pilot-comparison.jpg) · [Antes e depois na interface](../screenshots/city-pilot-interface.jpg)
 
 O diagnóstico partiu da cena existente e das imagens do Terminal Alpha, do Nó de Roteamento e das Docas. Vistos de cima, Alpha e Nó dependiam de mastros de treliça semelhantes. No cais, dois guindastes com a mesma posição de lança e um casco retangular achatavam a leitura das operações. Os painéis mostravam interiores com cabos de cobre e luzes intensas, enquanto os exteriores pouco sinalizavam onde esses equipamentos ficavam.
 
@@ -32,7 +32,7 @@ Os arquivos de imagem gerados ficam em [`client/public/assets/images/map`](../..
 | Mediana do clique até decodificação e apresentação, Chrome local com cache HTTP desativado | 276 ms / 160 ms | 196 ms / 202 ms |
 | P95 dos intervalos entre quadros durante a exibição do mapa | 5,6 ms | 5,6 ms |
 
-Cada rodada do Chrome mediu cinco entradas no mapa com o mesmo progresso simulado, Terminal Alpha restaurado e Nó em investigação. Para os quadros, foram coletados 90 intervalos de `requestAnimationFrame` por entrada a 1920 × 1080. A abertura oscilou entre as rodadas. Os dados descrevem esta máquina em Chrome headless, sem extrapolação para FPS no Electron ou em hardware de entrada.
+Cada rodada do Chrome mediu cinco entradas no mapa com o mesmo progresso simulado, Terminal Alpha restaurado e Nó em investigação. Para os quadros, foram coletados 90 intervalos de `requestAnimationFrame` por entrada a 1920 × 1080. Na verificação adicional do layout responsivo, a mediana de entrada ficou em 260 ms e o P95 de quadro em 5,6 ms. Os dados descrevem esta máquina em Chrome headless, sem extrapolação para FPS no Electron ou em hardware de entrada.
 
 ## Limites do piloto
 

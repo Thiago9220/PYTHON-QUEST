@@ -514,8 +514,20 @@
   }
 
   .city-marker--next .city-plate__code,
-  .city-plate--selected .city-plate__code {
+  .city-plate--selected .city-plate__code,
+  .city-marker--compact:not(:hover, :focus-visible) .city-plate__code {
     display: none;
+  }
+
+  .city-marker__button:not(.city-marker--next, :hover, :focus-visible)
+    .city-plate:not(.city-plate--selected) .city-plate__name {
+    display: none;
+  }
+
+  .city-marker--compact:not(:hover, :focus-visible) .city-plate {
+    min-width: 2.2em;
+    justify-content: center;
+    padding: 0 0.35em;
   }
 
   .city-marker--next .city-plate__name,
