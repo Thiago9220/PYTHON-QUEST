@@ -11,6 +11,7 @@ scripts/city_map_layout.py.
 
 Saída em --out (padrão client/public/assets/images/map):
     city_dark.webp / city_lit.webp   cidade bloqueada e cidade restaurada
+    terminal_alpha_detail.webp / routing_node_detail.webp   vistas do painel
     masks/<setor>.png                máscara de cada setor (canal alfa, meia resolução)
 Em --layout (padrão client/src/lib/cityMap.json): marcador e centro de cada setor
 em % da imagem, as luzes de sinalização e o traçado da rede de serviço, lidos
@@ -366,6 +367,11 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     to_image(dark).save(args.out / "city_dark.webp", quality=86, method=6)
     to_image(lit).save(args.out / "city_lit.webp", quality=86, method=6)
+    for sector in ("terminal_alpha", "routing_node"):
+        detail = args.raw / f"{sector}_detail.png"
+        if detail.is_file():
+            with Image.open(detail) as shot:
+                shot.convert("RGB").save(args.out / f"{sector}_detail.webp", quality=84, method=6)
 
     labels = label_sectors(Image.open(args.raw / "city_id.png"), info)
     masks = write_masks(labels, info, args.out / "masks")

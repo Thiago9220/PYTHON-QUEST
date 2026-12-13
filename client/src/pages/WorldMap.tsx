@@ -13,6 +13,7 @@ import { getDocksLog } from "@/lib/docksRelay";
 import { isAchievementListed } from "@/lib/achievements";
 import { getSectorPlan } from "@/lib/progression/plans";
 import { getMainProgress, getSectorStatus } from "@/lib/progression/rules";
+import { getChallengeSkills, SKILLS } from "@/lib/progression/skills";
 import { progressionStrings } from "@/lib/progression/strings";
 import type { SectorStatus } from "@/lib/progression/types";
 import { usePlayMode, useShowXp } from "@/lib/progression/preferences";
@@ -42,6 +43,8 @@ const DS_WORLD_IDS = new Set([
 ]);
 
 const SECTOR_THUMBNAILS: Partial<Record<string, string>> = {
+  "vila-variaveis": "/assets/images/map/terminal_alpha_detail.webp",
+  "vale-condicoes": "/assets/images/map/routing_node_detail.webp",
   "ninho-listas": "/assets/images/worlds/list_nest_map.webp",
   "floresta-funcoes": "/assets/images/worlds/function_repo_map.webp",
 };
@@ -80,8 +83,10 @@ const PANEL_TEXT = {
   pt: {
     surface: "Superfície",
     situation: "Situação atual",
+    evidence: "Última evidência",
     outcome: "Resultado",
     objective: "Próximo objetivo",
+    concepts: "Conceitos",
     access: "Acesso",
     fullGameNote: "Este setor faz parte do jogo completo.",
     of: "de",
@@ -89,8 +94,10 @@ const PANEL_TEXT = {
   en: {
     surface: "Surface",
     situation: "Current situation",
+    evidence: "Latest evidence",
     outcome: "Outcome",
     objective: "Next objective",
+    concepts: "Concepts",
     access: "Access",
     fullGameNote: "This sector is part of the full game.",
     of: "of",
@@ -320,6 +327,11 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const { latest, next } = getSectorStory(world.id, isChallengeCompleted);
     const restored = status === "restored";
     const role = SECTOR_ROLES[world.id]?.[lang];
+    const nextChallenge = unlocked && !restored && next
+      ? rawWorld.challenges.find(({ id }) => id === next.challengeId)
+      : undefined;
+    const skills = nextChallenge ? getChallengeSkills(nextChallenge) : [];
+    const concepts = SKILLS.filter(({ id }) => skills.includes(id)).map(({ label }) => label[lang]);
 
     // Situação: o resultado quando restaurado, o último avanço da investigação
     // quando aberto, e a chamada do setor quando ainda fechado.
@@ -331,7 +343,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
           speaker: [plan.milestone.reward.speaker, plan.milestone.reward.title[lang]].filter(Boolean).join(" · "),
         }
       : unlocked && latest
-        ? { label: text.situation, headline: latest.text[lang].title, quote: latest.text[lang].reply, speaker: latest.speaker }
+        ? { label: text.evidence, headline: latest.text[lang].title, quote: latest.text[lang].reply, speaker: latest.speaker }
         : { label: text.situation, headline: null, quote: SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore, speaker: null };
     const objective = restored
       ? null
@@ -344,10 +356,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     return (
       <aside
         aria-labelledby="map-sector-title"
-        className="flex min-w-0 flex-col border border-[#3c443d] bg-[#111716] xl:w-[clamp(320px,22vw,520px)] xl:shrink-0 xl:overflow-y-auto xl:border-y-0 xl:border-r-0"
+        className="flex min-w-0 flex-col border border-[#3c443d] bg-[#111716] xl:w-[clamp(320px,22vw,520px)] xl:shrink-0 xl:overflow-hidden xl:border-y-0 xl:border-r-0"
       >
         {/* 1. Identificação */}
-        <div className="flex items-center gap-2.5 border-b border-[#3c443d] px-4 py-2.5 font-['Quest_Archive'] text-[13px] uppercase leading-none tracking-[0.08em]">
+        <div className="flex shrink-0 items-center gap-2.5 border-b border-[#3c443d] px-4 py-2.5 font-['Quest_Archive'] text-[13px] uppercase leading-none tracking-[0.08em]">
           <span className="bg-[#d1b076] px-1.5 py-1 tabular-nums text-[#111716]">{sectorCode(rawWorld)}</span>
           <span className="min-w-0 truncate text-[#aeb7b2]">
             {surface ? text.surface : "Core"}
@@ -356,17 +368,18 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         </div>
 
         {/* 2. Ilustração do lugar */}
-        <div className="aspect-[16/9] shrink-0 overflow-hidden border-b border-[#3c443d] bg-[#0b0d0d] xl:aspect-auto xl:h-[clamp(8.5rem,30vh,20rem)]">
+        <div className="aspect-[16/9] shrink-0 overflow-hidden border-b border-[#3c443d] bg-[#0b0d0d] xl:aspect-auto xl:h-[clamp(7.5rem,24vh,19rem)]">
           {thumbnail && (
             <img
               src={thumbnail}
               alt=""
-              className={`size-full object-cover ${unlocked ? "opacity-90 saturate-[0.6]" : "opacity-45 grayscale"}`}
+              decoding="async"
+              className={`size-full object-cover ${unlocked ? "opacity-95 saturate-[0.82]" : "opacity-55 grayscale"}`}
             />
           )}
         </div>
 
-        <div className="flex flex-1 flex-col gap-4 px-4 pb-4 pt-3.5 xl:pb-16">
+        <div className="flex flex-col gap-3.5 px-4 py-3.5 xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
           {/* 3. Nome e 4. estado operacional */}
           <div>
             <h2
@@ -412,11 +425,19 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 {objective.label}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#e5e6da]">{objective.body}</p>
+              {concepts.length > 0 && (
+                <p className="mt-2 text-xs text-[#aeb7b2]">
+                  <span className="mr-1.5 font-['Quest_Archive'] text-[13px] uppercase tracking-[0.08em] text-[#d1b076]">{text.concepts}</span>
+                  {concepts.join(" · ")}
+                </p>
+              )}
             </section>
           )}
+        </div>
 
-          {/* 7. Progresso essencial e 8. ação principal */}
-          <div className="mt-auto">
+        {/* 7. Progresso essencial e 8. ação principal */}
+        {(unlocked || (demoLocked && onDemoLocked)) && (
+          <div className="shrink-0 border-t border-[#3c443d] bg-[#111716] px-4 py-3.5">
             {unlocked && main.total > 0 && (
               <div className="mb-3.5">
                 <p className="flex items-baseline justify-between gap-3 text-xs text-[#aeb7b2]">
@@ -448,7 +469,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               </button>
             ) : null}
           </div>
-        </div>
+        )}
       </aside>
     );
   };
