@@ -151,3 +151,104 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(14, 165, 233, 0.7);
 }
+
+/*
+ * Arquivo do Operador: a linguagem visual do mapa da cidade (CityMap.css)
+ * aplicada à lista de missões e ao editor. Superfícies foscas, cantos quase
+ * retos, nada de vidro, brilho ou gradiente decorativo.
+ *
+ * Dentro de .ops-theme, as escalas do Tailwind usadas pelos painéis
+ * compartilhados (modalidades, conceito, dicas, modais) viram a paleta da
+ * cidade: slate → grafite esverdeado, sky (destaque e foco) → cobre,
+ * emerald (sucesso) → verde de sinal, red (falha) → óxido, amber (marcos e
+ * avisos) → sódio. Código novo usa os tokens ops-* diretamente.
+ */
+@font-face {
+  font-family: "Quest Archive";
+  src: url("/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme {
+  --font-archive: "Quest Archive", ui-sans-serif, system-ui, sans-serif;
+  --color-ops-ink: #e5e6da;
+  --color-ops-text: #c9ccc4;
+  --color-ops-muted: #aeb7b2;
+  --color-ops-graphite: #8a918d;
+  --color-ops-copper: #d1b076;
+  --color-ops-sodium: #e3a857;
+  --color-ops-signal: #a7c7b0;
+  --color-ops-oxide: #c9553a;
+  --color-ops-line: #3c443d;
+  --color-ops-rule: #262d29;
+  --color-ops-panel: #111716;
+  --color-ops-deep: #0e1312;
+  --color-ops-bar: #0c1010;
+  --color-ops-base: #0a0d0d;
+}
+
+.ops-theme {
+  --radius: 2px;
+  --radius-2xl: 3px;
+  --radius-3xl: 3px;
+  --primary: #d1b076;
+  --primary-foreground: #111716;
+  --secondary: #262d29;
+  --muted: #262d29;
+  --muted-foreground: #aeb7b2;
+  --accent: #3c443d;
+  --border: #262d29;
+  --input: #3c443d;
+  --ring: #d1b076;
+
+  --color-slate-50: #f3f3ec;
+  --color-slate-100: #e5e6da;
+  --color-slate-200: #d6d8cc;
+  --color-slate-300: #c3c7bd;
+  --color-slate-400: #aeb7b2;
+  --color-slate-500: #8a918d;
+  --color-slate-600: #5f6862;
+  --color-slate-700: #3c443d;
+  --color-slate-800: #262d29;
+  --color-slate-900: #111716;
+  --color-slate-950: #0a0d0d;
+
+  --color-sky-100: #f3e9d3;
+  --color-sky-200: #e9d3a6;
+  --color-sky-300: #dcc08a;
+  --color-sky-400: #d1b076;
+  --color-sky-500: #b8975c;
+  --color-sky-600: #9a7c45;
+
+  --color-emerald-200: #cfe0d2;
+  --color-emerald-300: #a7c7b0;
+  --color-emerald-400: #8fb59a;
+  --color-emerald-500: #6f9a7c;
+  --color-emerald-600: #557d62;
+
+  --color-red-200: #eebcab;
+  --color-red-300: #e2937a;
+  --color-red-400: #d5714f;
+  --color-red-500: #c9553a;
+
+  --color-amber-200: #efd2a1;
+  --color-amber-300: #e8bc77;
+  --color-amber-400: #e3a857;
+  --color-amber-500: #c98d3e;
+}
+
+.ops-theme ::-webkit-scrollbar-track {
+  background: #0e1312;
+  border-radius: 0;
+}
+
+.ops-theme ::-webkit-scrollbar-thumb {
+  background: #3c443d;
+  border-radius: 0;
+}
+
+.ops-theme ::-webkit-scrollbar-thumb:hover {
+  background: #5f6862;
+}
