@@ -273,8 +273,14 @@ function AppContent({
         </Suspense>
       )}
 
-      {isInGameplay && <PomodoroTimer />}
-      {isInGameplay && <SteamControls onOpenPause={() => setPauseOpen(true)} />}
+      {/* Barra do sistema: Pomodoro e controles da Steam lado a lado, num canto só.
+          As telas reservam a faixa de baixo (≈64px) para ela não cobrir botões. */}
+      {isInGameplay && (
+        <div className="fixed bottom-4 right-4 z-[9990] flex items-end gap-1.5">
+          <PomodoroTimer />
+          <SteamControls onOpenPause={() => setPauseOpen(true)} />
+        </div>
+      )}
       {isInGameplay && (
         <PauseMenuModal
           isOpen={pauseOpen}

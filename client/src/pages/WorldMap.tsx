@@ -610,7 +610,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4 p-4 sm:p-5 xl:min-h-0 xl:flex-row xl:gap-0 xl:p-0">
+      <main className="flex flex-1 flex-col gap-4 p-4 pb-20 sm:p-5 sm:pb-20 xl:min-h-0 xl:flex-row xl:gap-0 xl:p-0">
         <CityMap
           id="tutorial-worlds"
           coreId="tutorial-ds"

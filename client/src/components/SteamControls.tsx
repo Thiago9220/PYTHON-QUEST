@@ -20,7 +20,8 @@ export function SteamControls({ onOpenPause }: { onOpenPause?: () => void }) {
 
   return (
     <>
-      <div className="fixed bottom-4 right-4 z-[9990] flex items-center gap-0.5 rounded-md border border-slate-700 bg-slate-950/95 px-1 py-1">
+      {/* Posicionada pela barra do sistema no App, ao lado do Pomodoro. */}
+      <div className="flex items-center gap-0.5 rounded-md border border-slate-700 bg-slate-950/95 px-1 py-1">
         <button
           onClick={toggleLang}
           title="Idioma / Language (PT-BR / EN-US)"

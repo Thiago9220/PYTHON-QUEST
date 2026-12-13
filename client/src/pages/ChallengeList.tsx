@@ -5,6 +5,7 @@ import {
   Lock,
   Trophy,
   ChevronRight,
+  Milestone,
   Skull
 } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
