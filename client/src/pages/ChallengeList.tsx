@@ -100,6 +100,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
     const { label, tone } = DIFFICULTIES[challenge.difficulty];
     const attempts = state.challengeProgress[challenge.id]?.attempts ?? 0;
     const StatusIcon = completed || waived ? CheckCircle2 : isLocked ? Lock : Circle;
+    const storyBeat = !isLocked && Boolean(getCampaignMilestone(worldId, challenge.id));
 
     return (
       <li key={challenge.id}>
@@ -111,7 +112,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
             isLocked
               ? "cursor-not-allowed border-slate-800/70 bg-slate-900/25"
               : "border-slate-800 bg-slate-900/55 hover:border-slate-600 hover:bg-slate-900"
-          }`}
+          } ${storyBeat ? "border-l-2 border-l-amber-400/70 hover:border-l-amber-300" : ""}`}
         >
           <StatusIcon className={`size-5 shrink-0 ${completed ? "text-emerald-300" : "text-slate-500"}`} aria-hidden="true" />
           <span className="min-w-0 flex-1">
@@ -125,10 +126,13 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
             </span>
             {!isLocked && (
               <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                <span className={tone}>{label[lang]}</span>
-                {getCampaignMilestone(worldId, challenge.id) && (
-                  <span className="text-sky-200">{t("storyMission")}</span>
+                {storyBeat && (
+                  <span className="inline-flex items-center gap-1 rounded-sm border border-amber-400/40 bg-amber-400/10 px-1.5 py-px font-semibold text-amber-200">
+                    <Milestone className="size-3" aria-hidden="true" />
+                    {t("storyMission")}
+                  </span>
                 )}
+                <span className={tone}>{label[lang]}</span>
                 {getChallengeType(challenge) !== "coding" && (
                   <span className="rounded border border-slate-700 px-1.5 text-slate-300">
                     {MODALITIES[getChallengeType(challenge)].label[lang]}
