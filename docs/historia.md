@@ -110,3 +110,6 @@ Nenhum final é o "certo": os dois respondem ao mesmo problema (uma IA sem freio
 - Pistas da reviravolta são sutis: AI-7 nunca diz que é parte de AURORA antes
   do ato 1 do chefe final.
 - Todo texto novo precisa da versão em inglês no arquivo de tradução correspondente.
+- Na versão em inglês, os nomes do código vêm traduzidos (`client/src/lib/i18n/challenge_code_en.ts`:
+  `porta` vira `port`, `Pessoa` vira `Person`). Se a narrativa em inglês citar
+  uma variável, chave ou classe, use o nome que aparece no código em inglês.

@@ -60,7 +60,7 @@ const TRANSLATIONS = {
     sealed: "Selado",
     dsTitle: "Ciência de dados e aprendizado de máquina",
     dsStart:
-      "Comece pela Refinaria de Dados para montar, filtrar e resumir tabelas com pandas. Se quiser revisar Python antes, os setores acima cobrem laços, funções, dicionários e classes.",
+      "Comece pela Refinaria de Dados para montar, filtrar e resumir tabelas com pandas. Se quiser revisar Python antes, os setores da superfície, em volta do Core, cobrem laços, funções, dicionários e classes.",
     dsDemoNotice: "Esta trilha faz parte do jogo completo.",
     advancedBadge: "Avançado",
     sectorLockedTitle: "Setor Bloqueado",
@@ -402,7 +402,7 @@ const TRANSLATIONS = {
     sealed: "Sealed",
     dsTitle: "Data science and machine learning",
     dsStart:
-      "Start in the Data Refinery to build, filter, and summarize tables with pandas. If you’d like to review Python first, the sectors above cover loops, functions, dictionaries, and classes.",
+      "Start in the Data Refinery to build, filter, and summarize tables with pandas. If you’d like to review Python first, the surface sectors around the Core cover loops, functions, dictionaries, and classes.",
     dsDemoNotice: "This track is available in the full game.",
     advancedBadge: "Advanced",
     sectorLockedTitle: "Sector Locked",

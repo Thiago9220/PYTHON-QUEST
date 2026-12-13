@@ -1,0 +1,356 @@
+"""Gera as camadas do mapa 3D da campanha: Blender + pós-processamento.
+
+    python scripts/build_city_map.py               # render 1920x1080 e camadas finais
+    python scripts/build_city_map.py --fast        # prévia rápida em 960x540
+    python scripts/build_city_map.py --post-only   # refaz só o pós-processamento
+    python scripts/build_city_map.py --save-blend  # salva também city_map.blend para editar à mão
+
+Requer Blender 4.2+ (variável BLENDER, PATH ou pasta padrão do Windows), Pillow e NumPy.
+A cena é montada por scripts/city_map_scene.py.
+
+Saída em --out (padrão client/public/assets/images/map):
+    city_dark.webp / city_lit.webp   cidade bloqueada e cidade restaurada
+    masks/<setor>.png                máscara de cada setor (canal alfa, meia resolução)
+Em --layout (padrão client/src/lib/cityMap.json): marcador e centro de cada setor
+em % da imagem, lido pelo componente CityMap.
+Os PNGs crus do Blender e a prévia do mapa ficam em --raw.
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+SCENE_SCRIPT = Path(__file__).resolve().parent / "city_map_scene.py"
+DEFAULT_OUT = ROOT / "client" / "public" / "assets" / "images" / "map"
+DEFAULT_LAYOUT = ROOT / "client" / "src" / "lib" / "cityMap.json"
+DEFAULT_RAW = Path(tempfile.gettempdir()) / "python-quest-city-map"
+SURFACE_REACH = 24.0  # até onde, além do raio, o chão ainda pertence a um setor
+
+
+def find_blender():
+    candidates = [os.environ.get("BLENDER"), shutil.which("blender")]
+    base = (
+        Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Blender Foundation"
+    )
+    if base.is_dir():
+        candidates += [
+            str(p / "blender.exe") for p in sorted(base.iterdir(), reverse=True)
+        ]
+    for c in candidates:
+        if c and Path(c).is_file():
+            return c
+    sys.exit(
+        "Blender não encontrado. Defina a variável BLENDER com o caminho do blender.exe."
+    )
+
+
+def render(raw, width, height, samples, save_blend):
+    cmd = [
+        find_blender(),
+        "-b",
+        "--factory-startup",
+        "-P",
+        str(SCENE_SCRIPT),
+        "--",
+        "--out",
+        str(raw),
+        "--width",
+        str(width),
+        "--height",
+        str(height),
+        "--samples",
+        str(samples),
+    ]
+    if save_blend:
+        cmd.append("--save-blend")
+    print("Renderizando no Blender...")
+    proc = subprocess.run(
+        cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
+    for line in proc.stdout.splitlines():
+        if line.startswith("[city-map]") or "Error" in line or "Traceback" in line:
+            print("  " + line)
+    if proc.returncode != 0 or not (raw / "city_scene.json").exists():
+        print(proc.stdout[-4000:], proc.stderr[-4000:])
+        sys.exit("O Blender falhou.")
+
+
+# ------------------------------------------------------------------ imagem
+def to_float(img):
+    return np.asarray(img.convert("RGB"), dtype=np.float32) / 255.0
+
+
+def to_image(arr):
+    return Image.fromarray((np.clip(arr, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8))
+
+
+def bloom(arr, threshold=0.6, strength=0.85):
+    """Brilho em volta das luzes: blur do que passa do limiar, somado em tela."""
+    bright = np.clip((arr - threshold) / (1.0 - threshold), 0.0, 1.0)
+    h, w = arr.shape[:2]
+    glow = np.zeros_like(arr)
+    # (redução, raio em px numa imagem de 1920 de largura, peso)
+    for scale, radius, weight in (
+        (2, 4, 0.6),
+        (4, 12, 0.45),
+        (8, 32, 0.3),
+        (16, 80, 0.2),
+    ):
+        small = to_image(bright).resize(
+            (max(1, w // scale), max(1, h // scale)), Image.BILINEAR
+        )
+        small = small.filter(ImageFilter.GaussianBlur(radius * w / 1920 / scale))
+        glow += to_float(small.resize((w, h), Image.BILINEAR)) * weight
+    glow = np.clip(glow * strength, 0.0, 1.0)
+    return 1.0 - (1.0 - arr) * (1.0 - glow)
+
+
+def grade(arr):
+    """Vinheta leve e um véu azul no alto, onde a cidade fica mais distante."""
+    h, w = arr.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx, ny = (xx / w - 0.5) * 2, (yy / h - 0.5) * 2
+    vignette = 1.0 - 0.28 * np.clip(nx**2 * 0.6 + ny**2 * 0.8, 0, 1)
+    haze = np.clip(1.0 - yy / (h * 0.45), 0, 1)[..., None] ** 2 * 0.22
+    navy = np.array([0.04, 0.07, 0.12], dtype=np.float32)
+    out = arr * vignette[..., None]
+    return out * (1 - haze) + navy * haze
+
+
+# ------------------------------------------------------------------ máscaras
+def label_sectors(id_img, info):
+    """Atribui cada pixel a um setor: pela cor do passe de ID ou pelo chão mais próximo."""
+    rgba = np.asarray(id_img.convert("RGBA"))
+    rgb = rgba[..., :3].astype(np.int16)
+    h, w = rgb.shape[:2]
+    levels = np.array([0, 188, 255], dtype=np.int16)
+    q = np.abs(rgb[..., None] - levels).argmin(axis=-1)
+    code = q[..., 0] * 9 + q[..., 1] * 3 + q[..., 2]
+    districts = info["districts"]
+    lut = np.full(27, -1, dtype=np.int16)
+    for i, d in enumerate(districts):
+        cq = [int(np.abs(levels - v).argmin()) for v in d["id_color"]]
+        lut[cq[0] * 9 + cq[1] * 3 + cq[2]] = i
+    labels = lut[code]
+
+    # Chão, ruas e água: setor mais próximo no plano do chão
+    g = info["ground_px"]
+    m = np.array([[g["ex"][0], g["ey"][0]], [g["ex"][1], g["ey"][1]]], dtype=np.float64)
+    inv = np.linalg.inv(m)
+    vv, uu = np.mgrid[0:h, 0:w].astype(np.float32)
+    du, dv = uu - g["origin"][0], vv - g["origin"][1]
+    gx = inv[0, 0] * du + inv[0, 1] * dv
+    gy = inv[1, 0] * du + inv[1, 1] * dv
+    core_c, core_r = info["core"]["ground"], info["core"]["radius"]
+    in_core = np.hypot(gx - core_c[0], gy - core_c[1]) < core_r
+    best = np.full((h, w), np.inf, dtype=np.float32)
+    best_i = np.full((h, w), -1, dtype=np.int16)
+    for i, d in enumerate(districts):
+        dist = np.hypot(gx - d["ground"][0], gy - d["ground"][1]) - d["radius"]
+        if d["kind"] == "core":
+            dist = np.where(in_core, dist, np.inf)
+        else:
+            dist = np.where(in_core | (dist > SURFACE_REACH), np.inf, dist)
+        closer = dist < best
+        best = np.where(closer, dist, best)
+        best_i = np.where(closer, i, best_i)
+    fill = (labels < 0) & (rgba[..., 3] > 0)
+    labels = np.where(fill, best_i, labels)
+    return labels
+
+
+def write_masks(labels, info, out_dir, scale=0.5, feather=0.006):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    h, w = labels.shape
+    size = (round(w * scale), round(h * scale))
+    masks = {}
+    for i, d in enumerate(info["districts"]):
+        alpha = Image.fromarray(((labels == i) * 255).astype(np.uint8)).resize(
+            size, Image.BOX
+        )
+        alpha = alpha.filter(ImageFilter.GaussianBlur(feather * size[0]))
+        white = Image.new("L", size, 255)
+        Image.merge("LA", (white, alpha)).save(
+            out_dir / f"{d['id']}.png", optimize=True
+        )
+        masks[d["id"]] = (
+            np.asarray(alpha.resize((w, h), Image.BILINEAR), dtype=np.float32) / 255.0
+        )
+    return masks
+
+
+def core_area(info):
+    """Retângulo do Core na imagem, em % (esquerda, topo, direita, base)."""
+    g = info["ground_px"]
+    (cx, cy), r = info["core"]["ground"], info["core"]["radius"]
+    xs, ys = [], []
+    for k in range(64):
+        a = 2 * np.pi * k / 64
+        gx, gy = cx + r * np.cos(a), cy + r * np.sin(a)
+        xs.append(g["origin"][0] + g["ex"][0] * gx + g["ey"][0] * gy)
+        ys.append(g["origin"][1] + g["ex"][1] * gx + g["ey"][1] * gy)
+    for d in info["districts"]:
+        if d["kind"] == "core":
+            xs.append(d["anchor_px"][0])
+            ys.append(d["anchor_px"][1])
+    w, h = info["width"], info["height"]
+    return [
+        round(min(xs) / w * 100, 2),
+        round(min(ys) / h * 100, 2),
+        round(max(xs) / w * 100, 2),
+        round(max(ys) / h * 100, 2),
+    ]
+
+
+# ------------------------------------------------------------------ prévia
+def mock_map(dark, lit, masks, info, path, restored, current):
+    """Prévia de como o mapa fica no jogo: setores restaurados, atual e bloqueados."""
+    img = dark.copy()
+    for did in restored:
+        a = masks[did][..., None]
+        img = img * (1 - a) + lit * a
+    veil = np.array([0.03, 0.05, 0.08], dtype=np.float32)
+    for d in info["districts"]:
+        if d["id"] in restored or d["id"] == current or d["id"] == "oraculo-generativo":
+            continue
+        a = masks[d["id"]][..., None] * 0.62
+        gray = img.mean(axis=-1, keepdims=True)
+        img = img * (1 - a) + (gray * 0.4 + veil) * a
+    pic = to_image(img).convert("RGBA")
+    over = Image.new("RGBA", pic.size, (0, 0, 0, 0))
+    pen = ImageDraw.Draw(over)
+    w, h = pic.size
+    try:
+        font = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", max(12, w // 110))
+    except OSError:
+        font = ImageFont.load_default()
+    names = {
+        "vila-variaveis": "Terminal Alpha",
+        "vale-condicoes": "Nó de Roteamento",
+        "ninho-listas": "Ninho das Listas",
+        "montanha-loops": "Setor de Iteração",
+        "floresta-funcoes": "Repositório de Funções",
+        "cripta-dicionarios": "Cripta Hash",
+        "fortaleza-oop": "Fortaleza dos Objetos",
+        "bunker-excecoes": "Bunker de Exceções",
+        "oraculo-generativo": "Core · AURORA",
+    }
+    rad = max(6, w // 160)
+    for d in info["districts"]:
+        if d["id"] not in names:
+            continue
+        x, y = d["anchor_px"]
+        if d["id"] in restored:
+            fill, ring = (45, 212, 191, 255), (45, 212, 191, 255)
+        elif d["id"] == current:
+            fill, ring = (245, 229, 197, 255), (245, 229, 197, 255)
+            pen.ellipse(
+                (x - rad * 2.2, y - rad * 2.2, x + rad * 2.2, y + rad * 2.2),
+                outline=ring,
+                width=2,
+            )
+        else:
+            fill, ring = (30, 41, 59, 255), (148, 163, 184, 255)
+        pen.ellipse(
+            (x - rad, y - rad, x + rad, y + rad), fill=fill, outline=ring, width=2
+        )
+        label = names[d["id"]]
+        tw = pen.textlength(label, font=font)
+        ty = y - rad * 2.6 - font.size
+        pen.rounded_rectangle(
+            (x - tw / 2 - 8, ty - 4, x + tw / 2 + 8, ty + font.size + 6),
+            6,
+            fill=(8, 15, 23, 200),
+        )
+        color = (
+            (226, 232, 240, 255)
+            if d["id"] in restored or d["id"] == current
+            else (148, 163, 184, 255)
+        )
+        pen.text((x - tw / 2, ty), label, font=font, fill=color)
+    Image.alpha_composite(pic, over).convert("RGB").save(path, quality=90)
+
+
+# ------------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--layout", type=Path, default=DEFAULT_LAYOUT)
+    ap.add_argument("--raw", type=Path, default=DEFAULT_RAW)
+    ap.add_argument("--width", type=int, default=1920)
+    ap.add_argument("--height", type=int, default=1080)
+    ap.add_argument("--samples", type=int, default=64)
+    ap.add_argument("--fast", action="store_true", help="960x540 com 16 amostras")
+    ap.add_argument("--post-only", action="store_true")
+    ap.add_argument("--save-blend", action="store_true")
+    args = ap.parse_args()
+    if args.fast:
+        args.width, args.height, args.samples = 960, 540, 16
+
+    args.raw.mkdir(parents=True, exist_ok=True)
+    if not args.post_only:
+        render(args.raw, args.width, args.height, args.samples, args.save_blend)
+
+    info = json.loads((args.raw / "city_scene.json").read_text(encoding="utf-8"))
+    print("Pós-processando...")
+    dark = grade(bloom(to_float(Image.open(args.raw / "city_dark.png"))))
+    lit = grade(bloom(to_float(Image.open(args.raw / "city_lit.png"))))
+    args.out.mkdir(parents=True, exist_ok=True)
+    to_image(dark).save(args.out / "city_dark.webp", quality=86, method=6)
+    to_image(lit).save(args.out / "city_lit.webp", quality=86, method=6)
+
+    labels = label_sectors(Image.open(args.raw / "city_id.png"), info)
+    masks = write_masks(labels, info, args.out / "masks")
+
+    w, h = info["width"], info["height"]
+    pct = lambda p: [round(p[0] / w * 100, 2), round(p[1] / h * 100, 2)]  # noqa: E731
+    sectors = {}
+    for d in info["districts"]:
+        sectors[d["id"]] = {
+            "region": d["kind"],
+            "order": d["order"],
+            "marker": pct(d["anchor_px"]),
+            "center": pct(d["center_px"]),
+            "mask": f"masks/{d['id']}.png",
+        }
+    meta = {
+        "width": w,
+        "height": h,
+        "dark": "city_dark.webp",
+        "lit": "city_lit.webp",
+        "coreArea": core_area(info),
+        "sectors": sectors,
+    }
+    args.layout.parent.mkdir(parents=True, exist_ok=True)
+    args.layout.write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+    preview = args.raw / "preview_progress.jpg"
+    mock_map(
+        dark,
+        lit,
+        masks,
+        info,
+        preview,
+        restored={"vila-variaveis", "vale-condicoes"},
+        current="ninho-listas",
+    )
+    print(f"Camadas em {args.out}")
+    print(f"Layout em {args.layout}")
+    print(f"Prévia em {preview}")
+
+
+if __name__ == "__main__":
+    main()

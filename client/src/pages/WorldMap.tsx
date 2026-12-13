@@ -1,5 +1,5 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
-import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
+import { BookOpen, CheckCircle2, ChevronRight, GitBranch, Lock, LogOut, Settings, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { useGame } from "@/contexts/GameContext";
 import { WORLDS } from "@/lib/challenges";
@@ -12,11 +12,11 @@ import { getSectorStory } from "@/lib/campaignMilestones";
 import { getDocksLog } from "@/lib/docksRelay";
 import { isAchievementListed } from "@/lib/achievements";
 import { getSectorPlan } from "@/lib/progression/plans";
-import { getMainProgress, getMissionGroups, getSectorStatus } from "@/lib/progression/rules";
+import { getMainProgress, getSectorStatus } from "@/lib/progression/rules";
 import { progressionStrings } from "@/lib/progression/strings";
 import type { SectorStatus } from "@/lib/progression/types";
 import { usePlayMode, useShowXp } from "@/lib/progression/preferences";
-import { getLocalizedLevelTitle, getLocalizedWorld, getLocalizedWorldTag } from "@/lib/i18n/localize";
+import { getLocalizedLevelTitle, getLocalizedWorld } from "@/lib/i18n/localize";
 import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
 import { DataScienceReadinessDialog } from "@/components/DataScienceReadinessDialog";
@@ -24,11 +24,9 @@ import { DocksRadio } from "@/components/DocksRadio";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
+import { CityMap, type MapSector } from "@/components/CityMap";
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
-import { WORLD_TAGS } from "@/lib/worldTags";
 import { SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
-import "./CampaignMap.css";
 
 
 const DS_WORLD_IDS = new Set([
@@ -49,19 +47,17 @@ const SECTOR_THUMBNAILS: Partial<Record<string, string>> = {
 
 const SURFACE_SECTORS = WORLDS.filter((world) => !DS_WORLD_IDS.has(world.id));
 const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
+/** Ordem da campanha: superfície, depois o Core. */
+const ROUTE = [...SURFACE_SECTORS, ...CORE_SECTORS];
 const RECOMMENDED_PYTHON_CHALLENGES = 20;
-const LOCKED_SECTOR_TOAST_ID = "campaign-map-locked-sector";
 
-/** Cor do indicador de estado no card do setor. */
+/** Cor do indicador de estado no painel do setor. */
 const STATUS_TONE: Record<SectorStatus, string> = {
   locked: "text-amber-200/90",
   available: "text-sky-300",
   "in-progress": "text-sky-300",
   restored: "text-teal-300",
 };
-
-const DISTRICT_PANEL = "relative isolate overflow-hidden rounded-2xl border border-slate-700/80 bg-[#101924] p-4 sm:p-6";
-const DISTRICT_BACKGROUND = "pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-25";
 
 type Props = {
   onSelectWorld: (worldId: string) => void;
@@ -81,7 +77,6 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     getPlayerLevel,
     isWorldUnlocked,
     isChallengeCompleted,
-    isBossDefeated,
     getCompletedCount,
     getTotalChallenges,
     hasHydrated,
@@ -106,6 +101,8 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const [pendingDataScienceSector, setPendingDataScienceSector] = useState<World | null>(null);
+  /** Setor aberto no painel; sem escolha, mostra o setor em andamento. */
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => {
     if (hasHydrated && !state.hasSeenTutorial) {
@@ -143,7 +140,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-profile",
           title: "Your level and XP",
-          content: "XP raises your level. A locked sector's card tells you which part of the investigation opens it.",
+          content: "XP raises your level. Select a locked sector on the map to see which part of the investigation opens it.",
         },
       ]
     : [
@@ -175,33 +172,13 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-profile",
           title: "Seu nível e XP",
-          content: "O XP faz seu nível subir. O cartão de um setor bloqueado mostra qual parte da investigação abre o acesso.",
+          content: "O XP faz seu nível subir. Selecione um setor bloqueado no mapa para ver qual parte da investigação abre o acesso.",
         },
       ];
 
   const handleFinishTour = () => {
     setShowTour(false);
     if (!state.hasSeenTutorial) dispatch({ type: "COMPLETE_TUTORIAL" });
-  };
-
-  const showLockedToast = (requirement: string) => {
-    toast.custom(
-      (toastId) => (
-        <div
-          onClick={() => toast.dismiss(toastId)}
-          className="flex min-w-[320px] cursor-pointer items-start gap-3 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 shadow-xl"
-        >
-          <Lock className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden="true" />
-          <div className="flex-1 leading-snug">
-            <div className="text-sm font-semibold text-white">
-              {lang === "en" ? "Sector locked" : "Setor bloqueado"}
-            </div>
-            <div className="mt-0.5 text-sm text-slate-400">{requirement}</div>
-          </div>
-        </div>
-      ),
-      { id: LOCKED_SECTOR_TOAST_ID, duration: 3500 }
-    );
   };
 
   const docksLog = getDocksLog(isChallengeCompleted);
@@ -213,103 +190,122 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     onSelectWorld(worldId);
   };
 
-  const renderSector = (rawWorld: World, index: number, route: World[]) => {
+  const openSector = (rawWorld: World) => {
+    if (!isWorldUnlocked(rawWorld.id)) return;
+    if (DS_WORLD_IDS.has(rawWorld.id) && pythonCompleted < RECOMMENDED_PYTHON_CHALLENGES) {
+      setPendingDataScienceSector(rawWorld);
+      return;
+    }
+    onSelectWorld(rawWorld.id);
+  };
+
+  const sectors = ROUTE.map((rawWorld) => {
     const world = getLocalizedWorld(rawWorld, lang);
-    const thumbnail = SECTOR_THUMBNAILS[world.id] ?? world.bgImage;
     const unlocked = isWorldUnlocked(world.id);
     const demoLocked = isDemoLocked(world.id);
+    const plan = getSectorPlan(world.id);
+    const status: SectorStatus = unlocked
+      ? getSectorStatus(world.id, state, { mode: playMode, devMode: state.isDevMode })
+      : "locked";
+    return {
+      rawWorld,
+      world,
+      unlocked,
+      demoLocked,
+      plan,
+      status,
+      statusLabel: demoLocked ? fullGameLabel : plan?.states[status][lang] ?? "",
+      main: getMainProgress(rawWorld, state),
+    };
+  });
+  type SectorView = (typeof sectors)[number];
+
+  // Setor em andamento: o primeiro da rota que está aberto e ainda não foi restaurado.
+  const currentSector =
+    sectors.find((sector) => sector.unlocked && sector.status !== "restored") ??
+    sectors.filter((sector) => sector.unlocked).pop() ??
+    sectors[0];
+  const selectedSector = sectors.find((sector) => sector.world.id === selectedId) ?? currentSector;
+  const mapSectors: MapSector[] = sectors.map((sector) => ({
+    id: sector.world.id,
+    title: sector.world.title,
+    status: sector.status,
+    statusLabel: sector.statusLabel,
+    progress: sector.main.total > 0 ? sector.main.done / sector.main.total : 0,
+  }));
+
+  const renderPanel = ({ rawWorld, world, unlocked, demoLocked, plan, status, statusLabel, main }: SectorView) => {
+    const surfaceIndex = SURFACE_SECTORS.indexOf(rawWorld);
+    const number = surfaceIndex >= 0 ? surfaceIndex + 1 : CORE_SECTORS.indexOf(rawWorld) + 1;
+    const region = surfaceIndex >= 0 ? (lang === "en" ? "Sector" : "Setor") : "Core";
+    const thumbnail = SECTOR_THUMBNAILS[world.id] ?? world.bgImage;
     const total = world.challenges.length;
     const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
     const { latest } = getSectorStory(world.id, isChallengeCompleted);
-    const plan = getSectorPlan(world.id);
-    const status = unlocked ? getSectorStatus(world.id, state, { mode: playMode, devMode: state.isDevMode }) : "locked";
     const restored = status === "restored";
-    const mainProgress = getMainProgress(rawWorld, state);
-    const groups = getMissionGroups(rawWorld);
-    const bossDefeated = Boolean(world.boss && isBossDefeated(world.boss.id));
-    const next = route[index + 1];
-    const connected = unlocked && !!next && isWorldUnlocked(next.id);
-    const titleId = "map-sector-" + world.id;
-
-    const openSector = () => {
-      if (!unlocked) {
-        if (demoLocked && onDemoLocked) onDemoLocked();
-        else showLockedToast(plan?.requirement[lang] ?? t("sealed"));
-        return;
-      }
-      if (DS_WORLD_IDS.has(world.id) && pythonCompleted < RECOMMENDED_PYTHON_CHALLENGES) {
-        setPendingDataScienceSector(rawWorld);
-        return;
-      }
-      onSelectWorld(world.id);
-    };
 
     return (
-      <li key={world.id} className="relative min-w-0" data-connected={connected} data-restored={restored}>
-        <article className={`relative z-10 flex h-full min-w-0 overflow-hidden rounded-xl border bg-[#0b1521] md:flex-col ${unlocked ? "border-teal-600/65" : "border-slate-600/75"}`}>
-          <div className="relative w-[24%] shrink-0 overflow-hidden bg-slate-950 md:h-24 md:w-full lg:h-28">
-            {thumbnail && (
-              <img src={thumbnail} alt="" loading="lazy" className={`size-full object-cover ${unlocked ? "opacity-90" : "opacity-50"}`} />
-            )}
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-l from-[#0b1521] via-[#0b1521]/10 to-transparent md:bg-gradient-to-t" />
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col px-3.5 pb-3.5 pt-3 md:pt-0">
-            <p className="mb-1 text-xs text-slate-400">
-              {getLocalizedWorldTag(world.id, WORLD_TAGS[world.id] || "Python", lang)}
-            </p>
-            <h3 id={titleId} className="text-base font-semibold leading-snug text-slate-100">{world.title}</h3>
-            <p className={`mt-1 flex items-center gap-1.5 text-xs ${STATUS_TONE[status]}`}>
+      <aside
+        aria-labelledby="map-sector-title"
+        className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b1521]"
+      >
+        <div className="relative h-36 shrink-0 overflow-hidden bg-slate-950 lg:h-40">
+          {thumbnail && (
+            <img src={thumbnail} alt="" className={`size-full object-cover ${unlocked ? "opacity-90" : "opacity-50"}`} />
+          )}
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0b1521] via-[#0b1521]/10 to-transparent" />
+        </div>
+        <div className="flex flex-1 flex-col px-4 pb-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+            {region} {String(number).padStart(2, "0")}
+          </p>
+          <h2 id="map-sector-title" className="mt-1 text-lg font-semibold leading-snug text-slate-100">{world.title}</h2>
+          <p className={`mt-1.5 flex items-center gap-1.5 text-sm ${STATUS_TONE[status]}`}>
+            {restored ? (
+              <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+            ) : (
               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
-              {demoLocked ? fullGameLabel : plan?.states[status][lang]}
-            </p>
-            {unlocked && (
-              <div className="mt-2.5">
-                <p className="text-xs tabular-nums text-slate-300">
-                  {ps.mainMissions}: {mainProgress.done}/{mainProgress.total}
-                </p>
-                <progress
-                  aria-label={ps.mainMissions}
-                  max={Math.max(mainProgress.total, 1)}
-                  value={mainProgress.done}
-                  className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-slate-800 text-teal-400 [&::-moz-progress-bar]:bg-current [&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-current"
-                />
-                {(groups.side.length > 0 || groups.practice.length > 0) && (
-                  <p className="mt-1.5 text-xs text-slate-400">
-                    {ps.sideMissions(groups.side.length)} · {ps.practiceMissions(groups.practice.length)}
-                  </p>
-                )}
-              </div>
             )}
-            <p className="mb-3 mt-2.5 text-sm leading-relaxed text-slate-300">
-              {unlocked && latest && !restored ? latest.text[lang].title : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
-              {unlocked && bossDefeated && (
-                <span className="mt-1 block text-xs font-medium text-emerald-200">{t("bossDefeated")}</span>
-              )}
-            </p>
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-xs">
-              {unlocked && <span className="tabular-nums text-slate-400">{completed}/{total} {t("mapChallengesCompleted")}</span>}
-              <button
-                type="button"
-                aria-describedby={titleId}
-                onClick={openSector}
-                className="inline-flex items-center gap-1.5 font-medium text-[#f5e5c5] after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[#f5e5c5]"
-              >
+            {statusLabel}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            {unlocked && latest && !restored ? latest.text[lang].title : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
+          </p>
+          <div className="mt-auto pt-4">
+            <div className="border-t border-white/10 pt-3">
               {unlocked ? (
                 <>
-                  {completed === total ? t("revisit") : completed > 0 ? t("continueJourney") : t("openSector")}
-                  <ChevronRight className="size-3.5" aria-hidden="true" />
+                  <p className="text-sm tabular-nums text-slate-400">
+                    {main.done}/{main.total} {ps.mainMissions.toLowerCase()}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => openSector(rawWorld)}
+                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#f5e5c5] px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#fff2da] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5e5c5]"
+                  >
+                    {completed === total ? t("revisit") : completed > 0 ? t("continueJourney") : t("openSector")}
+                    <ChevronRight className="size-4" aria-hidden="true" />
+                  </button>
                 </>
+              ) : demoLocked && onDemoLocked ? (
+                <button
+                  type="button"
+                  onClick={onDemoLocked}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#f5e5c5]/60 px-4 py-2 text-sm font-semibold text-[#f5e5c5] transition-colors hover:bg-[#f5e5c5]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5e5c5]"
+                >
+                  <Lock className="size-3.5" aria-hidden="true" />
+                  {fullGameLabel}
+                </button>
               ) : (
-                <span className="inline-flex items-start gap-1.5 text-left font-normal text-slate-200">
+                <p className="flex items-start gap-1.5 text-sm text-slate-300">
                   <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                  {demoLocked ? fullGameLabel : plan?.requirement[lang] ?? t("sealed")}
-                </span>
+                  {plan?.requirement[lang] ?? t("sealed")}
+                </p>
               )}
-              </button>
             </div>
           </div>
-        </article>
-      </li>
+        </div>
+      </aside>
     );
   };
 
@@ -447,41 +443,27 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
       </header>
 
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
-        <header id="tutorial-intro" className="mb-5">
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl">{t("mapTitle")}</h1>
-          <p className="mt-2 text-sm tabular-nums text-slate-300">
-            {getCompletedCount()} {t("of")} {getTotalChallenges()} {t("mapChallengesCompleted")}
-          </p>
-        </header>
-        <section id="tutorial-worlds" aria-labelledby="surface-route" className={DISTRICT_PANEL}>
-          <img src="/assets/images/docks-city.webp" alt="" className={DISTRICT_BACKGROUND} />
-          <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 id="surface-route" className="text-lg font-semibold text-slate-100">{lang === "en" ? "Surface sectors" : "Setores da superfície"}</h2>
-            <DocksRadio entries={docksLog} />
-          </header>
-          <ol className="campaign-route" aria-label={lang === "en" ? "Surface route" : "Rota da superfície"}>
-            {SURFACE_SECTORS.map(renderSector)}
-          </ol>
-        </section>
-
-        <section
-          id="tutorial-ds"
-          aria-labelledby="data-science-title"
-          className={`${DISTRICT_PANEL} mt-14 scroll-mt-28 sm:mt-16`}
-        >
-          <img src="/assets/images/mainframe.webp" alt="" loading="lazy" className={DISTRICT_BACKGROUND} />
-          <header className="mb-6">
-            <h2 id="data-science-title" className="text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">
-              {t("dsTitle")}
-            </h2>
-            <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-slate-300 sm:text-base">
-              {dataScienceIntro}
+        <header id="tutorial-intro" className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl">{t("mapTitle")}</h1>
+            <p className="mt-2 text-sm tabular-nums text-slate-300">
+              {getCompletedCount()} {t("of")} {getTotalChallenges()} {t("mapChallengesCompleted")}
             </p>
-          </header>
-          <ol className="campaign-route" aria-label={lang === "en" ? "Core route" : "Rota do Core"}>
-            {CORE_SECTORS.map(renderSector)}
-          </ol>
-        </section>
+          </div>
+          <DocksRadio entries={docksLog} />
+        </header>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <CityMap
+            id="tutorial-worlds"
+            coreId="tutorial-ds"
+            label={lang === "en" ? "City sectors" : "Setores da cidade"}
+            sectors={mapSectors}
+            selectedId={selectedSector.world.id}
+            currentId={currentSector.world.id}
+            onSelect={setSelectedId}
+          />
+          {renderPanel(selectedSector)}
+        </div>
       </main>      <Codex isOpen={isCodexOpen} onClose={() => setIsCodexOpen(false)} />
       <AchievementsModal isOpen={isAchievementsOpen} onClose={() => setIsAchievementsOpen(false)} />
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />

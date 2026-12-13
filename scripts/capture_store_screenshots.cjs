@@ -167,8 +167,8 @@ async function run() {
       await has(matches("24,000 XP"), "English player XP");
       await has(String.raw`/\b\d{1,3}(,\d{3})+ XP required\b/.test(document.body.innerText)`,
         "English sector XP requirement");
-      await has(`["list_nest_map.webp", "function_repo_map.webp"].every(name =>
-        document.querySelector('img[src$="' + name + '"]')?.naturalWidth > 0)`, "Sector art");
+      await has(`["city_dark.webp", "city_lit.webp"].every(name =>
+        document.querySelector('img[src$="' + name + '"]')?.naturalWidth > 0)`, "City map art");
       await still("01-campaign-map");
     }
     if (want("02")) {
