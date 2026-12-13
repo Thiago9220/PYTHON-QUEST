@@ -247,6 +247,7 @@ export function CityMap({
 
   return (
     <div className={`city-map min-w-0 ${className}`}>
+      {children}
       <div
         id={id}
         className={`city-viewport relative isolate select-none overflow-hidden bg-[#0b0d0d] ${fill ? "city-viewport--fill" : ""}`}
@@ -364,6 +365,7 @@ export function CityMap({
               return (
                 <li
                   key={sector.id}
+                  data-sector={sector.id}
                   className={`city-marker city-marker--${side} ${selected ? "z-20" : next ? "z-[15]" : "z-10"} focus-within:z-30 hover:z-30`}
                   style={{ left: `${x}%`, top: `${y}%` }}
                 >
@@ -402,51 +404,49 @@ export function CityMap({
             })}
           </ol>
         </div>
-
-        {children}
-
-        <section aria-label={legend.title} className="city-legend">
-          <p className="city-legend__row">
-            <span className="city-legend__label">{legend.sectors}</span>
-            <span className="city-legend__item">
-              <span className="city-legend__next" aria-hidden="true" />
-              {legend.next}
-            </span>
-            {MARKER_STATES.map((state) => (
-              <span key={state} className={`city-legend__item city-legend__state--${state}`}>
-                <StateGlyph state={state} />
-                {MARKER_LABELS[lang][state]}
-              </span>
-            ))}
-          </p>
-          <p className="city-legend__row">
-            <span className="city-legend__label">{legend.grid}</span>
-            {LINK_STATES.map((state) => (
-              <span key={state} className="city-legend__item">
-                <svg aria-hidden="true" width="22" height="6" className={`city-link city-link--${state}`}>
-                  <path d="M1 3 L21 3" />
-                </svg>
-                {legend[state]}
-              </span>
-            ))}
-          </p>
-          <p className="city-legend__row">
-            <span className="city-legend__label">{legend.signals}</span>
-            <span className="city-legend__item">
-              <span className="relative inline-block size-2">
-                <Lamp state="operational" />
-              </span>
-              {legend.operational}
-            </span>
-            <span className="city-legend__item">
-              <span className="relative inline-block size-2">
-                <Lamp state="fault" />
-              </span>
-              {legend.fault}
-            </span>
-          </p>
-        </section>
       </div>
+
+      <section aria-label={legend.title} className="city-legend">
+        <p className="city-legend__row">
+          <span className="city-legend__label">{legend.sectors}</span>
+          <span className="city-legend__item">
+            <span className="city-legend__next" aria-hidden="true" />
+            {legend.next}
+          </span>
+          {MARKER_STATES.map((state) => (
+            <span key={state} className={`city-legend__item city-legend__state--${state}`}>
+              <StateGlyph state={state} />
+              {MARKER_LABELS[lang][state]}
+            </span>
+          ))}
+        </p>
+        <p className="city-legend__row">
+          <span className="city-legend__label">{legend.grid}</span>
+          {LINK_STATES.map((state) => (
+            <span key={state} className="city-legend__item">
+              <svg aria-hidden="true" width="22" height="6" className={`city-link city-link--${state}`}>
+                <path d="M1 3 L21 3" />
+              </svg>
+              {legend[state]}
+            </span>
+          ))}
+        </p>
+        <p className="city-legend__row">
+          <span className="city-legend__label">{legend.signals}</span>
+          <span className="city-legend__item">
+            <span className="relative inline-block size-2">
+              <Lamp state="operational" />
+            </span>
+            {legend.operational}
+          </span>
+          <span className="city-legend__item">
+            <span className="relative inline-block size-2">
+              <Lamp state="fault" />
+            </span>
+            {legend.fault}
+          </span>
+        </p>
+      </section>
     </div>
   );
 }

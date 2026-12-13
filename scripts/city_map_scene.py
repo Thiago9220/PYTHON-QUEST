@@ -8,6 +8,7 @@ Gera em DIR:
     city_dark.png   cidade sem energia (só AURORA acesa)
     city_lit.png    cidade restaurada (janelas, postes e holofotes acesos)
     city_id.png     uma cor chapada por setor, usada para recortar as máscaras
+    *_detail.png    enquadramentos do Terminal Alpha e do Nó de Roteamento
     city_scene.json posição de cada setor, traçado da rede e luzes de sinalização
 Com --save-blend também salva city_map.blend para ajustes à mão.
 
@@ -349,11 +350,15 @@ def weathered_mat(name, base, wear, rough, *, scale, metal=0.0, runoff=False):
 
 def dock_brick():
     mat, k, bsdf = new_mat("dock_fired_brick", (0.18, 0.085, 0.053), 0.94)
-    pos = k.xyz(k.node("ShaderNodeNewGeometry").outputs["Position"])
-    normal = k.xyz(k.node("ShaderNodeNewGeometry").outputs["Normal"])
+    surface = k.node("ShaderNodeNewGeometry")
+    pos = k.xyz(surface.outputs["Position"])
+    normal = k.xyz(surface.outputs["Normal"])
     along_x = k.math("GREATER_THAN", k.math("ABSOLUTE", normal["Y"]), 0.5)
-    horizontal = k.math("ADD", k.math("MULTIPLY", pos["X"], along_x),
-                        k.math("MULTIPLY", pos["Y"], k.math("SUBTRACT", 1.0, along_x)))
+    horizontal = k.math(
+        "ADD",
+        k.math("MULTIPLY", pos["X"], along_x),
+        k.math("MULTIPLY", pos["Y"], k.math("SUBTRACT", 1.0, along_x)),
+    )
     vector = k.node("ShaderNodeCombineXYZ")
     k.feed(vector.inputs["X"], horizontal)
     k.feed(vector.inputs["Y"], pos["Z"])
@@ -373,12 +378,29 @@ def dock_brick():
 class PilotMaterials:
     def __init__(self):
         self.brick = dock_brick()
-        self.concrete = weathered_mat("concrete_formwork", (0.29, 0.276, 0.242), (0.12, 0.117, 0.098), 0.91, scale=0.7, runoff=True)
-        self.steel = weathered_mat("blackened_steel", (0.091, 0.107, 0.102), (0.22, 0.088, 0.044), 0.78, metal=0.38, scale=1.1, runoff=True)
-        self.green = weathered_mat("faded_maintenance_green", (0.15, 0.245, 0.182), (0.25, 0.119, 0.065), 0.84, metal=0.23, scale=1.6, runoff=True)
-        self.ochre = weathered_mat("weathered_quay_ochre", (0.48, 0.325, 0.123), (0.205, 0.078, 0.038), 0.8, metal=0.18, scale=1.3, runoff=True)
-        self.copper = weathered_mat("oxidized_busbar_copper", (0.41, 0.179, 0.075), (0.052, 0.19, 0.142), 0.62, metal=0.46, scale=1.0)
-        self.asphalt = weathered_mat("patched_asphalt", (0.085, 0.087, 0.083), (0.14, 0.134, 0.114), 0.96, scale=1.1)
+        self.concrete = weathered_mat(
+            "concrete_formwork", (0.29, 0.276, 0.242), (0.12, 0.117, 0.098),
+            0.91, scale=0.7, runoff=True,
+        )
+        self.steel = weathered_mat(
+            "blackened_steel", (0.091, 0.107, 0.102), (0.22, 0.088, 0.044),
+            0.78, metal=0.38, scale=1.1, runoff=True,
+        )
+        self.green = weathered_mat(
+            "faded_maintenance_green", (0.15, 0.245, 0.182), (0.25, 0.119, 0.065),
+            0.84, metal=0.23, scale=1.6, runoff=True,
+        )
+        self.ochre = weathered_mat(
+            "weathered_quay_ochre", (0.48, 0.325, 0.123), (0.205, 0.078, 0.038),
+            0.8, metal=0.18, scale=1.3, runoff=True,
+        )
+        self.copper = weathered_mat(
+            "oxidized_busbar_copper", (0.41, 0.179, 0.075), (0.052, 0.19, 0.142),
+            0.62, scale=1.0, metal=0.46,
+        )
+        self.asphalt = weathered_mat(
+            "patched_asphalt", (0.085, 0.087, 0.083), (0.14, 0.134, 0.114), 0.96, scale=1.1,
+        )
         self.paint = new_mat("faded_safety_lettering", (0.63, 0.55, 0.36), 0.94)[0]
         self.glass = lamp_mat("frosted_wire_glass", (0.28, 0.42, 0.36), 0.62, off=0.035)
         glass = next(node for node in self.glass.node_tree.nodes if node.type == "BSDF_PRINCIPLED")

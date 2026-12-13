@@ -437,7 +437,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
 
         {/* 7. Progresso essencial e 8. ação principal */}
         {(unlocked || (demoLocked && onDemoLocked)) && (
-          <div className="shrink-0 border-t border-[#3c443d] bg-[#111716] px-4 py-3.5">
+          <div className={`shrink-0 border-t border-[#3c443d] bg-[#111716] px-4 pt-3.5 ${isSteamMode() ? "pb-14" : "pb-3.5"}`}>
             {unlocked && main.total > 0 && (
               <div className="mb-3.5">
                 <p className="flex items-baseline justify-between gap-3 text-xs text-[#aeb7b2]">
@@ -622,7 +622,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         >
           <header
             id="tutorial-intro"
-            className="absolute left-3 top-3 z-40 max-w-[calc(100%-1.5rem)] border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#0c1010]/90 px-4 pb-3 pt-2.5 sm:max-w-[26rem]"
+            className="z-40 border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#0c1010]/90 px-4 pb-3 pt-2.5 sm:absolute sm:left-3 sm:top-3 sm:max-w-[26rem]"
           >
             <h1>
               <span className="block font-['Quest_Archive'] text-[13px] uppercase tracking-[0.16em] text-[#d1b076]">
@@ -637,7 +637,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               <span className="tabular-nums">{actSectors.length}</span> {act.unit}
             </p>
           </header>
-          <div className="absolute right-3 top-3 z-40">
+          <div className="relative z-40 my-2 flex justify-end sm:absolute sm:right-3 sm:top-3 sm:my-0">
             <DocksRadio entries={docksLog} />
           </div>
         </CityMap>
