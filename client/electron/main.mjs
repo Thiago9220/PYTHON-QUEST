@@ -232,7 +232,7 @@ function getAppIconPath() {
       minHeight: 700,
       title: "Python Quest",
       icon: iconPath,
-      backgroundColor: "#020617",
+      backgroundColor: "#0a0d0d",
       autoHideMenuBar: true,
       webPreferences: {
         preload: path.join(__dirname, "preload.cjs"),

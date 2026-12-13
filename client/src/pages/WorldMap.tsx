@@ -133,9 +133,11 @@ type Props = {
   onOpenCyberSecSimulator: () => void;
   /** Demo: o jogador clicou num setor do jogo completo. */
   onDemoLocked?: () => void;
+  /** Logo: abre o menu principal (Steam). Na web o mapa já é o início. */
+  onOpenMainMenu?: () => void;
 };
 
-export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimulator, onOpenDockerSimulator, onOpenNetworkSimulator, onOpenCyberSecSimulator, onDemoLocked }: Props) {
+export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimulator, onOpenDockerSimulator, onOpenNetworkSimulator, onOpenCyberSecSimulator, onDemoLocked, onOpenMainMenu }: Props) {
   const {
     state,
     dispatch,
@@ -482,7 +484,8 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 md:px-5">
           <button
             className="group flex items-center gap-3"
-            onClick={() => window.location.reload()}
+            onClick={onOpenMainMenu}
+            disabled={!onOpenMainMenu}
           >
             <img
               src="/assets/images/python-protocol-mark.png"

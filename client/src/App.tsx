@@ -78,9 +78,9 @@ function musicFor(view: View): MusicContext {
 function ViewFallback() {
   const { t } = useLanguage();
   return (
-    <div className="min-h-screen bg-[#020617] flex flex-col items-center justify-center gap-3 text-slate-300">
-      <Loader2 className="size-7 animate-spin text-sky-400" />
-      <span className="text-xs font-mono text-slate-400">
+    <div className="min-h-screen bg-ops-base flex flex-col items-center justify-center gap-3 text-ops-text">
+      <Loader2 className="size-7 animate-spin text-ops-copper" />
+      <span className="text-xs font-mono text-ops-graphite">
         {t("loadingModule")}
       </span>
     </div>
@@ -184,7 +184,9 @@ function AppContent({
   const goArena = (challengeId: string, worldId: string) =>
     navigate({ name: "arena", challengeId, worldId });
   const goBoss = (worldId: string) => navigate({ name: "boss", worldId });
-  const goHome = isSteamMode() ? goMainMenu : goWelcome;
+  // Web: sem menu principal. Quem já viu a introdução volta direto ao mapa
+  // (a tela de boas-vindas só redirecionaria, piscando no caminho).
+  const goHome = isSteamMode() ? goMainMenu : state.hasSeenTutorial ? goMap : goWelcome;
 
   const isInGameplay =
     bootDone && view.name !== "mainmenu" && view.name !== "welcome";
@@ -215,6 +217,7 @@ function AppContent({
             onOpenNetworkSimulator={() => guardDemo(() => navigate({ name: "network-simulator" }))}
             onOpenCyberSecSimulator={() => guardDemo(() => navigate({ name: "cybersec-simulator" }))}
             onDemoLocked={() => setDemoUpsell("locked")}
+            onOpenMainMenu={isSteamMode() ? goMainMenu : undefined}
           />
         )}
 
@@ -311,7 +314,7 @@ function AppContentWrapper() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#020617] flex items-center justify-center text-slate-300">
+      <div className="min-h-screen bg-ops-base flex items-center justify-center text-ops-graphite">
         <Loader2 className="size-6 animate-spin" />
       </div>
     );

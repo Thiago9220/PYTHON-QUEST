@@ -102,7 +102,7 @@ export function BootSplash({ isDataReady, onComplete }: BootSplashProps) {
       initial={{ opacity: 1 }}
       animate={{ opacity: fadeOut ? 0 : 1 }}
       transition={{ duration: 0.34, ease: "easeInOut" }}
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#080f17] text-slate-100 select-none overflow-hidden"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-ops-base text-ops-ink select-none overflow-hidden"
     >
       <motion.div
         initial={{ opacity: 0, y: 8 }}
@@ -119,22 +119,22 @@ export function BootSplash({ isDataReady, onComplete }: BootSplashProps) {
           }}
         />
 
-        <h1 className="text-3xl font-semibold tracking-tight text-stone-50 sm:text-4xl">
+        <h1 className="font-archive text-[40px] uppercase leading-none tracking-[0.08em] text-ops-ink sm:text-[48px]">
           Python Quest
         </h1>
-        <p className="mt-1 text-sm text-[#f5e5c5]">
+        <p className="mt-2 text-sm text-ops-copper">
           {isEn ? "The Rise of the Scriptweaver" : "A Ascensão do Scriptweaver"}
         </p>
 
         <div className="mt-10 w-full">
-          <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="h-1 w-full overflow-hidden bg-ops-rule">
             <motion.div
-              className="h-full rounded-full bg-[#f5e5c5]"
+              className="h-full bg-ops-sodium"
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.12, ease: "easeOut" }}
             />
           </div>
-          <p className="mt-3 truncate text-xs text-slate-400" aria-live="polite">{statusText}</p>
+          <p className="mt-3 truncate font-mono text-[11px] text-ops-graphite" aria-live="polite">{statusText}</p>
         </div>
       </motion.div>
     </motion.div>

@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { Certificate } from "@/components/Certificate";
 import { Codex } from "@/components/Codex";
+import { SectorGrid } from "@/components/SectorGrid";
 import { VolumeControl } from "@/components/VolumeControl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { isAchievementListed } from "@/lib/achievements";
+import { getCityGrid, getSectorCode, operationStrings } from "@/lib/operations";
 import { WORLDS } from "@/lib/challenges";
 import { getLocalizedLevelTitle, getLocalizedTitleReward } from "@/lib/i18n/localize";
 import { isSteamMode } from "@/lib/platform";
@@ -39,6 +41,11 @@ const isImagePath = (v?: string | null) => !!v && (v.startsWith("/") || v.starts
 /** Quantos dos quatro segmentos do medidor de domínio ficam acesos. */
 const SKILL_STEPS: Record<SkillLevel, number> = { unexplored: 0, learning: 1, practiced: 2, demonstrated: 3 };
 
+const SECTION_TITLE = "font-archive text-[20px] uppercase leading-none tracking-[0.08em] text-ops-ink";
+const STAT_LABEL_BASE = "font-archive text-[13px] uppercase leading-none tracking-[0.14em]";
+const STAT_LABEL = `${STAT_LABEL_BASE} text-ops-muted`;
+const STAT_VALUE = "mt-2 font-archive text-[30px] leading-none tracking-[0.02em] tabular-nums text-ops-ink";
+
 export default function Profile({ onBack }: Props) {
   const { state, dispatch, getPlayerLevel, getCompletedCount, getTotalChallenges } = useGame();
   const { user, logout, updateProfile } = useAuth();
@@ -50,6 +57,8 @@ export default function Profile({ onBack }: Props) {
   const ps = progressionStrings(lang);
   const skills = computeSkills(state);
   const archives = getRecoveredRewards(state);
+  const os = operationStrings(lang);
+  const cityGrid = getCityGrid(archives.map(({ worldId }) => worldId));
 
   const completedCount = getCompletedCount();
   const totalCount = getTotalChallenges();
@@ -60,6 +69,7 @@ export default function Profile({ onBack }: Props) {
   const isCertificateReady = requiredForCertificate > 0 && completedCount >= requiredForCertificate;
   const countFormat = new Intl.NumberFormat(lang === "en" ? "en-US" : "pt-BR");
   const certificateCount = `${countFormat.format(certificateProgress)} ${t("of")} ${countFormat.format(requiredForCertificate)}`;
+  const sectorsCount = `${archives.length} ${t("of")} ${WORLDS.length}`;
   const levelLine = showXp ? `${t("profLevel")} ${level} · ${title}` : "";
   const displayTitle = [levelLine, localizedEquippedTitle].filter(Boolean).join(" · ");
 
@@ -126,19 +136,19 @@ export default function Profile({ onBack }: Props) {
   };
 
   return (
-    <div className="min-h-dvh bg-[#080f17] text-slate-100">
-      <header className="sticky top-0 z-40 border-b border-slate-800 bg-[#080f17]/95">
+    <div className="ops-theme min-h-dvh bg-ops-base text-ops-ink">
+      <header className="sticky top-0 z-40 border-b border-ops-line bg-ops-bar">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Button type="button" variant="ghost" onClick={onBack} className="text-slate-300 hover:bg-white/5 hover:text-white">
+          <Button type="button" variant="ghost" onClick={onBack} className="text-ops-text hover:bg-white/[0.05] hover:text-ops-ink">
             <ArrowLeft aria-hidden="true" /> {t("mapBack")}
           </Button>
-          <div className="flex items-center gap-1">
-            <Button type="button" variant="ghost" size="icon" onClick={() => setShowCodex(true)} aria-label={t("codexTooltip")}>
+          <div className="flex items-center gap-1 text-ops-muted">
+            <Button type="button" variant="ghost" size="icon" onClick={() => setShowCodex(true)} aria-label={t("codexTooltip")} className="hover:bg-white/[0.05] hover:text-ops-ink">
               <BookOpen aria-hidden="true" />
             </Button>
             <VolumeControl isMuted={state.isMuted} onToggleMute={() => dispatch({ type: "TOGGLE_MUTE" })} />
             {!isSteamMode() && (
-              <Button type="button" variant="ghost" onClick={logout}>
+              <Button type="button" variant="ghost" onClick={logout} className="hover:bg-white/[0.05] hover:text-ops-ink">
                 <LogOut aria-hidden="true" /> {t("profLogout")}
               </Button>
             )}
@@ -147,9 +157,9 @@ export default function Profile({ onBack }: Props) {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
-        <section aria-labelledby="player-name" className="border-b border-slate-800 pb-7">
+        <section aria-labelledby="player-name" className="border-b border-ops-line pb-7">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-900 text-4xl font-semibold sm:size-32">
+            <div className="grid size-24 shrink-0 place-items-center overflow-hidden border border-ops-line bg-ops-panel text-4xl font-semibold sm:size-32">
               {avatarUrl && isImagePath(avatarUrl) ? (
                 <img src={avatarUrl} alt="" className="size-full object-cover" />
               ) : avatarEmoji && isImagePath(avatarEmoji) ? (
@@ -160,26 +170,28 @@ export default function Profile({ onBack }: Props) {
             </div>
 
             <div className="min-w-0 flex-1 basis-44">
-              <h1 id="player-name" className="break-words text-3xl font-semibold tracking-tight sm:text-4xl">
+              <p className="font-archive text-[13px] uppercase leading-none tracking-[0.18em] text-ops-copper">{os.operatorFile}</p>
+              <h1 id="player-name" className="mt-2 break-words font-archive text-[40px] uppercase leading-[0.95] tracking-[0.02em] sm:text-[52px]">
                 {displayName || t("profOperator")}
               </h1>
-              {displayTitle && <p className="mt-1 break-words text-sm text-slate-300">{displayTitle}</p>}
-              {!isSteamMode() && user?.email && <p className="mt-1 break-words text-sm text-slate-400">{user.email}</p>}
+              {displayTitle && <p className="mt-2 break-words text-sm text-ops-text">{displayTitle}</p>}
+              {!isSteamMode() && user?.email && <p className="mt-1 break-words text-sm text-ops-muted">{user.email}</p>}
               {state.lastPlayedAt && (
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-ops-graphite">
                   {t("profLastPlayed")} {new Date(state.lastPlayedAt).toLocaleDateString(lang === "en" ? "en-US" : "pt-BR")}
                 </p>
               )}
-              <Button type="button" variant="outline" size="sm" onClick={() => setShowEditProfile(true)} className="mt-3 border-slate-700 hover:bg-white/5">
+              <Button type="button" variant="outline" size="sm" onClick={() => setShowEditProfile(true)} className="mt-3 text-ops-text hover:text-ops-ink">
                 <Edit2 aria-hidden="true" /> {t("profEditTitle")}
               </Button>
             </div>
           </div>
 
-          {showXp && <div className="mt-6 max-w-xl">
-            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <span className="font-semibold tabular-nums">{state.totalXP.toLocaleString(lang === "en" ? "en-US" : "pt-BR")} XP</span>
-              <span className="text-sm text-slate-400">
+          {/* XP fica discreto: a ficha mostra primeiro o que foi restaurado na cidade. */}
+          {showXp && <div className="mt-6 max-w-md">
+            <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs">
+              <span className="tabular-nums text-ops-text">{state.totalXP.toLocaleString(lang === "en" ? "en-US" : "pt-BR")} XP</span>
+              <span className="text-ops-graphite">
                 {isMaxLevel || nextLevelXP == null
                   ? t("profMaxLevel")
                   : t("profNextLevel") + " · " + nextLevelXP.toLocaleString(lang === "en" ? "en-US" : "pt-BR") + " XP"}
@@ -189,71 +201,51 @@ export default function Profile({ onBack }: Props) {
               aria-label={t("profNextLevel")}
               max={100}
               value={progress}
-              className="block h-1.5 w-full rounded-full bg-slate-800 [&::-moz-progress-bar]:bg-[#f5e5c5] [&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-[#f5e5c5]"
+              className="block h-[3px] w-full appearance-none bg-ops-rule [&::-moz-progress-bar]:bg-ops-muted [&::-webkit-progress-bar]:bg-ops-rule [&::-webkit-progress-value]:bg-ops-muted"
             />
           </div>}
         </section>
 
-        <dl className="grid gap-y-4 py-6 sm:grid-cols-3 sm:divide-x sm:divide-slate-800">
+        <dl className="grid gap-y-6 py-7 sm:grid-cols-3 sm:divide-x sm:divide-ops-line">
           <div className="sm:pr-5">
-            <dt className="text-sm text-slate-400">{t("profCompletedMissions")}</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums">{completedCount} {t("of")} {totalCount}</dd>
+            <dt className={STAT_LABEL}>{ps.sectorsRestored}</dt>
+            <dd className={STAT_VALUE}>{sectorsCount}</dd>
+            <dd className="mt-3">
+              <SectorGrid segments={cityGrid} label={`${ps.sectorsRestored}: ${sectorsCount}`} />
+            </dd>
           </div>
           <div className="sm:px-5">
-            <dt>
-              <button type="button" onClick={() => setShowAchievements(true)} className="text-sm font-medium text-[#f5e5c5] underline underline-offset-4 hover:text-white">
+            <dt className={STAT_LABEL}>{t("profCompletedMissions")}</dt>
+            <dd className={STAT_VALUE}>{completedCount} {t("of")} {totalCount}</dd>
+          </div>
+          <div className="sm:pl-5">
+            <dt className="flex">
+              <button
+                type="button"
+                onClick={() => setShowAchievements(true)}
+                className={`${STAT_LABEL_BASE} text-ops-copper underline decoration-ops-copper/40 underline-offset-4 hover:text-ops-ink hover:decoration-ops-ink/60`}
+              >
                 {t("profOpenAchievements")}
               </button>
             </dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums">{unlockedAchievements.length} {t("of")} {listedAchievements.length}</dd>
-          </div>
-          <div className="sm:pl-5">
-            <dt className="text-sm text-slate-400">{ps.sectorsRestored}</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums">{archives.length} {t("of")} {WORLDS.length}</dd>
+            <dd className={STAT_VALUE}>{unlockedAchievements.length} {t("of")} {listedAchievements.length}</dd>
           </div>
         </dl>
 
-        <section aria-labelledby="skills-heading" className="border-t border-slate-800 py-6">
-          <h2 id="skills-heading" className="text-lg font-semibold">{ps.skillsTitle}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-slate-300">{ps.skillsIntro}</p>
-          <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {skills.map((skill) => {
-              const label = SKILLS.find(({ id }) => id === skill.id)!.label[lang];
-              const levelLabel = SKILL_LEVEL_LABELS[skill.level][lang];
-              return (
-                <li key={skill.id} className="min-w-0">
-                  <div className="flex items-baseline justify-between gap-3 text-sm">
-                    <span className="truncate font-medium text-slate-100">{label}</span>
-                    <span className={skill.level === "demonstrated" ? "shrink-0 text-teal-300" : "shrink-0 text-slate-400"}>
-                      {levelLabel}
-                    </span>
-                  </div>
-                  <div className="mt-1.5 grid grid-cols-3 gap-1" aria-hidden="true">
-                    {[1, 2, 3].map((step) => (
-                      <span
-                        key={step}
-                        className={`h-1 rounded-full ${step <= SKILL_STEPS[skill.level] ? "bg-[#f5e5c5]" : "bg-slate-800"}`}
-                      />
-                    ))}
-                  </div>
-                  {skill.completed > 0 && <p className="mt-1 text-xs text-slate-500">{ps.skillsSolved(skill.completed)}</p>}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="archives-heading" className="border-t border-slate-800 py-6">
-          <h2 id="archives-heading" className="text-lg font-semibold">{ps.archivesTitle}</h2>
+        <section aria-labelledby="archives-heading" className="border-t border-ops-line py-7">
+          <h2 id="archives-heading" className={SECTION_TITLE}>{ps.archivesTitle}</h2>
           {archives.length === 0 ? (
-            <p className="mt-1 text-sm text-slate-400">{ps.archivesEmpty}</p>
+            <p className="mt-2 text-sm text-ops-muted">{ps.archivesEmpty}</p>
           ) : (
-            <ol className="mt-3 space-y-4">
+            <ol className="mt-5 space-y-5">
               {archives.map(({ worldId, milestone }) => (
-                <li key={worldId} className="max-w-2xl border-l-2 border-slate-700 pl-4">
-                  <h3 className="text-sm font-semibold text-slate-100">{milestone.reward.title[lang]}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                    {milestone.reward.speaker && <span className="font-medium text-slate-100">{milestone.reward.speaker}: </span>}
+                <li key={worldId} className="max-w-2xl border-l-2 border-ops-sodium/60 pl-4">
+                  <h3 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                    <span className="font-archive text-[13px] leading-none tracking-[0.14em] text-ops-copper">{getSectorCode(worldId)}</span>
+                    <span className="font-archive text-[17px] uppercase leading-none tracking-[0.06em] text-ops-ink">{milestone.reward.title[lang]}</span>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ops-text">
+                    {milestone.reward.speaker && <span className="font-medium text-ops-sodium">{milestone.reward.speaker}: </span>}
                     {milestone.reward.text[lang]}
                   </p>
                 </li>
@@ -262,13 +254,49 @@ export default function Profile({ onBack }: Props) {
           )}
         </section>
 
-        <section aria-labelledby="certificate-heading" className="border-t border-slate-800 pt-6">
+        <section aria-labelledby="skills-heading" className="border-t border-ops-line py-7">
+          <h2 id="skills-heading" className={SECTION_TITLE}>{ps.skillsTitle}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ops-muted">{ps.skillsIntro}</p>
+          <ul className="mt-5 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
+            {skills.map((skill) => {
+              const label = SKILLS.find(({ id }) => id === skill.id)!.label[lang];
+              const levelLabel = SKILL_LEVEL_LABELS[skill.level][lang];
+              return (
+                <li key={skill.id} className="min-w-0">
+                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="truncate font-medium text-ops-ink">{label}</span>
+                    <span className={skill.level === "demonstrated" ? "shrink-0 text-ops-signal" : "shrink-0 text-ops-muted"}>
+                      {levelLabel}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 grid grid-cols-3 gap-[2px]" aria-hidden="true">
+                    {[1, 2, 3].map((step) => (
+                      <span
+                        key={step}
+                        className={`h-1 ${step <= SKILL_STEPS[skill.level] ? "bg-ops-sodium" : "bg-ops-rule"}`}
+                      />
+                    ))}
+                  </div>
+                  {skill.completed > 0 && <p className="mt-1 text-xs text-ops-graphite">{ps.skillsSolved(skill.completed)}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section aria-labelledby="certificate-heading" className="border-t border-ops-line pt-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h2 id="certificate-heading" className="text-lg font-semibold">{t("profCertTitle")}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-slate-300">{t("profCertReqLine")}</p>
+              <h2 id="certificate-heading" className={SECTION_TITLE}>{t("profCertTitle")}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ops-muted">{t("profCertReqLine")}</p>
             </div>
-            <Button type="button" variant="outline" onClick={handleOpenCertificate} disabled={!isCertificateReady}>
+            <Button
+              type="button"
+              variant={isCertificateReady ? "default" : "outline"}
+              onClick={handleOpenCertificate}
+              disabled={!isCertificateReady}
+              className={isCertificateReady ? "bg-ops-ink font-semibold text-ops-panel hover:bg-white" : "text-ops-text"}
+            >
               <Award aria-hidden="true" /> {isCertificateReady ? t("profCertClaim") : t("profCertLocked")}
             </Button>
           </div>
@@ -278,9 +306,9 @@ export default function Profile({ onBack }: Props) {
               aria-valuetext={`${certificateCount} ${t("profCertMissions")}`}
               max={Math.max(1, requiredForCertificate)}
               value={certificateProgress}
-              className="block h-1.5 w-full rounded-full bg-slate-800 [&::-moz-progress-bar]:bg-[#f5e5c5] [&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-[#f5e5c5]"
+              className="block h-1 w-full appearance-none bg-ops-rule [&::-moz-progress-bar]:bg-ops-sodium [&::-webkit-progress-bar]:bg-ops-rule [&::-webkit-progress-value]:bg-ops-sodium"
             />
-            <span className="shrink-0 text-sm tabular-nums text-slate-300">{certificateCount}</span>
+            <span className="shrink-0 text-sm tabular-nums text-ops-text">{certificateCount}</span>
           </div>
         </section>
       </main>
@@ -290,34 +318,34 @@ export default function Profile({ onBack }: Props) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed inset-0 bg-[#020617]/85 backdrop-blur"
+            className="fixed inset-0 bg-ops-base/85"
             onClick={() => setShowEditProfile(false)}
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="relative w-full max-w-md max-h-[calc(100dvh_-_2rem)] overflow-y-auto rounded-xl border border-slate-700 bg-slate-900"
+            className="relative w-full max-w-md max-h-[calc(100dvh_-_2rem)] overflow-y-auto border border-ops-line bg-ops-panel"
           >
 
-            <div className="border-b border-cyan-500/20 bg-cyan-500/[0.04] px-4 py-2 flex items-center justify-between">
-              <span className="text-sm font-semibold text-slate-100">{t("profEditTitle")}</span>
-              <button onClick={() => setShowEditProfile(false)} className="text-slate-400 hover:text-cyan-300">
+            <div className="flex items-center justify-between border-b border-ops-line bg-ops-deep px-4 py-3">
+              <span className="font-archive text-[17px] uppercase leading-none tracking-[0.08em] text-ops-ink">{t("profEditTitle")}</span>
+              <button onClick={() => setShowEditProfile(false)} aria-label={t("cancel")} className="text-ops-graphite hover:text-ops-ink">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="p-6 space-y-5">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-200">{t("profCodename")}</label>
+                <label className="mb-1.5 block text-sm font-medium text-ops-text">{t("profCodename")}</label>
                 <Input
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   maxLength={24}
-                  className="bg-slate-950 border-slate-700 text-slate-100"
+                  className="border-ops-line bg-ops-base text-ops-ink"
                 />
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-200">{t("profSelectAvatar")}</label>
+                <label className="mb-2 block text-sm font-medium text-ops-text">{t("profSelectAvatar")}</label>
                 <div className="grid grid-cols-4 gap-2 mb-4">
                   {PROFILE_AVATARS.map((url) => (
                     <button
@@ -325,8 +353,8 @@ export default function Profile({ onBack }: Props) {
                       onClick={() => setAvatarUrl(url)}
                       className={`relative aspect-square overflow-hidden border-2 transition-all ${
                         avatarUrl === url
-                          ? "border-[#f5e5c5]"
-                          : "border-transparent opacity-75 hover:opacity-100 hover:border-slate-400"
+                          ? "border-ops-copper"
+                          : "border-transparent opacity-75 hover:opacity-100 hover:border-ops-graphite"
                       }`}
                     >
                       <img src={url} alt="Avatar option" className="w-full h-full object-cover" />
@@ -335,29 +363,29 @@ export default function Profile({ onBack }: Props) {
                 </div>
                 {!isSteamMode() && (
                   <>
-                    <label className="mb-1.5 block text-sm font-medium text-slate-200">{t("profCustomUrl")}</label>
+                    <label className="mb-1.5 block text-sm font-medium text-ops-text">{t("profCustomUrl")}</label>
                     <Input
                       value={avatarUrl}
                       onChange={(e) => setAvatarUrl(e.target.value)}
                       placeholder="https://..."
-                      className="bg-slate-950 border-slate-700 text-slate-100"
+                      className="border-ops-line bg-ops-base text-ops-ink"
                     />
                   </>
                 )}
               </div>
             </div>
 
-            <div className="border-t border-cyan-500/20 p-4 flex gap-3">
+            <div className="flex gap-3 border-t border-ops-line p-4">
               <Button
                 variant="ghost"
                 onClick={() => setShowEditProfile(false)}
-                className="flex-1 text-slate-300 hover:text-white hover:bg-white/5"
+                className="flex-1 text-ops-muted hover:bg-white/[0.05] hover:text-ops-ink"
               >
                 {t("cancel")}
               </Button>
               <Button
                 onClick={handleSaveProfile}
-                className="flex-1 bg-[#f5e5c5] text-[#16120b] hover:bg-[#fff1d4]"
+                className="flex-1 bg-ops-ink font-semibold text-ops-panel hover:bg-white"
               >
                 {t("profSave")}
               </Button>
@@ -372,40 +400,40 @@ export default function Profile({ onBack }: Props) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed inset-0 bg-[#020617]/85 backdrop-blur"
+            className="fixed inset-0 bg-ops-base/85"
             onClick={() => setShowNameInput(false)}
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="relative w-full max-w-md rounded-xl border border-slate-700 bg-slate-900"
+            className="relative w-full max-w-md border border-ops-line bg-ops-panel"
           >
 
-            <div className="border-b border-emerald-500/20 bg-emerald-500/[0.04] px-4 py-2 text-sm font-semibold text-slate-100">
+            <div className="border-b border-ops-line bg-ops-deep px-4 py-3 font-archive text-[17px] uppercase leading-none tracking-[0.08em] text-ops-ink">
               {t("profCertModalHeader")}
             </div>
             <div className="p-6">
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <p className="text-xs leading-relaxed text-ops-muted">
                 {t("profCertInputPrompt")}
               </p>
               <Input
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-4 bg-black/40 border-emerald-500/30 text-emerald-100 h-12 text-center rounded-none font-mono focus:border-emerald-300"
+                className="mt-4 h-12 border-ops-line bg-ops-base text-center font-mono text-ops-ink focus:border-ops-copper"
                 placeholder={t("profCertPlaceholder")}
               />
             </div>
-            <div className="border-t border-emerald-500/20 p-4 flex gap-3">
+            <div className="flex gap-3 border-t border-ops-line p-4">
               <Button
                 variant="ghost"
                 onClick={() => setShowNameInput(false)}
-                className="flex-1 text-slate-300 hover:text-white hover:bg-white/5"
+                className="flex-1 text-ops-muted hover:bg-white/[0.05] hover:text-ops-ink"
               >
                 {t("profBack")}
               </Button>
               <Button
                 onClick={handleConfirmCertificateName}
-                className="flex-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 rounded-none font-mono text-xs"
+                className="flex-1 bg-ops-ink font-semibold text-ops-panel hover:bg-white"
               >
                 {t("profConfirm")}
               </Button>
