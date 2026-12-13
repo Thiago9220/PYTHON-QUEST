@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import cityMap from "../../client/src/lib/cityMap.json";
 import { WORLDS } from "../../client/src/lib/challenges";
-import { getLinkState, getSignalState, type LinkKind } from "../../client/src/lib/cityNetwork";
+import { getLinkState, getMarkerState, getSignalState, type LinkKind } from "../../client/src/lib/cityNetwork";
 import { getSectorPlan } from "../../client/src/lib/progression/plans";
 import { getSectorStatus } from "../../client/src/lib/progression/rules";
 
@@ -74,5 +74,16 @@ describe("rede de serviço do mapa", () => {
     expect(getSignalState("lockdown", "locked")).toBe("fault");
     expect(getSignalState("lockdown", "in-progress")).toBe("fault");
     expect(getSignalState("lockdown", "restored")).toBe("operational");
+  });
+
+  it("placa do setor: bloqueado só quando a origem já está aberta", () => {
+    expect(getMarkerState("restored", "restored")).toBe("restored");
+    expect(getMarkerState("in-progress", "restored")).toBe("in-progress");
+    expect(getMarkerState("available")).toBe("available");
+    expect(getMarkerState("locked", "in-progress")).toBe("blocked");
+    expect(getMarkerState("locked", "restored")).toBe("blocked");
+    // Setor aberto desde o início, fechado só na demo: sem origem, bloqueado.
+    expect(getMarkerState("locked")).toBe("blocked");
+    expect(getMarkerState("locked", "locked")).toBe("unknown");
   });
 });

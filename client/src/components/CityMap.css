@@ -1,8 +1,9 @@
 /*
- * Mapa da cidade: rede de serviço e luzes de sinalização.
- * Cores do Arquivo do Operador (achievement-record.css): tinta, cobre e um
- * vermelho de óxido para falhas. Nada pisca à toa: o fluxo só corre em ligações
- * restauradas e as luzes de operação só piscam em setores restaurados.
+ * Mapa da cidade: palco, rede de serviço, luzes de sinalização e placas.
+ * Cores do Arquivo do Operador (achievement-record.css): tinta, cobre, sódio e
+ * um vermelho de óxido para falhas. Superfícies foscas, cantos retos, nada de
+ * brilho decorativo: o fluxo só corre em ligações restauradas e as luzes de
+ * operação só piscam em setores restaurados.
  */
 @font-face {
   font-family: "Quest Archive";
@@ -15,10 +16,54 @@
 .city-map {
   --city-ink: #e5e6da;
   --city-muted: #aeb7b2;
+  --city-copper: #d1b076;
   --city-sodium: #e3a857;
   --city-oxide: #c9553a;
   --city-graphite: #8a918d;
+  --city-panel: #0e1312;
+  --city-border: #3c443d;
 }
+
+/* ------------------------------------------------------------------ palco */
+
+/* Janela do mapa: 16:9 empilhado; em telas largas ocupa a altura toda. */
+.city-viewport {
+  container-type: size;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+@media (min-width: 1280px) {
+  .city-map:has(> .city-viewport--fill) {
+    display: flex;
+    flex-direction: column;
+  }
+  .city-viewport--fill {
+    aspect-ratio: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+/*
+ * A imagem cobre a janela sem deformar. No ultrawide sobra largura: o corte sai
+ * mais de baixo (cais) do que de cima (torre). Em janelas estreitas o corte
+ * lateral é limitado para os nós continuarem dentro da tela.
+ */
+.city-stage {
+  --stage-w: min(max(100cqw, 100cqh * 16 / 9), 135cqw);
+  --stage-h: calc(var(--stage-w) * 9 / 16);
+  --stage-dy: calc(100cqh - var(--stage-h));
+  position: absolute;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  left: calc((100cqw - var(--stage-w)) / 2);
+  top: calc(min(var(--stage-dy), 0px) * 0.2 + max(var(--stage-dy), 0px) * 0.5);
+  /* As placas crescem com o mapa: legíveis em Full HD, proporcionais no 4K. */
+  font-size: clamp(12px, 0.75cqw, 17px);
+}
+
+/* --------------------------------------------------------- rede de serviço */
 
 .city-link path {
   fill: none;
@@ -29,26 +74,26 @@
 
 .city-link--restored path {
   stroke: var(--city-sodium);
-  stroke-width: 2.25px;
+  stroke-width: 2.5px;
 }
 
 .city-link--available path {
   stroke: var(--city-ink);
-  stroke-width: 1.75px;
+  stroke-width: 2px;
   opacity: 0.85;
 }
 
 .city-link--interrupted path {
   stroke: var(--city-oxide);
-  stroke-width: 1.75px;
-  stroke-dasharray: 7 5;
+  stroke-width: 2px;
+  stroke-dasharray: 8 5;
 }
 
 .city-link--unknown path {
   stroke: var(--city-graphite);
   stroke-width: 1.25px;
   stroke-dasharray: 1 5;
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
 /* Trecho atrás de um prédio: a linha continua, mas some na massa da cidade. */
@@ -69,10 +114,11 @@
   animation: city-flow 3.2s linear infinite;
 }
 
-.city-link__fault circle {
+/* Disjuntor aberto no meio da ligação. */
+.city-link__fault rect {
   fill: #0c0f0f;
   stroke: var(--city-oxide);
-  stroke-width: 1.25px;
+  stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
 }
 
@@ -81,6 +127,8 @@
   stroke-width: 2px;
   stroke-dasharray: none;
 }
+
+/* ------------------------------------------------------------------ luzes */
 
 .city-lamp {
   position: absolute;
@@ -93,20 +141,344 @@
 
 .city-lamp--fault {
   background: #d65a3c;
-  box-shadow: 0 0 6px 1px rgb(214 90 60 / 0.6);
+  box-shadow: 0 0 5px 1px rgb(214 90 60 / 0.5);
 }
 
 /* Luz de obstáculo de uma torre em operação: lampejo curto a cada ciclo. */
 .city-lamp--operational {
   background: #f6ead0;
-  box-shadow: 0 0 7px 2px rgb(246 234 208 / 0.45);
+  box-shadow: 0 0 6px 1px rgb(246 234 208 / 0.4);
   animation: city-blink 3.2s ease-in-out infinite;
 }
 
-/* Setor atual: um quadro que se abre devagar em volta do nó. */
-.city-node__pulse {
-  animation: city-pulse 2.6s ease-out infinite;
+/* ----------------------------------------------------------------- placas */
+
+/*
+ * Cada setor é uma placa presa a um poste que desce até o nó da rede. O <li>
+ * tem tamanho zero no ponto do nó; o botão inteiro (nó, poste e placa) é o alvo
+ * do clique.
+ */
+.city-marker {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
+
+.city-marker__button {
+  --node: 0.72em;
+  --stem: 0.85em;
+  --tone: var(--city-ink);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tone);
+  cursor: pointer;
+}
+
+.city-marker--n .city-marker__button {
+  flex-direction: column-reverse;
+  left: 0;
+  bottom: calc(var(--node) / -2);
+  transform: translateX(-50%);
+}
+
+.city-marker--s .city-marker__button {
+  flex-direction: column;
+  left: 0;
+  top: calc(var(--node) / -2);
+  transform: translateX(-50%);
+}
+
+.city-marker--e .city-marker__button {
+  flex-direction: row;
+  left: calc(var(--node) / -2);
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.city-marker--w .city-marker__button {
+  flex-direction: row-reverse;
+  right: calc(var(--node) / -2);
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.city-marker__node {
+  flex: none;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid var(--tone);
+  background: #121716;
+  box-shadow: 0 0 0 2px rgb(8 10 10 / 0.85);
+}
+
+.city-marker__stem {
+  flex: none;
+  width: 1px;
+  height: var(--stem);
+  background: var(--tone);
+  box-shadow: 0 0 0 1px rgb(8 10 10 / 0.6);
+}
+
+.city-marker--e .city-marker__stem,
+.city-marker--w .city-marker__stem {
+  width: var(--stem);
+  height: 1px;
+}
+
+.city-plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  height: 1.95em;
+  padding: 0 0.6em 0 0.45em;
+  border: 1px solid var(--city-border);
+  border-left: 0.2em solid var(--tone);
+  background: var(--city-panel);
+  box-shadow: 0 0.15em 0 rgb(0 0 0 / 0.55);
+  color: var(--city-ink);
+  font-family: "Quest Archive", "Arial Narrow", sans-serif;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.city-glyph {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  color: var(--tone);
+}
+
+.city-plate__code {
+  color: var(--city-muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.city-plate__name {
+  padding-left: 0.42em;
+  border-left: 1px solid var(--city-border);
+}
+
+/* Avanço das missões principais, como o nível de um manômetro. */
+.city-plate__progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--city-ink);
+}
+
+/* Estados. */
+.city-marker--restored {
+  --tone: var(--city-sodium);
+}
+.city-marker--restored .city-marker__node {
+  background: var(--city-sodium);
+}
+
+.city-marker--available,
+.city-marker--in-progress {
+  --tone: var(--city-ink);
+}
+
+.city-marker--blocked {
+  --tone: var(--city-muted);
+}
+.city-marker--blocked .city-plate {
+  background: #101414;
+  color: var(--city-muted);
+}
+
+.city-marker--unknown {
+  --tone: var(--city-graphite);
+}
+.city-marker--unknown .city-plate {
+  border-style: dashed;
+  border-left-style: solid;
+  background: rgb(12 15 15 / 0.82);
+  color: var(--city-graphite);
+}
+.city-marker--unknown .city-marker__stem {
+  opacity: 0.6;
+}
+
+/* Placa compacta (Core e setores desconhecidos): nome só com hover ou foco. */
+.city-marker--compact .city-plate__name {
+  display: none;
+}
+.city-marker--compact:hover .city-plate__name,
+.city-marker--compact:focus-visible .city-plate__name {
+  display: inline;
+}
+
+/* Próxima investigação: placa invertida, maior, com cantoneiras. */
+.city-marker--next {
+  --tone: var(--city-ink);
+  --node: 0.9em;
+  --stem: 1.1em;
+}
+.city-marker--next .city-plate {
+  height: 2.3em;
+  padding: 0 0.75em 0 0.55em;
+  border: 0;
+  background: var(--city-ink);
+  color: #111716;
+  font-size: 1.12em;
+  box-shadow: 0 0.2em 0 rgb(0 0 0 / 0.6);
+}
+.city-marker--next .city-glyph {
+  --city-glyph-cut: var(--city-ink);
+  color: #111716;
+}
+.city-marker--next .city-plate__code {
+  color: #4b524d;
+}
+.city-marker--next .city-plate__name {
+  border-left-color: #9da59f;
+}
+.city-marker--next .city-plate__progress {
+  background: var(--city-sodium);
+  height: 3px;
+  bottom: 0;
+}
+.city-marker--next .city-marker__node {
+  background: var(--city-ink);
+}
+
+.city-plate__brackets {
+  position: absolute;
+  inset: -0.38em;
+  pointer-events: none;
+}
+.city-plate__brackets i {
+  position: absolute;
+  width: 0.6em;
+  height: 0.6em;
+  border: 0 solid var(--city-ink);
+}
+.city-plate__brackets i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.city-plate__brackets i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+.city-plate__brackets i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+.city-plate__brackets i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* Setor aberto no painel. */
+.city-plate--selected {
+  outline: 2px solid var(--city-copper);
+  outline-offset: 2px;
+}
+/* A próxima investigação já tem cantoneiras: selecionada, elas ficam cobre. */
+.city-marker--next .city-plate--selected {
+  outline: none;
+}
+.city-marker--next .city-plate--selected .city-plate__brackets i {
+  border-color: var(--city-copper);
+}
+
+.city-marker__button:hover .city-plate {
+  border-color: var(--city-graphite);
+}
+
+.city-marker__button:focus-visible {
+  outline: none;
+}
+.city-marker__button:focus-visible .city-plate {
+  outline: 2px solid var(--city-ink);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- legenda */
+
+.city-legend {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 40;
+  display: grid;
+  gap: 0.3rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--city-border);
+  background: rgb(12 16 16 / 0.88);
+  color: var(--city-muted);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.city-legend__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.8rem;
+}
+
+.city-legend__label {
+  width: 4.2rem;
+  color: var(--city-graphite);
+  font-family: "Quest Archive", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.city-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.city-legend .city-glyph {
+  width: 11px;
+  height: 11px;
+}
+
+.city-legend__state--restored {
+  --tone: var(--city-sodium);
+}
+.city-legend__state--available,
+.city-legend__state--in-progress {
+  --tone: var(--city-ink);
+}
+.city-legend__state--blocked {
+  --tone: var(--city-muted);
+}
+.city-legend__state--unknown {
+  --tone: var(--city-graphite);
+}
+
+.city-legend__next {
+  width: 14px;
+  height: 9px;
+  background: var(--city-ink);
+  outline: 1px solid var(--city-ink);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------- animações */
 
 @keyframes city-flow {
   to {
@@ -125,18 +497,6 @@
   }
 }
 
-@keyframes city-pulse {
-  0% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(1.9);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .city-link path.city-link__flow {
     display: none;
@@ -144,10 +504,5 @@
   .city-lamp--operational {
     animation: none;
     opacity: 0.9;
-  }
-  .city-node__pulse {
-    animation: none;
-    opacity: 0.7;
-    transform: scale(1.45);
   }
 }

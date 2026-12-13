@@ -3,6 +3,7 @@
  * (scripts/build_city_map.py → cityMap.json); o estado de cada ligação e de
  * cada luz de sinalização sai só do estado real dos setores.
  */
+import type { AppLanguage } from "@/contexts/LanguageContext";
 import type { SectorStatus } from "@/lib/progression/types";
 
 /** "dependency": o marco do setor de origem abre o destino. "lead": pista narrativa. */
@@ -36,3 +37,35 @@ export function getSignalState(kind: SignalKind, status: SectorStatus): SignalSt
   if (kind === "lockdown") return "fault";
   return status === "locked" ? "off" : "fault";
 }
+
+/**
+ * Estado da placa de um setor no mapa. Um setor fechado aparece "bloqueado"
+ * quando o jogador já pode trabalhar no que o abre, e "desconhecido" quando a
+ * origem também está fechada: ainda não há pista do que existe ali.
+ */
+export type MarkerState = "restored" | "available" | "in-progress" | "blocked" | "unknown";
+
+export const MARKER_STATES: readonly MarkerState[] = ["restored", "available", "in-progress", "blocked", "unknown"];
+
+export function getMarkerState(status: SectorStatus, sourceStatus?: SectorStatus): MarkerState {
+  if (status !== "locked") return status;
+  return sourceStatus === "locked" ? "unknown" : "blocked";
+}
+
+/** Nome genérico de cada estado de placa, o mesmo na legenda e no painel. */
+export const MARKER_LABELS: Record<AppLanguage, Record<MarkerState, string>> = {
+  pt: {
+    restored: "Restaurado",
+    available: "Disponível",
+    "in-progress": "Em investigação",
+    blocked: "Bloqueado",
+    unknown: "Desconhecido",
+  },
+  en: {
+    restored: "Restored",
+    available: "Available",
+    "in-progress": "Under investigation",
+    blocked: "Locked",
+    unknown: "Unknown",
+  },
+};

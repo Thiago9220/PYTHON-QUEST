@@ -1,12 +1,13 @@
 """Gera as camadas do mapa 3D da campanha: Blender + pós-processamento.
 
-    python scripts/build_city_map.py               # render 1920x1080 e camadas finais
-    python scripts/build_city_map.py --fast        # prévia rápida em 960x540
+    python scripts/build_city_map.py               # render 2880x1620 e camadas finais
+    python scripts/build_city_map.py --fast        # prévia rápida em 1440x810
     python scripts/build_city_map.py --post-only   # refaz só o pós-processamento
     python scripts/build_city_map.py --save-blend  # salva também city_map.blend para editar à mão
 
 Requer Blender 4.2+ (variável BLENDER, PATH ou pasta padrão do Windows), Pillow e NumPy.
-A cena é montada por scripts/city_map_scene.py.
+A cena é montada por scripts/city_map_scene.py, a partir da planta em
+scripts/city_map_layout.py.
 
 Saída em --out (padrão client/public/assets/images/map):
     city_dark.webp / city_lit.webp   cidade bloqueada e cidade restaurada
@@ -19,6 +20,7 @@ Os PNGs crus do Blender e a prévia do mapa ficam em --raw.
 
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -26,6 +28,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import city_map_layout as layout
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -34,7 +37,7 @@ SCENE_SCRIPT = Path(__file__).resolve().parent / "city_map_scene.py"
 DEFAULT_OUT = ROOT / "client" / "public" / "assets" / "images" / "map"
 DEFAULT_LAYOUT = ROOT / "client" / "src" / "lib" / "cityMap.json"
 DEFAULT_RAW = Path(tempfile.gettempdir()) / "python-quest-city-map"
-SURFACE_REACH = 24.0  # até onde, além do raio, o chão ainda pertence a um setor
+SURFACE_REACH = 18.0  # até onde, além do raio, o chão ainda pertence a um setor
 
 
 def find_blender():
@@ -99,7 +102,7 @@ def to_image(arr):
     return Image.fromarray((np.clip(arr, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8))
 
 
-def bloom(arr, threshold=0.68, strength=0.55):
+def bloom(arr, threshold=0.8, strength=0.45):
     """Brilho em volta das luzes: blur do que passa do limiar, somado em tela."""
     bright = np.clip((arr - threshold) / (1.0 - threshold), 0.0, 1.0)
     h, w = arr.shape[:2]
@@ -120,18 +123,46 @@ def bloom(arr, threshold=0.68, strength=0.55):
     return 1.0 - (1.0 - arr) * (1.0 - glow)
 
 
-def grade(arr, desaturate=0.22):
-    """Cor contida: tira parte da saturação, vinheta leve e fumaça no alto."""
+def grade(arr, desaturate=0.24, gain=1.0, tint=(1.0, 1.0, 1.0)):
+    """Cor contida e ar de fumaça.
+
+    Tira parte da saturação, aplica um tom (a cidade sem energia fica mais fria
+    e um pouco mais escura), uma vinheta leve e a névoa que esconde o fundo: o
+    alto da imagem é o que está mais longe da câmera.
+    """
     h, w = arr.shape[:2]
     luma = (arr @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
     arr = arr * (1 - desaturate) + luma * desaturate
+    arr = arr * gain * np.array(tint, dtype=np.float32)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     nx, ny = (xx / w - 0.5) * 2, (yy / h - 0.5) * 2
-    vignette = 1.0 - 0.28 * np.clip(nx**2 * 0.6 + ny**2 * 0.8, 0, 1)
-    haze = np.clip(1.0 - yy / (h * 0.45), 0, 1)[..., None] ** 2 * 0.2
-    smog = np.array([0.065, 0.064, 0.06], dtype=np.float32)
+    vignette = 1.0 - 0.24 * np.clip(nx**2 * 0.55 + ny**2 * 0.75, 0, 1)
+    haze = (np.clip(1.0 - yy / (h * 0.55), 0, 1) ** 1.7 * 0.34)[..., None]
+    smog = np.array([0.33, 0.335, 0.335], dtype=np.float32)
     out = arr * vignette[..., None]
     return out * (1 - haze) + smog * haze
+
+
+def grade_dark(arr):
+    """Cidade sem energia: mais fria e apagada, mas ainda legível."""
+    return grade(arr, desaturate=0.42, gain=0.84, tint=(0.95, 0.985, 1.03))
+
+
+def grade_lit(arr):
+    """Cidade restaurada: a cor volta, com um calor leve."""
+    return grade(arr, desaturate=0.2, gain=1.0, tint=(1.03, 1.0, 0.96))
+
+
+def in_polygon(gx, gy, poly):
+    """Pontos (arrays) dentro de um polígono, pela regra par-ímpar."""
+    inside = np.zeros(gx.shape, dtype=bool)
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if y1 == y2:
+            continue
+        cross = (y1 > gy) != (y2 > gy)
+        xint = x1 + (gy - y1) * (x2 - x1) / (y2 - y1)
+        inside ^= cross & (gx < xint)
+    return inside
 
 
 # ------------------------------------------------------------------ máscaras
@@ -158,8 +189,10 @@ def label_sectors(id_img, info):
     du, dv = uu - g["origin"][0], vv - g["origin"][1]
     gx = inv[0, 0] * du + inv[0, 1] * dv
     gy = inv[1, 0] * du + inv[1, 1] * dv
-    core_c, core_r = info["core"]["ground"], info["core"]["radius"]
-    in_core = np.hypot(gx - core_c[0], gy - core_c[1]) < core_r
+    # O topo do planalto está acima do chão: na imagem ele aparece deslocado
+    # para o norte em relação ao plano z = 0.
+    shift = layout.PLATEAU_H / math.tan(math.radians(layout.CAMERA_ELEVATION))
+    in_core = in_polygon(gx, gy - shift, [tuple(p) for p in info["core"]["polygon"]])
     best = np.full((h, w), np.inf, dtype=np.float32)
     best_i = np.full((h, w), -1, dtype=np.int16)
     for i, d in enumerate(districts):
@@ -199,23 +232,21 @@ def write_masks(labels, info, out_dir, scale=0.5, feather=0.006):
 def core_area(info):
     """Retângulo do Core na imagem, em % (esquerda, topo, direita, base)."""
     g = info["ground_px"]
-    (cx, cy), r = info["core"]["ground"], info["core"]["radius"]
+    z_shift = layout.PLATEAU_H / math.tan(math.radians(layout.CAMERA_ELEVATION))
     xs, ys = [], []
-    for k in range(64):
-        a = 2 * np.pi * k / 64
-        gx, gy = cx + r * np.cos(a), cy + r * np.sin(a)
-        xs.append(g["origin"][0] + g["ex"][0] * gx + g["ey"][0] * gy)
-        ys.append(g["origin"][1] + g["ex"][1] * gx + g["ey"][1] * gy)
+    for gx, gy in info["core"]["polygon"]:
+        xs.append(g["origin"][0] + g["ex"][0] * gx + g["ey"][0] * (gy + z_shift))
+        ys.append(g["origin"][1] + g["ex"][1] * gx + g["ey"][1] * (gy + z_shift))
     for d in info["districts"]:
         if d["kind"] == "core":
             xs.append(d["anchor_px"][0])
             ys.append(d["anchor_px"][1])
     w, h = info["width"], info["height"]
     return [
-        round(min(xs) / w * 100, 2),
-        round(min(ys) / h * 100, 2),
-        round(max(xs) / w * 100, 2),
-        round(max(ys) / h * 100, 2),
+        round(max(0.0, min(xs) / w * 100), 2),
+        round(max(0.0, min(ys) / h * 100), 2),
+        round(min(100.0, max(xs) / w * 100), 2),
+        round(min(100.0, max(ys) / h * 100), 2),
     ]
 
 
@@ -314,15 +345,15 @@ def main():
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--layout", type=Path, default=DEFAULT_LAYOUT)
     ap.add_argument("--raw", type=Path, default=DEFAULT_RAW)
-    ap.add_argument("--width", type=int, default=1920)
-    ap.add_argument("--height", type=int, default=1080)
+    ap.add_argument("--width", type=int, default=2880)
+    ap.add_argument("--height", type=int, default=1620)
     ap.add_argument("--samples", type=int, default=64)
-    ap.add_argument("--fast", action="store_true", help="960x540 com 16 amostras")
+    ap.add_argument("--fast", action="store_true", help="1440x810 com 16 amostras")
     ap.add_argument("--post-only", action="store_true")
     ap.add_argument("--save-blend", action="store_true")
     args = ap.parse_args()
     if args.fast:
-        args.width, args.height, args.samples = 960, 540, 16
+        args.width, args.height, args.samples = 1440, 810, 16
 
     args.raw.mkdir(parents=True, exist_ok=True)
     if not args.post_only:
@@ -330,8 +361,8 @@ def main():
 
     info = json.loads((args.raw / "city_scene.json").read_text(encoding="utf-8"))
     print("Pós-processando...")
-    dark = grade(bloom(to_float(Image.open(args.raw / "city_dark.png"))))
-    lit = grade(bloom(to_float(Image.open(args.raw / "city_lit.png"))))
+    dark = grade_dark(bloom(to_float(Image.open(args.raw / "city_dark.png"))))
+    lit = grade_lit(bloom(to_float(Image.open(args.raw / "city_lit.png"))))
     args.out.mkdir(parents=True, exist_ok=True)
     to_image(dark).save(args.out / "city_dark.webp", quality=86, method=6)
     to_image(lit).save(args.out / "city_lit.webp", quality=86, method=6)

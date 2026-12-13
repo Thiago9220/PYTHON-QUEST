@@ -5,20 +5,26 @@ Roda dentro do Blender. Normalmente é chamado por scripts/build_city_map.py:
     blender -b --factory-startup -P scripts/city_map_scene.py -- --out DIR
 
 Gera em DIR:
-    city_dark.png   cidade comprometida (só AURORA acesa)
-    city_lit.png    cidade restaurada (janelas, postes e equipamentos acesos)
+    city_dark.png   cidade sem energia (só AURORA acesa)
+    city_lit.png    cidade restaurada (janelas, postes e holofotes acesos)
     city_id.png     uma cor chapada por setor, usada para recortar as máscaras
     city_scene.json posição de cada setor, traçado da rede e luzes de sinalização
 Com --save-blend também salva city_map.blend para ajustes à mão.
 
-A cidade é original: Docas ao sul, oito setores da superfície num anel e o
-Core de AURORA num planalto cercado de água no centro. Direção de arte: cidade
-industrial, materiais foscos, luz de sódio nas ruas e fluorescente nas fachadas;
-o único branco frio é o de AURORA.
+A planta (terreno, bairros, setores e avenidas da rede) fica em
+scripts/city_map_layout.py. A cidade é original e cresceu em camadas: as Docas
+e a bacia do porto ao sul, o canal que desce do oeste, a cidade velha no meio,
+a ferrovia e as indústrias a leste e o planalto de AURORA ao norte. Cada bairro
+tem a própria grade de quarteirões e o próprio tipo de prédio.
 
-A rede de serviço (valas de cabos) liga os setores na ordem em que um abre o
-outro. As luzes de sinalização dos marcos não acendem no render: o jogo as
-desenha por cima, conforme o progresso.
+Direção de arte: entardecer encoberto. O sol baixo e o céu cinza mostram
+concreto, aço, cobre oxidado, ferrugem e tinta industrial gasta; as sombras dão
+profundidade sem esconder a arte. A restauração acende janelas, postes e
+holofotes; o único branco frio é o de AURORA.
+
+A rede de serviço (valas de cabos) corre ao lado das avenidas e liga os setores
+na ordem em que um abre o outro. As luzes de sinalização dos marcos não acendem
+no render: o jogo as desenha por cima, conforme o progresso.
 """
 
 import argparse
@@ -35,150 +41,46 @@ import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
-# ------------------------------------------------------------------ layout
-CORE_C = Vector((0.0, 6.0, 0.0))
-RING_RX, RING_RY, ROAD_W = 50.0, 38.0, 4.5
-PLATEAU_R, MOAT_R, PLATEAU_H = 27.0, 32.0, 2.5
-FACILITY_RING, FACILITY_R = 18.0, 4.5
-SPIRE_R = 8.0
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import city_map_layout as L
 
-# (id, ângulo no anel em graus, raio do setor). A rota segue a ordem da lista.
-SURFACE = [
-    ("vila-variaveis", 270, 13),
-    ("vale-condicoes", 315, 13),
-    ("ninho-listas", 0, 14),
-    ("montanha-loops", 45, 15),
-    ("floresta-funcoes", 90, 14),
-    ("cripta-dicionarios", 135, 13),
-    ("fortaleza-oop", 180, 15),
-    ("bunker-excecoes", 225, 13),
-]
-# Instalações do Core em volta da torre de AURORA (o Oráculo fica no centro).
-# Nenhuma fica atrás da torre, para a câmera ver todas.
-CORE = [
-    ("refinaria-dados", 255),
-    ("sala-comando-visual", 285),
-    ("laboratorio-neural", 345),
-    ("nucleo-sintetico", 15),
-    ("camara-probabilidades", 60),
-    ("cronograma-temporal", 120),
-    ("sintetizador-linguagem", 180),
-]
-ORACLE = "oraculo-generativo"
-BRIDGES = (45, 135, 225, 315)
+ORACLE = L.ORACLE
+PLATEAU_H = L.PLATEAU_H
+CORE_IDS = {cid for cid, _, _ in L.CORE} | {ORACLE}
 
-# Rede de serviço: vala de cabos por fora do anel viário, nós dos setores na rua
-# de acesso de cada um e dois anéis de cabos no planalto do Core.
-NET_OFF = ROAD_W / 2 + 1.8
-NODE_OFF = 7.0
-CORE_NET_R = 13.0
-SPIRE_NET_R = 8.6
-ORACLE_NODE_DEG = 270  # nó da torre: na frente dela, virado para a câmera
-LEAD_FROM = "bunker-excecoes"  # os relatórios do Bunker apontam para AURORA
-
-CAMERA_ELEVATION = 42.0  # graus acima do horizonte
-CAMERA_AZIMUTH = 0.0  # 0 = olhando do sul para o norte
-CAMERA_TARGET = (0.0, 14.0, 0.0)
-ORTHO_SCALE = 216.0
-
-# Cores de luz (RGB linear). Paleta contida: sódio nas ruas, incandescente e
-# fluorescente nas janelas e um branco frio reservado para AURORA.
+# Cores de luz (RGB linear). Sódio nas ruas, incandescente e fluorescente nas
+# janelas e um branco frio reservado para AURORA.
 SODIUM = (1.0, 0.5, 0.17)
 WARM = (1.0, 0.68, 0.4)
 FLUOR = (0.8, 0.88, 0.8)
 AURORA_WHITE = (0.74, 0.85, 1.0)
-MOON = (0.66, 0.7, 0.78)
+# Entardecer encoberto: sol baixo e quente a sudoeste, céu cinza-azulado.
+SUN_COLOR = (1.0, 0.74, 0.52)
+SUN_ENERGY = 4.6
+SUN_ELEVATION = 27.0
+SUN_AZIMUTH = 212.0  # de onde vem a luz, em graus (0 = leste, 90 = norte)
+SKY_HORIZON = (0.46, 0.44, 0.41)
+SKY_ZENITH = (0.22, 0.25, 0.3)
+SKY_STRENGTH = 1.35
+EXPOSURE = 0.2
 
 
-def coast_y(x):
-    """Linha do cais: a terra fica acima (norte) desta curva."""
-    return -58.0 + 6.0 * min(abs(x) / 110.0, 1.4) ** 2
-
-
-def ring_point(deg):
-    """Ponto do anel viário e a normal para fora nesse ângulo."""
-    a = math.radians(deg)
-    p = CORE_C + Vector((RING_RX * math.cos(a), RING_RY * math.sin(a), 0.0))
-    n = Vector((math.cos(a) / RING_RX, math.sin(a) / RING_RY, 0.0)).normalized()
-    return p, n
-
-
-def net_point(deg):
-    """Ponto da vala de cabos que corre por fora do anel viário."""
-    a = math.radians(deg)
-    return CORE_C + Vector(
-        ((RING_RX + NET_OFF) * math.cos(a), (RING_RY + NET_OFF) * math.sin(a), 0.0)
-    )
-
-
-def core_point(deg, r):
-    a = math.radians(deg)
-    return CORE_C + Vector((r * math.cos(a), r * math.sin(a), 0.0))
-
-
-def surface_node(deg):
-    """Nó de um setor da superfície: na rua de acesso, logo depois da vala."""
-    p, n = ring_point(deg)
-    return p + n * NODE_OFF
+def V(p, z=0.0):
+    return Vector((p[0], p[1], z))
 
 
 def ground_z(p):
-    """Altura do chão sob um ponto: planalto do Core, ponte ou cidade."""
-    r = (Vector((p.x, p.y, 0.0)) - CORE_C).length
-    if r < PLATEAU_R:
-        return PLATEAU_H + 0.02
-    if r < MOAT_R + 1.7:
-        return 0.47  # tabuleiro das pontes
-    return 0.08
-
-
-def arc(fn, d0, d1, step=2.0):
-    """Pontos de fn(grau) de d0 até d1 (d1 > d0), incluindo as pontas."""
-    k = max(1, math.ceil((d1 - d0) / step))
-    return [fn(d0 + (d1 - d0) * i / k) for i in range(k + 1)]
+    return L.ground_height(p[0], p[1])
 
 
 def resample(points, step=1.2):
     """Pontos a cada `step` unidades ao longo da linha, mantendo os vértices."""
-    out = [points[0]]
-    for a, b in pairwise(points):
+    pts = [Vector((p[0], p[1], p[2] if len(p) > 2 else 0.0)) for p in points]
+    out = [pts[0]]
+    for a, b in pairwise(pts):
         k = max(1, math.ceil((b - a).length / step))
         out += [a.lerp(b, i / k) for i in range(1, k + 1)]
     return out
-
-
-def network_links():
-    """Ligações da rede: (de, para, tipo, pontos no chão).
-
-    "dependency": o marco do setor `de` abre o setor `para`, como em
-    client/src/lib/progression/plans.ts. "lead": pista narrativa, sem abrir nada.
-    """
-    links = []
-    for (a, da, _), (b, db, _) in pairwise(SURFACE):
-        d1 = da + (db - da) % 360
-        pts = [surface_node(da)] + arc(net_point, da, d1) + [surface_node(db)]
-        links.append((a, b, "dependency", pts))
-    for (a, da), (b, db) in pairwise(CORE):
-        d1 = da + (db - da) % 360
-        links.append(
-            (a, b, "dependency", arc(lambda d: core_point(d, CORE_NET_R), da, d1))
-        )
-    last, dl = CORE[-1]
-    pts = [core_point(dl, CORE_NET_R)] + arc(
-        lambda d: core_point(d, SPIRE_NET_R), dl, ORACLE_NODE_DEG
-    )
-    links.append((last, ORACLE, "dependency", pts))
-    deg = {d: g for d, g, _ in SURFACE}[LEAD_FROM]
-    a = math.radians(deg)
-    inward = Vector((math.cos(a), math.sin(a), 0.0))
-    pts = [
-        surface_node(deg),
-        ring_point(deg)[0],
-        CORE_C + inward * (PLATEAU_R - 1.5),
-        core_point(deg, SPIRE_NET_R),
-    ]
-    links.append((LEAD_FROM, ORACLE, "lead", pts))
-    return links
 
 
 # ------------------------------------------------------------------ args
@@ -186,15 +88,9 @@ def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--width", type=int, default=1920)
-    ap.add_argument("--height", type=int, default=1080)
+    ap.add_argument("--width", type=int, default=2880)
+    ap.add_argument("--height", type=int, default=1620)
     ap.add_argument("--samples", type=int, default=64)
-    ap.add_argument(
-        "--fog",
-        type=float,
-        default=0.0,
-        help="densidade da neblina volumétrica; 0 desliga",
-    )
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--only", default="lit,dark,id", help="camadas a renderizar")
     ap.add_argument("--save-blend", action="store_true")
@@ -278,30 +174,33 @@ def new_mat(name, base, rough=0.5, metal=0.0):
 def facade_mat(
     name,
     base,
-    density=0.38,
-    strength=6.0,
+    density=0.34,
+    strength=2.6,
     palette=(WARM, SODIUM, FLUOR),
-    life=0.025,
     floor_h=1.1,
     col_w=0.9,
     zband=(0.38, 0.82),
     hband=(0.28, 0.78),
-    lightable=True,
+    glass=(0.022, 0.026, 0.03),
+    metal=0.04,
 ):
     """Fachada com grade de janelas em coordenadas de mundo.
 
-    Uma fração `density` das janelas acende quando LIGHTS = 1; uma fração `life`
-    fica sempre acesa, fluorescente e fraca, para a cidade bloqueada não sumir.
+    Apagadas, as janelas são vidro escuro que reflete o céu; com LIGHTS = 1,
+    uma fração `density` acende em cores quentes. Cada prédio varia um pouco o
+    tom da parede, para a rua não parecer carimbada.
     """
-    mat, k, bsdf = new_mat(name, base, 0.82, 0.05)
+    mat, k, bsdf = new_mat(name, base, 0.86, metal)
     geo = k.node("ShaderNodeNewGeometry")
+    info = k.node("ShaderNodeObjectInfo")
     p = k.xyz(geo.outputs["Position"])
     nrm = k.xyz(geo.outputs["Normal"])
     wall = k.math("LESS_THAN", k.math("ABSOLUTE", nrm["Z"]), 0.5)
-    roof = tuple(min(1.0, c * 1.9 + 0.012) for c in base)
-    k.feed(
-        bsdf.inputs["Base Color"],
+    roof = tuple(min(1.0, c * 1.1 + 0.01) for c in base)
+    tone = k.math("ADD", 0.84, k.math("MULTIPLY", info.outputs["Random"], 0.32))
+    surface = k.vscale(
         k.vmath("ADD", roof, k.vscale(tuple(b - r for b, r in zip(base, roof)), wall)),
+        tone,
     )
     fz = k.math("FRACT", k.math("DIVIDE", p["Z"], floor_h))
     bz = k.math(
@@ -316,6 +215,14 @@ def facade_mat(
         k.math("LESS_THAN", fh, hband[1]),
     )
     window = k.math("MULTIPLY", wall, k.math("MULTIPLY", bz, bh))
+    k.feed(
+        bsdf.inputs["Base Color"],
+        k.vmath("ADD", surface, k.vscale(k.vmath("SUBTRACT", glass, surface), window)),
+    )
+    k.feed(
+        bsdf.inputs["Roughness"],
+        k.math("SUBTRACT", 0.86, k.math("MULTIPLY", window, 0.64)),
+    )
 
     cell = k.vmath(
         "FLOOR", k.vmath("DIVIDE", geo.outputs["Position"], (col_w, col_w, floor_h))
@@ -334,25 +241,14 @@ def facade_mat(
     cr.elements.new(0.86).color = (*palette[2], 1.0)
     k.feed(ramp.inputs["Fac"], wn2.outputs["Value"])
 
-    emission = k.vscale(
-        FLUOR,
-        k.math(
-            "MULTIPLY", window, k.math("GREATER_THAN", wn.outputs["Value"], 1.0 - life)
-        ),
+    on = k.math("GREATER_THAN", wn.outputs["Value"], 1.0 - density)
+    lit = k.math("MULTIPLY", k.math("MULTIPLY", window, on), k.lights())
+    # Variação de brilho por janela, para não ficar uniforme.
+    lit = k.math("MULTIPLY", lit, k.math("ADD", 0.45, wn2.outputs["Value"]))
+    k.feed(
+        bsdf.inputs["Emission Color"],
+        k.vscale(ramp.outputs["Color"], k.math("MULTIPLY", lit, strength)),
     )
-    if lightable:
-        on = k.math("GREATER_THAN", wn.outputs["Value"], 1.0 - density)
-        warm = k.math("MULTIPLY", k.math("MULTIPLY", window, on), k.lights())
-        # Variação de brilho por janela, para não ficar uniforme.
-        warm = k.math("MULTIPLY", warm, k.math("ADD", 0.45, wn2.outputs["Value"]))
-        emission = k.vmath(
-            "ADD",
-            k.vscale(ramp.outputs["Color"], k.math("MULTIPLY", warm, strength)),
-            k.vscale(emission, 0.6),
-        )
-    else:
-        emission = k.vscale(emission, 0.6)
-    k.feed(bsdf.inputs["Emission Color"], emission)
     bsdf.inputs["Emission Strength"].default_value = 1.0
     return mat
 
@@ -376,10 +272,26 @@ def glow_mat(name, color, strength):
     return mat
 
 
-def wet_mat(name, base, rough_lo, rough_hi, scale=0.05, metal=0.0):
-    """Chão molhado: poças com rugosidade baixa refletem as luzes."""
+def wet_mat(name, base, rough_lo, rough_hi, scale=0.05, metal=0.0, joints=0.0):
+    """Chão molhado: poças com rugosidade baixa refletem as luzes.
+
+    Com `joints`, desenha as juntas de um piso de placas com esse espaçamento.
+    """
     mat, k, bsdf = new_mat(name, base, rough_hi, metal)
     geo = k.node("ShaderNodeNewGeometry")
+    if joints:
+        p = k.xyz(geo.outputs["Position"])
+        lx = k.math(
+            "LESS_THAN", k.math("FRACT", k.math("DIVIDE", p["X"], joints)), 0.035
+        )
+        ly = k.math(
+            "LESS_THAN", k.math("FRACT", k.math("DIVIDE", p["Y"], joints)), 0.035
+        )
+        line = k.math("MAXIMUM", lx, ly)
+        k.feed(
+            bsdf.inputs["Base Color"],
+            k.vscale(base, k.math("SUBTRACT", 1.0, k.math("MULTIPLY", line, 0.4))),
+        )
     noise = k.node("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = scale
     noise.inputs["Detail"].default_value = 3.0
@@ -395,7 +307,7 @@ def wet_mat(name, base, rough_lo, rough_hi, scale=0.05, metal=0.0):
 
 
 def water_mat():
-    mat, k, bsdf = new_mat("water", (0.008, 0.011, 0.011), 0.08)
+    mat, k, bsdf = new_mat("water", (0.03, 0.045, 0.05), 0.12)
     bsdf.inputs["IOR"].default_value = 1.33
     geo = k.node("ShaderNodeNewGeometry")
     noise = k.node("ShaderNodeTexNoise")
@@ -406,97 +318,115 @@ def water_mat():
         k.vmath("MULTIPLY", geo.outputs["Position"], (1.0, 3.0, 1.0)),
     )
     bump = k.node("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.18
+    bump.inputs["Strength"].default_value = 0.12
     k.l.new(noise.outputs["Fac"], bump.inputs["Height"])
     k.l.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
 
 class Materials:
-    """Tudo fosco e dessaturado: concreto, aço oxidado e tinta industrial gasta."""
+    """Fosco e dessaturado: concreto, aço, cobre oxidado, ferrugem e tinta gasta."""
 
     def __init__(self):
-        self.facade = facade_mat("facade", (0.052, 0.05, 0.047), density=0.3)
+        cool = (WARM, FLUOR, SODIUM)
+        # Fachadas com janelas: tijolo, pedra e reboco na cidade velha,
+        # concreto nos blocos e nas torres.
+        self.brick = facade_mat("brick", (0.15, 0.068, 0.045))
+        self.stone_f = facade_mat("stone_facade", (0.19, 0.172, 0.145))
+        self.plaster = facade_mat("plaster", (0.24, 0.19, 0.125))
+        self.facade = facade_mat("facade", (0.16, 0.157, 0.148), 0.36, palette=cool)
         self.facade_tall = facade_mat(
             "facade_tall",
-            (0.046, 0.047, 0.05),
-            density=0.38,
-            palette=(WARM, FLUOR, SODIUM),
+            (0.105, 0.11, 0.118),
+            0.42,
+            palette=cool,
+            floor_h=1.0,
+            col_w=0.8,
         )
-        self.facade_dead = facade_mat(
-            "facade_dead", (0.04, 0.04, 0.039), lightable=False, life=0.012
-        )
-        # Galpões e fábricas: janelas largas numa faixa alta.
+        # Galpões e fábricas: chapa de aço e janelas largas numa faixa alta.
         self.facade_ind = facade_mat(
             "facade_ind",
-            (0.056, 0.052, 0.046),
-            density=0.24,
-            strength=4.5,
+            (0.14, 0.148, 0.15),
+            0.3,
+            2.2,
             palette=(SODIUM, WARM, FLUOR),
             floor_h=3.0,
             col_w=1.8,
             zband=(0.55, 0.85),
             hband=(0.12, 0.88),
-            life=0.01,
+            metal=0.3,
         )
         # Oficinas modulares: portões de enrolar iluminados por dentro.
         self.workshop = facade_mat(
             "workshop",
-            (0.06, 0.057, 0.05),
-            density=0.55,
-            strength=3.5,
+            (0.2, 0.175, 0.13),
+            0.6,
+            2.0,
             palette=(FLUOR, WARM, FLUOR),
             floor_h=3.6,
             col_w=2.5,
             zband=(0.04, 0.55),
             hband=(0.2, 0.8),
-            life=0.0,
         )
         # Estantes do armazém vertical: muitas luzes pequenas.
         self.rack = facade_mat(
             "rack",
-            (0.03, 0.032, 0.033),
-            density=0.5,
-            strength=4.0,
+            (0.06, 0.064, 0.07),
+            0.55,
+            2.6,
             palette=(FLUOR, FLUOR, WARM),
             floor_h=0.7,
             col_w=0.5,
             zband=(0.0, 0.2),
             hband=(0.1, 0.65),
-            life=0.0,
         )
-        self.concrete = new_mat("concrete", (0.062, 0.06, 0.056), 0.88)[0]
-        self.stone = new_mat("stone", (0.06, 0.056, 0.051), 0.92)[0]
-        self.metal = new_mat("metal", (0.07, 0.07, 0.068), 0.6, 0.45)[0]
-        self.wire = new_mat("wire", (0.02, 0.02, 0.02), 0.7, 0.3)[0]
-        self.trench = new_mat("trench", (0.022, 0.022, 0.021), 0.7, 0.2)[0]
-        self.rust = new_mat("rust", (0.11, 0.05, 0.03), 0.85, 0.25)[0]
-        self.shed = new_mat("shed", (0.072, 0.07, 0.065), 0.72, 0.3)[0]
-        self.earth = new_mat("earth", (0.036, 0.034, 0.028), 0.95)[0]
-        self.core_metal = new_mat("core_metal", (0.034, 0.036, 0.04), 0.5, 0.55)[0]
-        self.crane = new_mat("crane", (0.24, 0.15, 0.045), 0.7, 0.3)[0]
-        self.barrier = new_mat("barrier", (0.3, 0.28, 0.25), 0.7)[0]
-        self.hull = new_mat("hull", (0.05, 0.034, 0.028), 0.7, 0.25)[0]
-        self.rock = new_mat("rock", (0.04, 0.039, 0.037), 0.95)[0]
-        self.cap = new_mat("beacon_cap", (0.05, 0.025, 0.02), 0.6)[0]
+        self.concrete = new_mat("concrete", (0.19, 0.185, 0.172), 0.9)[0]
+        self.concrete_dark = new_mat("concrete_dark", (0.095, 0.093, 0.088), 0.9)[0]
+        self.sidewalk = new_mat("sidewalk", (0.135, 0.132, 0.125), 0.88)[0]
+        self.stone = new_mat("stone", (0.17, 0.155, 0.13), 0.92)[0]
+        self.quay = new_mat("quay", (0.11, 0.104, 0.095), 0.9)[0]
+        self.metal = new_mat("metal", (0.2, 0.21, 0.215), 0.5, 0.6)[0]
+        self.metal_dark = new_mat("metal_dark", (0.06, 0.064, 0.068), 0.55, 0.5)[0]
+        self.wire = new_mat("wire", (0.03, 0.03, 0.03), 0.7, 0.3)[0]
+        self.trench = new_mat("trench", (0.03, 0.03, 0.029), 0.75, 0.2)[0]
+        self.rust = new_mat("rust", (0.22, 0.085, 0.04), 0.85, 0.2)[0]
+        self.shed = new_mat("shed", (0.15, 0.16, 0.16), 0.55, 0.45)[0]
+        self.verdigris = new_mat("verdigris", (0.085, 0.17, 0.135), 0.75, 0.15)[0]
+        self.slate = new_mat("slate", (0.06, 0.064, 0.072), 0.7)[0]
+        self.clay = new_mat("clay_roof", (0.15, 0.08, 0.058), 0.85)[0]
+        self.copper = new_mat("copper", (0.28, 0.13, 0.065), 0.55, 0.7)[0]
+        self.earth = new_mat("earth", (0.07, 0.064, 0.046), 0.95)[0]
+        self.grass = new_mat("grass", (0.045, 0.058, 0.036), 0.95)[0]
+        self.tree = new_mat("tree", (0.026, 0.045, 0.028), 0.9)[0]
+        self.ballast = new_mat("ballast", (0.08, 0.072, 0.062), 0.95)[0]
+        self.sleeper = new_mat("sleeper", (0.05, 0.04, 0.032), 0.9)[0]
+        self.core_metal = new_mat("core_metal", (0.034, 0.037, 0.042), 0.38, 0.7)[0]
+        self.crane = new_mat("crane", (0.46, 0.27, 0.045), 0.65, 0.25)[0]
+        self.barrier = new_mat("barrier", (0.5, 0.46, 0.38), 0.7)[0]
+        self.hull = new_mat("hull", (0.11, 0.045, 0.032), 0.7, 0.25)[0]
+        self.rock = new_mat("rock", (0.1, 0.096, 0.09), 0.95)[0]
+        self.cap = new_mat("beacon_cap", (0.08, 0.04, 0.03), 0.6)[0]
         self.containers = [
-            new_mat("box_rust", (0.13, 0.055, 0.032), 0.75, 0.25)[0],
-            new_mat("box_olive", (0.07, 0.075, 0.042), 0.75, 0.25)[0],
-            new_mat("box_ochre", (0.19, 0.12, 0.045), 0.75, 0.25)[0],
-            new_mat("box_slate", (0.06, 0.064, 0.068), 0.75, 0.25)[0],
-            new_mat("box_steel", (0.045, 0.055, 0.065), 0.75, 0.25)[0],
+            new_mat("box_rust", (0.27, 0.065, 0.035), 0.75, 0.25)[0],
+            new_mat("box_olive", (0.07, 0.13, 0.08), 0.75, 0.25)[0],
+            new_mat("box_ochre", (0.4, 0.24, 0.06), 0.75, 0.25)[0],
+            new_mat("box_slate", (0.055, 0.09, 0.13), 0.75, 0.25)[0],
+            new_mat("box_steel", (0.2, 0.2, 0.19), 0.75, 0.25)[0],
         ]
-        self.ground = wet_mat("ground", (0.03, 0.03, 0.029), 0.4, 0.85)
-        self.road = wet_mat("road", (0.014, 0.014, 0.014), 0.18, 0.6, scale=0.12)
-        self.plaza = wet_mat("plaza", (0.036, 0.035, 0.033), 0.6, 0.9, scale=0.2)
+        self.ground = wet_mat("ground", (0.075, 0.075, 0.076), 0.35, 0.9)
+        self.road = wet_mat("road", (0.04, 0.041, 0.043), 0.2, 0.7, scale=0.12)
+        self.plaza = wet_mat(
+            "plaza", (0.13, 0.128, 0.12), 0.5, 0.9, scale=0.2, joints=4.0
+        )
+        self.paint = new_mat("paint", (0.42, 0.4, 0.34), 0.6)[0]
         self.water = water_mat()
         self.lamp_sodium = lamp_mat("lamp_sodium", SODIUM, 22.0)
         self.lamp_warm = lamp_mat("lamp_warm", WARM, 18.0)
-        self.lamp_fluor = lamp_mat("lamp_fluor", FLUOR, 5.0)
-        # Vidro de telhado e frestas: luz interna, fraca e quente.
-        self.skylight = lamp_mat("skylight", WARM, 2.2)
+        self.lamp_fluor = lamp_mat("lamp_fluor", FLUOR, 6.0)
+        # Vidro de telhado e frestas: luz interna, quente.
+        self.skylight = lamp_mat("skylight", WARM, 3.0, off=0.0)
         self.screen = lamp_mat("screen", FLUOR, 5.0, off=0.04)
-        self.aurora = glow_mat("aurora", AURORA_WHITE, 4.5)
+        self.aurora = glow_mat("aurora", AURORA_WHITE, 5.0)
         self.aurora_core = glow_mat("aurora_core", AURORA_WHITE, 20.0)
 
 
@@ -585,49 +515,6 @@ def mk_annulus(name, r_in, r_out, z=0.0, segs=128):
     return finish(bm, name)
 
 
-def mk_ellipse_road(segs=192):
-    bm = bmesh.new()
-    inner, outer = [], []
-    for i in range(segs):
-        a = 2 * math.pi * i / segs
-        c, s = math.cos(a), math.sin(a)
-        inner.append(
-            bm.verts.new(
-                (
-                    CORE_C.x + (RING_RX - ROAD_W / 2) * c,
-                    CORE_C.y + (RING_RY - ROAD_W / 2) * s,
-                    0.04,
-                )
-            )
-        )
-        outer.append(
-            bm.verts.new(
-                (
-                    CORE_C.x + (RING_RX + ROAD_W / 2) * c,
-                    CORE_C.y + (RING_RY + ROAD_W / 2) * s,
-                    0.04,
-                )
-            )
-        )
-    for i in range(segs):
-        j = (i + 1) % segs
-        bm.faces.new((inner[i], outer[i], outer[j], inner[j]))
-    return finish(bm, "ring_road")
-
-
-def mk_land(x0=-170.0, x1=170.0, y_top=170.0, depth=4.0, segs=170):
-    """Terra firme até a linha do cais, com muralha descendo até o mar."""
-    bm = bmesh.new()
-    xs = [x0 + (x1 - x0) * i / segs for i in range(segs + 1)]
-    top = [bm.verts.new((x, y_top, 0.0)) for x in xs]
-    edge = [bm.verts.new((x, coast_y(x), 0.0)) for x in xs]
-    low = [bm.verts.new((x, coast_y(x), -depth)) for x in xs]
-    for i in range(segs):
-        bm.faces.new((edge[i], edge[i + 1], top[i + 1], top[i]))
-        bm.faces.new((low[i], low[i + 1], edge[i + 1], edge[i]))
-    return finish(bm, "land")
-
-
 def mk_prism(name, profile):
     """Prisma com o perfil (x, z) no plano XZ e profundidade 1 em Y."""
     bm = bmesh.new()
@@ -666,6 +553,32 @@ def mk_lathe(name, profile, segs=36):
     return finish(bm, name, smooth_all=True)
 
 
+def ccw(poly):
+    """Polígono no sentido anti-horário (paredes com a normal para fora)."""
+    area = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in pairwise([*poly, poly[0]]))
+    return list(poly) if area > 0 else list(reversed(poly))
+
+
+def mk_poly(name, poly, z):
+    """Polígono plano (côncavo serve) na altura z."""
+    bm = bmesh.new()
+    face = bm.faces.new([bm.verts.new((x, y, z)) for x, y in ccw(poly)])
+    bmesh.ops.triangulate(bm, faces=[face])
+    return finish(bm, name)
+
+
+def mk_walls(name, poly, z0, z1):
+    """Paredes verticais em volta de um polígono: muralha do cais e do planalto."""
+    bm = bmesh.new()
+    pts = ccw(poly)
+    lo = [bm.verts.new((x, y, z0)) for x, y in pts]
+    hi = [bm.verts.new((x, y, z1)) for x, y in pts]
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    return finish(bm, name)
+
+
 def mk_ribbon(name, points, width, lift=0.03):
     """Faixa achatada ao longo de uma linha, seguindo a altura do chão."""
     bm = bmesh.new()
@@ -680,6 +593,39 @@ def mk_ribbon(name, points, width, lift=0.03):
     for i in range(len(points) - 1):
         bm.faces.new((left[i], right[i], right[i + 1], left[i + 1]))
     return finish(bm, name)
+
+
+def mk_dashes(name, points, width=0.16, dash=1.8, gap=2.2, lift=0.05):
+    """Traços ao longo de uma linha: faixa de pista ou dormentes (traço largo)."""
+    bm = bmesh.new()
+    pts = resample(points, 0.3)
+    run = 0.0
+    for a, b in pairwise(pts):
+        seg = (b - a).length
+        if (run % (dash + gap)) < dash and seg > 0:
+            t = Vector((b.x - a.x, b.y - a.y, 0.0)).normalized()
+            s = Vector((-t.y, t.x, 0.0)) * (width / 2)
+            za, zb = ground_z(a) + lift, ground_z(b) + lift
+            bm.faces.new(
+                (
+                    bm.verts.new((a.x + s.x, a.y + s.y, za)),
+                    bm.verts.new((a.x - s.x, a.y - s.y, za)),
+                    bm.verts.new((b.x - s.x, b.y - s.y, zb)),
+                    bm.verts.new((b.x + s.x, b.y + s.y, zb)),
+                )
+            )
+        run += seg
+    return finish(bm, name)
+
+
+def plane_mesh(name):
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(None)
+    return me
 
 
 # ------------------------------------------------------------------ scene state
@@ -718,6 +664,9 @@ class City:
         self.segments = []  # (a, b, meia_largura) de ruas retas e pontes
         self.switch_lights = []  # luzes que só acendem com a cidade restaurada
         self.signals = []  # (setor, tipo, ponto) das luzes de sinalização
+        self.rects = []  # quarteirões: (cx, cy, ux, uy, meia largura, meio fundo)
+        self._indexed = None
+        self._grids = ({}, {}, {})
 
     # --- primitivas
     def add(self, mesh, loc, scale=(1, 1, 1), mat=None, did=None, rot=(0, 0, 0)):
@@ -825,36 +774,74 @@ class City:
         self.light((x, y, h - 0.4), color, energy, did, cutoff=16.0)
 
     # --- ocupação do chão
-    def free(self, x, y, rad, gap=0.9):
-        if y - rad < coast_y(x) + 1.5:
+    GRID = 8.0
+
+    def _cells(self, x0, y0, x1, y1):
+        g = self.GRID
+        for i in range(math.floor(x0 / g), math.floor(x1 / g) + 1):
+            for j in range(math.floor(y0 / g), math.floor(y1 / g) + 1):
+                yield (i, j)
+
+    def _index(self):
+        """Grade de busca das ruas, terrenos e quarteirões já ocupados."""
+        size = (len(self.segments), len(self.occupied), len(self.rects))
+        if size != self._indexed:
+            seg, occ, rect = {}, {}, {}
+            for s in self.segments:
+                (ax, ay), (bx, by), hw = s
+                r = hw + 5.0
+                for c in self._cells(
+                    min(ax, bx) - r, min(ay, by) - r, max(ax, bx) + r, max(ay, by) + r
+                ):
+                    seg.setdefault(c, []).append(s)
+            for o in self.occupied:
+                ox, oy, orad = o
+                r = orad + 5.0
+                for c in self._cells(ox - r, oy - r, ox + r, oy + r):
+                    occ.setdefault(c, []).append(o)
+            for q in self.rects:
+                cx, cy, _, _, hu, hv = q
+                r = math.hypot(hu, hv) + 5.0
+                for c in self._cells(cx - r, cy - r, cx + r, cy + r):
+                    rect.setdefault(c, []).append(q)
+            self._grids = (seg, occ, rect)
+            self._indexed = size
+        return self._grids
+
+    def blocked(self, x, y, pad_road, pad_occ):
+        """True se o ponto cai numa rua, num terreno ocupado ou num quarteirão."""
+        seg, occ, rect = self._index()
+        key = (math.floor(x / self.GRID), math.floor(y / self.GRID))
+        for a, b, hw in seg.get(key, ()):
+            if L.seg_dist(x, y, a, b) < hw + pad_road:
+                return True
+        for ox, oy, orad in occ.get(key, ()):
+            if math.hypot(x - ox, y - oy) < orad + pad_occ:
+                return True
+        for cx, cy, ux, uy, hu, hv in rect.get(key, ()):
+            du = (x - cx) * ux + (y - cy) * uy
+            dv = -(x - cx) * uy + (y - cy) * ux
+            if abs(du) < hu + pad_occ and abs(dv) < hv + pad_occ:
+                return True
+        return False
+
+    def free(self, x, y, rad, gap=0.9, plateau=None):
+        """Chão livre para um objeto de raio `rad` (no planalto só se plateau)."""
+        if not L.on_land(x, y):
             return False
-        if (Vector((x, y, 0)) - CORE_C).length < MOAT_R + rad + 2.0:
+        if plateau is not None and L.on_plateau(x, y) != plateau:
             return False
-        dx, dy = (x - CORE_C.x) / RING_RX, (y - CORE_C.y) / RING_RY
-        rho = math.hypot(dx, dy)
-        if rho > 0:
-            px, py = CORE_C.x + (x - CORE_C.x) / rho, CORE_C.y + (y - CORE_C.y) / rho
-            # Anel viário e a vala de cabos que corre do lado de fora dele.
-            if math.hypot(x - px, y - py) < ROAD_W / 2 + rad + 2.9:
-                return False
-        for a, b, hw in self.segments:
-            if seg_dist(x, y, a, b) < hw + rad + 1.0:
-                return False
-        for ox, oy, orad in self.occupied:
-            if math.hypot(x - ox, y - oy) < orad + rad + gap:
-                return False
-        return True
+        return not self.blocked(x, y, rad + 0.6, rad + gap)
 
     def claim(self, x, y, rad):
         self.occupied.append((x, y, rad))
 
+    def claim_rect(self, f, hu, hv):
+        self.rects.append((f.c.x, f.c.y, f.u.x, f.u.y, hu, hv))
 
-def seg_dist(x, y, a, b):
-    ax, ay = a
-    bx, by = b
-    vx, vy = bx - ax, by - ay
-    t = max(0.0, min(1.0, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy or 1.0)))
-    return math.hypot(x - (ax + t * vx), y - (ay + t * vy))
+    def road(self, points, hw):
+        for a, b in pairwise(points):
+            self.segments.append(((a[0], a[1]), (b[0], b[1]), hw))
 
 
 class Frame:
@@ -871,207 +858,316 @@ class Frame:
         return Vector((p.x, p.y, z))
 
 
-# ------------------------------------------------------------------ base da cidade
-def build_ground(city):
+# ------------------------------------------------------------------ terreno
+def build_terrain(city):
+    """Terra firme, cais, mar, o planalto de AURORA e as rampas com portões."""
     m = city.m
-    city.add(mk_land(), (0, 0, 0), mat=m.ground)
-    sea = bpy.data.meshes.new("sea")
-    bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=1.0)
-    bm.to_mesh(sea)
-    bm.free()
-    sea.materials.append(None)
-    city.add(sea, (0, -120, -1.2), (420, 260, 1), m.water)
+    for i, land in enumerate(L.LANDS):
+        city.add(mk_poly(f"land{i}", land, 0.0), (0, 0, 0), mat=m.ground)
+        city.add(mk_walls(f"quay{i}", land, -3.0, 0.0), (0, 0, 0), mat=m.quay)
+    city.add(plane_mesh("sea"), (0, 0, -1.2), (460, 320, 1), m.water)
 
-    city.add(mk_ellipse_road(), (0, 0, 0), mat=m.road)
-    # Canal em volta do Core e o planalto de AURORA
-    city.add(mk_annulus("moat", PLATEAU_R - 0.5, MOAT_R, 0.03), CORE_C, mat=m.water)
+    city.add(mk_poly("plateau", L.PLATEAU, PLATEAU_H), (0, 0, 0), mat=m.plaza)
     city.add(
-        mk_annulus("moat_edge", MOAT_R, MOAT_R + 1.2, 0.06), CORE_C, mat=m.concrete
+        mk_walls("plateau_wall", L.PLATEAU, -0.5, PLATEAU_H), (0, 0, 0), mat=m.stone
     )
-    city.cylinder(CORE_C.x, CORE_C.y, 0, PLATEAU_R, PLATEAU_H, m.concrete)
-    city.add(
-        mk_annulus("plaza", 0, PLATEAU_R - 1.0, PLATEAU_H + 0.02), CORE_C, mat=m.plaza
-    )
-    # Mureta de contenção na borda do planalto
-    city.add(
-        mk_annulus("coping", PLATEAU_R - 1.0, PLATEAU_R + 0.05, PLATEAU_H + 0.5),
-        CORE_C,
-        mat=m.core_metal,
-    )
+    tops = [V(top) for _, top in L.RAMPS]
+    ring = [*L.PLATEAU, L.PLATEAU[0]]
+    for a, b in pairwise(ring):
+        # Mureta na borda do planalto, aberta nas rampas
+        pa, pb = V(a, PLATEAU_H + 0.35), V(b, PLATEAU_H + 0.35)
+        n = max(1, math.ceil((pb - pa).length / 4.0))
+        for i in range(n):
+            p, q = pa.lerp(pb, i / n), pa.lerp(pb, (i + 1) / n)
+            mid = (p + q) / 2
+            if min((mid.xy - t.xy).length for t in tops) > 4.5:
+                city.beam(p, q, 0.55, 0.7, m.concrete)
 
-    # Pontes do anel viário até o planalto, travadas por portões
-    for deg in BRIDGES:
-        a = math.radians(deg)
-        inner = CORE_C + Vector((math.cos(a), math.sin(a), 0)) * (PLATEAU_R - 1.5)
-        outer, _ = ring_point(deg)
-        mid = (inner + outer) / 2
-        length = (outer - inner).length
-        city.box(mid.x, mid.y, 0.0, length, 4.2, 0.35, m.road, rz=a)
-        city.box(mid.x, mid.y, 0.35, length, 4.6, 0.12, m.concrete, rz=a)
-        city.segments.append(((inner.x, inner.y), (outer.x, outer.y), 2.4))
-        gate = CORE_C + Vector((math.cos(a), math.sin(a), 0)) * (MOAT_R + 1.0)
-        side = Vector((-math.sin(a), math.cos(a), 0)) * 2.8
-        # Portão de AURORA: as luzes de bloqueio ficam vermelhas até o fim.
-        for g in (gate + side, gate - side):
-            city.box(g.x, g.y, 0, 1.0, 1.0, 4.2, m.metal, rz=a)
-            city.beacon(g.x, g.y, 4.5, signal=ORACLE)
-        city.box(gate.x, gate.y, 3.9, 0.5, 6.6, 0.5, m.metal, rz=a)
-        # Postes da ponte
-        for t in (0.3, 0.7):
-            p = inner + (outer - inner) * t
-            for s in (side * 0.9, -side * 0.9):
-                q = p + s
-                city.box(q.x, q.y, 0.45, 0.4, 0.4, 0.4, m.lamp_sodium)
-
-    # Luz da lua e céu
-    sun = bpy.data.lights.new("moon", "SUN")
-    sun.energy = 1.5
-    sun.color = MOON
-    sun.angle = math.radians(3.0)
-    moon = bpy.data.objects.new("moon", sun)
-    city.scene.collection.objects.link(moon)
-    moon.rotation_euler = (math.radians(55), 0, math.radians(-35))
-
-
-def power_line(city, a, n, steps, side, district_of):
-    """Linha de transmissão ao longo de uma avenida: torres e dois cabos."""
-    m = city.m
-    perp = Vector((-n.y, n.x, 0.0))
-    rz = math.atan2(n.y, n.x)
-    towers = []
-    t = 5.0
-    while t < steps - 3:
-        p = a + n * t + perp * side
-        did = district_of(p.x, p.y)
-        if city.free(p.x, p.y, 0.9, gap=0.3):
-            city.add(
-                city.pyramid,
-                (p.x, p.y, 0),
-                (1.7, 1.7, 9.0),
-                m.metal,
-                did,
-                (0, 0, rz + math.pi / 4),
+    for foot, top in L.RAMPS:
+        a = V(foot, 0.08 - 0.25)
+        b = V(top, PLATEAU_H + 0.02 - 0.25)
+        city.beam(a, b, L.RAMP_W, 0.5, m.road)
+        d = (b - a).normalized()
+        side = Vector((-d.y, d.x, 0.0))
+        for s in (-1, 1):
+            off = side * s * (L.RAMP_W / 2 + 0.25)
+            city.beam(
+                a + off + Vector((0, 0, 0.45)),
+                b + off + Vector((0, 0, 0.45)),
+                0.45,
+                0.9,
+                m.concrete,
             )
-            city.box(p.x, p.y, 8.0, 0.3, 3.4, 0.3, m.metal, did, rz)
-            city.claim(p.x, p.y, 1.0)
-            towers.append((p, did))
-        else:
-            towers.append(None)
-        t += 13.0
-    up = Vector((0.0, 0.0, 8.2))
-    for here, there in pairwise(towers):
-        if here and there:
-            for o in (-1.5, 1.5):
-                city.rod(
-                    here[0] + perp * o + up, there[0] + perp * o + up, 0.05, m.wire
-                )
-
-
-def build_boulevards(city, centers, district_of):
-    """Avenidas radiais entre setores vizinhos; metade leva uma linha de energia."""
-    angles = [deg for _, deg, _ in SURFACE]
-    for i, deg in enumerate(angles):
-        nxt = angles[(i + 1) % len(angles)]
-        mid = (deg + ((nxt - deg) % 360) / 2) % 360
-        p, n = ring_point(mid)
-        a = p + n * (ROAD_W / 2)
-        # Corta a avenida no cais
-        steps = 0
-        while (
-            steps < 70
-            and (a + n * (steps + 1)).y > coast_y((a + n * (steps + 1)).x) + 0.5
-        ):
-            steps += 1
-        b = a + n * steps
-        mid_pt = (a + b) / 2
+        city.road([foot, top], L.RAMP_W / 2)
+        # Portão de AURORA no alto da rampa: as luzes de bloqueio ficam vermelhas
+        # até o fim da campanha.
+        gate = b + d * 0.8
+        z0 = PLATEAU_H
+        for s in (-1, 1):
+            g = gate + side * s * (L.RAMP_W / 2 + 0.7)
+            city.box(
+                g.x, g.y, z0, 1.0, 1.0, 4.4, m.metal_dark, ORACLE, math.atan2(d.y, d.x)
+            )
+            city.beacon(g.x, g.y, z0 + 4.7, ORACLE, signal=ORACLE)
+            city.box(g.x, g.y, z0 + 3.4, 0.5, 0.5, 0.35, m.lamp_sodium, ORACLE)
         city.box(
-            mid_pt.x,
-            mid_pt.y,
-            0.03,
-            (b - a).length,
-            3.6,
-            0.05,
-            city.m.road,
+            gate.x,
+            gate.y,
+            z0 + 4.0,
+            0.5,
+            L.RAMP_W + 2.2,
+            0.5,
+            m.metal_dark,
+            ORACLE,
+            math.atan2(d.y, d.x),
+        )
+        city.light((gate.x, gate.y, z0 + 3.0), SODIUM, 900, ORACLE, cutoff=14)
+        city.claim(gate.x, gate.y, 3.6)
+
+
+def river_crossings(points):
+    """Pontos onde a linha atravessa o canal e a direção nesse trecho."""
+    out = []
+    for a, b in pairwise(points):
+        for c, e in pairwise(L.RIVER):
+            d1 = (b[0] - a[0], b[1] - a[1])
+            d2 = (e[0] - c[0], e[1] - c[1])
+            den = d1[0] * d2[1] - d1[1] * d2[0]
+            if abs(den) < 1e-9:
+                continue
+            t = ((c[0] - a[0]) * d2[1] - (c[1] - a[1]) * d2[0]) / den
+            u = ((c[0] - a[0]) * d1[1] - (c[1] - a[1]) * d1[0]) / den
+            if 0 <= t <= 1 and 0 <= u <= 1:
+                p = Vector((a[0] + t * d1[0], a[1] + t * d1[1], 0.0))
+                out.append((p, Vector((d1[0], d1[1], 0.0)).normalized()))
+    return out
+
+
+def bridge(city, p, d, width):
+    m = city.m
+    half = L.RIVER_W / 2 + 2.6
+    a, b = p - d * half, p + d * half
+    city.beam(
+        a + Vector((0, 0, -0.45)),
+        b + Vector((0, 0, -0.45)),
+        width + 1.0,
+        1.0,
+        m.concrete_dark,
+    )
+    side = Vector((-d.y, d.x, 0.0))
+    for s in (-1, 1):
+        off = side * s * (width / 2 + 0.35)
+        city.beam(
+            a + off + Vector((0, 0, 0.55)),
+            b + off + Vector((0, 0, 0.55)),
+            0.25,
+            0.7,
+            m.metal,
+        )
+    for t in (0.3, 0.7):
+        q = a.lerp(b, t)
+        city.box(
+            q.x,
+            q.y,
+            -1.6,
+            1.4,
+            width * 0.8,
+            1.2,
+            m.concrete_dark,
             None,
-            math.atan2(n.y, n.x),
-        )
-        city.segments.append(((a.x, a.y), (b.x, b.y), 1.8))
-        side = Vector((-n.y, n.x, 0)) * 2.6
-        t = 6.0
-        while t < steps - 2:
-            q = a + n * t + side * (1 if int(t) % 2 else -1)
-            city.streetlamp(q.x, q.y, district_of(q.x, q.y), energy=480.0)
-            city.claim(q.x, q.y, 0.6)
-            t += 9.0
-        if i % 2 == 0:
-            power_line(city, a, n, steps, 4.4, district_of)
-
-
-def build_pads(city, centers):
-    """Pátio de concreto sob cada setor, para cada região ter chão próprio."""
-    for did, (c, r) in centers.items():
-        if did == "vila-variaveis":
-            continue  # o Terminal Alpha fica no cais
-        city.add(
-            mk_annulus("pad", 0.0, r + 1.5, 0.02, segs=64),
-            (c.x, c.y, 0),
-            mat=city.m.plaza,
-            did=did,
+            math.atan2(d.y, d.x),
         )
 
 
-def build_ring_streetlamps(city, district_of):
-    n = 34
-    for i in range(n):
-        a = 2 * math.pi * (i + 0.5) / n
-        x = CORE_C.x + (RING_RX + ROAD_W / 2 + 0.8) * math.cos(a)
-        y = CORE_C.y + (RING_RY + ROAD_W / 2 + 0.8) * math.sin(a)
-        if y < coast_y(x) + 1:
+def build_road(city, points, width, lane=True):
+    """Avenida com faixa central, pontes sobre o canal e registro de ocupação."""
+    m = city.m
+    pts = resample(points, 1.5)
+    city.add(mk_ribbon("road", pts, width, lift=0.03), (0, 0, 0), mat=m.road)
+    if lane and width >= 4.0:
+        city.add(mk_dashes("lane", pts), (0, 0, 0), mat=m.paint)
+    city.road(points, width / 2)
+    for p, d in river_crossings(points):
+        bridge(city, p, d, width)
+
+
+def streetlamps_along(city, points, width, district_of, spacing=11.0):
+    pts = resample(points, 0.5)
+    run, side = spacing / 2, 1
+    for a, b in pairwise(pts):
+        run += (b - a).length
+        if run < spacing:
             continue
-        city.streetlamp(x, y, district_of(x, y))
-        city.claim(x, y, 0.6)
-    # Luzes do cais ao longo da costa
-    x = -118.0
-    while x < 118.0:
-        y = coast_y(x) + 0.8
-        if city.free(x, y + 1.5, 0.3, gap=0.2):
-            did = district_of(x, y)
-            city.box(x, y, 0, 0.5, 0.5, 0.6, city.m.lamp_sodium, did)
-            city.light((x, y - 1.0, 2.0), SODIUM, 240, did, cutoff=10)
-        x += 7.0
+        run = 0.0
+        t = Vector((b.x - a.x, b.y - a.y, 0.0)).normalized()
+        q = b + Vector((-t.y, t.x, 0.0)) * side * (width / 2 + 0.9)
+        side = -side
+        plateau = L.on_plateau(q.x, q.y)
+        if L.ramp_height(q.x, q.y) is not None or not city.free(
+            q.x, q.y, 0.3, 0.3, plateau
+        ):
+            continue
+        z = PLATEAU_H if plateau else 0.0
+        did = district_of(q.x, q.y)
+        city.cylinder(q.x, q.y, z, 0.12, 4.2, city.m.metal, did, city.cyl8)
+        city.box(q.x, q.y, z + 4.2, 0.7, 0.7, 0.25, city.m.lamp_sodium, did)
+        city.light((q.x, q.y, z + 3.8), SODIUM, 600.0, did, cutoff=16.0)
+        city.claim(q.x, q.y, 0.5)
+
+
+def build_streets(city):
+    """Avenidas da rede, demais ruas e o eixo de serviço do campus."""
+    for a, b, _, pts in L.LINKS:
+        if a in CORE_IDS and b in CORE_IDS:
+            continue
+        build_road(city, pts, L.ROAD_W)
+    for width, pts in L.ROADS:
+        build_road(city, pts, width)
+    # Eixo do campus: da rampa leste até o portão da torre
+    spine = [L.RAMPS[0][1], (55.5, 55.0), (51.0, L.SPINE_Y), L.ORACLE_NODE]
+    build_road(city, spine, 3.8, lane=False)
+
+
+def build_rail(city):
+    m = city.m
+    pts = resample(L.RAIL, 1.5)
+    city.add(mk_ribbon("ballast", pts, 6.4, lift=0.02), (0, 0, 0), mat=m.ballast)
+    for off in (-1.3, 1.3):
+        track = resample(L.offset_line(L.RAIL, off), 1.5)
+        city.add(
+            mk_dashes("sleepers", track, 2.4, 0.3, 0.5, lift=0.06),
+            (0, 0, 0),
+            mat=m.sleeper,
+        )
+        for r in (-0.6, 0.6):
+            rail = resample(L.offset_line(L.RAIL, off + r), 1.5)
+            city.add(mk_ribbon("rail", rail, 0.16, lift=0.12), (0, 0, 0), mat=m.metal)
+    city.road(L.RAIL, 3.4)
+    # Desvio do pátio de cargas, com vagões parados
+    a, b = L.RAIL_YARD
+    yard = resample([a, b], 1.5)
+    city.add(mk_ribbon("ballast", yard, 3.2, lift=0.02), (0, 0, 0), mat=m.ballast)
+    city.add(
+        mk_dashes("sleepers", yard, 2.4, 0.3, 0.5, lift=0.06), (0, 0, 0), mat=m.sleeper
+    )
+    for r in (-0.6, 0.6):
+        rail = resample(L.offset_line([a, b], r), 1.5)
+        city.add(mk_ribbon("rail", rail, 0.16, lift=0.12), (0, 0, 0), mat=m.metal)
+    city.road([a, b], 2.0)
+    rng = random.Random(11)
+    x = a[0] + 4.0
+    while x < b[0] - 4.0:
+        if rng.random() < 0.8:
+            city.box(
+                x,
+                a[1],
+                0.35,
+                6.0,
+                2.5,
+                2.6,
+                rng.choice(m.containers[:3] + [m.rust]),
+                "ninho-listas",
+            )
+        x += 6.8
+    for x in (99.0, 105.8, 112.6):
+        y = -24.0 + (x - 96.0) * 3.0 / 22.0 - 1.3
+        city.box(
+            x,
+            y,
+            0.35,
+            6.0,
+            2.5,
+            2.6,
+            rng.choice([m.rust, m.containers[1]]),
+            None,
+            math.atan2(3.0, 22.0),
+        )
 
 
 def build_network(city):
-    """Valas de cabos: o traçado físico da rede de serviço, desenhado no chão."""
+    """Valas de cabos ao lado das avenidas e calhas no eixo do campus."""
     m = city.m
-    loop = arc(net_point, 0.0, 360.0, step=1.5)
-    city.add(mk_ribbon("trench", loop, 0.9), (0, 0, 0), mat=m.trench)
-    for did, deg, _ in SURFACE:
-        node = surface_node(deg)
+    for a, b, _, pts in L.LINKS:
+        path = pts if a in CORE_IDS and b in CORE_IDS else L.link_path(pts)
         city.add(
-            mk_ribbon("trench", [net_point(deg), node], 0.9), (0, 0, 0), mat=m.trench
+            mk_ribbon("trench", resample(path, 1.0), 0.7, lift=0.06),
+            (0, 0, 0),
+            mat=m.trench,
         )
-        # Caixa de junção ao lado do nó, fora da pista
-        _, n = ring_point(deg)
-        q = node + Vector((-n.y, n.x, 0.0)) * 2.6
-        city.box(q.x, q.y, 0.0, 1.0, 0.7, 1.3, m.metal, did, math.atan2(n.y, n.x))
-        city.claim(q.x, q.y, 0.8)
-    # Calhas de cabos no planalto do Core
-    for r in (CORE_NET_R, SPIRE_NET_R):
-        ring = arc(lambda d, r=r: core_point(d, r), 0.0, 360.0, step=3.0)
-        city.add(mk_ribbon("tray", ring, 0.7), (0, 0, 0), mat=m.trench)
-    for did, deg in CORE:
-        spoke = [core_point(deg, CORE_NET_R), core_point(deg, FACILITY_RING - 3.0)]
-        city.add(mk_ribbon("tray", spoke, 0.6), (0, 0, 0), mat=m.trench)
-    _, last_deg = CORE[-1]
-    spoke = [core_point(last_deg, CORE_NET_R), core_point(last_deg, SPIRE_NET_R)]
-    city.add(mk_ribbon("tray", spoke, 0.7), (0, 0, 0), mat=m.trench)
-    for _, _, kind, pts in network_links():
-        if kind == "lead":
-            city.add(
-                mk_ribbon("trench", resample(pts, 1.0), 0.8), (0, 0, 0), mat=m.trench
+    for sid, c, _, _, node in L.SURFACE:
+        n, cc = V(node), V(c)
+        q = n + (cc - n).normalized() * 3.4
+        if city.free(q.x, q.y, 0.6, 0.2):
+            city.box(
+                q.x,
+                q.y,
+                0.0,
+                1.0,
+                0.7,
+                1.3,
+                m.metal,
+                sid,
+                math.atan2(cc.y - n.y, cc.x - n.x),
             )
+            city.claim(q.x, q.y, 0.8)
+    # Derivações do eixo do campus até cada instalação
+    for cid, c, node in L.CORE:
+        y1 = c[1] + (5.0 if c[1] < L.SPINE_Y else -5.0)
+        city.add(
+            mk_ribbon(
+                "tray", resample([V(node), V((node[0], y1))], 1.0), 0.6, lift=0.06
+            ),
+            (0, 0, 0),
+            mat=m.trench,
+        )
+
+
+def pipe_rack(city, points, did):
+    """Rack de tubos sobre pilares: vapor e água de processo entre as usinas."""
+    m = city.m
+    pts = resample(points, 5.0)
+    for p in pts:
+        if city.free(p.x, p.y, 0.4, 0.2):
+            city.cylinder(p.x, p.y, 0, 0.22, 3.6, m.metal_dark, did, city.cyl8)
+    mats = (m.rust, m.metal, m.copper)
+    for k, off in enumerate((-0.55, 0.0, 0.55)):
+        line = resample(L.offset_line(points, off), 2.0)
+        for a, b in pairwise(line):
+            city.rod(
+                Vector((a.x, a.y, 3.75)), Vector((b.x, b.y, 3.75)), 0.24, mats[k], did
+            )
+
+
+def power_line(city, points, spacing=14.0, h=10.0):
+    """Linha de transmissão: torres de treliça e dois cabos."""
+    m = city.m
+    towers = []
+    for p in resample(points, spacing):
+        if city.free(p.x, p.y, 1.0, 0.4, False):
+            seg = towers[-1][0] if towers and towers[-1] else None
+            d = (p - seg).normalized() if seg is not None else Vector((1, 0, 0))
+            rz = math.atan2(d.y, d.x)
+            city.add(
+                city.pyramid,
+                (p.x, p.y, 0),
+                (1.9, 1.9, h),
+                m.metal,
+                None,
+                (0, 0, rz + math.pi / 4),
+            )
+            city.box(p.x, p.y, h - 1.0, 0.3, 4.0, 0.3, m.metal, None, rz)
+            city.claim(p.x, p.y, 1.1)
+            towers.append((p, rz))
+        else:
+            towers.append(None)
+    for here, there in pairwise(towers):
+        if here and there:
+            perp = Vector((-math.sin(here[1]), math.cos(here[1]), 0.0))
+            up = Vector((0.0, 0.0, h - 0.8))
+            for o in (-1.7, 1.7):
+                city.rod(
+                    here[0] + perp * o + up, there[0] + perp * o + up, 0.05, m.wire
+                )
 
 
 # ------------------------------------------------------------------ marcos dos setores
@@ -1141,96 +1237,114 @@ def chimney(city, x, y, r, h, did, signal=None):
     city.beacon(x, y, h + 0.35, did, signal)
 
 
-def crane(city, x, y, did, h=13.0, reach=16.0):
+def crane_f(city, f, du, dv, did, h=13.0, reach=18.0):
+    """Guindaste de cais no referencial do setor: a lança avança para -u."""
     m = city.m
-    for lx in (-2.2, 2.2):
-        for ly in (-1.5, 2.5):
-            city.box(x + lx, y + ly, 0, 0.6, 0.6, h, m.crane, did)
-    city.box(x, y + 0.5, h, 5.6, 1.0, 1.0, m.crane, did)
-    city.box(x, y + 0.5 - reach / 2 + 3, h + 1.0, 1.4, reach + 6, 1.0, m.crane, did)
-    city.box(x, y + 1.6, h + 2.0, 2.0, 2.4, 1.6, m.facade, did)
-    city.box(x, y + 0.5 - reach + 0.6, h + 0.6, 0.8, 0.8, 0.4, m.lamp_sodium, did)
-    city.light((x, y + 0.5 - reach + 0.6, h - 0.5), SODIUM, 800, did, cutoff=24)
-    city.beacon(x, y + 0.5 - reach + 0.6, h + 2.3, did)
-    city.claim(x, y + 0.5, 3.6)
+    for lu in (-1.6, 2.6):
+        for lv in (-2.2, 2.2):
+            city.fbox(f, du + lu, dv + lv, 0, 0.6, 0.6, h, m.crane, did)
+    city.fbox(f, du + 0.5, dv, h, 1.0, 5.6, 1.0, m.crane, did)
+    city.fbox(
+        f, du + 0.5 - reach / 2 + 3, dv, h + 1.0, reach + 6, 1.4, 1.0, m.crane, did
+    )
+    city.fbox(f, du + 1.6, dv, h + 2.0, 2.4, 2.0, 1.6, m.facade, did)
+    city.fbox(f, du + 5.2, dv, h + 1.6, 2.2, 2.4, 1.6, m.concrete_dark, did)
+    tip = f.at(du + 0.5 - reach + 0.6, dv)
+    city.box(tip.x, tip.y, h + 0.6, 0.8, 0.8, 0.4, m.lamp_sodium, did, f.rz)
+    city.light((tip.x, tip.y, h - 0.5), SODIUM, 800, did, cutoff=24)
+    city.beacon(tip.x, tip.y, h + 2.3, did)
+    p = f.at(du + 0.5, dv)
+    city.claim(p.x, p.y, 3.6)
 
 
 def lm_terminal_alpha(city, f, did, rng):
-    """Estação de comunicação das Docas: mastro de transmissão, terminal de
-    cargas e o pátio dos portões D-01 a D-06."""
+    """Terminal Alpha: estação de comunicação das Docas, no cais leste da bacia.
+
+    Mastro de transmissão com parabólicas, mastros de antenas e abrigos de
+    rádio; o terminal de cargas, os guindastes, o navio atracado e o pátio dos
+    portões D-01 a D-06 na saída para a cidade. Referencial: u para leste
+    (a bacia fica em -u), v para o norte.
+    """
     m = city.m
-    c = f.c
-    cy = coast_y(c.x)
-    # Terminal de cargas e torre de controle do porto
-    city.box(c.x - 3, cy + 9, 0, 14, 6, 4.2, m.facade_ind, did)
-    city.box(c.x - 5, cy + 9, 4.2, 6, 4, 1.4, m.metal, did)
-    for k in range(3):
-        city.box(c.x - 8.5 + k * 2.2, cy + 10.6, 4.2, 1.2, 1.2, 0.8, m.metal, did)
-    tx, ty = c.x + 7.0, cy + 9.5
-    city.box(tx, ty, 0, 2.6, 2.6, 10.0, m.facade_tall, did)
-    city.box(tx, ty, 10.0, 4.0, 4.0, 1.8, m.facade, did)
-    city.box(tx, ty, 11.8, 4.6, 4.6, 0.3, m.metal, did)
-    dish(city, Vector((tx + 1.2, ty - 0.8, 12.6)), 0.9, 200, 65, did)
-    city.claim(c.x - 3, cy + 9, 7.6)
-    city.claim(tx, ty, 2.6)
-    # Mastro de transmissão: a voz das Docas na rede da cidade
-    mx, my = c.x - 15.0, cy + 10.5
-    top = lattice_mast(city, mx, my, 0.0, 24.0, 3.4, 0.7, did)
-    dish(city, Vector((mx + 1.2, my - 0.9, 14.5)), 1.6, 200, 70, did)
-    dish(city, Vector((mx - 1.0, my + 0.6, 18.5)), 1.2, 30, 75, did)
-    city.cylinder(mx, my, top.z, 0.08, 3.0, m.metal, did, city.cyl8)
-    city.beacon(mx, my, top.z + 3.2, did, signal=did)
-    city.claim(mx, my, 2.8)
-    for k in range(3):
-        y0 = my - 1.8 + k * 1.8
-        city.box(mx + 3.2, y0, 0, 1.0, 1.2, 1.6, m.metal, did)
-        city.box(mx + 2.68, y0, 0.95, 0.04, 0.7, 0.14, m.lamp_fluor, did)
-    city.light((mx + 2.0, my - 3.0, 6.0), FLUOR, 650, did, cutoff=16)
-    # Pátio dos portões, na saída para a cidade
-    gy = cy + 16.0
-    city.box(c.x - 2, gy, 4.0, 15.4, 4.4, 0.3, m.metal, did)
-    for px in (c.x - 9.5, c.x + 5.5):
-        for py in (gy - 1.9, gy + 1.9):
-            city.box(px, py, 0, 0.3, 0.3, 4.0, m.metal, did)
-    for k in range(6):
-        gx = c.x - 8.5 + k * 2.6
-        city.box(gx, gy + 0.6, 0, 0.8, 1.2, 1.9, m.facade, did)
-        city.box(gx + 1.25, gy - 0.4, 1.0, 1.7, 0.14, 0.14, m.barrier, did)
-    city.light((c.x - 2, gy, 3.5), SODIUM, 1300, did, cutoff=14)
-    city.claim(c.x - 2, gy, 8.5)
-    # Guindastes e cais
-    for dx in (-8.0, 5.0):
-        crane(city, c.x + dx, cy + 1.2, did)
-    for dx in (-17.0, 16.0):
-        city.box(c.x + dx, cy - 9, -1.2, 4.0, 18.0, 1.5, m.concrete, did)
-        for t in range(3):
-            city.box(
-                c.x + dx + 1.6, cy - 3 - t * 6, 0.3, 0.4, 0.4, 0.35, m.lamp_sodium, did
-            )
-    # Navio atracado
-    sx, sy = c.x - 1.5, cy - 13.0
-    city.box(sx, sy, -1.2, 25, 6.4, 3.0, m.hull, did)
-    city.box(sx + 10, sy, 1.8, 4.0, 5.0, 4.5, m.facade, did)
+    city.fbox(f, -1.0, -0.5, 0.0, 34.0, 29.0, 0.12, m.plaza, did)
+    for dv in (-14.0, -3.0, 8.0):
+        city.fbox(f, -17.4, dv, 0.1, 0.6, 0.6, 0.5, m.metal_dark, did)
+    # Navio atracado na bacia
+    city.fbox(f, -25.0, -1.0, -1.2, 6.6, 26.0, 3.0, m.hull, did)
+    city.fbox(f, -25.0, -1.0, 1.8, 6.8, 26.4, 0.12, m.rust, did)
+    city.fbox(f, -25.0, -11.5, 1.8, 5.6, 4.0, 4.6, m.facade, did)
+    city.fbox(f, -25.0, -11.5, 6.4, 3.0, 2.0, 1.4, m.metal_dark, did)
     for i in range(6):
-        for j in range(2):
-            if rng.random() < 0.8:
-                city.box(
-                    sx - 9 + i * 3.1,
-                    sy - 1.3 + j * 2.6,
-                    1.8,
+        for j in (-1, 1):
+            if rng.random() < 0.85:
+                city.fbox(
+                    f,
+                    -25.0 + j * 1.3,
+                    -6.0 + i * 3.0,
+                    1.9,
+                    2.4,
                     2.8,
-                    2.4,
-                    2.4,
+                    rng.choice((2.4, 2.4, 4.8)),
                     rng.choice(m.containers),
                     did,
                 )
-    city.light((sx + 10, sy - 3, 6.0), WARM, 650, did, cutoff=20)
-    # Contêineres no cais
+    p = f.at(-25.0, -13.5)
+    city.light((p.x, p.y, 7.0), WARM, 650, did, cutoff=20)
+    # Guindastes de cais
+    for dv in (-8.0, 4.5):
+        crane_f(city, f, -14.5, dv, did)
+    # Terminal de cargas e torre de controle do porto
+    city.fbox(f, -3.5, -7.0, 0, 8.0, 14.0, 4.4, m.facade_ind, did)
+    city.fbox(f, -3.5, -9.0, 4.4, 5.0, 6.0, 1.3, m.metal, did)
+    for k in range(3):
+        city.fbox(f, -5.5, -3.0 + k * 2.2, 4.4, 1.2, 1.2, 0.8, m.metal_dark, did)
+    city.fbox(f, 4.5, -11.5, 0, 2.6, 2.6, 11.0, m.facade_tall, did)
+    city.fbox(f, 4.5, -11.5, 11.0, 4.0, 4.0, 1.8, m.facade, did)
+    city.fbox(f, 4.5, -11.5, 12.8, 4.6, 4.6, 0.3, m.metal, did)
+    t = f.at(4.5, -11.5)
+    dish(city, Vector((t.x + 1.2, t.y - 0.8, 13.6)), 0.9, 200, 65, did)
+    # Estação de comunicação: o mastro é a voz das Docas na rede da cidade
+    mp = f.at(10.0, 3.0)
+    top = lattice_mast(city, mp.x, mp.y, 0.0, 26.0, 3.6, 0.7, did)
+    dish(city, Vector((mp.x + 1.3, mp.y - 1.0, 15.0)), 1.7, 200, 70, did)
+    dish(city, Vector((mp.x - 1.1, mp.y + 0.7, 19.5)), 1.3, 30, 75, did)
+    dish(city, Vector((mp.x + 0.6, mp.y - 0.5, 22.5)), 0.9, 250, 80, did)
+    city.cylinder(mp.x, mp.y, top.z, 0.08, 3.0, m.metal, did, city.cyl8)
+    city.beacon(mp.x, mp.y, top.z + 3.2, did, signal=did)
+    city.claim(mp.x, mp.y, 3.0)
+    for k in range(3):
+        city.fbox(f, 13.8, -0.8 + k * 1.9, 0, 1.2, 1.4, 1.7, m.metal, did)
+        city.fbox(f, 13.18, -0.8 + k * 1.9, 0.95, 0.04, 0.8, 0.14, m.lamp_fluor, did)
+    for du, dv, h in ((6.0, 9.0, 12.0), (16.0, -3.5, 9.0)):
+        p = f.at(du, dv)
+        city.cylinder(p.x, p.y, 0, 0.16, h, m.metal, did, city.cyl8)
+        for zz in (h - 0.6, h - 2.0):
+            city.fbox(f, du, dv, zz, 0.12, 2.2, 0.1, m.metal, did)
+    for k in range(3):
+        p = f.at(6.5 + k * 3.0, -4.0)
+        city.cylinder(p.x, p.y, 0, 0.3, 1.4, m.metal, did, city.cyl8)
+        dish(city, Vector((p.x, p.y, 1.6)), 1.3, 210 + k * 25, 55, did)
+    p = f.at(9.0, -1.0)
+    city.light((p.x, p.y, 7.0), FLUOR, 700, did, cutoff=16)
+    # Pátio dos portões D-01 a D-06, na saída para a cidade
+    gv = 12.0
+    city.fbox(f, 1.0, gv, 4.0, 17.0, 4.4, 0.3, m.metal, did)
+    for du in (-7.0, 9.0):
+        for dv in (gv - 1.9, gv + 1.9):
+            city.fbox(f, du, dv, 0, 0.3, 0.3, 4.0, m.metal, did)
+    for k in range(6):
+        du = -6.0 + k * 2.6
+        city.fbox(f, du, gv + 0.6, 0, 0.8, 1.2, 1.9, m.facade, did)
+        city.fbox(f, du + 1.25, gv - 0.4, 1.0, 1.7, 0.14, 0.14, m.barrier, did)
+    p = f.at(1.0, gv)
+    city.light((p.x, p.y, 3.5), SODIUM, 1300, did, cutoff=14)
+    # Contêineres no pátio
     for i in range(4):
         for s in range(rng.randint(1, 3)):
-            city.box(
-                c.x + 14,
-                cy + 4 + i * 2.8,
+            city.fbox(
+                f,
+                13.0,
+                -13.0 + i * 2.8,
                 s * 2.5,
                 6.0,
                 2.4,
@@ -1238,10 +1352,11 @@ def lm_terminal_alpha(city, f, did, rng):
                 rng.choice(m.containers),
                 did,
             )
-    city.claim(c.x + 14, cy + 8, 5.0)
-    city.streetlamp(c.x - 20, cy + 3, did)
-    city.streetlamp(c.x + 9.0, cy + 16.5, did)
-    return Vector((mx, my, top.z + 4.0))
+    for du, dv in ((-10.0, 11.0), (15.5, 10.0), (-16.0, -14.0)):
+        p = f.at(du, dv)
+        city.streetlamp(p.x, p.y, did)
+    city.claim(f.c.x, f.c.y, 18.0)
+    return Vector((mp.x, mp.y, top.z + 4.0))
 
 
 def lm_routing(city, f, did, rng):
@@ -1518,20 +1633,6 @@ LANDMARKS = {
     "bunker-excecoes": lm_bunker,
 }
 
-# Altura dos prédios em volta de cada marco: (min, max)
-HEIGHTS = {
-    "vila-variaveis": (2.0, 6.0),
-    "vale-condicoes": (3.0, 10.0),
-    "ninho-listas": (2.0, 6.0),
-    "montanha-loops": (3.0, 9.0),
-    "floresta-funcoes": (4.0, 12.0),
-    "cripta-dicionarios": (3.0, 8.0),
-    "fortaleza-oop": (3.0, 8.0),
-    "bunker-excecoes": (1.5, 4.0),
-}
-# Setores de porto e logística: mais galpões e tanques em volta.
-PORT_DISTRICTS = {"vila-variaveis", "ninho-listas"}
-
 
 # ------------------------------------------------------------------ Core
 def spire_radius(z):
@@ -1541,12 +1642,13 @@ def spire_radius(z):
     return 3.2 - 2.11 * (z - 14.0) / 18.0
 
 
-def build_core(city):
+def build_tower(city):
+    """Torre de AURORA na ponta oeste do planalto: monólito escuro, nervuras e
+    faixas de luz fria. É a única coisa acesa na cidade antes da restauração."""
     m = city.m
     base = PLATEAU_H
-    cx, cy = CORE_C.x, CORE_C.y
-    # Torre de AURORA: monólito escuro, nervuras e fendas de luz fria. É a única
-    # coisa acesa na cidade antes da restauração.
+    cx, cy = L.TOWER
+    city.cylinder(cx, cy, base, 7.4, 0.5, m.concrete_dark, ORACLE)
     city.cylinder(cx, cy, base, 7.0, 3.0, m.core_metal, ORACLE)
     city.add(city.frustum, (cx, cy, base + 3.0), (9.4, 9.4, 11.0), m.core_metal, ORACLE)
     city.add(
@@ -1554,10 +1656,10 @@ def build_core(city):
     )
     for z in (5.0, 9.0, 13.0, 18.0, 23.0, 27.5):
         city.cylinder(cx, cy, base + z, spire_radius(z) + 0.05, 0.18, m.aurora, ORACLE)
+    o = Vector((cx, cy, base))
     for k in range(8):
         a = 2 * math.pi * (k + 0.5) / 8
         d = Vector((math.cos(a), math.sin(a), 0.0))
-        o = Vector((cx, cy, base))
         city.rod(
             o + d * 4.8 + Vector((0, 0, 3.0)),
             o + d * 3.1 + Vector((0, 0, 14.0)),
@@ -1578,9 +1680,9 @@ def build_core(city):
     city.light(
         (cx, cy - 3, base + 16.0),
         AURORA_WHITE,
-        9000,
+        7000,
         ORACLE,
-        cutoff=60,
+        cutoff=50,
         radius=2.0,
         always=True,
     )
@@ -1593,59 +1695,111 @@ def build_core(city):
         radius=0.8,
         always=True,
     )
-    oracle_anchor = Vector((cx, cy, base + 41.0))
+    # Pátio de acesso da torre e os dois faróis de bloqueio na base
+    for s in (-1, 1):
+        x, y = cx + s * 6.0, cy - 7.5
+        city.box(x, y, base, 0.9, 0.9, 3.4, m.metal_dark, ORACLE)
+        city.beacon(x, y, base + 3.7, ORACLE, signal=ORACLE)
+    city.claim(cx, cy, 9.0)
+    return Vector((cx, cy, base + 41.0))
 
-    anchors = {}
-    for did, deg in CORE:
-        a = math.radians(deg)
-        x, y = cx + FACILITY_RING * math.cos(a), cy + FACILITY_RING * math.sin(a)
-        top = FACILITY_BUILDERS[did](city, x, y, base, did, a)
-        city.light(
-            (x - 1.5 * math.cos(a), y - 1.5 * math.sin(a), base + 5.0),
-            SODIUM,
-            1100,
-            did,
-            cutoff=16,
-        )
+
+def build_core(city):
+    m = city.m
+    base = PLATEAU_H
+    anchors = {ORACLE: build_tower(city)}
+    for did, (x, y), _ in L.CORE:
+        # Pátio próprio de cada instalação, cercado por uma mureta baixa
+        half = L.CORE_FACILITY_R
+        city.box(x, y, base, 2 * half, 2 * half, 0.22, m.concrete_dark, did)
+        corners = [
+            Vector((x + sx * half, y + sy * half, base + 0.5))
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+        ]
+        for k, (p, q) in enumerate(pairwise([*corners, corners[0]])):
+            if k == (2 if y < L.SPINE_Y else 0):  # portão virado para o eixo de serviço
+                continue
+            city.beam(p, q, 0.25, 0.9, m.metal_dark, did)
+        top = FACILITY_BUILDERS[did](city, x, y, base, did, -math.pi / 2)
+        city.light((x, y - 6.0, base + 6.0), SODIUM, 1200, did, cutoff=16)
         anchors[did] = Vector((x, y, base + top + 2.5))
-    anchors[ORACLE] = oracle_anchor
+        city.claim(x, y, L.CORE_FACILITY_R)
+    # Salas de servidores no fundo do campus
+    for x in (17.0, 44.0):
+        city.box(x, 79.0, base, 9.0, 3.2, 2.6, m.facade_ind, None)
+        for k in range(3):
+            city.box(x - 3 + k * 3, 79.0, base + 2.6, 1.2, 1.2, 0.6, m.metal, None)
+        city.claim(x, 79.0, 5.0)
     return anchors
 
 
 def facility_axes(x, y, a):
-    """Origem da instalação, direção para fora do Core e tangente."""
+    """Origem da instalação, direção da fachada principal e tangente."""
     out = Vector((math.cos(a), math.sin(a), 0.0))
     return Vector((x, y, 0.0)), out, Vector((-out.y, out.x, 0.0))
 
 
 def fac_refinery(city, x, y, z, did, a):
-    """Colunas de destilação, esferas de armazenagem e a tocha."""
+    """Refinaria de Dados: complexo de processamento com colunas de destilação,
+    esferas de armazenagem, rack de tubos e a tocha."""
     m = city.m
     o, out, tan = facility_axes(x, y, a)
     for dt, dr, h, r in (
-        (-2.0, -1.0, 9.0, 0.8),
-        (0.0, 0.6, 12.0, 0.7),
-        (2.0, -0.8, 7.5, 0.9),
+        (-4.2, -1.6, 9.0, 0.8),
+        (-2.4, 0.4, 12.0, 0.7),
+        (-0.6, -1.4, 7.5, 0.9),
+        (2.6, 1.0, 10.5, 0.75),
+        (4.2, -0.8, 8.0, 0.65),
     ):
         p = o + tan * dt + out * dr
         city.cylinder(p.x, p.y, z, r, h, m.metal, did)
         city.cylinder(p.x, p.y, z + h, r * 0.6, 0.6, m.metal, did, city.cyl8)
-    for dt in (-1.6, 1.6):
-        p = o + tan * dt + out * 2.8
+        for zz in (h * 0.35, h * 0.7):
+            city.cylinder(
+                p.x, p.y, z + zz, r * 1.35, 0.12, m.metal_dark, did, city.cyl8
+            )
+    for dt in (-3.0, 0.0, 3.0):
+        p = o + tan * dt + out * 4.2
         city.cylinder(p.x, p.y, z, 0.5, 1.0, m.metal, did, city.cyl8)
-        city.add(city.sphere, (p.x, p.y, z + 2.0), (2.4, 2.4, 2.4), m.shed, did)
-    lift = Vector((0, 0, z + 5.0))
-    city.rod(
-        o + tan * -2.0 + out * -1.0 + lift,
-        o + tan * 2.0 + out * -0.8 + lift,
-        0.25,
-        m.rust,
-        did,
-    )
-    p = o + tan * -3.4 + out * 1.8
-    city.cylinder(p.x, p.y, z, 0.22, 14.0, m.metal, did, city.cyl8)
-    city.beacon(p.x, p.y, z + 14.3, did, signal=did)
-    return 14.0
+        city.add(city.sphere, (p.x, p.y, z + 2.1), (2.6, 2.6, 2.6), m.shed, did)
+    lift = Vector((0, 0, z + 4.6))
+    for k, off in enumerate((-0.25, 0.25)):
+        city.rod(
+            o + tan * -5.0 + out * (-2.8 + off) + lift,
+            o + tan * 5.0 + out * (-2.8 + off) + lift,
+            0.22,
+            (m.rust, m.copper)[k],
+            did,
+        )
+    for dt in (-5.0, -1.7, 1.7, 5.0):
+        p = o + tan * dt + out * -2.8
+        city.box(p.x, p.y, z, 0.3, 0.9, 4.5, m.metal_dark, did, a)
+    p = o + tan * 5.8 + out * 2.0
+    city.cylinder(p.x, p.y, z, 0.22, 15.0, m.metal, did, city.cyl8)
+    city.beacon(p.x, p.y, z + 15.3, did, signal=did)
+    return 15.0
+
+
+def fac_neural(city, x, y, z, did, a):
+    """Laboratório Neural: distrito de pesquisa com prédios de laboratório,
+    cúpulas de instrumentos, condensadores e exaustão."""
+    m = city.m
+    o, out, tan = facility_axes(x, y, a)
+    city.box(x, y, z, 6.0, 7.5, 3.4, m.facade_ind, did, a)
+    p = o + out * 1.2 + tan * -3.0
+    city.box(p.x, p.y, z, 3.2, 3.2, 6.4, m.facade, did, a)
+    city.cylinder(p.x, p.y, z + 6.4, 0.35, 3.5, m.metal, did, city.cyl8)
+    city.beacon(p.x, p.y, z + 10.2, did, signal=did)
+    for dt in (-2.0, 2.4):
+        q = o + out * -4.4 + tan * dt
+        city.cylinder(q.x, q.y, z, 1.5, 1.2, m.concrete, did)
+        city.add(city.hemi, (q.x, q.y, z + 1.2), (3.0, 3.0, 2.6), m.metal, did)
+    for k in range(3):
+        q = o + out * -1.0 + tan * (0.8 + k * 1.1)
+        city.box(q.x, q.y, z + 3.4, 0.8, 0.8, 0.5, m.metal, did, a)
+    q = o + out * 2.4 + tan * 3.8
+    city.box(q.x, q.y, z, 2.6, 4.0, 2.6, m.facade, did, a)
+    return 10.3
 
 
 def fac_visual(city, x, y, z, did, a):
@@ -1659,22 +1813,6 @@ def fac_visual(city, x, y, z, did, a):
     city.cylinder(x, y, z + 3.8, 0.1, 4.0, m.metal, did, city.cyl8)
     city.beacon(x, y, z + 8.0, did, signal=did)
     return 6.0
-
-
-def fac_neural(city, x, y, z, did, a):
-    """Laboratório Neural: prédios de pesquisa, condensadores no telhado e exaustão."""
-    m = city.m
-    o, out, tan = facility_axes(x, y, a)
-    city.box(x, y, z, 5.5, 6.5, 3.2, m.facade_ind, did, a)
-    p = o + out * 1.0 + tan * -1.8
-    city.box(p.x, p.y, z, 3.0, 3.0, 5.6, m.facade, did, a)
-    city.cylinder(p.x, p.y, z + 5.6, 0.35, 3.5, m.metal, did, city.cyl8)
-    city.beacon(p.x, p.y, z + 9.4, did, signal=did)
-    for k in range(3):
-        q = o + out * -1.4 + tan * (0.6 + k * 1.0)
-        city.box(q.x, q.y, z + 3.2, 0.8, 0.8, 0.5, m.metal, did, a)
-        city.cylinder(q.x, q.y, z + 3.7, 0.3, 0.06, m.wire, did, city.cyl8)
-    return 9.5
 
 
 def fac_synthetic(city, x, y, z, did, a):
@@ -1766,201 +1904,500 @@ FACILITY_BUILDERS = {
 }
 
 
-# ------------------------------------------------------------------ prédios
-def roof_clutter(city, x, y, w, d, h, did, rng):
-    """Casa de máquinas, caixa d'água ou condensadores no telhado."""
+# ------------------------------------------------------------------ quarteirões
+def blk_pad(city, f, bw, bd, did, mat=None, h=0.14, z=0.0):
+    city.fbox(f, 0, 0, z, bw, bd, h, mat or city.m.sidewalk, did)
+
+
+def gable_roof(city, f, du, dv, z, along_u, length, depth, h, mat, did):
+    """Telhado de duas águas; a cumeeira corre ao longo de u ou de v."""
+    city.fadd(
+        f,
+        city.gable,
+        du,
+        dv,
+        z,
+        (depth, length, h),
+        mat,
+        did,
+        math.pi / 2 if along_u else 0.0,
+    )
+
+
+def tree(city, p, did, rng, z=0.0):
+    r = rng.uniform(0.9, 1.5)
+    city.cylinder(p.x, p.y, z, 0.12, 1.1, city.m.metal_dark, did, city.cyl8)
+    city.add(
+        city.sphere,
+        (p.x, p.y, z + 1.0 + r * 0.8),
+        (2 * r, 2 * r, 1.7 * r),
+        city.m.tree,
+        did,
+    )
+
+
+def blk_oldtown(city, f, bw, bd, did, rng):
+    """Cidade velha: sobrados geminados em volta de um pátio, telhado de cobre
+    oxidado, ardósia ou telha."""
     m = city.m
-    roll = rng.random()
-    if roll < 0.3:
-        city.box(
-            x + rng.uniform(-w, w) * 0.2,
-            y + rng.uniform(-d, d) * 0.2,
-            h,
-            w * 0.35,
-            d * 0.35,
-            rng.uniform(0.6, 1.4),
-            m.metal,
+    blk_pad(city, f, bw, bd, did)
+    inset = 0.5
+    depth = min(3.8, bd * 0.36)
+    roof = rng.choices((m.verdigris, m.slate, m.clay), (3, 3, 2))[0]
+    base = rng.uniform(4.2, 7.0)
+    walls = (m.brick, m.stone_f, m.plaster)
+    for side in (-1, 1):
+        dv = side * (bd / 2 - inset - depth / 2)
+        u, end = -bw / 2 + inset, bw / 2 - inset
+        while end - u > 1.6:
+            w = min(rng.uniform(2.4, 4.4), end - u)
+            if end - u - w < 1.6:
+                w = end - u
+            h = base + rng.choice((-0.8, 0.0, 0.0, 1.1, 2.2))
+            cu = u + w / 2
+            city.fbox(
+                f, cu, dv, 0, w - 0.05, depth, h, rng.choices(walls, (5, 2, 2))[0], did
+            )
+            gable_roof(
+                city,
+                f,
+                cu,
+                dv,
+                h,
+                True,
+                w - 0.05,
+                depth,
+                rng.uniform(1.0, 1.6),
+                roof,
+                did,
+            )
+            if rng.random() < 0.22:
+                city.fbox(
+                    f,
+                    cu + w * 0.25,
+                    dv - side * depth * 0.2,
+                    h,
+                    0.5,
+                    0.5,
+                    1.7,
+                    m.concrete_dark,
+                    did,
+                )
+            u += w
+    inner = bd - 2 * (inset + depth)
+    if inner > 1.8:
+        for side in (-1, 1):
+            w = rng.uniform(3.0, 4.2)
+            du = side * (bw / 2 - inset - w / 2)
+            h = base + rng.uniform(-0.5, 1.5)
+            city.fbox(
+                f, du, 0, 0, w, inner + 0.1, h, rng.choices(walls, (5, 2, 2))[0], did
+            )
+            gable_roof(
+                city,
+                f,
+                du,
+                0,
+                h,
+                False,
+                inner + 0.1,
+                w,
+                rng.uniform(1.0, 1.5),
+                roof,
+                did,
+            )
+
+
+def blk_slabs(city, f, bw, bd, did, rng):
+    """Blocos de moradia em concreto ou uma torre sobre embasamento."""
+    m = city.m
+    blk_pad(city, f, bw, bd, did)
+    if min(bw, bd) >= 9.0 and rng.random() < 0.3:
+        s = min(bw, bd) - 3.0
+        h = rng.uniform(15.0, 24.0)
+        city.fbox(f, 0, 0, 0, bw - 1.2, bd - 1.2, 2.8, m.facade, did)
+        city.fbox(f, 0, 0, 2.8, s, s, h - 2.8, m.facade_tall, did)
+        city.fbox(f, 0, 0, h, s * 0.45, s * 0.45, 1.4, m.metal_dark, did)
+        p = f.at(s * 0.2, -s * 0.2)
+        city.cylinder(p.x, p.y, h, 0.1, 3.0, m.metal, did, city.cyl8)
+        return
+    h = rng.uniform(8.0, 13.5)
+    if bd < 8.0:
+        city.fbox(f, 0, 0, 0, bw - 1.2, bd - 1.2, h, m.facade, did)
+        city.fbox(f, bw * 0.2, 0, h, 1.6, (bd - 1.2) * 0.5, 1.1, m.metal_dark, did)
+        return
+    depth = min(3.4, bd * 0.3)
+    for side in (-1, 1):
+        dv = side * (bd / 2 - 0.6 - depth / 2)
+        city.fbox(f, 0, dv, 0, bw - 1.6, depth, h, m.facade, did)
+        for k in range(2):
+            city.fbox(
+                f, (k - 0.5) * bw * 0.4, dv, h, 1.6, depth * 0.6, 1.1, m.metal_dark, did
+            )
+
+
+def blk_workshops(city, f, bw, bd, did, rng):
+    """Fileira de oficinas com portões de enrolar e o pátio na frente."""
+    m = city.m
+    blk_pad(city, f, bw, bd, did, m.concrete)
+    n = max(2, int((bw - 1) // 4.2))
+    w = (bw - 1.0) / n
+    depth = bd * 0.55
+    dv = bd / 2 - 0.5 - depth / 2
+    roof = rng.choice((m.shed, m.rust, m.verdigris))
+    for k in range(n):
+        du = -bw / 2 + 0.5 + (k + 0.5) * w
+        h = rng.uniform(3.2, 4.4)
+        city.fbox(f, du, dv, 0, w - 0.3, depth, h, m.workshop, did)
+        gable_roof(city, f, du, dv, h, False, depth, w - 0.3, 1.0, roof, did)
+    for _ in range(rng.randint(1, 3)):
+        city.fbox(
+            f,
+            rng.uniform(-bw, bw) * 0.35,
+            -bd / 2 + 1.6,
+            0,
+            2.4,
+            1.2,
+            rng.uniform(0.8, 2.2),
+            rng.choice(m.containers),
             did,
         )
-    elif roll < 0.5:
-        city.cylinder(
-            x + w * 0.22, y - d * 0.2, h, min(w, d) * 0.17, 1.3, m.rust, did, city.cyl8
-        )
-    elif roll < 0.65:
-        for k in range(2):
-            city.box(
-                x - w * 0.22 + k * w * 0.34,
-                y + d * 0.22,
-                h,
-                0.8,
-                0.8,
-                0.45,
-                m.metal,
-                did,
-            )
 
 
-def housing(city, x, y, w, d, h, did, rng, mat=None):
-    """Bloco residencial ou de escritórios, com janelas."""
+def blk_industrial(city, f, bw, bd, did, rng):
+    """Galpão de fábrica, escritório na frente e pátio com tanques ou carga."""
     m = city.m
-    mat = mat or (m.facade_tall if h > 11 else m.facade)
-    city.box(x, y, 0, w, d, h, mat, did)
-    if h > 5 and rng.random() < 0.2:
-        city.box(x, y, h, w * 0.7, d * 0.7, rng.uniform(1.5, 4.0), mat, did)
-    else:
-        roof_clutter(city, x, y, w, d, h, did, rng)
-    if h > 13:
-        city.cylinder(x, y, h, 0.1, 3.0, m.metal, did, city.cyl8)
-        city.beacon(x, y, h + 3.2, did)
-
-
-def warehouse(city, x, y, w, d, did, rng):
-    """Galpão baixo, de telhado em duas águas ou em serra."""
-    m = city.m
-    h = rng.uniform(2.6, 4.2)
-    city.box(x, y, 0, w, d, h, m.shed, did)
-    if rng.random() < 0.55:
-        roof = m.rust if rng.random() < 0.3 else m.shed
-        city.add(city.gable, (x, y, h), (w, d, min(w, d) * 0.22), roof, did)
-    else:
-        teeth = max(2, int(w // 2.2))
-        tw = w / teeth
-        for k in range(teeth):
-            cx = x - w / 2 + (k + 0.5) * tw
-            city.add(city.wedge, (cx, y, h), (tw, d, 1.0), m.shed, did)
-            city.box(
-                cx + tw / 2 + 0.03, y, h + 0.1, 0.06, d * 0.9, 0.75, m.skylight, did
-            )
-    if rng.random() < 0.4:
-        city.box(x, y - d / 2 - 0.02, 0.1, w * 0.3, 0.05, 1.8, m.lamp_sodium, did)
-
-
-def factory(city, x, y, w, d, did, rng):
-    """Fábrica com chaminé."""
-    m = city.m
-    h = rng.uniform(4.0, 7.5)
-    city.box(x, y, 0, w, d, h, m.facade_ind, did)
-    sx, sy = x + w * 0.3, y + d * 0.3
-    hs = h + rng.uniform(5.0, 10.0)
-    city.cylinder(sx, sy, 0, 0.45, hs, m.concrete, did, city.cyl8)
-    city.cylinder(sx, sy, hs - 1.0, 0.5, 0.4, m.rust, did, city.cyl8)
-
-
-def tank_farm(city, x, y, w, d, did, rng):
-    """Tanques de armazenagem."""
-    m = city.m
-    r = min(w, d) * 0.24
-    spots = ((-0.25, -0.25), (0.25, 0.25), (0.25, -0.25))
-    for dx, dy in spots[: rng.randint(2, 3)]:
-        tx, ty = x + dx * w, y + dy * d
-        h = rng.uniform(2.0, 3.6)
-        city.cylinder(tx, ty, 0, r, h, m.shed, did)
-        city.add(city.hemi, (tx, ty, h), (2 * r, 2 * r, 0.5 * r), m.shed, did)
-
-
-def water_tower(city, x, y, did):
-    m = city.m
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            city.rod(
-                Vector((x + sx * 1.0, y + sy * 1.0, 0.0)),
-                Vector((x + sx * 0.6, y + sy * 0.6, 6.0)),
-                0.1,
-                m.metal,
-                did,
-            )
-    city.cylinder(x, y, 6.0, 1.3, 2.2, m.rust, did)
-    city.add(city.frustum, (x, y, 8.2), (2.7, 2.7, 0.8), m.metal, did)
-
-
-# Tipo de prédio -> lado mínimo e máximo do terreno
-FOOTPRINT = {
-    "housing": (2.2, 5.0),
-    "warehouse": (4.5, 8.5),
-    "factory": (3.5, 6.5),
-    "tanks": (4.0, 6.0),
-    "water": (2.6, 2.6),
-}
-
-
-def pick_kind(rng, port):
+    blk_pad(city, f, bw, bd, did, m.concrete)
+    wu, wv = bw * rng.uniform(0.55, 0.72), bd - 1.4
+    du = -bw / 2 + 0.7 + wu / 2
+    h = rng.uniform(4.6, 7.2)
     roll = rng.random()
-    if port:
-        if roll < 0.45:
-            return "warehouse"
-        if roll < 0.62:
-            return "tanks"
-        return "factory" if roll < 0.72 else "housing"
-    if roll < 0.72:
-        return "housing"
-    if roll < 0.86:
-        return "warehouse"
-    return "factory" if roll < 0.985 else "water"
-
-
-def place(city, kind, x, y, w, d, h, did, rng, mat=None):
-    if kind == "housing":
-        housing(city, x, y, w, d, h, did, rng, mat)
-    elif kind == "warehouse":
-        warehouse(city, x, y, w, d, did, rng)
-    elif kind == "factory":
-        factory(city, x, y, w, d, did, rng)
-    elif kind == "tanks":
-        tank_farm(city, x, y, w, d, did, rng)
+    if roll < 0.45:
+        sawtooth(city, f, du, 0.0, wu, wv, h, max(2, int(wu // 3.2)), m.facade_ind, did)
     else:
-        water_tower(city, x, y, did)
-
-
-def scatter_district(city, did, c, r_in, r_out, rng):
-    lo, hi = HEIGHTS[did]
-    target = int(0.07 * math.pi * (r_out**2 - r_in**2))
-    placed = 0
-    for _ in range(target * 40):
-        if placed >= target:
-            break
-        a = rng.uniform(0, 2 * math.pi)
-        rad = math.sqrt(rng.uniform(r_in**2, r_out**2))
-        x, y = c.x + rad * math.cos(a), c.y + rad * math.sin(a)
-        kind = pick_kind(rng, did in PORT_DISTRICTS)
-        size_lo, size_hi = FOOTPRINT[kind]
-        w, d = rng.uniform(size_lo, size_hi), rng.uniform(size_lo, size_hi)
-        if not city.free(x, y, max(w, d) * 0.55):
-            continue
-        place(city, kind, x, y, w, d, rng.uniform(lo, hi), did, rng)
-        city.claim(x, y, max(w, d) * 0.55)
-        placed += 1
-
-
-def scatter_filler(city, district_of, rng, count=560):
-    """Resto da cidade entre os setores. Prédios longe de tudo ficam apagados."""
-    for _ in range(count * 12):
-        if count <= 0:
-            break
-        x, y = rng.uniform(-125, 125), rng.uniform(-60, 115)
-        kind = pick_kind(rng, y < coast_y(x) + 26)
-        size_lo, size_hi = FOOTPRINT[kind]
-        w, d = rng.uniform(size_lo, size_hi), rng.uniform(size_lo, size_hi)
-        rad = max(w, d) * 0.55
-        if not city.free(x, y, rad, gap=1.7):
-            continue
-        roll = rng.random()
-        h = (
-            rng.uniform(2.0, 6.0)
-            if roll < 0.7
-            else rng.uniform(6.0, 12.0)
-            if roll < 0.95
-            else rng.uniform(12.0, 20.0)
+        city.fbox(f, du, 0, 0, wu, wv, h, m.facade_ind, did)
+        if roll < 0.8:
+            gable_roof(
+                city, f, du, 0, h, True, wu, wv, 1.6, rng.choice((m.shed, m.rust)), did
+            )
+        else:
+            city.fbox(f, du, 0, h, wu * 0.7, 1.6, 1.1, m.shed, did)
+            city.fbox(f, du, -0.83, h + 0.15, wu * 0.66, 0.06, 0.8, m.skylight, did)
+    yard = (du + wu / 2 + bw / 2) / 2
+    ywid = bw / 2 - (du + wu / 2)
+    if ywid > 2.2:
+        oh = rng.uniform(4.0, 6.5)
+        city.fbox(
+            f, yard, bd / 2 - 2.3, 0, min(4.0, ywid - 0.6), 3.2, oh, m.facade, did
         )
-        did = district_of(x, y)
-        place(city, kind, x, y, w, d, h, did, rng, None if did else city.m.facade_dead)
-        city.claim(x, y, rad)
-        count -= 1
+    r = rng.random()
+    if r < 0.35 and ywid > 3.0:
+        for k in (-1, 1):
+            p = f.at(yard, -bd * 0.18 + k * 1.6)
+            hh = rng.uniform(2.6, 4.2)
+            city.cylinder(p.x, p.y, 0, 1.2, hh, m.shed, did)
+            city.add(city.hemi, (p.x, p.y, hh), (2.4, 2.4, 0.6), m.shed, did)
+    elif r < 0.65 and ywid > 3.0:
+        for s in range(rng.randint(1, 3)):
+            city.fbox(
+                f,
+                yard,
+                -bd * 0.2,
+                s * 2.5,
+                2.4,
+                6.0,
+                2.5,
+                rng.choice(m.containers),
+                did,
+            )
+    if rng.random() < 0.18:
+        p = f.at(du + wu * 0.3, wv * 0.3)
+        chimney(city, p.x, p.y, 0.55, rng.uniform(13.0, 20.0), did)
+    if rng.random() < 0.3:
+        p = f.at(yard, 0.0)
+        city.light((p.x, p.y, 6.0), SODIUM, 700, did, cutoff=14)
+
+
+def blk_port(city, f, bw, bd, did, rng):
+    """Armazém do porto, telhado de chapa, e o pátio de contêineres."""
+    m = city.m
+    blk_pad(city, f, bw, bd, did, m.concrete)
+    wv = bd * rng.uniform(0.5, 0.62)
+    dv = bd / 2 - 0.6 - wv / 2
+    h = rng.uniform(4.2, 5.8)
+    city.fbox(f, 0, dv, 0, bw - 1.2, wv, h, m.facade_ind, did)
+    gable_roof(
+        city,
+        f,
+        0,
+        dv,
+        h,
+        True,
+        bw - 1.2,
+        wv,
+        1.4,
+        rng.choice((m.shed, m.rust, m.shed)),
+        did,
+    )
+    yv = -bd / 2 + 0.6 + (bd - wv - 1.8) / 2
+    for k in range(int((bw - 2) // 6.4)):
+        for s in range(rng.randint(0, 3)):
+            city.fbox(
+                f,
+                -bw / 2 + 1 + 3.1 + k * 6.4,
+                yv,
+                s * 2.5,
+                6.0,
+                2.4,
+                2.5,
+                rng.choice(m.containers),
+                did,
+            )
+
+
+def blk_yard(city, f, bw, bd, did, rng):
+    """Pátio de contêineres em fileiras, cada fileira de uma cor."""
+    m = city.m
+    blk_pad(city, f, bw, bd, did, m.concrete)
+    rows = int((bd - 0.8) // 2.7)
+    for j in range(rows):
+        color = rng.choice(m.containers)
+        dv = -bd / 2 + 0.4 + 1.35 + j * 2.7
+        for k in range(int((bw - 0.8) // 6.3)):
+            for s in range(rng.randint(1, 4)):
+                mat = color if rng.random() < 0.7 else rng.choice(m.containers)
+                city.fbox(
+                    f,
+                    -bw / 2 + 0.4 + 3.15 + k * 6.3,
+                    dv,
+                    s * 2.6,
+                    6.0,
+                    2.4,
+                    2.6,
+                    mat,
+                    did,
+                )
+
+
+def blk_admin(city, f, bw, bd, did, rng):
+    """Repartições antigas: prédio de pátio em pedra, torre de escritórios ou
+    salão de cúpula verde."""
+    m = city.m
+    blk_pad(city, f, bw, bd, did)
+    roll = rng.random()
+    if roll < 0.5:
+        h = rng.uniform(7.0, 9.5)
+        depth = 3.4
+        for side in (-1, 1):
+            dv = side * (bd / 2 - 0.6 - depth / 2)
+            city.fbox(f, 0, dv, 0, bw - 1.2, depth, h, m.stone_f, did)
+            city.fbox(f, 0, dv, h, bw - 1.0, depth + 0.3, 0.35, m.concrete_dark, did)
+            du = side * (bw / 2 - 0.6 - depth / 2)
+            city.fbox(f, du, 0, 0, depth, bd - 1.2 - 2 * depth, h, m.stone_f, did)
+        if rng.random() < 0.5:
+            dome = rng.choice((m.verdigris, m.copper))
+            city.fadd(
+                f,
+                city.hemi,
+                0,
+                -(bd / 2 - 0.6 - depth / 2),
+                h + 0.35,
+                (3.2, 3.2, 2.4),
+                dome,
+                did,
+            )
+    elif roll < 0.8:
+        s = min(bw, bd) - 4.0
+        h = rng.uniform(16.0, 27.0)
+        city.fbox(f, 0, 0, 0, bw - 1.2, bd - 1.2, 3.5, m.stone_f, did)
+        city.fbox(f, 0, 0, 3.5, s, s, h - 3.5, m.facade_tall, did)
+        city.fbox(f, 0, 0, h, s + 0.3, s + 0.3, 0.6, m.metal_dark, did)
+        city.cylinder(f.c.x, f.c.y, h + 0.6, 0.12, 4.0, m.metal, did, city.cyl8)
+    else:
+        w, d = bw - 3.0, bd - 3.0
+        city.fbox(f, 0, 0, 0, w, d, 6.0, m.stone_f, did)
+        city.fadd(
+            f,
+            city.hemi,
+            0,
+            0,
+            6.0,
+            (min(w, d) * 0.7,) * 2 + (min(w, d) * 0.45,),
+            m.verdigris,
+            did,
+        )
+        for su in (-1, 1):
+            for sv in (-1, 1):
+                city.fbox(
+                    f,
+                    su * (w / 2 - 1.0),
+                    sv * (d / 2 - 1.0),
+                    6.0,
+                    2.0,
+                    2.0,
+                    1.6,
+                    m.stone_f,
+                    did,
+                )
+
+
+def blk_park(city, f, bw, bd, did, rng):
+    m = city.m
+    blk_pad(city, f, bw, bd, did, m.grass, h=0.1)
+    city.fbox(f, 0, 0, 0, bw, 0.9, 0.13, m.sidewalk, did)
+    city.fbox(f, 0, 0, 0, 0.9, bd, 0.13, m.sidewalk, did)
+    for _ in range(int(bw * bd / 12)):
+        du, dv = (
+            rng.uniform(-bw / 2 + 1, bw / 2 - 1),
+            rng.uniform(-bd / 2 + 1, bd / 2 - 1),
+        )
+        if abs(du) > 1.4 and abs(dv) > 1.4:
+            tree(city, f.at(du, dv), did, rng)
+
+
+def blk_empty(city, f, bw, bd, did, rng):
+    """Lote vazio: o terreno fica reservado, sem prédio."""
+
+
+def blk_campus(city, f, bw, bd, did, rng):
+    """Campus de AURORA: salas de máquinas baixas e unidades de resfriamento."""
+    m = city.m
+    z = PLATEAU_H
+    city.fbox(f, 0, 0, z, bw, bd, 0.1, m.concrete, did)
+    h = rng.uniform(2.2, 3.2)
+    city.fbox(f, 0, 0.6, z, bw - 1.4, bd - 2.6, h, m.facade_ind, did)
+    for k in range(int((bw - 2) // 2.6)):
+        city.fbox(
+            f, -bw / 2 + 1.6 + k * 2.6, -bd / 2 + 0.8, z, 1.6, 1.0, 1.1, m.metal, did
+        )
+
+
+BLOCK_BUILDERS = {
+    "oldtown": blk_oldtown,
+    "slabs": blk_slabs,
+    "workshops": blk_workshops,
+    "industrial": blk_industrial,
+    "port": blk_port,
+    "yard": blk_yard,
+    "admin": blk_admin,
+    "park": blk_park,
+    "campus": blk_campus,
+    "empty": blk_empty,
+}
+# Mistura de quarteirões em cada estilo de bairro (tipo, peso).
+ZONE_MIX = {
+    "port": (("port", 7), ("industrial", 2), ("slabs", 1)),
+    "yard": (("yard", 8), ("port", 2)),
+    "industrial": (("industrial", 7), ("workshops", 2), ("port", 1)),
+    "oldtown": (("oldtown", 16), ("admin", 2), ("park", 2)),
+    "slabs": (("slabs", 13), ("oldtown", 3), ("park", 2), ("industrial", 2)),
+    "workshops": (("workshops", 5), ("industrial", 4), ("slabs", 1)),
+    "admin": (("admin", 9), ("oldtown", 6), ("slabs", 3), ("park", 2)),
+    "campus": (("campus", 2), ("empty", 3)),
+    "mixed": (("oldtown", 5), ("industrial", 4), ("slabs", 3), ("park", 1)),
+}
+VIEW = (-134.0, -84.0, 134.0, 132.0)  # parte do chão que aparece na câmera
+
+
+def fit_block(city, f, bw, bd, poly, plateau, step=2.0):
+    """Maior retângulo livre dentro do quarteirão: (du, dv, largura, fundo).
+
+    O quarteirão é amostrado numa grade; o retângulo usa só pontos dentro do
+    bairro, em terra, fora das ruas e do que já foi ocupado. Assim as bordas
+    dos bairros ganham lotes menores e irregulares, em vez de buracos.
+    """
+    nu, nv = max(2, math.ceil(bw / step)), max(2, math.ceil(bd / step))
+    us = [-bw / 2 + bw * i / nu for i in range(nu + 1)]
+    vs = [-bd / 2 + bd * j / nv for j in range(nv + 1)]
+
+    def good(u, v):
+        p = f.at(u, v)
+        if not L.point_in_poly(p.x, p.y, poly) or not L.on_land(p.x, p.y):
+            return False
+        if L.on_plateau(p.x, p.y) != plateau:
+            return False
+        return not city.blocked(p.x, p.y, 0.5, 0.6)
+
+    bad = [[0 if good(u, v) else 1 for v in vs] for u in us]
+    # Soma acumulada: quantos pontos ruins há em cada retângulo, em O(1).
+    acc = [[0] * (nv + 2) for _ in range(nu + 2)]
+    for i in range(nu + 1):
+        for j in range(nv + 1):
+            acc[i + 1][j + 1] = bad[i][j] + acc[i][j + 1] + acc[i + 1][j] - acc[i][j]
+    if acc[nu + 1][nv + 1] == 0:
+        return 0.0, 0.0, bw, bd
+    best, best_area = None, 18.0
+    for i0 in range(nu + 1):
+        for i1 in range(i0 + 1, nu + 1):
+            w = us[i1] - us[i0]
+            if w < 4.0:
+                continue
+            for j0 in range(nv + 1):
+                for j1 in range(j0 + 1, nv + 1):
+                    d = vs[j1] - vs[j0]
+                    if d < 3.6 or w * d <= best_area:
+                        continue
+                    n_bad = (
+                        acc[i1 + 1][j1 + 1]
+                        - acc[i0][j1 + 1]
+                        - acc[i1 + 1][j0]
+                        + acc[i0][j0]
+                    )
+                    if n_bad == 0:
+                        best_area = w * d
+                        best = ((us[i0] + us[i1]) / 2, (vs[j0] + vs[j1]) / 2, w, d)
+    return best
+
+
+def build_blocks(city, district_of, rng):
+    """Quarteirões de cada bairro, na grade do bairro. Um quarteirão que bate
+    em rua, setor ou água encolhe até caber."""
+    placed = 0
+    for _name, style, ang, (bw, bd), street, poly in L.ZONES:
+        a = math.radians(ang)
+        n = Vector((math.cos(a), math.sin(a), 0.0))
+        t = Vector((-n.y, n.x, 0.0))
+        o = V(poly[0])
+        xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+        x0, y0 = max(min(xs), VIEW[0]), max(min(ys), VIEW[1])
+        x1, y1 = min(max(xs), VIEW[2]), min(max(ys), VIEW[3])
+        corners = [V((x, y)) - o for x in (x0, x1) for y in (y0, y1)]
+        us = [c.dot(n) for c in corners]
+        vs = [c.dot(t) for c in corners]
+        pu, pv = bw + street, bd + street
+        plateau = style == "campus"
+        kinds, weights = zip(*ZONE_MIX[style])
+        for i in range(math.floor(min(us) / pu), math.ceil(max(us) / pu) + 1):
+            for j in range(math.floor(min(vs) / pv), math.ceil(max(vs) / pv) + 1):
+                c = o + n * (i * pu) + t * (j * pv)
+                fit = fit_block(city, Frame(c, n), bw, bd, poly, plateau)
+                if fit is None:
+                    continue
+                du, dv, w, d = fit
+                g = Frame(c + n * du + t * dv, n)
+                kind = rng.choices(kinds, weights)[0]
+                if min(w, d) < 8.0 and kind in ("admin", "yard"):
+                    kind = "slabs" if kind == "admin" else "port"
+                did = district_of(g.c.x, g.c.y)
+                BLOCK_BUILDERS[kind](city, g, w, d, did, rng)
+                city.claim_rect(g, w / 2, d / 2)
+                placed += 1
+    print(f"[city-map] {placed} quarteirões")
+
+
+def riverside_trees(city, rng):
+    """Árvores na beira do canal, do lado norte."""
+    for p in resample(L.offset_line(L.RIVER, L.RIVER_W / 2 + 2.2), 4.0):
+        if L.on_land(p.x, p.y) and city.free(p.x, p.y, 1.0, 0.4, False):
+            tree(city, p, None, rng)
+            city.claim(p.x, p.y, 1.2)
 
 
 # ------------------------------------------------------------------ render
-def setup_world(city, fog):
+def setup_world(city):
+    """Céu de entardecer encoberto e o sol baixo a sudoeste."""
     scene = city.scene
-    world = bpy.data.worlds.new("night")
+    world = bpy.data.worlds.new("dusk")
     scene.world = world
     if world.node_tree is None:
         world.use_nodes = True
@@ -1969,35 +2406,45 @@ def setup_world(city, fog):
         k.n.remove(node)
     out = k.node("ShaderNodeOutputWorld")
     bg = k.node("ShaderNodeBackground")
-    bg.inputs["Color"].default_value = (0.016, 0.017, 0.018, 1.0)
-    bg.inputs["Strength"].default_value = 1.0
+    coord = k.node("ShaderNodeTexCoord")
+    ramp = k.node("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (*SKY_HORIZON, 1.0)
+    ramp.color_ramp.elements[1].position = 0.6
+    ramp.color_ramp.elements[1].color = (*SKY_ZENITH, 1.0)
+    k.feed(
+        ramp.inputs["Fac"],
+        k.math("MAXIMUM", k.xyz(coord.outputs["Generated"])["Z"], 0.0),
+    )
+    k.l.new(ramp.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = SKY_STRENGTH
     k.l.new(bg.outputs[0], out.inputs["Surface"])
-    if fog > 0:
-        vol = k.node("ShaderNodeVolumePrincipled")
-        vol.inputs["Density"].default_value = fog
-        vol.inputs["Color"].default_value = (0.62, 0.62, 0.6, 1.0)
-        vol.inputs["Anisotropy"].default_value = 0.35
-        k.l.new(vol.outputs[0], out.inputs["Volume"])
+
+    data = bpy.data.lights.new("sun", "SUN")
+    data.energy = SUN_ENERGY
+    data.color = SUN_COLOR
+    data.angle = math.radians(1.5)
+    sun = bpy.data.objects.new("sun", data)
+    scene.collection.objects.link(sun)
+    el, az = math.radians(SUN_ELEVATION), math.radians(SUN_AZIMUTH)
+    to_sun = Vector(
+        (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))
+    )
+    sun.rotation_euler = (-to_sun).to_track_quat("-Z", "Y").to_euler()
 
 
 def setup_camera(city, width, height):
     scene = city.scene
     data = bpy.data.cameras.new("map_cam")
     data.type = "ORTHO"
-    data.ortho_scale = ORTHO_SCALE
+    data.ortho_scale = L.ORTHO_SCALE
     data.clip_start = 150.0
-    data.clip_end = 600.0
+    data.clip_end = 650.0
     cam = bpy.data.objects.new("map_cam", data)
     scene.collection.objects.link(cam)
-    el, az = math.radians(CAMERA_ELEVATION), math.radians(CAMERA_AZIMUTH)
-    target = Vector(CAMERA_TARGET)
-    cam.location = (
-        target
-        + Vector(
-            (math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))
-        )
-        * 350
-    )
+    el = math.radians(L.CAMERA_ELEVATION)
+    target = Vector(L.CAMERA_TARGET)
+    cam.location = target + Vector((0.0, -math.cos(el), math.sin(el))) * 350
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam
     scene.render.resolution_x = width
@@ -2021,8 +2468,6 @@ def render_beauty(city, path, samples):
     scene.eevee.taa_render_samples = samples
     scene.eevee.use_raytracing = True
     scene.eevee.use_shadows = True
-    scene.eevee.volumetric_tile_size = "4"
-    scene.eevee.volumetric_samples = 64
     scene.render.film_transparent = False
     scene.render.dither_intensity = 1.0
     vs = scene.view_settings
@@ -2033,7 +2478,7 @@ def render_beauty(city, path, samples):
             break
         except TypeError:
             continue
-    vs.exposure = 0.6
+    vs.exposure = EXPOSURE
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_depth = "8"
     scene.render.filepath = str(path)
@@ -2142,8 +2587,9 @@ def export_network(city, cam):
         return Vector((p.x, p.y, ground_z(p) + 0.3))
 
     links = []
-    for a, b, kind, pts in network_links():
-        world = [lifted(p) for p in resample(pts, 1.2)]
+    for a, b, kind, pts in L.LINKS:
+        path = pts if a in CORE_IDS and b in CORE_IDS else L.link_path(pts)
+        world = [lifted(p) for p in resample(path, 1.2)]
         hidden = smooth_flags([not sight.visible(p) for p in world])
         px = [to_px(scene, cam, p) for p in world]
         mid = len(px) // 2
@@ -2160,11 +2606,7 @@ def export_network(city, cam):
             }
         )
 
-    nodes = {did: surface_node(deg) for did, deg, _ in SURFACE}
-    nodes.update({did: core_point(deg, CORE_NET_R) for did, deg in CORE})
-    nodes[ORACLE] = core_point(ORACLE_NODE_DEG, SPIRE_NET_R)
-    nodes = {did: to_px(scene, cam, lifted(p)) for did, p in nodes.items()}
-
+    nodes = {did: to_px(scene, cam, lifted(V(p))) for did, p in L.all_nodes().items()}
     signals = [
         {"district": did, "kind": kind, "px": to_px(scene, cam, p)}
         for did, kind, p in city.signals
@@ -2188,56 +2630,45 @@ def main():
     city = City(args.seed)
     rng = city.rng
 
-    centers = {}
-    for did, deg, r in SURFACE:
-        p, n = ring_point(deg)
-        centers[did] = (p + n * (r + 6.0), r)
+    surface = [(sid, V(c), r) for sid, c, _, r, _ in L.SURFACE]
+    core = [(cid, V(c), L.CORE_FACILITY_R) for cid, c, _ in L.CORE]
+    core.append((ORACLE, V(L.TOWER), 8.0))
 
-    def district_of(x, y, reach=24.0):
+    def district_of(x, y):
+        """Setor dono de um ponto, para a máscara de luz; None longe de todos."""
+        pool, reach = (core, 7.0) if L.on_plateau(x, y) else (surface, 16.0)
         best, best_d = None, reach
-        for did, (c, r) in centers.items():
+        for did, c, r in pool:
             d = math.hypot(x - c.x, y - c.y) - r
             if d < best_d:
                 best, best_d = did, d
         return best
 
-    build_ground(city)
+    build_terrain(city)
+    build_streets(city)
+    build_rail(city)
     anchors = {}
-    for did, deg, r in SURFACE:
-        c, _ = centers[did]
-        p, n = ring_point(deg)
-        # Rua curta do anel até a borda do setor
-        a = p
-        b = p + n * 6.5
-        mid = (a + b) / 2
-        city.box(
-            mid.x,
-            mid.y,
-            0.03,
-            (b - a).length,
-            3.4,
-            0.05,
-            city.m.road,
-            did,
-            math.atan2(n.y, n.x),
-        )
-        city.segments.append(((a.x, a.y), (b.x, b.y), 1.7))
-        anchors[did] = LANDMARKS[did](city, Frame(c, n), did, rng)
+    for sid, c, deg, _, _ in L.SURFACE:
+        f = Frame(V(c), V(L.sector_frame(deg)))
+        anchors[sid] = LANDMARKS[sid](city, f, sid, rng)
     anchors.update(build_core(city))
-    build_pads(city, centers)
-    build_boulevards(city, centers, district_of)
-    build_ring_streetlamps(city, district_of)
     build_network(city)
-    for did, _, r in SURFACE:
-        c, _ = centers[did]
-        # O marco já reservou o próprio chão; os prédios preenchem o resto.
-        scatter_district(city, did, c, 3.0, r + 2.0, rng)
-    scatter_filler(city, district_of, rng)
+    for pts in L.PIPES:
+        pipe_rack(city, pts, None)
+    for pts in L.POWER_LINES:
+        power_line(city, pts)
+    riverside_trees(city, rng)
+    build_blocks(city, district_of, rng)
+    for a, b, _, pts in L.LINKS:
+        if not (a in CORE_IDS and b in CORE_IDS):
+            streetlamps_along(city, pts, L.ROAD_W, district_of)
+    for width, pts in L.ROADS:
+        streetlamps_along(city, pts, width, district_of, spacing=14.0)
     print(
         f"[city-map] cena montada: {len(city.scene.objects)} objetos em {time.time() - t0:.1f}s"
     )
 
-    setup_world(city, args.fog)
+    setup_world(city)
     cam = setup_camera(city, args.width, args.height)
     if args.save_blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(out / "city_map.blend"))
@@ -2250,7 +2681,7 @@ def main():
         set_lights(city, False)
         render_beauty(city, out / "city_dark.png", args.samples)
 
-    order = [d for d, _, _ in SURFACE] + [d for d, _ in CORE] + [ORACLE]
+    order = [sid for sid, *_ in L.SURFACE] + [cid for cid, _, _ in L.CORE] + [ORACLE]
     colors = dict(zip(order, id_palette(len(order))))
     if "id" in only:
         render_ids(city, out / "city_id.png", colors)
@@ -2260,18 +2691,14 @@ def main():
     origin = to_px(scene, cam, (0, 0, 0))
     ex = to_px(scene, cam, (1, 0, 0))
     ey = to_px(scene, cam, (0, 1, 0))
+    centers = {sid: (V(c), r, "surface", 0.0) for sid, c, _, r, _ in L.SURFACE}
+    centers.update(
+        {cid: (V(c), L.CORE_FACILITY_R, "core", PLATEAU_H) for cid, c, _ in L.CORE}
+    )
+    centers[ORACLE] = (V(L.TOWER), 8.0, "core", PLATEAU_H)
     districts = []
     for i, did in enumerate(order):
-        if did in centers:
-            c, r = centers[did]
-            kind = "surface"
-        elif did == ORACLE:
-            c, r, kind = CORE_C, SPIRE_R, "core"
-        else:
-            deg = dict(CORE)[did]
-            a = math.radians(deg)
-            c = CORE_C + Vector((math.cos(a), math.sin(a), 0)) * FACILITY_RING
-            r, kind = FACILITY_R, "core"
+        c, r, kind, z = centers[did]
         districts.append(
             {
                 "id": did,
@@ -2279,9 +2706,7 @@ def main():
                 "order": i,
                 "ground": [round(c.x, 2), round(c.y, 2)],
                 "radius": r,
-                "center_px": to_px(
-                    scene, cam, (c.x, c.y, PLATEAU_H if kind == "core" else 0.0)
-                ),
+                "center_px": to_px(scene, cam, (c.x, c.y, z)),
                 "anchor_px": to_px(scene, cam, anchors[did]),
                 "node_px": nodes[did],
                 "id_color": [round(v * 255) for v in colors[did]],
@@ -2290,7 +2715,7 @@ def main():
     info = {
         "width": args.width,
         "height": args.height,
-        "core": {"ground": [CORE_C.x, CORE_C.y], "radius": MOAT_R},
+        "core": {"polygon": [list(p) for p in L.PLATEAU]},
         "ground_px": {
             "origin": origin,
             "ex": [ex[0] - origin[0], ex[1] - origin[1]],

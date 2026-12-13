@@ -1,5 +1,5 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
-import { BookOpen, CheckCircle2, ChevronRight, GitBranch, Lock, LogOut, Settings, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
+import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { useGame } from "@/contexts/GameContext";
 import { WORLDS } from "@/lib/challenges";
@@ -24,9 +24,10 @@ import { DocksRadio } from "@/components/DocksRadio";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
-import { CityMap, type MapSector } from "@/components/CityMap";
+import { CityMap, StateGlyph, type MapSector } from "@/components/CityMap";
 import { useState, useEffect } from "react";
 import { SECTOR_ROLES, SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
+import { MARKER_LABELS, getMarkerState, type MarkerState } from "@/lib/cityNetwork";
 
 
 const DS_WORLD_IDS = new Set([
@@ -51,13 +52,69 @@ const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
 const ROUTE = [...SURFACE_SECTORS, ...CORE_SECTORS];
 const RECOMMENDED_PYTHON_CHALLENGES = 20;
 
-/** Cor do estado no painel: a mesma do nó do setor no mapa. */
-const STATUS_TONE: Record<SectorStatus, string> = {
-  locked: "text-[#aeb7b2]",
+/** Cor do estado no painel: a mesma da placa do setor no mapa. */
+const STATE_TONE: Record<MarkerState, string> = {
+  restored: "text-[#e3a857]",
   available: "text-[#e5e6da]",
   "in-progress": "text-[#e5e6da]",
-  restored: "text-[#e3a857]",
+  blocked: "text-[#aeb7b2]",
+  unknown: "text-[#8a918d]",
 };
+
+/**
+ * Cabeçalho do mapa: o ato da história em que o jogador está (docs/historia.md).
+ * A contagem técnica de desafios fica no perfil.
+ */
+const ACTS = {
+  pt: [
+    { label: "Ato I", title: "A Invasão", network: "Rede de serviço da superfície", unit: "setores restaurados" },
+    { label: "Ato II", title: "A Mente da Máquina", network: "Rede do Core", unit: "instalações restauradas" },
+  ],
+  en: [
+    { label: "Act I", title: "The Invasion", network: "Surface service grid", unit: "sectors restored" },
+    { label: "Act II", title: "The Machine's Mind", network: "Core network", unit: "facilities restored" },
+  ],
+};
+
+const PANEL_TEXT = {
+  pt: {
+    surface: "Superfície",
+    situation: "Situação atual",
+    outcome: "Resultado",
+    objective: "Próximo objetivo",
+    access: "Acesso",
+    fullGameNote: "Este setor faz parte do jogo completo.",
+    of: "de",
+  },
+  en: {
+    surface: "Surface",
+    situation: "Current situation",
+    outcome: "Outcome",
+    objective: "Next objective",
+    access: "Access",
+    fullGameNote: "This sector is part of the full game.",
+    of: "of",
+  },
+};
+
+/** Barra de missões principais em segmentos, um por missão. */
+function MissionGauge({ done, total }: { done: number; total: number }) {
+  if (total <= 0) return null;
+  if (total > 24) {
+    return (
+      <div aria-hidden="true" className="mt-2 h-1.5 bg-[#252b29]">
+        <div className="h-full bg-[#e5e6da]" style={{ width: `${(done / total) * 100}%` }} />
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden="true" className="mt-2 flex h-1.5 gap-[3px]">
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} className={`flex-1 ${i < done ? "bg-[#e5e6da]" : "bg-[#252b29]"}`} />
+      ))}
+    </div>
+  );
+}
 
 type Props = {
   onSelectWorld: (worldId: string) => void;
@@ -77,8 +134,6 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     getPlayerLevel,
     isWorldUnlocked,
     isChallengeCompleted,
-    getCompletedCount,
-    getTotalChallenges,
     hasHydrated,
   } = useGame();
   const { user, logout } = useAuth();
@@ -220,6 +275,16 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   });
   type SectorView = (typeof sectors)[number];
 
+  const statusById = new Map(sectors.map((sector) => [sector.world.id, sector.status]));
+  const markerState = ({ status, plan }: SectorView): MarkerState =>
+    getMarkerState(status, plan?.unlock.kind === "milestone" ? statusById.get(plan.unlock.worldId) : undefined);
+  /** S-01 a S-08 na superfície, C-01 a C-08 no Core: o mesmo código no mapa e no painel. */
+  const sectorCode = (rawWorld: World) => {
+    const surfaceIndex = SURFACE_SECTORS.indexOf(rawWorld);
+    const index = surfaceIndex >= 0 ? surfaceIndex : CORE_SECTORS.indexOf(rawWorld);
+    return `${surfaceIndex >= 0 ? "S" : "C"}-${String(index + 1).padStart(2, "0")}`;
+  };
+
   // Setor em andamento: o primeiro da rota que está aberto e ainda não foi restaurado.
   const currentSector =
     sectors.find((sector) => sector.unlocked && sector.status !== "restored") ??
@@ -229,94 +294,159 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const mapSectors: MapSector[] = sectors.map((sector) => ({
     id: sector.world.id,
     title: sector.world.title,
+    code: sectorCode(sector.rawWorld),
     status: sector.status,
+    state: markerState(sector),
     statusLabel: sector.statusLabel,
     progress: sector.main.total > 0 ? sector.main.done / sector.main.total : 0,
   }));
 
-  const renderPanel = ({ rawWorld, world, unlocked, demoLocked, plan, status, statusLabel, main }: SectorView) => {
-    const surfaceIndex = SURFACE_SECTORS.indexOf(rawWorld);
-    const number = surfaceIndex >= 0 ? surfaceIndex + 1 : CORE_SECTORS.indexOf(rawWorld) + 1;
-    const region = surfaceIndex >= 0 ? (lang === "en" ? "Sector" : "Setor") : "Core";
+  // Ato da história: o Core só vira a frente principal depois da superfície.
+  const inCore = CORE_SECTORS.includes(currentSector.rawWorld);
+  const act = ACTS[lang][inCore ? 1 : 0];
+  const actSectors = inCore ? CORE_SECTORS : SURFACE_SECTORS;
+  const actRestored = sectors.filter(
+    (sector) => actSectors.includes(sector.rawWorld) && sector.status === "restored",
+  ).length;
+  const text = PANEL_TEXT[lang];
+
+  const renderPanel = (sector: SectorView) => {
+    const { rawWorld, world, unlocked, demoLocked, plan, status, statusLabel, main } = sector;
+    const state = markerState(sector);
+    const surface = SURFACE_SECTORS.includes(rawWorld);
     const thumbnail = SECTOR_THUMBNAILS[world.id] ?? world.bgImage;
     const total = world.challenges.length;
     const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
-    const { latest } = getSectorStory(world.id, isChallengeCompleted);
+    const { latest, next } = getSectorStory(world.id, isChallengeCompleted);
     const restored = status === "restored";
     const role = SECTOR_ROLES[world.id]?.[lang];
+
+    // Situação: o resultado quando restaurado, o último avanço da investigação
+    // quando aberto, e a chamada do setor quando ainda fechado.
+    const situation = restored && plan
+      ? {
+          label: text.outcome,
+          headline: plan.milestone.title[lang],
+          quote: plan.milestone.reward.text[lang],
+          speaker: [plan.milestone.reward.speaker, plan.milestone.reward.title[lang]].filter(Boolean).join(" · "),
+        }
+      : unlocked && latest
+        ? { label: text.situation, headline: latest.text[lang].title, quote: latest.text[lang].reply, speaker: latest.speaker }
+        : { label: text.situation, headline: null, quote: SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore, speaker: null };
+    const objective = restored
+      ? null
+      : unlocked
+        ? next && { label: text.objective, body: next.text[lang].objective }
+        : demoLocked
+          ? { label: text.access, body: text.fullGameNote }
+          : { label: text.access, body: plan?.requirement[lang] ?? t("sealed") };
 
     return (
       <aside
         aria-labelledby="map-sector-title"
-        className="flex min-w-0 flex-col overflow-hidden rounded-sm border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#111716]"
+        className="flex min-w-0 flex-col border border-[#3c443d] bg-[#111716] xl:w-[clamp(320px,22vw,520px)] xl:shrink-0 xl:overflow-y-auto xl:border-y-0 xl:border-r-0"
       >
-        <div className="relative h-36 shrink-0 overflow-hidden bg-[#0b0d0d] lg:h-40">
+        {/* 1. Identificação */}
+        <div className="flex items-center gap-2.5 border-b border-[#3c443d] px-4 py-2.5 font-['Quest_Archive'] text-[13px] uppercase leading-none tracking-[0.08em]">
+          <span className="bg-[#d1b076] px-1.5 py-1 tabular-nums text-[#111716]">{sectorCode(rawWorld)}</span>
+          <span className="min-w-0 truncate text-[#aeb7b2]">
+            {surface ? text.surface : "Core"}
+            {role && <> · {role}</>}
+          </span>
+        </div>
+
+        {/* 2. Ilustração do lugar */}
+        <div className="aspect-[16/9] shrink-0 overflow-hidden border-b border-[#3c443d] bg-[#0b0d0d] xl:aspect-auto xl:h-[clamp(8.5rem,30vh,20rem)]">
           {thumbnail && (
             <img
               src={thumbnail}
               alt=""
-              className={`size-full object-cover ${unlocked ? "opacity-90 saturate-[0.8]" : "opacity-45 grayscale"}`}
+              className={`size-full object-cover ${unlocked ? "opacity-90 saturate-[0.6]" : "opacity-45 grayscale"}`}
             />
           )}
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#111716] via-[#111716]/10 to-transparent" />
         </div>
-        <div className="flex flex-1 flex-col px-4 pb-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aeb7b2]">
-            {region} {String(number).padStart(2, "0")}
-            {role && <> · {role}</>}
-          </p>
-          <h2
-            id="map-sector-title"
-            className="mt-1.5 font-['Quest_Archive'] text-[26px] uppercase leading-[0.95] tracking-[0.02em] text-[#e5e6da]"
-          >
-            {world.title}
-          </h2>
-          <p className={`mt-2 flex items-center gap-1.5 text-sm ${STATUS_TONE[status]}`}>
-            {restored ? (
-              <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <span
-                aria-hidden="true"
-                className={`size-2 shrink-0 ${status === "locked" ? "border border-current" : "bg-current"}`}
-              />
-            )}
-            {statusLabel}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-[#c9ccc4]">
-            {unlocked && latest && !restored ? latest.text[lang].title : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
-          </p>
-          <div className="mt-auto pt-4">
-            <div className="border-t border-[#3c443d] pt-3">
-              {unlocked ? (
+
+        <div className="flex flex-1 flex-col gap-4 px-4 pb-4 pt-3.5 xl:pb-16">
+          {/* 3. Nome e 4. estado operacional */}
+          <div>
+            <h2
+              id="map-sector-title"
+              className="font-['Quest_Archive'] text-[28px] uppercase leading-[0.95] tracking-[0.02em] text-[#e5e6da]"
+            >
+              {world.title}
+            </h2>
+            <p className={`mt-2 flex items-center gap-2 text-sm ${STATE_TONE[state]}`}>
+              <StateGlyph state={state} className="size-3.5 shrink-0" />
+              <span className="font-['Quest_Archive'] text-[13px] uppercase tracking-[0.08em]">
+                {MARKER_LABELS[lang][state]}
+              </span>
+              {statusLabel && (
                 <>
-                  <p className="font-mono text-xs tabular-nums text-[#aeb7b2]">
-                    {main.done}/{main.total} {ps.mainMissions.toLowerCase()}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => openSector(rawWorld)}
-                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[#e5e6da] px-4 py-2 text-sm font-semibold text-[#111716] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e6da]"
-                  >
-                    {completed === total ? t("revisit") : completed > 0 ? t("continueJourney") : t("openSector")}
-                    <ChevronRight className="size-4" aria-hidden="true" />
-                  </button>
+                  <span aria-hidden="true" className="text-[#3c443d]">/</span>
+                  <span className="min-w-0">{statusLabel}</span>
                 </>
-              ) : demoLocked && onDemoLocked ? (
-                <button
-                  type="button"
-                  onClick={onDemoLocked}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm border border-[#d1b076]/70 px-4 py-2 text-sm font-semibold text-[#e9d3a6] transition-colors hover:bg-[#d1b076]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d1b076]"
-                >
-                  <Lock className="size-3.5" aria-hidden="true" />
-                  {fullGameLabel}
-                </button>
-              ) : (
-                <p className="flex items-start gap-1.5 text-sm text-[#c9ccc4]">
-                  <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                  {plan?.requirement[lang] ?? t("sealed")}
-                </p>
               )}
-            </div>
+            </p>
+          </div>
+
+          {/* 5. Situação narrativa */}
+          <section className="border-t border-[#3c443d] pt-3">
+            <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#8a918d]">
+              {situation.label}
+            </h3>
+            {situation.headline && (
+              <p className="mt-1.5 text-[15px] font-medium leading-snug text-[#e5e6da]">{situation.headline}</p>
+            )}
+            <p
+              className={`mt-1.5 text-sm leading-relaxed text-[#c9ccc4] ${situation.speaker ? "border-l-2 border-[#3c443d] pl-3" : ""}`}
+            >
+              {situation.quote}
+            </p>
+            {situation.speaker && <p className="mt-1 pl-3.5 text-xs text-[#8a918d]">{situation.speaker}</p>}
+          </section>
+
+          {/* 6. Objetivo disponível */}
+          {objective && (
+            <section>
+              <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#8a918d]">
+                {objective.label}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#e5e6da]">{objective.body}</p>
+            </section>
+          )}
+
+          {/* 7. Progresso essencial e 8. ação principal */}
+          <div className="mt-auto">
+            {unlocked && main.total > 0 && (
+              <div className="mb-3.5">
+                <p className="flex items-baseline justify-between gap-3 text-xs text-[#aeb7b2]">
+                  <span>{ps.mainMissions}</span>
+                  <span className="tabular-nums text-[#e5e6da]">
+                    {main.done} {text.of} {main.total}
+                  </span>
+                </p>
+                <MissionGauge done={main.done} total={main.total} />
+              </div>
+            )}
+            {unlocked ? (
+              <button
+                type="button"
+                onClick={() => openSector(rawWorld)}
+                className="inline-flex w-full items-center justify-center gap-1.5 bg-[#e5e6da] px-4 py-2.5 text-sm font-semibold text-[#111716] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e6da]"
+              >
+                {completed === total ? t("revisit") : completed > 0 ? t("continueJourney") : t("openSector")}
+                <ChevronRight className="size-4" aria-hidden="true" />
+              </button>
+            ) : demoLocked && onDemoLocked ? (
+              <button
+                type="button"
+                onClick={onDemoLocked}
+                className="inline-flex w-full items-center justify-center gap-1.5 border border-[#d1b076]/70 px-4 py-2.5 text-sm font-semibold text-[#e9d3a6] transition-colors hover:bg-[#d1b076]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d1b076]"
+              >
+                <Lock className="size-3.5" aria-hidden="true" />
+                {fullGameLabel}
+              </button>
+            ) : null}
           </div>
         </div>
       </aside>
@@ -324,8 +454,9 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   };
 
   return (
-    <div className="min-h-dvh overflow-x-hidden bg-[#0a0d0d] text-slate-100">      <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 md:px-6">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-[#0a0d0d] text-slate-100 xl:h-dvh xl:overflow-hidden">
+      <header className="sticky top-0 z-40 shrink-0 border-b border-[#3c443d] bg-[#0c1010]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 md:px-5">
           <button
             className="group flex items-center gap-3"
             onClick={() => window.location.reload()}
@@ -335,19 +466,19 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               alt=""
               className="size-8 shrink-0 object-contain"
             />
-            <span className="text-base font-semibold text-slate-100">Python Quest</span>
+            <span className="font-['Quest_Archive'] text-[17px] uppercase tracking-[0.08em] text-[#e5e6da]">Python Quest</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-2 md:gap-3">
-            <div className="hidden sm:flex items-center bg-white/5 border border-white/10 rounded-xl p-1 shadow-sm mr-2 backdrop-blur-md">
-              <Button variant="ghost" size="icon" onClick={() => setShowTour(true)} className="h-8 w-8 text-slate-400 hover:text-sky-400 hover:bg-sky-500/10" title={lang === "en" ? "Tutorial" : "Tutorial"}>
+            <div className="mr-2 hidden items-center border border-[#3c443d] bg-[#111716] p-0.5 sm:flex">
+              <Button variant="ghost" size="icon" onClick={() => setShowTour(true)} className="h-8 w-8 rounded-sm text-[#aeb7b2] hover:bg-white/5 hover:text-[#e5e6da]" title={lang === "en" ? "Tutorial" : "Tutorial"}>
                 <HelpCircle className="w-4 h-4" />
               </Button>
               <VolumeControl isMuted={state.isMuted} onToggleMute={() => dispatch({ type: "TOGGLE_MUTE" })} />
-              <Button id="tutorial-codex" variant="ghost" size="icon" onClick={() => setIsCodexOpen(true)} className="h-8 w-8 text-slate-400 hover:text-sky-400 hover:bg-sky-500/10" title={lang === "en" ? "Python Guide" : "Guia Python"}>
+              <Button id="tutorial-codex" variant="ghost" size="icon" onClick={() => setIsCodexOpen(true)} className="h-8 w-8 rounded-sm text-[#aeb7b2] hover:bg-white/5 hover:text-[#e5e6da]" title={lang === "en" ? "Python Guide" : "Guia Python"}>
                 <BookOpen className="w-4 h-4" />
               </Button>
-              <Button variant="ghost" size="icon" onClick={() => setIsSettingsOpen(true)} className="h-8 w-8 text-slate-400 hover:text-amber-400 hover:bg-amber-500/10" title={t("settingsTooltip")}>
+              <Button variant="ghost" size="icon" onClick={() => setIsSettingsOpen(true)} className="h-8 w-8 rounded-sm text-[#aeb7b2] hover:bg-white/5 hover:text-[#e5e6da]" title={t("settingsTooltip")}>
                 <Settings className="w-4 h-4" />
               </Button>
             </div>
@@ -355,10 +486,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             <button
               onClick={() => setIsAchievementsOpen(true)}
               aria-label={t("achievementsTooltip")}
-              className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl transition-all border border-white/10 shadow-sm group backdrop-blur-md"
+              className="flex items-center gap-2 border border-[#3c443d] bg-[#111716] px-3 py-1.5 transition-colors hover:border-[#8a918d]"
             >
-              <AchievementIcon className="size-4 text-amber-400" />
-              <span className="text-xs font-semibold text-white">{unlockedAchievements.length}/{listedAchievements.length}</span>
+              <AchievementIcon className="size-4 text-[#d1b076]" />
+              <span className="text-xs font-semibold tabular-nums text-[#e5e6da]">{unlockedAchievements.length}/{listedAchievements.length}</span>
             </button>
 
             <div id="tutorial-simulators" className="flex items-center gap-2">
@@ -367,7 +498,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 variant="ghost"
                 size="icon"
                 onClick={onOpenGitSimulator}
-                className="h-9 w-9 text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-xl transition-all border border-white/5 shadow-sm"
+                className="h-9 w-9 rounded-sm border border-[#3c443d] text-[#aeb7b2] transition-colors hover:bg-white/5 hover:text-[#e5e6da]"
                 title={lang === "en" ? "Learn Git & GitHub" : "Aprender Git & GitHub"}
               >
                 <GitBranch className="w-4 h-4" />
@@ -378,7 +509,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 variant="ghost"
                 size="icon"
                 onClick={onOpenDockerSimulator}
-                className="h-9 w-9 text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-xl transition-all border border-white/5 shadow-sm"
+                className="h-9 w-9 rounded-sm border border-[#3c443d] text-[#aeb7b2] transition-colors hover:bg-white/5 hover:text-[#e5e6da]"
                 title={lang === "en" ? "Learn Docker" : "Aprender Docker"}
               >
                 <Container className="w-4 h-4" />
@@ -389,7 +520,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 variant="ghost"
                 size="icon"
                 onClick={onOpenNetworkSimulator}
-                className="h-9 w-9 text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 rounded-xl transition-all border border-white/5 shadow-sm"
+                className="h-9 w-9 rounded-sm border border-[#3c443d] text-[#aeb7b2] transition-colors hover:bg-white/5 hover:text-[#e5e6da]"
                 title={lang === "en" ? "Learn Networking" : "Aprender Redes"}
               >
                 <Wifi className="w-4 h-4" />
@@ -401,7 +532,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                   variant="ghost"
                   size="icon"
                   onClick={onOpenCyberSecSimulator}
-                  className="h-9 w-9 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all border border-white/5 shadow-sm"
+                  className="h-9 w-9 rounded-sm border border-[#3c443d] text-[#aeb7b2] transition-colors hover:bg-white/5 hover:text-[#e5e6da]"
                   title={lang === "en" ? "Learn CyberSecurity" : "Aprender CyberSegurança"}
                 >
                   <ShieldAlert className="w-4 h-4" />
@@ -414,7 +545,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 variant="ghost"
                 size="icon"
                 asChild
-                className="h-9 w-9 text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 rounded-xl transition-all border border-white/5 shadow-sm"
+                className="h-9 w-9 rounded-sm border border-[#3c443d] text-[#aeb7b2] transition-colors hover:bg-white/5 hover:text-[#e5e6da]"
                 title={lang === "en" ? "Learn SQL (Query Quest)" : "Aprender SQL (Query Quest)"}
               >
                 <a href="https://queryquest.com.br/" target="_blank" rel="noopener noreferrer">
@@ -423,22 +554,22 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               </Button>
             )}
 
-            <div className="h-8 w-px bg-white/10 mx-1 hidden md:block" />
+            <div className="mx-1 hidden h-8 w-px bg-[#3c443d] md:block" />
 
             <button
               id="tutorial-profile"
               type="button"
               onClick={onOpenProfile}
               aria-label={lang === "en" ? "Open profile" : "Abrir perfil"}
-              className="inline-flex items-center gap-2 rounded-md px-1 py-0.5 text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-400 sm:px-2"
+              className="inline-flex items-center gap-2 rounded-sm px-1 py-0.5 text-[#e5e6da] transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-[#d1b076] sm:px-2"
             >
               {showXp && <span className="hidden text-right text-xs sm:block">
                 <span className="block font-semibold">{localizedTitle}</span>
-                <span className="block whitespace-nowrap text-slate-400 tabular-nums">
+                <span className="block whitespace-nowrap text-[#aeb7b2] tabular-nums">
                   {lang === "en" ? "Level" : "Nível"} {level} · {formatNumber(state.totalXP, lang)} XP
                 </span>
               </span>}
-              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-slate-600 bg-slate-800 text-xs font-semibold">
+              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-sm border border-[#3c443d] bg-[#1a201f] text-xs font-semibold">
                 {user?.avatarUrl
                   ? <img src={user.avatarUrl} alt="" className="size-full object-cover" />
                   : user?.avatarEmoji?.startsWith("/")
@@ -448,7 +579,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             </button>
 
             {!isSteamMode() && (
-              <Button variant="ghost" size="icon" onClick={logout} className="h-9 w-9 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-colors">
+              <Button variant="ghost" size="icon" onClick={logout} className="h-9 w-9 rounded-sm text-[#8a918d] transition-colors hover:bg-white/5 hover:text-[#e5e6da]">
                 <LogOut className="w-4 h-4" />
               </Button>
             )}
@@ -456,29 +587,42 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
-        <header id="tutorial-intro" className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl">{t("mapTitle")}</h1>
-            <p className="mt-2 text-sm tabular-nums text-slate-300">
-              {getCompletedCount()} {t("of")} {getTotalChallenges()} {t("mapChallengesCompleted")}
+      <main className="flex flex-1 flex-col gap-4 p-4 sm:p-5 xl:min-h-0 xl:flex-row xl:gap-0 xl:p-0">
+        <CityMap
+          id="tutorial-worlds"
+          coreId="tutorial-ds"
+          label={lang === "en" ? "City sectors" : "Setores da cidade"}
+          sectors={mapSectors}
+          selectedId={selectedSector.world.id}
+          currentId={currentSector.world.id}
+          onSelect={setSelectedId}
+          fill
+          className="xl:min-h-0 xl:flex-1"
+        >
+          <header
+            id="tutorial-intro"
+            className="absolute left-3 top-3 z-40 max-w-[calc(100%-1.5rem)] border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#0c1010]/90 px-4 pb-3 pt-2.5 sm:max-w-[26rem]"
+          >
+            <h1>
+              <span className="block font-['Quest_Archive'] text-[13px] uppercase tracking-[0.16em] text-[#d1b076]">
+                {act.label}
+              </span>
+              <span className="mt-0.5 block font-['Quest_Archive'] text-[30px] uppercase leading-none tracking-[0.02em] text-[#e5e6da]">
+                {act.title}
+              </span>
+            </h1>
+            <p className="mt-2 text-[13px] text-[#aeb7b2]">
+              {act.network} · <span className="tabular-nums text-[#e5e6da]">{actRestored}</span> {text.of}{" "}
+              <span className="tabular-nums">{actSectors.length}</span> {act.unit}
             </p>
+          </header>
+          <div className="absolute right-3 top-3 z-40">
+            <DocksRadio entries={docksLog} />
           </div>
-          <DocksRadio entries={docksLog} />
-        </header>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
-          <CityMap
-            id="tutorial-worlds"
-            coreId="tutorial-ds"
-            label={lang === "en" ? "City sectors" : "Setores da cidade"}
-            sectors={mapSectors}
-            selectedId={selectedSector.world.id}
-            currentId={currentSector.world.id}
-            onSelect={setSelectedId}
-          />
-          {renderPanel(selectedSector)}
-        </div>
-      </main>      <Codex isOpen={isCodexOpen} onClose={() => setIsCodexOpen(false)} />
+        </CityMap>
+        {renderPanel(selectedSector)}
+      </main>
+      <Codex isOpen={isCodexOpen} onClose={() => setIsCodexOpen(false)} />
       <AchievementsModal isOpen={isAchievementsOpen} onClose={() => setIsAchievementsOpen(false)} />
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       <DataScienceReadinessDialog

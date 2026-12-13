@@ -1,12 +1,14 @@
-import type { CSSProperties } from "react";
-import { Lock } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import cityMap from "@/lib/cityMap.json";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   LINK_STATES,
+  MARKER_LABELS,
+  MARKER_STATES,
   getLinkState,
   getSignalState,
   type LinkKind,
+  type MarkerState,
   type SignalKind,
 } from "@/lib/cityNetwork";
 import type { SectorStatus } from "@/lib/progression/types";
@@ -17,8 +19,12 @@ import "./CityMap.css";
  *
  * Camadas, de baixo para cima: a cidade comprometida; a cidade acesa recortada
  * pela máscara de cada setor, com brilho proporcional ao progresso; neblina
- * sobre os setores bloqueados; a rede de serviço que liga um setor ao que ele
- * abre; as luzes de sinalização dos marcos; e o nó clicável de cada setor.
+ * sobre os setores fechados; a rede de serviço que liga um setor ao que ele
+ * abre; as luzes de sinalização dos marcos; e a placa de cada setor.
+ *
+ * A imagem cobre a área disponível (o "palco" corta as bordas, nunca deforma);
+ * os nós ficam dentro da faixa central que sobrevive ao corte em qualquer
+ * proporção, do 16:10 ao ultrawide.
  */
 const MAP_BASE = "/assets/images/map/";
 /** A torre de AURORA fica visível desde o início: é o destino da campanha. */
@@ -45,10 +51,36 @@ type LinkLayout = {
 const LAYOUT = cityMap.sectors as Record<string, SectorLayout | undefined>;
 const LINKS = cityMap.links as LinkLayout[];
 
+/**
+ * Lado da placa em relação ao nó, escolhido à mão para não cobrir o marco do
+ * setor nem a placa vizinha. As instalações do Core ficam acima da via central;
+ * com o nome aberto, descem para baixo dela e não tampam as vizinhas. A torre
+ * fica abaixo, no pátio do planalto.
+ */
+type PlateSide = "n" | "s" | "e" | "w";
+const PLATE_SIDE: Partial<Record<string, PlateSide>> = {
+  "vila-variaveis": "e",
+  "vale-condicoes": "n",
+  "ninho-listas": "n",
+  "montanha-loops": "w",
+  "floresta-funcoes": "w",
+  "cripta-dicionarios": "n",
+  "fortaleza-oop": "e",
+  "bunker-excecoes": "e",
+  "oraculo-generativo": "s",
+};
+const CORE_EXPANDED_SIDE: Partial<Record<string, PlateSide>> = {
+  "refinaria-dados": "e",
+};
+
 export type MapSector = {
   id: string;
   title: string;
+  /** Código da placa: S-01 na superfície, C-01 no Core. */
+  code: string;
   status: SectorStatus;
+  /** Estado da placa (cityNetwork.getMarkerState). */
+  state: MarkerState;
   statusLabel: string;
   /** Fração das missões principais concluídas, de 0 a 1. */
   progress: number;
@@ -61,23 +93,34 @@ type Props = {
   label: string;
   sectors: MapSector[];
   selectedId: string;
+  /** Próxima investigação: a placa invertida, sempre com o nome à vista. */
   currentId: string;
   onSelect: (sectorId: string) => void;
+  /** Em telas largas o mapa ocupa a altura do pai em vez de ficar em 16:9. */
+  fill?: boolean;
+  className?: string;
+  /** Placas fixas sobre o mapa (cabeçalho, rádio). */
+  children?: ReactNode;
 };
 
 const LEGEND = {
   pt: {
-    grid: "Rede de serviço",
-    signals: "Sinalização",
+    title: "Legenda do mapa",
+    sectors: "Setores",
+    grid: "Rede",
+    signals: "Sinais",
     restored: "Restaurada",
     available: "Disponível",
     interrupted: "Interrompida",
     unknown: "Desconhecida",
     operational: "Em operação",
     fault: "Falha ou bloqueio",
+    next: "Próxima investigação",
   },
   en: {
-    grid: "Service grid",
+    title: "Map legend",
+    sectors: "Sectors",
+    grid: "Grid",
     signals: "Signals",
     restored: "Restored",
     available: "Available",
@@ -85,6 +128,7 @@ const LEGEND = {
     unknown: "Unknown",
     operational: "Operating",
     fault: "Fault or lockdown",
+    next: "Next investigation",
   },
 };
 
@@ -107,13 +151,63 @@ function lightLevel({ status, progress }: MapSector) {
   return 0.12 + 0.6 * progress;
 }
 
-/** Nó do setor: grafite bloqueado, tinta na frente de investigação, sódio restaurado. */
-const NODE_TONE: Record<SectorStatus, string> = {
-  locked: "border-[#8a918d] bg-[#161b1a] text-[#c9ccc4]",
-  available: "border-[#e5e6da] bg-[#e5e6da]",
-  "in-progress": "border-[#e5e6da] bg-[#e5e6da]",
-  restored: "border-[#f3d29b] bg-[#e3a857]",
+/** Neblina sobre setores fechados: mais densa onde ainda não há pista. */
+const FOG: Partial<Record<MarkerState, string>> = {
+  blocked: "bg-[#0a0c0c]/25",
+  unknown: "bg-[#0a0c0c]/40",
 };
+
+/**
+ * Símbolos das placas, desenhados na grade de 12 px como a sinalização de uma
+ * planta industrial: quadrado cheio (restaurado), seta (disponível), meio
+ * preenchido (em investigação), cadeado (bloqueado) e moldura tracejada
+ * (desconhecido).
+ */
+export function StateGlyph({ state, className }: { state: MarkerState; className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 12 12" className={className ?? "city-glyph"}>
+      {state === "restored" && (
+        <>
+          <rect x="1" y="1" width="10" height="10" fill="currentColor" />
+          <path d="M3.4 6.1 5.2 7.9 8.7 4.1" fill="none" stroke="var(--city-glyph-cut, #111716)" strokeWidth="1.6" />
+        </>
+      )}
+      {state === "available" && (
+        <>
+          <rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <path d="M4.8 3.6 7.8 6 4.8 8.4Z" fill="currentColor" />
+        </>
+      )}
+      {state === "in-progress" && (
+        <>
+          <rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <rect x="1.5" y="6" width="9" height="4.5" fill="currentColor" />
+        </>
+      )}
+      {state === "blocked" && (
+        <>
+          <path d="M4 5.6V4.2a2 2 0 0 1 4 0v1.4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <rect x="2.2" y="5.6" width="7.6" height="5.4" fill="currentColor" />
+        </>
+      )}
+      {state === "unknown" && (
+        <>
+          <rect
+            x="1.5"
+            y="1.5"
+            width="9"
+            height="9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeDasharray="2.2 1.6"
+          />
+          <path d="M3.6 8.4 8.4 3.6" stroke="currentColor" strokeWidth="1.2" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 function Lamp({ state, at, delay }: { state: "operational" | "fault"; at?: number[]; delay?: number }) {
   return (
@@ -125,196 +219,224 @@ function Lamp({ state, at, delay }: { state: "operational" | "fault"; at?: numbe
   );
 }
 
-export function CityMap({ id, coreId, label, sectors, selectedId, currentId, onSelect }: Props) {
+export function CityMap({
+  id,
+  coreId,
+  label,
+  sectors,
+  selectedId,
+  currentId,
+  onSelect,
+  fill = false,
+  className = "",
+  children,
+}: Props) {
   const { lang } = useLanguage();
   const legend = LEGEND[lang];
   const [coreLeft, coreTop, coreRight, coreBottom] = cityMap.coreArea;
   const statusById = new Map(sectors.map((sector) => [sector.id, sector.status]));
   const selectedLayout = LAYOUT[selectedId];
-  // Com uma instalação do Core aberta no painel, o nome da torre sai da frente.
-  const coreFacilitySelected = selectedLayout?.region === "core" && selectedId !== ALWAYS_VISIBLE;
 
   return (
-    <div className="city-map min-w-0">
+    <div className={`city-map min-w-0 ${className}`}>
       <div
         id={id}
-        className="relative isolate aspect-video w-full select-none overflow-hidden rounded-sm border border-[#3c443d] bg-[#0b0d0d]"
+        className={`city-viewport relative isolate select-none overflow-hidden bg-[#0b0d0d] ${fill ? "city-viewport--fill" : ""}`}
       >
-        <img src={MAP_BASE + cityMap.dark} alt="" draggable={false} className="absolute inset-0 size-full" />
-        {sectors.map((sector) => {
-          const layout = LAYOUT[sector.id];
-          const light = lightLevel(sector);
-          if (!layout || light === 0) return null;
-          return (
-            <img
-              key={"lit-" + sector.id}
-              src={MAP_BASE + cityMap.lit}
-              alt=""
-              draggable={false}
-              className="absolute inset-0 size-full transition-opacity duration-700"
-              style={{ opacity: light, ...maskStyle(layout.mask) }}
-            />
-          );
-        })}
-        {sectors.map((sector) => {
-          const layout = LAYOUT[sector.id];
-          if (!layout || sector.status !== "locked" || sector.id === ALWAYS_VISIBLE) return null;
-          return (
-            <div
-              key={"fog-" + sector.id}
-              aria-hidden="true"
-              className="absolute inset-0 bg-[#0a0c0c]/50"
-              style={maskStyle(layout.mask)}
-            />
-          );
-        })}
-        {selectedLayout && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#e5e6da]/[0.07]"
-            style={maskStyle(selectedLayout.mask)}
-          />
-        )}
-
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${cityMap.width} ${cityMap.height}`}
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 size-full"
-        >
-          {LINKS.map((link) => {
-            const from = statusById.get(link.from);
-            const to = statusById.get(link.to);
-            if (!from || !to) return null;
-            const state = getLinkState(link.kind, from, to);
-            return (
-              <g key={`${link.from}>${link.to}`} className={`city-link city-link--${state}`}>
-                {link.runs.map((run, i) => (
-                  <path key={i} d={run.d} className={run.hidden ? "city-link__behind" : undefined} />
-                ))}
-                {state === "restored" &&
-                  link.runs.map((run, i) =>
-                    run.hidden ? null : <path key={"flow-" + i} d={run.d} className="city-link__flow" />,
-                  )}
-                {state === "interrupted" && (
-                  <g className="city-link__fault" transform={`translate(${link.mid[0]} ${link.mid[1]})`}>
-                    <circle r="11" />
-                    <path d="M-5 -5 L5 5 M-5 5 L5 -5" />
-                  </g>
-                )}
-              </g>
-            );
-          })}
-        </svg>
-
-        {sectors.flatMap((sector, s) =>
-          (LAYOUT[sector.id]?.signals ?? []).map((signal, i) => {
-            const state = getSignalState(signal.kind, sector.status);
-            if (state === "off") return null;
-            // Atraso fixo por torre: as luzes não piscam todas juntas.
-            const delay = -(((s * 7 + i * 3) % 10) * 0.32);
-            return <Lamp key={`${sector.id}-${i}`} state={state} at={signal.at} delay={delay} />;
-          }),
-        )}
-
-        {coreId && (
-          <div
-            id={coreId}
-            aria-hidden="true"
-            className="pointer-events-none absolute"
-            style={{
-              left: `${coreLeft}%`,
-              top: `${coreTop}%`,
-              width: `${coreRight - coreLeft}%`,
-              height: `${coreBottom - coreTop}%`,
-            }}
-          />
-        )}
-
-        <ol aria-label={label} className="absolute inset-0">
+        <div className="city-stage">
+          <img src={MAP_BASE + cityMap.dark} alt="" draggable={false} className="absolute inset-0 size-full" />
           {sectors.map((sector) => {
             const layout = LAYOUT[sector.id];
-            if (!layout) return null;
-            const [x, y] = layout.marker;
-            const selected = sector.id === selectedId;
-            const locked = sector.status === "locked";
-            // As instalações do Core ficam próximas: nó menor (alvo de 24 px) e
-            // nome só com foco, hover ou seleção.
-            const compact = layout.region === "core" && sector.id !== ALWAYS_VISIBLE;
-            const nodeSize = locked ? (compact ? "size-4" : "size-[18px]") : compact ? "size-2.5" : "size-3";
-            const labelVisibility = selected
-              ? "block"
-              : compact || (sector.id === ALWAYS_VISIBLE && coreFacilitySelected)
-                ? "hidden group-hover:block group-focus-visible:block"
-                : "hidden group-hover:block group-focus-visible:block sm:block";
+            const light = lightLevel(sector);
+            if (!layout || light === 0) return null;
             return (
-              <li
-                key={sector.id}
-                className={`absolute ${selected ? "z-20" : "z-10 focus-within:z-30 hover:z-30"}`}
-                style={{ left: `${x}%`, top: `${y}%` }}
-              >
-                <button
-                  type="button"
-                  aria-pressed={selected}
-                  aria-label={`${sector.title}. ${sector.statusLabel}`}
-                  onClick={() => onSelect(sector.id)}
-                  className={`group relative grid place-items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e6da] ${
-                    compact ? "-ml-3 -mt-3 size-6" : "-ml-4 -mt-4 size-8"
-                  }`}
-                >
-                  {sector.id === currentId && !selected && (
-                    <span aria-hidden="true" className="city-node__pulse absolute inset-2 border-2 border-[#e5e6da]" />
-                  )}
-                  <span
-                    aria-hidden="true"
-                    className={`relative grid place-items-center border shadow-[0_0_0_2px_rgba(8,10,10,0.85)] ${nodeSize} ${NODE_TONE[sector.status]} ${
-                      selected ? "outline-2 outline-offset-[3px] outline-[#e5e6da]" : ""
-                    }`}
-                  >
-                    {locked && <Lock className={compact ? "size-2" : "size-2.5"} strokeWidth={2.5} />}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap border border-[#3c443d] bg-[#0c1010]/90 px-1.5 pb-0.5 pt-1 font-['Quest_Archive'] text-[13px] uppercase leading-none tracking-[0.05em] ${
-                      y < 12 ? "top-full mt-1" : "bottom-full mb-1"
-                    } ${locked ? "text-[#aeb7b2]" : "text-[#e5e6da]"} ${labelVisibility}`}
-                  >
-                    {sector.title}
-                  </span>
-                </button>
-              </li>
+              <img
+                key={"lit-" + sector.id}
+                src={MAP_BASE + cityMap.lit}
+                alt=""
+                draggable={false}
+                className="absolute inset-0 size-full transition-opacity duration-700"
+                style={{ opacity: light, ...maskStyle(layout.mask) }}
+              />
             );
           })}
-        </ol>
-      </div>
+          {sectors.map((sector) => {
+            const layout = LAYOUT[sector.id];
+            const fog = FOG[sector.state];
+            if (!layout || !fog || sector.id === ALWAYS_VISIBLE) return null;
+            return (
+              <div
+                key={"fog-" + sector.id}
+                aria-hidden="true"
+                className={`absolute inset-0 ${fog}`}
+                style={maskStyle(layout.mask)}
+              />
+            );
+          })}
+          {selectedLayout && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[#e5e6da]/[0.07]"
+              style={maskStyle(selectedLayout.mask)}
+            />
+          )}
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#aeb7b2]">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a918d]">{legend.grid}</span>
-          {LINK_STATES.map((state) => (
-            <span key={state} className="inline-flex items-center gap-1.5">
-              <svg aria-hidden="true" width="22" height="6" className={`city-link city-link--${state}`}>
-                <path d="M1 3 L21 3" />
-              </svg>
-              {legend[state]}
+          <svg
+            aria-hidden="true"
+            viewBox={`0 0 ${cityMap.width} ${cityMap.height}`}
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 size-full"
+          >
+            {LINKS.map((link) => {
+              const from = statusById.get(link.from);
+              const to = statusById.get(link.to);
+              if (!from || !to) return null;
+              const state = getLinkState(link.kind, from, to);
+              return (
+                <g key={`${link.from}>${link.to}`} className={`city-link city-link--${state}`}>
+                  {link.runs.map((run, i) => (
+                    <path key={i} d={run.d} className={run.hidden ? "city-link__behind" : undefined} />
+                  ))}
+                  {state === "restored" &&
+                    link.runs.map((run, i) =>
+                      run.hidden ? null : <path key={"flow-" + i} d={run.d} className="city-link__flow" />,
+                    )}
+                  {state === "interrupted" && (
+                    <g className="city-link__fault" transform={`translate(${link.mid[0]} ${link.mid[1]})`}>
+                      <rect x="-10" y="-10" width="20" height="20" />
+                      <path d="M-4.5 -4.5 L4.5 4.5 M-4.5 4.5 L4.5 -4.5" />
+                    </g>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+
+          {sectors.flatMap((sector, s) =>
+            (LAYOUT[sector.id]?.signals ?? []).map((signal, i) => {
+              const state = getSignalState(signal.kind, sector.status);
+              if (state === "off") return null;
+              // Atraso fixo por torre: as luzes não piscam todas juntas.
+              const delay = -(((s * 7 + i * 3) % 10) * 0.32);
+              return <Lamp key={`${sector.id}-${i}`} state={state} at={signal.at} delay={delay} />;
+            }),
+          )}
+
+          {coreId && (
+            <div
+              id={coreId}
+              aria-hidden="true"
+              className="pointer-events-none absolute"
+              style={{
+                left: `${coreLeft}%`,
+                top: `${coreTop}%`,
+                width: `${coreRight - coreLeft}%`,
+                height: `${coreBottom - coreTop}%`,
+              }}
+            />
+          )}
+
+          <ol aria-label={label} className="absolute inset-0">
+            {sectors.map((sector) => {
+              const layout = LAYOUT[sector.id];
+              if (!layout) return null;
+              const [x, y] = layout.marker;
+              const selected = sector.id === selectedId;
+              const next = sector.id === currentId;
+              // As instalações do Core ficam próximas: placa só com o código, e o
+              // nome aparece com foco, hover ou seleção. O mesmo vale para setores
+              // desconhecidos; a torre de AURORA mostra sempre o nome.
+              const compact =
+                !next && !selected && sector.id !== ALWAYS_VISIBLE && (layout.region === "core" || sector.state === "unknown");
+              const coreFacility = layout.region === "core" && sector.id !== ALWAYS_VISIBLE;
+              const side =
+                coreFacility && (next || selected)
+                  ? (CORE_EXPANDED_SIDE[sector.id] ?? "s")
+                  : (PLATE_SIDE[sector.id] ?? "n");
+              return (
+                <li
+                  key={sector.id}
+                  className={`city-marker city-marker--${side} ${selected ? "z-20" : next ? "z-[15]" : "z-10"} focus-within:z-30 hover:z-30`}
+                  style={{ left: `${x}%`, top: `${y}%` }}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    aria-current={next ? "step" : undefined}
+                    aria-label={`${sector.title}. ${sector.statusLabel}`}
+                    onClick={() => onSelect(sector.id)}
+                    className={`city-marker__button city-marker--${sector.state} ${next ? "city-marker--next" : ""} ${
+                      compact ? "city-marker--compact" : ""
+                    }`}
+                  >
+                    <span aria-hidden="true" className="city-marker__node" />
+                    <span aria-hidden="true" className="city-marker__stem" />
+                    <span aria-hidden="true" className={`city-plate ${selected ? "city-plate--selected" : ""}`}>
+                      {next && (
+                        <span className="city-plate__brackets">
+                          <i />
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                      )}
+                      <StateGlyph state={sector.state} />
+                      <span className="city-plate__code">{sector.code}</span>
+                      <span className="city-plate__name">{sector.title}</span>
+                      {sector.state === "in-progress" && (
+                        <span className="city-plate__progress" style={{ width: `${Math.round(sector.progress * 100)}%` }} />
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {children}
+
+        <section aria-label={legend.title} className="city-legend">
+          <p className="city-legend__row">
+            <span className="city-legend__label">{legend.sectors}</span>
+            <span className="city-legend__item">
+              <span className="city-legend__next" aria-hidden="true" />
+              {legend.next}
             </span>
-          ))}
-        </p>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a918d]">{legend.signals}</span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="relative inline-block size-2">
-              <Lamp state="operational" />
+            {MARKER_STATES.map((state) => (
+              <span key={state} className={`city-legend__item city-legend__state--${state}`}>
+                <StateGlyph state={state} />
+                {MARKER_LABELS[lang][state]}
+              </span>
+            ))}
+          </p>
+          <p className="city-legend__row">
+            <span className="city-legend__label">{legend.grid}</span>
+            {LINK_STATES.map((state) => (
+              <span key={state} className="city-legend__item">
+                <svg aria-hidden="true" width="22" height="6" className={`city-link city-link--${state}`}>
+                  <path d="M1 3 L21 3" />
+                </svg>
+                {legend[state]}
+              </span>
+            ))}
+          </p>
+          <p className="city-legend__row">
+            <span className="city-legend__label">{legend.signals}</span>
+            <span className="city-legend__item">
+              <span className="relative inline-block size-2">
+                <Lamp state="operational" />
+              </span>
+              {legend.operational}
             </span>
-            {legend.operational}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="relative inline-block size-2">
-              <Lamp state="fault" />
+            <span className="city-legend__item">
+              <span className="relative inline-block size-2">
+                <Lamp state="fault" />
+              </span>
+              {legend.fault}
             </span>
-            {legend.fault}
-          </span>
-        </p>
+          </p>
+        </section>
       </div>
     </div>
   );
