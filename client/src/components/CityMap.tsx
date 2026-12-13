@@ -71,6 +71,14 @@ const PLATE_SIDE: Partial<Record<string, PlateSide>> = {
 };
 const CORE_EXPANDED_SIDE: Partial<Record<string, PlateSide>> = {
   "refinaria-dados": "e",
+  "sintetizador-linguagem": "n",
+};
+/**
+ * Poste mais alto para o nó mais próximo do vizinho na via do Core: as duas
+ * placas ficam em alturas diferentes, como a sinalização de um pátio.
+ */
+const TALL_STEM: Partial<Record<string, string>> = {
+  "sintetizador-linguagem": "3em",
 };
 
 export type MapSector = {
@@ -365,6 +373,7 @@ export function CityMap({
                     aria-current={next ? "step" : undefined}
                     aria-label={`${sector.title}. ${sector.statusLabel}`}
                     onClick={() => onSelect(sector.id)}
+                    style={TALL_STEM[sector.id] ? ({ "--stem": TALL_STEM[sector.id] } as CSSProperties) : undefined}
                     className={`city-marker__button city-marker--${sector.state} ${next ? "city-marker--next" : ""} ${
                       compact ? "city-marker--compact" : ""
                     }`}
