@@ -1,5 +1,4 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
-import { isSteamMode } from "@/lib/platform";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -224,7 +223,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
       <motion.div
         animate={isShaking ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
         transition={{ duration: 0.35 }}
-        className="min-h-screen bg-slate-950 text-slate-100 flex flex-col relative overflow-clip selection:bg-sky-500/30"
+        className="min-h-screen bg-slate-950 text-slate-100 flex flex-col relative overflow-clip selection:bg-sky-500/30 xl:h-dvh"
       >
         {/* Cinematic Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -238,7 +237,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
         </div>
 
         <header ref={headerRef} id="arena-header" className="sticky top-0 z-20 shrink-0 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
-          <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2 sm:px-4 lg:flex lg:gap-4 lg:px-6 lg:py-4">
+          <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2 sm:px-4 lg:flex lg:gap-4 lg:px-6 lg:py-4 xl:max-w-none xl:px-5">
             <button type="button" className="flex min-w-0 items-center gap-2 justify-self-start lg:shrink-0 lg:gap-3" onClick={onBackToHome}>
               <img
                 src="/assets/images/python-protocol-mark.png"
@@ -296,10 +295,14 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
           </div>
         </header>
 
-        <div className={"relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-4 lg:flex-row " + (isSteamMode() ? "pb-20" : "pb-4")}>
+        {/* Até lg: Missão e Editor empilhados ao lado da Saída. A partir de xl, três colunas como numa IDE
+            (o wrapper vira display: contents). O pb-20 e o xl:mb-12 da Saída deixam a faixa de baixo
+            livre para a barra do sistema (Pomodoro e controles da Steam). */}
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-4 pb-20 lg:flex-row xl:min-h-0 xl:max-w-none xl:gap-5 xl:px-5 xl:pb-4">
           {!isExpanded && (
-            <div className="flex-1 flex flex-col gap-4 min-w-0">
+            <div className="flex-1 flex flex-col gap-4 min-w-0 xl:contents">
               <MissionPanel
+                className="xl:w-[clamp(300px,22vw,460px)] xl:shrink-0"
                 challenge={challenge}
                 activeTab={arenaTab}
                 setActiveTab={setActiveTab}
@@ -323,7 +326,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
                 id="arena-editor"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden flex flex-col backdrop-blur-xl"
+                className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden flex flex-col backdrop-blur-xl xl:min-w-0"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-white/5 bg-slate-900/80">
                   <h2 className="text-sm font-semibold text-slate-100">{radioOutput ? world.title : t("codeChamber")}</h2>
@@ -420,6 +423,10 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
           )}
 
           <ResultPanel
+            className={"xl:mb-12 " + (isExpanded ? "" : "xl:w-[clamp(320px,24vw,520px)] xl:shrink-0")}
+            channel={world.title}
+            isRunning={engine.isRunning}
+            pythonReady={engine.pythonReady}
             resultRef={resultRef}
             isExpanded={isExpanded}
             setIsExpanded={setIsExpanded}

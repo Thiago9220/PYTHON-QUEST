@@ -1,7 +1,7 @@
 import { CheckCircle2, XCircle, Terminal, Maximize2, Minimize2, ArrowRight, GraduationCap } from "lucide-react";
 import type { Ref } from "react";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type TranslationKey } from "@/contexts/LanguageContext";
 import type { QaReport } from "@/lib/modalities/report";
 import { modalityStrings } from "@/lib/modalities/strings";
 import { useShowXp } from "@/lib/progression/preferences";
@@ -34,7 +34,21 @@ interface Props {
   /** Leitura de código: a saída só aparece depois da análise certa. */
   outputLocked?: boolean;
   onShowDebrief?: () => void;
+  /** Nome do terminal no cabeçalho do console (o setor atual). */
+  channel?: string;
+  isRunning?: boolean;
+  pythonReady?: boolean;
+  className?: string;
 }
+
+const LINK_STATES = {
+  loading: { label: "terminalLinkLoading", tone: "text-amber-300" },
+  ready: { label: "terminalLinkReady", tone: "text-emerald-300" },
+  running: { label: "terminalLinkRunning", tone: "text-amber-300" },
+  confirmed: { label: "terminalLinkConfirmed", tone: "text-emerald-300" },
+  error: { label: "terminalLinkError", tone: "text-red-300" },
+  review: { label: "terminalLinkReview", tone: "text-red-300" },
+} satisfies Record<string, { label: TranslationKey; tone: string }>;
 
 export function ResultPanel({
   resultRef,
@@ -60,6 +74,10 @@ export function ResultPanel({
   brief,
   outputLocked = false,
   onShowDebrief,
+  channel,
+  isRunning = false,
+  pythonReady = true,
+  className = "",
 }: Props) {
   const { t, lang } = useLanguage();
   const showXp = useShowXp();
@@ -78,6 +96,14 @@ export function ResultPanel({
   const showFooterStatus = isCorrect !== null && (!isCorrect || !signal || completedInDevMode);
   const checks = report && <ChecksPanel report={report} brief={brief} />;
   const showNextInStory = Boolean(nextLabel && isCorrect && signal);
+  const link = LINK_STATES[
+    !pythonReady ? "loading"
+      : isRunning ? "running"
+      : isCorrect === null ? "ready"
+      : isCorrect ? "confirmed"
+      : executionFailed ? "error"
+      : "review"
+  ];
   const nextButton = showNextButton && (
     <Button
       type="button"
@@ -91,15 +117,26 @@ export function ResultPanel({
   );
 
   return (
-    <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500 focus-visible:outline-2 focus-visible:outline-sky-400`}>
-      <div className="flex items-center justify-between px-4 py-3 bg-slate-950 text-sky-100 border-b border-white/5">
-        <div className="flex items-center gap-2">
-          <Terminal size={14} className="text-slate-400" aria-hidden="true" />
-          <span className="text-sm font-medium text-slate-200">{t("consoleTerminal")}</span>
-        </div>
+    <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500 focus-visible:outline-2 focus-visible:outline-sky-400 ${className}`}>
+      <div className="flex items-center justify-between gap-3 px-4 py-3 bg-slate-950 text-sky-100 border-b border-white/5">
+        <p className="flex min-w-0 items-center gap-2 font-mono text-xs uppercase tracking-wider">
+          {channel ? (
+            <>
+              <span className="text-slate-500" aria-hidden="true">&gt;</span>
+              <span className="truncate text-slate-200">{channel}</span>
+              <span className="text-slate-600" aria-hidden="true">//</span>
+              <span className={`shrink-0 ${link.tone}`}>{t(link.label)}</span>
+            </>
+          ) : (
+            <>
+              <Terminal size={14} className="text-slate-400" aria-hidden="true" />
+              <span className="font-sans text-sm font-medium normal-case tracking-normal text-slate-200">{t("consoleTerminal")}</span>
+            </>
+          )}
+        </p>
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="text-slate-500 hover:text-white transition-colors"
+          className="shrink-0 text-slate-500 hover:text-white transition-colors"
           title={t(isExpanded ? "shrinkTerminal" : "expandTerminal")}
           aria-label={t(isExpanded ? "shrinkTerminal" : "expandTerminal")}
         >
@@ -116,7 +153,9 @@ export function ResultPanel({
             <pre className="whitespace-pre-wrap [overflow-wrap:anywhere]">{output}</pre>
           ) : (
             <div className="text-slate-400">
+              {channel && <span className="mr-2 text-slate-500" aria-hidden="true">&gt;</span>}
               {completedInDevMode ? t("devExecutionSkipped") : emptyOutput}
+              {channel && <span className="ml-1 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-slate-500" aria-hidden="true" />}
             </div>
           )}
         </div>

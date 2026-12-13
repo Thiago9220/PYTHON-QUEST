@@ -60,6 +60,7 @@ interface Props {
   /** Desafio resolvido: libera a explicação técnica. */
   solved?: boolean;
   answersDisabled?: boolean;
+  className?: string;
 }
 
 export function MissionPanel({
@@ -75,6 +76,7 @@ export function MissionPanel({
   report,
   solved = false,
   answersDisabled = false,
+  className = "",
 }: Props) {
   const { t, lang } = useLanguage();
   const s = modalityStrings(lang);
@@ -95,8 +97,8 @@ export function MissionPanel({
     .map((c) => getLocalizedChallenge(c, lang).concept);
 
   return (
-    <div id="arena-mission" className="flex flex-col glass-dark overflow-hidden rounded-[1.5rem] border border-white/10 shadow-2xl">
-      <div role="tablist" className="flex overflow-x-auto bg-slate-900/60 border-b border-white/5 backdrop-blur-md">
+    <div id="arena-mission" className={`flex flex-col glass-dark overflow-hidden rounded-[1.5rem] border border-white/10 shadow-2xl ${className}`}>
+      <div role="tablist" className="flex shrink-0 overflow-x-auto bg-slate-900/60 border-b border-white/5 backdrop-blur-md">
         {tabs.map((tab) => {
           const Icon = TAB_ICONS[tab];
           const active = activeTab === tab;
@@ -120,7 +122,7 @@ export function MissionPanel({
         })}
       </div>
 
-      <div role="tabpanel" className="overflow-y-auto max-h-[40vh] bg-slate-950/20 px-5 py-4 lg:max-h-[400px]">
+      <div role="tabpanel" className="overflow-y-auto max-h-[40vh] bg-slate-950/20 px-5 py-4 lg:max-h-[400px] xl:max-h-none xl:flex-1">
         {activeTab === "mission" && (
           <div className="space-y-4">
             {isModality && (
