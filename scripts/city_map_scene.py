@@ -407,6 +407,40 @@ def dock_brick():
     return mat
 
 
+def finish_container(material):
+    """Chapa corrugada nas paredes, com perfis escuros nas bordas do módulo."""
+    k = Kit(material.node_tree)
+    surface = next(node for node in k.n if node.type == "BSDF_PRINCIPLED")
+    tex = k.node("ShaderNodeTexCoord")
+    coords = k.xyz(tex.outputs["Generated"])
+    geometry = k.node("ShaderNodeNewGeometry")
+    local = k.node("ShaderNodeVectorTransform", vector_type="NORMAL", convert_from="WORLD", convert_to="OBJECT")
+    k.feed(local.inputs["Vector"], geometry.outputs["Normal"])
+    normal = k.xyz(local.outputs["Vector"])
+    front = k.math("GREATER_THAN", k.math("ABSOLUTE", normal["Y"]), 0.5)
+    along = k.math(
+        "ADD", k.math("MULTIPLY", coords["X"], front),
+        k.math("MULTIPLY", coords["Y"], k.math("SUBTRACT", 1.0, front)),
+    )
+    wall = k.math("LESS_THAN", k.math("ABSOLUTE", normal["Z"]), 0.5)
+    middle = k.math("LESS_THAN", k.math("ABSOLUTE", k.math("SUBTRACT", along, 0.5)), 0.455)
+    height = k.math("LESS_THAN", k.math("ABSOLUTE", k.math("SUBTRACT", coords["Z"], 0.5)), 0.415)
+    panel = k.math("MULTIPLY", wall, k.math("MULTIPLY", middle, height))
+    wave = k.math("COSINE", k.math("MULTIPLY", along, 14 * math.tau))
+    rib = k.math("MULTIPLY", panel, k.math("ADD", 0.5, k.math("MULTIPLY", wave, 0.5)))
+    speckle = k.node("ShaderNodeTexNoise")
+    speckle.inputs["Scale"].default_value = 2.8
+    k.feed(speckle.inputs["Vector"], geometry.outputs["Position"])
+    faded = k.math("ADD", 0.63, k.math("MULTIPLY", speckle.outputs["Fac"], 0.27))
+    tint = k.math("MULTIPLY", faded, k.math("ADD", 0.81, k.math("MULTIPLY", rib, 0.19)))
+    k.feed(surface.inputs["Base Color"], k.vscale(tuple(surface.inputs["Base Color"].default_value[:3]), tint))
+    bump = k.node("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.35
+    bump.inputs["Distance"].default_value = 0.045
+    k.feed(bump.inputs["Height"], rib)
+    k.feed(surface.inputs["Normal"], bump.outputs["Normal"])
+
+
 class PilotMaterials:
     def __init__(self, polish):
         self.brick = dock_brick()
@@ -558,6 +592,9 @@ class Materials:
             new_mat("box_slate", (0.055, 0.09, 0.13), 0.75, 0.25)[0],
             new_mat("box_steel", (0.2, 0.2, 0.19), 0.75, 0.25)[0],
         ]
+        if polish:
+            for material in self.containers:
+                finish_container(material)
         self.ground = wet_mat("ground", (0.075, 0.075, 0.076), 0.35, 0.9)
         self.road = wet_mat("road", (0.04, 0.041, 0.043), 0.2, 0.7, scale=0.12)
         self.plaza = wet_mat(
