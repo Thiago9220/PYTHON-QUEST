@@ -812,11 +812,12 @@ def plane_mesh(name):
 
 # ------------------------------------------------------------------ scene state
 class City:
-    def __init__(self, seed, look):
+    def __init__(self, seed, look, *, service_additions=True):
         self.scene = bpy.context.scene
         self.rng = random.Random(seed)
         self.look = look
         self.polish = look != "legacy"
+        self.service_additions = self.polish and service_additions
         self.m = Materials(self.polish)
         self.cube = mk_cube()
         self.cyl = mk_cyl("cyl", 28)
@@ -1529,6 +1530,48 @@ def quay_service_marks(city, f, did):
         city.fbox(f, u, v, 1.21, 1.35, 1.24, 0.13, mat.steel, did)
 
 
+def place_loading_canopy(city, f, did):
+    """Cobertura lateral do galpão, entre sua fachada e o trilho do guindaste."""
+    mat = city.m.pilot
+    dock_edge = -11.38
+    gutter_edge = -11.58
+    warehouse_face = -9.53
+    for v in (-12.4, -8.6, -4.8):
+        city.fbox(f, dock_edge, v, 0.14, 0.67, 0.67, 0.52, mat.concrete, did).name = "Sapata do pórtico"
+        city.fbox(f, dock_edge, v, 0.66, 0.24, 0.28, 2.73, mat.ochre, did).name = "Pilar do pórtico"
+        city.beam(f.at(dock_edge, v, 3.39), f.at(warehouse_face, v, 4.09), 0.20, 0.23, mat.steel, did).name = "Travessa inclinada"
+        city.beam(f.at(dock_edge, v, 2.70), f.at(-10.98, v, 3.66), 0.13, 0.15, mat.steel, did).name = "Mão francesa"
+
+    for u, z in ((dock_edge, 3.44), (warehouse_face, 4.13)):
+        city.beam(f.at(u, -13.05, z), f.at(u, -4.18, z), 0.21, 0.17, mat.steel, did).name = "Viga longitudinal"
+    for v in (-11.56, -8.62, -5.68):
+        city.beam(f.at(gutter_edge, v, 3.57), f.at(-9.46, v, 4.30), 2.91, 0.09, mat.green, did).name = "Painel de cobertura"
+    city.beam(f.at(gutter_edge, -13.06, 3.55), f.at(gutter_edge, -4.18, 3.55), 0.18, 0.19, mat.ochre, did).name = "Calha do cais"
+    city.rod(f.at(gutter_edge, -12.57, 3.47), f.at(gutter_edge, -12.57, 0.19), 0.068, mat.steel, did).name = "Tubo de drenagem"
+    city.fbox(f, -10.48, -8.52, 0.14, 1.65, 8.41, 0.27, mat.concrete, did).name = "Faixa de inspeção coberta"
+    for v in (-11.35, -8.50, -5.66):
+        city.fbox(f, -10.75, v, 3.55, 0.79, 0.27, 0.09, mat.glass, did).name = "Luminária de bancada"
+
+
+def place_switchgear(city, arm, did):
+    """Módulo externo de seccionamento ligado ao abrigo do ramal sul."""
+    p = city.m.pilot
+    city.fbox(arm, 10.73, 2.56, 0.13, 3.35, 1.95, 0.52, p.concrete, did).name = "Base do seccionador"
+    city.fbox(arm, 10.73, 2.53, 0.65, 2.94, 1.30, 1.27, p.green, did).name = "Armário de seccionamento"
+    city.fbox(arm, 10.73, 2.53, 1.92, 3.15, 1.50, 0.16, p.steel, did).name = "Tampa do armário"
+    for u in (9.88, 10.73, 11.58):
+        city.fbox(arm, u, 3.21, 0.84, 0.70, 0.095, 0.88, p.steel, did).name = "Porta de serviço"
+        insulator = arm.at(u, 2.50, 0)
+        city.cylinder(insulator.x, insulator.y, 2.08, 0.15, 0.83, p.steel, did, city.cyl8).name = "Haste do isolador"
+        for z in (2.17, 2.35, 2.53, 2.71):
+            city.cylinder(insulator.x, insulator.y, z, 0.23, 0.083, p.concrete, did, city.cyl8).name = "Aleta do isolador"
+        city.rod(arm.at(u, 2.50, 2.95), arm.at(u, 1.88, 3.75), 0.09, p.copper, did).name = "Derivação de cobre"
+        city.rod(arm.at(u, 1.88, 3.75), arm.at(u, 1.61, 3.20), 0.09, p.copper, did).name = "Entrada da derivação"
+    for u in (9.24, 12.22):
+        city.fbox(arm, u, 3.41, 0.64, 0.19, 0.22, 0.92, p.ochre, did).name = "Montante de proteção"
+    city.fbox(arm, 10.73, 3.41, 1.39, 3.17, 0.13, 0.16, p.ochre, did).name = "Barra de proteção"
+
+
 def alpha_radio_hall(city, f, did):
     """Casa de rádio reaproveitada, com galeria de manutenção e conduítes externos."""
     p = city.m.pilot
@@ -1661,6 +1704,9 @@ def lm_terminal_alpha(city, f, did, rng):
     if city.polish:
         quay_service_marks(city, f, did)
         city.light(f.at(-5.55, -14.72, 2.79), WARM, 590, did, cutoff=11, radius=0.8, shadow=True)
+    if city.service_additions:
+        place_loading_canopy(city, f, did)
+        city.light(f.at(-10.72, -8.5, 3.47), WARM, 370, did, cutoff=7.0, radius=0.42, shadow=True)
     # Contêineres no pátio
     for i in range(4):
         for s in range(rng.randint(1, 3)):
@@ -1745,6 +1791,8 @@ def lm_routing(city, f, did, rng):
             city.rod(arm.at(10.7, y, 7.75), arm.at(10.7, y, 3.2), 0.22, p.copper, did)
             city.beam(arm.at(9.4, y, 2.95), arm.at(10.7, y, 7.55), 0.31, 0.32, p.steel, did)
             city.beam(arm.at(12.15, y, 2.95), arm.at(10.7, y, 7.55), 0.31, 0.32, p.steel, did)
+        if city.service_additions and degrees == 240:
+            place_switchgear(city, arm, did)
         city.light(arm.at(8.7, 0, 7.05), WARM, 630, did, cutoff=12, radius=0.65, shadow=True)
     city.light(front.at(0, -3.5, 7.7), FLUOR, 840, did, cutoff=14, radius=0.8, shadow=True)
     city.claim(c.x, c.y, 14.0)
@@ -2856,8 +2904,8 @@ def render_sector_details(city, out, samples):
     ax, ay = base[1]
     rx, ry = routing[1]
     shots = (
-        ("terminal_alpha", (ax + 5, ay + 1, 9.0), (12, -40, 17), 35),
-        ("routing_node", (rx, ry, 9.0), (10, -37, 16), 33),
+        ("terminal_alpha", (ax - 2, ay - 3, 6.7), (-5, -39, 35), 36),
+        ("routing_node", (rx, ry - 4.5, 7), (25, -23, 34), 32),
     )
     set_lights(city, True)
     for name, target, offset, scale in shots:
@@ -3006,8 +3054,8 @@ def export_network(city, cam):
 
 
 # ------------------------------------------------------------------ main
-def build_city(seed, look):
-    city = City(seed, look)
+def build_city(seed, look, *, service_additions=True):
+    city = City(seed, look, service_additions=service_additions)
     rng = city.rng
 
     surface = [(sid, V(c), r) for sid, c, _, r, _ in L.SURFACE]
