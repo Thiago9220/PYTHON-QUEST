@@ -29,7 +29,7 @@ As três propostas foram renderizadas com o mesmo enquadramento a 1440 × 810, 1
 | --- | --- |
 | [`scripts/city_map_scene.py`](../../scripts/city_map_scene.py) | Presets A/B/C, materiais compartilhados, módulos de ventilação, manutenção do Nó e finalização do render. |
 | [`scripts/build_city_map.py`](../../scripts/build_city_map.py) | Render da base, união suave das máscaras do piloto com a água junto ao cais, composição e WebPs. |
-| [`client/public/assets/images/map`](../../client/public/assets/images/map) | As duas camadas gerais, os recortes do painel e as máscaras recalculadas. |
+| [`client/public/assets/images/map`](../../client/public/assets/images/map) | `city_dark.webp`, `city_lit.webp`, `terminal_alpha_detail.webp`, `routing_node_detail.webp`, `masks/vila-variaveis.png` e `masks/vale-condicoes.png`. |
 | [`CityMap.css`](../../client/src/components/CityMap.css) e [`WorldMap.tsx`](../../client/src/pages/WorldMap.tsx) | Legenda, contraste dos textos e encaixe do Dev Mode na barra. |
 | [`App.tsx`](../../client/src/App.tsx), [`DevPanel.tsx`](../../client/src/components/DevPanel.tsx) e [`gameReducer.ts`](../../client/src/contexts/gameReducer.ts) | Posicionamento do painel local e tratamento da flag legada no build comercial. |
 
@@ -48,6 +48,14 @@ O build padrão do mapa usa B. O React continua usando os WebPs e as máscaras e
 Em 2880 × 1620 e 64 amostras, o Blender 5.2.3 levou 35,0 s para gerar a cena anterior. O passe B final levou 39,9 s. Com a base necessária para limitar o acabamento ao piloto, foram 72,7 s de Blender antes do pós-processamento. Esse custo ocorre na geração dos assets.
 
 As duas camadas gerais e 16 máscaras cresceram de 924 para 942 KiB. Os dois WebPs do painel continuam com cerca de 136 KiB somados. Os 16 marcadores, as 15 ligações, seus traçados e as posições dos sinais foram conferidos contra a planta anterior. Os recortes recalculados que mudaram foram os do Terminal Alpha e do Nó de Roteamento.
+
+| Chrome local, 1920 × 1080 | Antes | Depois |
+| --- | ---: | ---: |
+| Mediana do clique até decodificação e apresentação do mapa | 218 ms | 221 ms |
+| Mediana dos intervalos entre quadros | 5,6 ms | 5,6 ms |
+| P95 dos intervalos entre quadros | 5,7 ms | 5,6 ms |
+
+Foram cinco entradas por versão, com cache HTTP desativado, usando o mesmo save simulado. Cada entrada teve 90 intervalos de `requestAnimationFrame` coletados. Esses números medem Chromium headless na estação de trabalho. Também foram verificados mouse, teclado, CTA em 1366 × 768, texto em inglês a 3440 px de largura e leitura do mapa a 390 px. O build comercial foi aberto com o antigo valor de debug ativo no armazenamento local, e o Nó permaneceu bloqueado no save de início de campanha.
 
 ## Limites do piloto
 

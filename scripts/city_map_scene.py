@@ -3006,13 +3006,8 @@ def export_network(city, cam):
 
 
 # ------------------------------------------------------------------ main
-def main():
-    args = parse_args()
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    t0 = time.time()
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    city = City(args.seed, args.look)
+def build_city(seed, look):
+    city = City(seed, look)
     rng = city.rng
 
     surface = [(sid, V(c), r) for sid, c, _, r, _ in L.SURFACE]
@@ -3049,6 +3044,16 @@ def main():
             streetlamps_along(city, pts, L.ROAD_W, district_of)
     for width, pts in L.ROADS:
         streetlamps_along(city, pts, width, district_of, spacing=14.0)
+    return city, anchors
+
+
+def main():
+    args = parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    city, anchors = build_city(args.seed, args.look)
     print(
         f"[city-map] cena montada: {len(city.scene.objects)} objetos em {time.time() - t0:.1f}s"
     )
