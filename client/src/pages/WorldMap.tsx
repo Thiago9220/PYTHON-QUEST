@@ -26,7 +26,7 @@ import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
 import { CityMap, type MapSector } from "@/components/CityMap";
 import { useState, useEffect } from "react";
-import { SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
+import { SECTOR_ROLES, SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
 
 
 const DS_WORLD_IDS = new Set([
@@ -51,12 +51,12 @@ const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
 const ROUTE = [...SURFACE_SECTORS, ...CORE_SECTORS];
 const RECOMMENDED_PYTHON_CHALLENGES = 20;
 
-/** Cor do indicador de estado no painel do setor. */
+/** Cor do estado no painel: a mesma do nó do setor no mapa. */
 const STATUS_TONE: Record<SectorStatus, string> = {
-  locked: "text-amber-200/90",
-  available: "text-sky-300",
-  "in-progress": "text-sky-300",
-  restored: "text-teal-300",
+  locked: "text-[#aeb7b2]",
+  available: "text-[#e5e6da]",
+  "in-progress": "text-[#e5e6da]",
+  restored: "text-[#e3a857]",
 };
 
 type Props = {
@@ -243,45 +243,59 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
     const { latest } = getSectorStory(world.id, isChallengeCompleted);
     const restored = status === "restored";
+    const role = SECTOR_ROLES[world.id]?.[lang];
 
     return (
       <aside
         aria-labelledby="map-sector-title"
-        className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b1521]"
+        className="flex min-w-0 flex-col overflow-hidden rounded-sm border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#111716]"
       >
-        <div className="relative h-36 shrink-0 overflow-hidden bg-slate-950 lg:h-40">
+        <div className="relative h-36 shrink-0 overflow-hidden bg-[#0b0d0d] lg:h-40">
           {thumbnail && (
-            <img src={thumbnail} alt="" className={`size-full object-cover ${unlocked ? "opacity-90" : "opacity-50"}`} />
+            <img
+              src={thumbnail}
+              alt=""
+              className={`size-full object-cover ${unlocked ? "opacity-90 saturate-[0.8]" : "opacity-45 grayscale"}`}
+            />
           )}
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0b1521] via-[#0b1521]/10 to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#111716] via-[#111716]/10 to-transparent" />
         </div>
         <div className="flex flex-1 flex-col px-4 pb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aeb7b2]">
             {region} {String(number).padStart(2, "0")}
+            {role && <> · {role}</>}
           </p>
-          <h2 id="map-sector-title" className="mt-1 text-lg font-semibold leading-snug text-slate-100">{world.title}</h2>
-          <p className={`mt-1.5 flex items-center gap-1.5 text-sm ${STATUS_TONE[status]}`}>
+          <h2
+            id="map-sector-title"
+            className="mt-1.5 font-['Quest_Archive'] text-[26px] uppercase leading-[0.95] tracking-[0.02em] text-[#e5e6da]"
+          >
+            {world.title}
+          </h2>
+          <p className={`mt-2 flex items-center gap-1.5 text-sm ${STATUS_TONE[status]}`}>
             {restored ? (
               <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
             ) : (
-              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
+              <span
+                aria-hidden="true"
+                className={`size-2 shrink-0 ${status === "locked" ? "border border-current" : "bg-current"}`}
+              />
             )}
             {statusLabel}
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          <p className="mt-3 text-sm leading-relaxed text-[#c9ccc4]">
             {unlocked && latest && !restored ? latest.text[lang].title : SECTOR_SUMMARIES[world.id]?.[lang] ?? world.lore}
           </p>
           <div className="mt-auto pt-4">
-            <div className="border-t border-white/10 pt-3">
+            <div className="border-t border-[#3c443d] pt-3">
               {unlocked ? (
                 <>
-                  <p className="text-sm tabular-nums text-slate-400">
+                  <p className="font-mono text-xs tabular-nums text-[#aeb7b2]">
                     {main.done}/{main.total} {ps.mainMissions.toLowerCase()}
                   </p>
                   <button
                     type="button"
                     onClick={() => openSector(rawWorld)}
-                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#f5e5c5] px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#fff2da] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5e5c5]"
+                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[#e5e6da] px-4 py-2 text-sm font-semibold text-[#111716] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e6da]"
                   >
                     {completed === total ? t("revisit") : completed > 0 ? t("continueJourney") : t("openSector")}
                     <ChevronRight className="size-4" aria-hidden="true" />
@@ -291,13 +305,13 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 <button
                   type="button"
                   onClick={onDemoLocked}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#f5e5c5]/60 px-4 py-2 text-sm font-semibold text-[#f5e5c5] transition-colors hover:bg-[#f5e5c5]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5e5c5]"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm border border-[#d1b076]/70 px-4 py-2 text-sm font-semibold text-[#e9d3a6] transition-colors hover:bg-[#d1b076]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d1b076]"
                 >
                   <Lock className="size-3.5" aria-hidden="true" />
                   {fullGameLabel}
                 </button>
               ) : (
-                <p className="flex items-start gap-1.5 text-sm text-slate-300">
+                <p className="flex items-start gap-1.5 text-sm text-[#c9ccc4]">
                   <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                   {plan?.requirement[lang] ?? t("sealed")}
                 </p>
@@ -310,7 +324,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   };
 
   return (
-    <div className="min-h-dvh overflow-x-hidden bg-[#080f17] text-slate-100">      <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
+    <div className="min-h-dvh overflow-x-hidden bg-[#0a0d0d] text-slate-100">      <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 md:px-6">
           <button
             className="group flex items-center gap-3"

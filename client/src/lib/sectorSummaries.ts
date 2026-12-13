@@ -67,3 +67,26 @@ export const SECTOR_SUMMARIES: Partial<Record<string, Record<AppLanguage, string
     en: "AURORA writes her own orders here. Get ready for the final confrontation.",
   },
 };
+
+/**
+ * Função de cada lugar na cidade, mostrada ao lado do número do setor. Segue a
+ * arquitetura do mapa 3D (scripts/city_map_scene.py).
+ */
+export const SECTOR_ROLES: Partial<Record<string, Record<AppLanguage, string>>> = {
+  "vila-variaveis": { pt: "Estação de comunicação", en: "Communications station" },
+  "vale-condicoes": { pt: "Central de distribuição", en: "Distribution exchange" },
+  "ninho-listas": { pt: "Complexo logístico", en: "Logistics complex" },
+  "montanha-loops": { pt: "Usina de turbinas", en: "Turbine plant" },
+  "floresta-funcoes": { pt: "Oficinas modulares", en: "Modular workshops" },
+  "cripta-dicionarios": { pt: "Arquivo de registros", en: "Records vault" },
+  "fortaleza-oop": { pt: "Fábrica de guardas", en: "Guard works" },
+  "bunker-excecoes": { pt: "Contingência subterrânea", en: "Underground contingency" },
+  "refinaria-dados": { pt: "Refino de dados", en: "Data refining" },
+  "sala-comando-visual": { pt: "Sala de controle", en: "Control room" },
+  "laboratorio-neural": { pt: "Pesquisa de modelos", en: "Model research" },
+  "nucleo-sintetico": { pt: "Camadas internas", en: "Inner layers" },
+  "camara-probabilidades": { pt: "Cálculo de risco", en: "Risk calculation" },
+  "cronograma-temporal": { pt: "Registro do tempo", en: "Timekeeping" },
+  "sintetizador-linguagem": { pt: "Leitura de mensagens", en: "Message reading" },
+  "oraculo-generativo": { pt: "Torre de AURORA", en: "AURORA's tower" },
+};

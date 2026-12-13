@@ -1,0 +1,78 @@
+/**
+ * A rede de serviço do mapa só liga setores que dependem um do outro de verdade,
+ * e o estado de cada ligação e de cada luz segue o progresso real.
+ */
+import { describe, expect, it } from "vitest";
+import cityMap from "../../client/src/lib/cityMap.json";
+import { WORLDS } from "../../client/src/lib/challenges";
+import { getLinkState, getSignalState, type LinkKind } from "../../client/src/lib/cityNetwork";
+import { getSectorPlan } from "../../client/src/lib/progression/plans";
+import { getSectorStatus } from "../../client/src/lib/progression/rules";
+
+const sectors = cityMap.sectors as Record<string, { marker: number[]; signals: unknown[] } | undefined>;
+const links = cityMap.links.map((link) => ({ ...link, kind: link.kind as LinkKind }));
+
+describe("rede de serviço do mapa", () => {
+  it("cada ligação de dependência é um setor abrindo o outro", () => {
+    const dependencies = links.filter((link) => link.kind === "dependency");
+    for (const link of dependencies) {
+      expect(getSectorPlan(link.to)?.unlock).toEqual({ kind: "milestone", worldId: link.from });
+    }
+    const openedByMilestone = WORLDS.filter((world) => getSectorPlan(world.id)?.unlock.kind === "milestone");
+    expect(dependencies).toHaveLength(openedByMilestone.length);
+  });
+
+  it("toda ligação liga setores que existem e tem traçado", () => {
+    const ids = new Set(WORLDS.map((world) => world.id));
+    for (const link of links) {
+      expect(ids.has(link.from) && ids.has(link.to)).toBe(true);
+      expect(link.runs.some((run) => !run.hidden)).toBe(true);
+    }
+  });
+
+  it("todo setor tem um nó e ao menos uma luz de sinalização", () => {
+    for (const world of WORLDS) {
+      expect(sectors[world.id]?.marker).toHaveLength(2);
+      expect(sectors[world.id]?.signals.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("no começo, só as ligações que saem dos setores abertos aparecem cortadas", () => {
+    const empty = { challengeProgress: {}, bossProgress: {} };
+    const states = Object.fromEntries(
+      links.map((link) => [
+        `${link.from}>${link.to}`,
+        getLinkState(link.kind, getSectorStatus(link.from, empty), getSectorStatus(link.to, empty)),
+      ]),
+    );
+    expect(states["vila-variaveis>vale-condicoes"]).toBe("interrupted");
+    expect(states["refinaria-dados>sala-comando-visual"]).toBe("interrupted");
+    const others = Object.entries(states).filter(
+      ([key]) => key !== "vila-variaveis>vale-condicoes" && key !== "refinaria-dados>sala-comando-visual",
+    );
+    expect(others.every(([, state]) => state === "unknown")).toBe(true);
+  });
+
+  it("estado de uma ligação", () => {
+    expect(getLinkState("dependency", "locked", "locked")).toBe("unknown");
+    expect(getLinkState("dependency", "available", "locked")).toBe("interrupted");
+    expect(getLinkState("dependency", "in-progress", "locked")).toBe("interrupted");
+    expect(getLinkState("dependency", "restored", "available")).toBe("available");
+    expect(getLinkState("dependency", "restored", "in-progress")).toBe("available");
+    expect(getLinkState("dependency", "restored", "restored")).toBe("restored");
+    // Setor do jogo completo na demo: a dependência não abriu o destino.
+    expect(getLinkState("dependency", "restored", "locked")).toBe("interrupted");
+    // Pista descoberta: fica à vista mesmo com o destino fechado.
+    expect(getLinkState("lead", "restored", "locked")).toBe("available");
+  });
+
+  it("luzes de sinalização", () => {
+    expect(getSignalState("mast", "locked")).toBe("off");
+    expect(getSignalState("mast", "available")).toBe("fault");
+    expect(getSignalState("mast", "in-progress")).toBe("fault");
+    expect(getSignalState("mast", "restored")).toBe("operational");
+    expect(getSignalState("lockdown", "locked")).toBe("fault");
+    expect(getSignalState("lockdown", "in-progress")).toBe("fault");
+    expect(getSignalState("lockdown", "restored")).toBe("operational");
+  });
+});

@@ -1,0 +1,38 @@
+/**
+ * Rede de serviço do mapa da cidade. O traçado vem do Blender
+ * (scripts/build_city_map.py → cityMap.json); o estado de cada ligação e de
+ * cada luz de sinalização sai só do estado real dos setores.
+ */
+import type { SectorStatus } from "@/lib/progression/types";
+
+/** "dependency": o marco do setor de origem abre o destino. "lead": pista narrativa. */
+export type LinkKind = "dependency" | "lead";
+
+export type LinkState = "restored" | "available" | "interrupted" | "unknown";
+
+/** "mast": equipamento de um setor. "lockdown": portões de AURORA no Core. */
+export type SignalKind = "mast" | "lockdown";
+
+/** Luz de operação, luz de falha (ou de bloqueio) ou equipamento sem energia. */
+export type SignalState = "operational" | "fault" | "off";
+
+export const LINK_STATES: readonly LinkState[] = ["restored", "available", "interrupted", "unknown"];
+
+export function getLinkState(kind: LinkKind, from: SectorStatus, to: SectorStatus): LinkState {
+  // Origem ainda fechada: o jogador não sabe para onde essa linha vai.
+  if (from === "locked") return "unknown";
+  // O problema da origem ainda não foi resolvido: a linha continua cortada.
+  if (from !== "restored") return "interrupted";
+  // Restaurada só quando as duas pontas foram restauradas.
+  if (to === "restored") return "restored";
+  // Uma dependência que não abriu o destino (setor do jogo completo na demo)
+  // segue cortada; uma pista descoberta fica à vista.
+  return kind === "dependency" && to === "locked" ? "interrupted" : "available";
+}
+
+export function getSignalState(kind: SignalKind, status: SectorStatus): SignalState {
+  if (status === "restored") return "operational";
+  // Os portões de AURORA ficam em bloqueio até o Oráculo ser restaurado.
+  if (kind === "lockdown") return "fault";
+  return status === "locked" ? "off" : "fault";
+}

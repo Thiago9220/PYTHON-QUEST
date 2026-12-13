@@ -12,7 +12,8 @@ Saída em --out (padrão client/public/assets/images/map):
     city_dark.webp / city_lit.webp   cidade bloqueada e cidade restaurada
     masks/<setor>.png                máscara de cada setor (canal alfa, meia resolução)
 Em --layout (padrão client/src/lib/cityMap.json): marcador e centro de cada setor
-em % da imagem, lido pelo componente CityMap.
+em % da imagem, as luzes de sinalização e o traçado da rede de serviço, lidos
+pelo componente CityMap.
 Os PNGs crus do Blender e a prévia do mapa ficam em --raw.
 """
 
@@ -26,7 +27,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE_SCRIPT = Path(__file__).resolve().parent / "city_map_scene.py"
@@ -74,7 +75,12 @@ def render(raw, width, height, samples, save_blend):
         cmd.append("--save-blend")
     print("Renderizando no Blender...")
     proc = subprocess.run(
-        cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
+        cmd,
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     for line in proc.stdout.splitlines():
         if line.startswith("[city-map]") or "Error" in line or "Traceback" in line:
@@ -93,7 +99,7 @@ def to_image(arr):
     return Image.fromarray((np.clip(arr, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8))
 
 
-def bloom(arr, threshold=0.6, strength=0.85):
+def bloom(arr, threshold=0.68, strength=0.55):
     """Brilho em volta das luzes: blur do que passa do limiar, somado em tela."""
     bright = np.clip((arr - threshold) / (1.0 - threshold), 0.0, 1.0)
     h, w = arr.shape[:2]
@@ -114,16 +120,18 @@ def bloom(arr, threshold=0.6, strength=0.85):
     return 1.0 - (1.0 - arr) * (1.0 - glow)
 
 
-def grade(arr):
-    """Vinheta leve e um véu azul no alto, onde a cidade fica mais distante."""
+def grade(arr, desaturate=0.22):
+    """Cor contida: tira parte da saturação, vinheta leve e fumaça no alto."""
     h, w = arr.shape[:2]
+    luma = (arr @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
+    arr = arr * (1 - desaturate) + luma * desaturate
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     nx, ny = (xx / w - 0.5) * 2, (yy / h - 0.5) * 2
     vignette = 1.0 - 0.28 * np.clip(nx**2 * 0.6 + ny**2 * 0.8, 0, 1)
-    haze = np.clip(1.0 - yy / (h * 0.45), 0, 1)[..., None] ** 2 * 0.22
-    navy = np.array([0.04, 0.07, 0.12], dtype=np.float32)
+    haze = np.clip(1.0 - yy / (h * 0.45), 0, 1)[..., None] ** 2 * 0.2
+    smog = np.array([0.065, 0.064, 0.06], dtype=np.float32)
     out = arr * vignette[..., None]
-    return out * (1 - haze) + navy * haze
+    return out * (1 - haze) + smog * haze
 
 
 # ------------------------------------------------------------------ máscaras
@@ -211,16 +219,40 @@ def core_area(info):
     ]
 
 
+# ------------------------------------------------------------------ rede
+# Mesma regra de client/src/lib/cityNetwork.ts, usada só na prévia.
+LINK_COLORS = {
+    "restored": (227, 168, 87, 255),
+    "available": (229, 230, 218, 230),
+    "interrupted": (196, 85, 58, 255),
+    "unknown": (125, 132, 128, 120),
+}
+
+
+def link_state(kind, src, dst):
+    if src == "locked":
+        return "unknown"
+    if src != "restored":
+        return "interrupted"
+    if dst == "restored":
+        return "restored"
+    return "interrupted" if kind == "dependency" and dst == "locked" else "available"
+
+
+def svg_path(points):
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in points)
+
+
 # ------------------------------------------------------------------ prévia
-def mock_map(dark, lit, masks, info, path, restored, current):
-    """Prévia de como o mapa fica no jogo: setores restaurados, atual e bloqueados."""
+def mock_map(dark, lit, masks, info, path, status):
+    """Prévia de como o mapa fica no jogo, com um progresso de exemplo."""
     img = dark.copy()
-    for did in restored:
-        a = masks[did][..., None]
+    for did, st in status.items():
+        a = masks[did][..., None] * (1.0 if st == "restored" else 0.3)
         img = img * (1 - a) + lit * a
-    veil = np.array([0.03, 0.05, 0.08], dtype=np.float32)
+    veil = np.array([0.04, 0.045, 0.045], dtype=np.float32)
     for d in info["districts"]:
-        if d["id"] in restored or d["id"] == current or d["id"] == "oraculo-generativo":
+        if status.get(d["id"], "locked") != "locked" or d["id"] == "oraculo-generativo":
             continue
         a = masks[d["id"]][..., None] * 0.62
         gray = img.mean(axis=-1, keepdims=True)
@@ -228,55 +260,49 @@ def mock_map(dark, lit, masks, info, path, restored, current):
     pic = to_image(img).convert("RGBA")
     over = Image.new("RGBA", pic.size, (0, 0, 0, 0))
     pen = ImageDraw.Draw(over)
-    w, h = pic.size
-    try:
-        font = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", max(12, w // 110))
-    except OSError:
-        font = ImageFont.load_default()
-    names = {
-        "vila-variaveis": "Terminal Alpha",
-        "vale-condicoes": "Nó de Roteamento",
-        "ninho-listas": "Ninho das Listas",
-        "montanha-loops": "Setor de Iteração",
-        "floresta-funcoes": "Repositório de Funções",
-        "cripta-dicionarios": "Cripta Hash",
-        "fortaleza-oop": "Fortaleza dos Objetos",
-        "bunker-excecoes": "Bunker de Exceções",
-        "oraculo-generativo": "Core · AURORA",
-    }
-    rad = max(6, w // 160)
-    for d in info["districts"]:
-        if d["id"] not in names:
+    w, _ = pic.size
+    k = w / info["width"]
+    for link in info["links"]:
+        st = link_state(
+            link["kind"],
+            status.get(link["from"], "locked"),
+            status.get(link["to"], "locked"),
+        )
+        color = LINK_COLORS[st]
+        for run in link["runs"]:
+            pts = [(x * k, y * k) for x, y in run["points"]]
+            if run["hidden"]:
+                color = color[:3] + (70,)
+            pen.line(pts, fill=color, width=max(2, round(3 * k)))
+        if st == "interrupted":
+            x, y = link["mid"][0] * k, link["mid"][1] * k
+            r = 6 * k
+            pen.line((x - r, y - r, x + r, y + r), fill=LINK_COLORS[st], width=3)
+            pen.line((x - r, y + r, x + r, y - r), fill=LINK_COLORS[st], width=3)
+    for sig in info["signals"]:
+        st = status.get(sig["district"], "locked")
+        if sig["kind"] == "lockdown":
+            fill = (240, 228, 200, 255) if st == "restored" else (200, 67, 43, 255)
+        elif st == "restored":
+            fill = (240, 228, 200, 255)
+        elif st == "locked":
             continue
-        x, y = d["anchor_px"]
-        if d["id"] in restored:
-            fill, ring = (45, 212, 191, 255), (45, 212, 191, 255)
-        elif d["id"] == current:
-            fill, ring = (245, 229, 197, 255), (245, 229, 197, 255)
-            pen.ellipse(
-                (x - rad * 2.2, y - rad * 2.2, x + rad * 2.2, y + rad * 2.2),
-                outline=ring,
-                width=2,
-            )
         else:
-            fill, ring = (30, 41, 59, 255), (148, 163, 184, 255)
-        pen.ellipse(
-            (x - rad, y - rad, x + rad, y + rad), fill=fill, outline=ring, width=2
+            fill = (200, 67, 43, 255)
+        x, y = sig["px"][0] * k, sig["px"][1] * k
+        pen.ellipse((x - 4, y - 4, x + 4, y + 4), fill=fill)
+    tone = {
+        "restored": (227, 168, 87, 255),
+        "locked": (60, 66, 62, 255),
+    }
+    for d in info["districts"]:
+        x, y = d["node_px"][0] * k, d["node_px"][1] * k
+        st = status.get(d["id"], "locked")
+        fill = tone.get(st, (229, 230, 218, 255))
+        r = 7 * k + 3
+        pen.rectangle(
+            (x - r, y - r, x + r, y + r), fill=fill, outline=(10, 12, 12, 255)
         )
-        label = names[d["id"]]
-        tw = pen.textlength(label, font=font)
-        ty = y - rad * 2.6 - font.size
-        pen.rounded_rectangle(
-            (x - tw / 2 - 8, ty - 4, x + tw / 2 + 8, ty + font.size + 6),
-            6,
-            fill=(8, 15, 23, 200),
-        )
-        color = (
-            (226, 232, 240, 255)
-            if d["id"] in restored or d["id"] == current
-            else (148, 163, 184, 255)
-        )
-        pen.text((x - tw / 2, ty), label, font=font, fill=color)
     Image.alpha_composite(pic, over).convert("RGB").save(path, quality=90)
 
 
@@ -314,16 +340,36 @@ def main():
     masks = write_masks(labels, info, args.out / "masks")
 
     w, h = info["width"], info["height"]
-    pct = lambda p: [round(p[0] / w * 100, 2), round(p[1] / h * 100, 2)]  # noqa: E731
+    pct = lambda p: [round(p[0] / w * 100, 2), round(p[1] / h * 100, 2)]
     sectors = {}
     for d in info["districts"]:
         sectors[d["id"]] = {
             "region": d["kind"],
             "order": d["order"],
-            "marker": pct(d["anchor_px"]),
+            # O marcador é o nó do setor na rede de serviço, não o topo do marco.
+            "marker": pct(d["node_px"]),
             "center": pct(d["center_px"]),
             "mask": f"masks/{d['id']}.png",
+            "signals": [
+                {"kind": s["kind"], "at": pct(s["px"])}
+                for s in info["signals"]
+                if s["district"] == d["id"]
+            ],
         }
+    # Traçados em pixels da imagem: o componente usa um viewBox do mesmo tamanho.
+    links = [
+        {
+            "from": link["from"],
+            "to": link["to"],
+            "kind": link["kind"],
+            "mid": link["mid"],
+            "runs": [
+                {"hidden": run["hidden"], "d": svg_path(run["points"])}
+                for run in link["runs"]
+            ],
+        }
+        for link in info["links"]
+    ]
     meta = {
         "width": w,
         "height": h,
@@ -331,6 +377,7 @@ def main():
         "lit": "city_lit.webp",
         "coreArea": core_area(info),
         "sectors": sectors,
+        "links": links,
     }
     args.layout.parent.mkdir(parents=True, exist_ok=True)
     args.layout.write_text(
@@ -344,8 +391,12 @@ def main():
         masks,
         info,
         preview,
-        restored={"vila-variaveis", "vale-condicoes"},
-        current="ninho-listas",
+        status={
+            "vila-variaveis": "restored",
+            "vale-condicoes": "restored",
+            "ninho-listas": "in-progress",
+            "refinaria-dados": "available",
+        },
     )
     print(f"Camadas em {args.out}")
     print(f"Layout em {args.layout}")
