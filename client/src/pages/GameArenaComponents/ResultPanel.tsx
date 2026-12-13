@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useLanguage, type TranslationKey } from "@/contexts/LanguageContext";
 import type { QaReport } from "@/lib/modalities/report";
 import { modalityStrings } from "@/lib/modalities/strings";
+import { SectorGrid } from "@/components/SectorGrid";
+import { operationStrings, type GridSegment } from "@/lib/operations";
 import { useShowXp } from "@/lib/progression/preferences";
 import type { ChallengeBrief } from "@/lib/types";
 import { ChecksPanel } from "./modalities/ChecksPanel";
@@ -39,6 +41,12 @@ interface Props {
   isRunning?: boolean;
   pythonReady?: boolean;
   className?: string;
+  /** Código da operação (S-03.14) no registro de sucesso. */
+  operationCode?: string;
+  /** O que a operação mudou na cidade, mostrado depois do sucesso. */
+  operationLog?: string;
+  /** Malha do setor depois da execução: o circuito restaurado agora aparece aceso. */
+  sectorGrid?: { segments: GridSegment[]; label: string; count: string };
 }
 
 const LINK_STATES = {
@@ -78,15 +86,22 @@ export function ResultPanel({
   isRunning = false,
   pythonReady = true,
   className = "",
+  operationCode,
+  operationLog,
+  sectorGrid,
 }: Props) {
   const { t, lang } = useLanguage();
   const showXp = useShowXp();
   const s = modalityStrings(lang);
+  const os = operationStrings(lang);
   const showNextButton = isCorrect || wasAlreadyCompleted;
   const detail = feedback || (isCorrect && !completedInDevMode && !signal ? successNote : undefined);
   const hideOutput = outputLocked && !isCorrect;
   const consequence = isCorrect ? brief?.consequence : undefined;
   const worldFeedback = isCorrect ? signal?.message ?? consequence?.message : undefined;
+  // Registro da operação: o relato do que mudou, quando nenhum sinal ou consequência já conta isso.
+  const log = isCorrect && !completedInDevMode && !signal && !consequence ? operationLog : undefined;
+  const showGrid = Boolean(isCorrect && !completedInDevMode && sectorGrid && sectorGrid.segments.length > 0);
   const successStatus = completedInDevMode
     ? t("devMissionCleared")
     : signal?.title ?? consequence?.title ?? t("missionRunCompleted");
@@ -109,7 +124,7 @@ export function ResultPanel({
       type="button"
       variant="outline"
       onClick={hasNextChallenge ? onNext : onBack}
-      className="h-auto min-h-10 w-full justify-between whitespace-normal border-slate-600 bg-slate-800/60 px-3 text-left text-slate-100 hover:bg-slate-700/70 hover:text-white"
+      className="h-auto min-h-10 w-full justify-between whitespace-normal border-ops-ink bg-ops-ink px-3 text-left font-semibold text-ops-panel hover:bg-white hover:text-ops-panel"
     >
       {nextLabel ?? t(hasNextChallenge ? "nextMission" : "backToListBtn")}
       <ArrowRight aria-hidden="true" />
@@ -117,8 +132,8 @@ export function ResultPanel({
   );
 
   return (
-    <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl transition-all duration-500 focus-visible:outline-2 focus-visible:outline-sky-400 ${className}`}>
-      <div className="flex items-center justify-between gap-3 px-4 py-3 bg-slate-950 text-sky-100 border-b border-white/5">
+    <div ref={resultRef} id="arena-terminal" role="region" aria-label={t("consoleTerminal")} tabIndex={-1} className={`${isExpanded ? "flex-[2]" : "lg:w-[380px]"} flex flex-col border border-ops-line bg-ops-panel overflow-hidden transition-all duration-500 focus-visible:outline-2 focus-visible:outline-ops-copper ${className}`}>
+      <div className="flex items-center justify-between gap-3 border-b border-ops-line bg-ops-deep px-4 py-3">
         <p className="flex min-w-0 items-center gap-2 font-mono text-xs uppercase tracking-wider">
           {channel ? (
             <>
@@ -144,7 +159,7 @@ export function ResultPanel({
         </button>
       </div>
 
-      <div className="min-h-[200px] flex-1 overflow-y-auto bg-slate-950/80 p-5 text-slate-100 scrollbar-thin scrollbar-thumb-white/10">
+      <div className="min-h-[200px] flex-1 overflow-y-auto bg-ops-base p-5 text-ops-ink">
         {expectedOutput !== undefined && <p className="mb-1 text-sm font-medium text-slate-300">{t("actualOutputLabel")}</p>}
         <div className="code-text font-mono">
           {hideOutput ? (
@@ -160,10 +175,19 @@ export function ResultPanel({
           )}
         </div>
         {worldFeedback && (
-          <p className="mt-3 font-mono text-xs tracking-wide text-emerald-300">{worldFeedback}</p>
+          <p className="mt-3 font-mono text-xs tracking-wide text-ops-signal">{worldFeedback}</p>
+        )}
+        {log && (
+          <section className="mt-4 border-l-2 border-ops-sodium pl-3">
+            <h3 className="font-archive text-[12px] uppercase tracking-[0.14em] text-ops-sodium">
+              {os.operationLog}
+              {operationCode && <span className="tabular-nums text-ops-graphite"> · {operationCode}</span>}
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-ops-text">{log}</p>
+          </section>
         )}
         {isCorrect && signal && (
-          <div className="mt-4 rounded-lg border border-slate-700 bg-slate-900/70 p-3">
+          <div className="mt-4 border border-ops-line bg-ops-panel p-3">
             <div role="status">
               {!completedInDevMode && (
                 <p className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-100">
@@ -199,7 +223,16 @@ export function ResultPanel({
         )}
       </div>
 
-      <div className="space-y-3 border-t border-slate-700/60 bg-slate-900/80 px-4 py-3">
+      <div className="space-y-3 border-t border-ops-line bg-ops-deep px-4 py-3">
+        {showGrid && sectorGrid && (
+          <div>
+            <p className="mb-2 flex items-baseline justify-between gap-3 font-archive text-[12px] uppercase tracking-[0.14em] text-ops-muted">
+              <span>{sectorGrid.label}</span>
+              <span className="font-sans text-xs normal-case tracking-normal tabular-nums text-ops-text">{sectorGrid.count}</span>
+            </p>
+            <SectorGrid segments={sectorGrid.segments} label={`${sectorGrid.label}: ${sectorGrid.count}`} />
+          </div>
+        )}
         <div role="status" className={showFooterStatus ? undefined : "sr-only"}>
           {showFooterStatus && (
             <div>
@@ -221,26 +254,26 @@ export function ResultPanel({
             type="button"
             variant="outline"
             onClick={onShowDebrief}
-            className="h-10 w-full rounded-lg border-slate-700 text-slate-200 hover:bg-white/5 hover:text-white"
+            className="h-10 w-full border-ops-line bg-transparent text-ops-text hover:bg-white/5 hover:text-ops-ink"
           >
             <GraduationCap aria-hidden="true" />
             {s.debriefButton}
           </Button>
         )}
 
-        <dl className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+        <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
           <div className="flex items-baseline gap-1.5">
-            <dt className="text-slate-400">{t("attemptsCount")}</dt>
-            <dd className="font-semibold tabular-nums text-slate-100">{attempts}</dd>
+            <dt className="text-ops-graphite">{t("attemptsCount")}</dt>
+            <dd className="tabular-nums text-ops-text">{attempts}</dd>
           </div>
           <div className="flex items-baseline gap-1.5">
-            <dt className="text-slate-400">{t("hintsCount")}</dt>
-            <dd className="font-semibold tabular-nums text-slate-100">{hintsUsed}</dd>
+            <dt className="text-ops-graphite">{t("hintsCount")}</dt>
+            <dd className="tabular-nums text-ops-text">{hintsUsed}</dd>
           </div>
           {showXp && (
             <div className="flex items-baseline gap-1.5">
-              <dt className="text-slate-400">{t("rewardCount")}</dt>
-              <dd className="font-semibold tabular-nums text-slate-100">{xpEarned} XP</dd>
+              <dt className="text-ops-graphite">{t("rewardCount")}</dt>
+              <dd className="tabular-nums text-ops-text">{xpEarned} XP</dd>
             </div>
           )}
         </dl>

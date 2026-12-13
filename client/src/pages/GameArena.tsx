@@ -36,14 +36,18 @@ import { MissionPanel, getArenaTabs, type ArenaTab } from "./GameArenaComponents
 import { ResultPanel } from "./GameArenaComponents/ResultPanel";
 import { buildStudyAnswer, getModality, hasQuestions } from "@/lib/modalities/registry";
 import { modalityStrings } from "@/lib/modalities/strings";
+import { getOperationCode, getSectorGrid, operationStrings } from "@/lib/operations";
 
 const DIFFICULTY_LABELS = {
-  iniciante: { pt: "Iniciante", en: "Beginner", color: "text-emerald-300" },
-  intermediario: { pt: "Intermediário", en: "Intermediate", color: "text-amber-300" },
-  avancado: { pt: "Avançado", en: "Advanced", color: "text-red-300" },
-  epico: { pt: "Épico", en: "Epic", color: "text-fuchsia-300" },
-  lendario: { pt: "Lendário", en: "Legendary", color: "text-sky-300" },
+  iniciante: { pt: "Iniciante", en: "Beginner" },
+  intermediario: { pt: "Intermediário", en: "Intermediate" },
+  avancado: { pt: "Avançado", en: "Advanced" },
+  epico: { pt: "Épico", en: "Epic" },
+  lendario: { pt: "Lendário", en: "Legendary" },
 };
+
+/** Cobre do Arquivo do Operador: destaque de abas, conceitos e cenas no editor. */
+const OPS_COPPER = "#d1b076";
 
 type Props = {
   challengeId: string;
@@ -178,9 +182,8 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
   const diffStyle = DIFFICULTY_LABELS[challenge.difficulty];
   const xpEarned = Math.max(0, challenge.xpReward - engine.hintsUsed * 10);
   const challengeIndex = world.challenges.findIndex((c) => c.id === challengeId);
-  const challengeNumber = challengeIndex + 1;
-  const totalChallenges = world.challenges.length;
-  const themeColor = world.color || "#0ea5e9";
+  const operationCode = getOperationCode(world.id, challengeIndex);
+  const os = operationStrings(lang);
   const successSpeaker = challenge.successNpc ?? "AI-7";
   const introSpeaker = challenge.introNpc ?? "AI-7";
   const milestone = getCampaignMilestone(world.id, challenge.id);
@@ -218,25 +221,28 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
   const modality = getModality(challenge);
   const solved = engine.isCorrect === true || engine.wasAlreadyCompleted;
   const arenaTab = getArenaTabs(challenge, solved).includes(activeTab) ? activeTab : "mission";
+  // A operação concluída agora acende o seu circuito na malha do setor (missões principais).
+  const restoredNow = engine.isCorrect === true && !engine.wasAlreadyCompleted && !engine.completedInDevMode;
+  const restoresCircuit = restoredNow && getMissionType(challengeId) === "main";
+  const sectorGrid = rawWorld && {
+    segments: getSectorGrid(rawWorld, gameState, {
+      nextId: nextMission?.id,
+      justRestored: restoresCircuit ? challengeId : undefined,
+    }),
+    label: restoresCircuit ? os.gridRestored : os.grid,
+    count: os.gridCount(done, total),
+  };
 
   return (
       <motion.div
         animate={isShaking ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
         transition={{ duration: 0.35 }}
-        className="min-h-screen bg-slate-950 text-slate-100 flex flex-col relative overflow-clip selection:bg-sky-500/30 xl:h-dvh"
+        className="ops-theme min-h-screen bg-ops-base text-ops-ink flex flex-col relative overflow-clip selection:bg-ops-copper/30 xl:h-dvh"
       >
-        {/* Cinematic Background */}
-        <div className="fixed inset-0 pointer-events-none overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage: `radial-gradient(circle at 20% 30%, ${themeColor}33, transparent 50%), radial-gradient(circle at 80% 70%, ${themeColor}22, transparent 50%)`
-            }}
-          />
-          <div className="absolute inset-0 opacity-[0.03] [background-image:linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] [background-size:64px_64px]" />
-        </div>
+        {/* Grade de prancheta, bem discreta, atrás das colunas. */}
+        <div className="fixed inset-0 pointer-events-none opacity-[0.025] [background-image:linear-gradient(rgba(229,230,218,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(229,230,218,0.5)_1px,transparent_1px)] [background-size:64px_64px]" />
 
-        <header ref={headerRef} id="arena-header" className="sticky top-0 z-20 shrink-0 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
+        <header ref={headerRef} id="arena-header" className="sticky top-0 z-20 shrink-0 border-b border-ops-line bg-ops-bar">
           <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2 sm:px-4 lg:flex lg:gap-4 lg:px-6 lg:py-4 xl:max-w-none xl:px-5">
             <button type="button" className="flex min-w-0 items-center gap-2 justify-self-start lg:shrink-0 lg:gap-3" onClick={onBackToHome}>
               <img
@@ -244,52 +250,42 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
                 alt=""
                 className="size-7 shrink-0 object-contain lg:size-8"
               />
-              <span className="sr-only whitespace-nowrap text-sm font-semibold text-slate-100 min-[360px]:not-sr-only lg:text-base">Python Quest</span>
+              <span className="sr-only whitespace-nowrap font-archive text-[15px] uppercase tracking-[0.08em] text-ops-ink min-[360px]:not-sr-only lg:text-[17px]">Python Quest</span>
             </button>
 
-            <div className="hidden h-6 w-px shrink-0 bg-white/10 lg:block" />
+            <div className="hidden h-6 w-px shrink-0 bg-ops-line lg:block" />
 
             <div className="col-span-2 row-start-2 flex min-w-0 items-start gap-2 lg:flex-1 lg:items-center">
-              <Button type="button" variant="ghost" size="sm" onClick={onBack} className="size-8 shrink-0 rounded-lg px-0 text-slate-300 hover:bg-white/5 hover:text-white lg:h-auto lg:w-auto lg:max-w-[38%] lg:items-start lg:px-2 lg:py-2">
+              <Button type="button" variant="ghost" size="sm" onClick={onBack} className="size-8 shrink-0 px-0 text-ops-muted hover:bg-white/5 hover:text-ops-ink lg:h-auto lg:w-auto lg:max-w-[38%] lg:items-start lg:px-2 lg:py-2">
                 <ArrowLeft aria-hidden="true" />
                 <span className="sr-only whitespace-normal text-left leading-snug lg:not-sr-only">{world.title}</span>
               </Button>
-              <span className="hidden text-slate-400 lg:inline" aria-hidden="true">/</span>
-              <h1 className="min-w-0 break-words py-1.5 text-sm font-semibold leading-snug text-slate-100 lg:py-0">{challenge.title}</h1>
-              <span className="ml-auto shrink-0 py-1.5 text-xs tabular-nums text-slate-400 lg:ml-0 lg:py-0">
-                {challengeNumber}/{totalChallenges}
+              <span className="hidden text-ops-line lg:inline" aria-hidden="true">/</span>
+              <span className="mt-1 shrink-0 bg-ops-copper px-1.5 py-1 font-archive text-[13px] leading-none tabular-nums tracking-[0.06em] text-ops-panel lg:mt-0">
+                {operationCode}
               </span>
+              <h1 className="min-w-0 break-words py-1.5 text-sm font-semibold leading-snug text-ops-ink lg:py-0">{challenge.title}</h1>
             </div>
 
             <div className="col-start-2 row-start-1 flex shrink-0 items-center gap-4">
-              <span className={`hidden text-xs font-medium lg:inline ${diffStyle.color}`}>
+              <span className="hidden text-xs text-ops-graphite lg:inline">
                 {lang === "en" ? diffStyle.en : diffStyle.pt}
               </span>
 
-              <div className="hidden h-8 w-px bg-white/10 lg:block" />
+              <div className="hidden h-8 w-px bg-ops-line lg:block" />
 
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setShowAchievements(true)}
-                  aria-label={t("achievementsTooltip")}
-                  title={t("achievementsTooltip")}
-                  className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl transition-colors border border-white/10"
-                >
-                  <AchievementIcon className="size-4 text-amber-400" />
-                  <span className="text-xs font-semibold tabular-nums text-white">
-                    {gameState.achievements.filter((a) => a.unlocked).length}/{gameState.achievements.length}
-                  </span>
-                </button>
-
-                <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 backdrop-blur-md">
-                  <VolumeControl isMuted={gameState.isMuted} onToggleMute={() => dispatch({ type: "TOGGLE_MUTE" })} />
-                  <Button variant="ghost" size="icon" aria-label={t("codexTooltip")} onClick={() => setShowCodex(true)} className="h-8 w-8 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg">
-                    <BookOpen className="w-4 h-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" aria-label={t("arenaHelp")} onClick={() => setShowArenaTour(true)} className="h-8 w-8 text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg">
-                    <HelpCircle className="w-4 h-4" />
-                  </Button>
-                </div>
+              {/* Utilidades: as conquistas ficam aqui como mais um atalho, sem contador em destaque. */}
+              <div className="flex items-center gap-0.5 border border-ops-line p-0.5">
+                <VolumeControl isMuted={gameState.isMuted} onToggleMute={() => dispatch({ type: "TOGGLE_MUTE" })} />
+                <Button variant="ghost" size="icon" aria-label={t("codexTooltip")} title={t("codexTooltip")} onClick={() => setShowCodex(true)} className="h-8 w-8 text-ops-muted hover:bg-white/5 hover:text-ops-ink">
+                  <BookOpen className="w-4 h-4" />
+                </Button>
+                <Button variant="ghost" size="icon" aria-label={t("achievementsTooltip")} title={t("achievementsTooltip")} onClick={() => setShowAchievements(true)} className="h-8 w-8 text-ops-muted hover:bg-white/5 hover:text-ops-ink">
+                  <AchievementIcon className="size-4" />
+                </Button>
+                <Button variant="ghost" size="icon" aria-label={t("arenaHelp")} title={t("arenaHelp")} onClick={() => setShowArenaTour(true)} className="h-8 w-8 text-ops-muted hover:bg-white/5 hover:text-ops-ink">
+                  <HelpCircle className="w-4 h-4" />
+                </Button>
               </div>
             </div>
           </div>
@@ -318,7 +314,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
                   portrait: storyPortrait,
                   objective: challenge.brief || radioOutput ? challenge.narrative : storyText.objective,
                 } : undefined}
-                themeColor={world?.color}
+                themeColor={OPS_COPPER}
                 hintsUsed={engine.hintsUsed}
               />
 
@@ -326,17 +322,17 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
                 id="arena-editor"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex-1 bg-slate-900/60 border border-white/10 rounded-[1.5rem] overflow-hidden flex flex-col backdrop-blur-xl xl:min-w-0"
+                className="flex-1 border border-ops-line bg-ops-panel overflow-hidden flex flex-col xl:min-w-0"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-white/5 bg-slate-900/80">
-                  <h2 className="text-sm font-semibold text-slate-100">{radioOutput ? world.title : t("codeChamber")}</h2>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ops-line bg-ops-deep px-4 py-2.5">
+                  <h2 className="font-archive text-[15px] uppercase tracking-[0.08em] text-ops-ink">{radioOutput ? world.title : t("codeChamber")}</h2>
                   <div id="arena-actions" className="flex flex-wrap items-center gap-2">
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
                       onClick={engine.handleReset}
-                      className="h-9 px-2.5 text-slate-300 hover:bg-white/5 hover:text-white"
+                      className="h-9 px-2.5 text-ops-muted hover:bg-white/5 hover:text-ops-ink"
                     >
                       {t("resetCode")}
                     </Button>
@@ -346,10 +342,10 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
                         variant="outline"
                         size="sm"
                         onClick={engine.handleHint}
-                        className="h-9 gap-2 border-slate-700 text-slate-200 shadow-none hover:bg-white/5 hover:text-white"
+                        className="h-9 gap-2 border-ops-line bg-transparent text-ops-text shadow-none hover:bg-white/5 hover:text-ops-ink"
                       >
                         {t("askHint")}{" "}
-                        <span className="text-xs text-slate-400 tabular-nums">
+                        <span className="text-xs text-ops-graphite tabular-nums">
                           {engine.currentHintIdx + 1} {t("of")} {challenge.hints.length}
                         </span>
                       </Button>
@@ -373,7 +369,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
                           }
                           setShowAnswerModal(true);
                         }}
-                        className="text-sky-400 h-10 px-4 rounded-xl text-xs font-semibold hover:bg-sky-400/10 transition-all"
+                        className="h-9 px-3 text-xs font-semibold text-ops-copper hover:bg-ops-copper/10 hover:text-ops-copper"
                       >
                         <HelpCircle className="w-4 h-4 mr-2" /> {lang === "en" ? "Answer" : "Resposta"}
                       </Button>
@@ -397,13 +393,13 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
                       size="sm"
                       onClick={runChallenge}
                       disabled={engine.isRunning || !engine.pythonReady || !engine.code.trim() || engine.isCorrect === true}
-                      className="h-9 bg-sky-600 font-semibold hover:bg-sky-500 disabled:bg-white/5 disabled:text-slate-400"
+                      className="h-9 bg-ops-ink font-semibold text-ops-panel hover:bg-white disabled:bg-white/5 disabled:text-ops-graphite"
                     >
                       <Play aria-hidden="true" />
                       {engine.isRunning ? t("runningCode") : modality.runLabel?.[lang] ?? t("runCode")}
                     </Button>
                     {!engine.isRunning && engine.isCorrect !== null && (
-                      <Button type="button" variant="outline" size="sm" aria-controls="arena-terminal" onClick={showOutput} className="h-9 border-slate-700 text-slate-200 lg:hidden">
+                      <Button type="button" variant="outline" size="sm" aria-controls="arena-terminal" onClick={showOutput} className="h-9 border-ops-line bg-transparent text-ops-text lg:hidden">
                         {t("viewOutput")}
                       </Button>
                     )}
@@ -438,6 +434,9 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
             completedInDevMode={engine.completedInDevMode}
             signal={signal}
             successNote={challenge.successDisplay === "note" ? challenge.successStory : undefined}
+            operationCode={operationCode}
+            operationLog={challenge.successDisplay === "note" ? undefined : challenge.successStory}
+            sectorGrid={sectorGrid || undefined}
             attempts={engine.attempts}
             hintsUsed={engine.hintsUsed}
             xpEarned={xpEarned}
@@ -474,7 +473,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
               npc={localizeSpeaker(successSpeaker, lang)}
               avatar={challenge.successAvatar ?? getSpeakerAvatar(successSpeaker, lang)}
               text={challenge.successStory}
-              themeColor={themeColor}
+              themeColor={OPS_COPPER}
               onComplete={() => engine.closeCutscene()}
             />
           )}
@@ -486,7 +485,7 @@ export default function GameArena({ challengeId, onBack, onBackToHome, onSelectS
               npc={localizeSpeaker(introSpeaker, lang)}
               avatar={challenge.introAvatar ?? getSpeakerAvatar(introSpeaker, lang)}
               text={challenge.introStory}
-              themeColor={themeColor}
+              themeColor={OPS_COPPER}
               onComplete={() => engine.closeIntroCutscene()}
             />
           )}

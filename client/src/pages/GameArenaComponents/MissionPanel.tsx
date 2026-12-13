@@ -17,6 +17,7 @@ import { diffLines } from "@/lib/modalities/diff";
 import { getChallengeType, getModality, hasQuestions } from "@/lib/modalities/registry";
 import type { QaReport } from "@/lib/modalities/report";
 import { modalityStrings } from "@/lib/modalities/strings";
+import { operationStrings } from "@/lib/operations";
 import { ConceptExplanation } from "./ConceptExplanation";
 import { CodeView } from "./modalities/CodeView";
 import { EvidencePanel } from "./modalities/EvidencePanel";
@@ -24,6 +25,9 @@ import { QuestionsPanel } from "./modalities/QuestionsPanel";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export type ArenaTab = "mission" | "evidence" | "analysis" | "compare" | "concept" | "debrief";
+
+/** Rótulo de seção no estilo das placas do mapa. */
+const LABEL = "font-archive text-[12px] uppercase leading-none tracking-[0.14em] text-ops-muted";
 
 /** Abas da missão: as das modalidades aparecem só quando o desafio tem esse conteúdo. */
 export function getArenaTabs(challenge: Challenge, solved: boolean): ArenaTab[] {
@@ -80,6 +84,7 @@ export function MissionPanel({
 }: Props) {
   const { t, lang } = useLanguage();
   const s = modalityStrings(lang);
+  const os = operationStrings(lang);
   const tabs = getArenaTabs(challenge, solved);
   const brief = challenge.brief;
   const tabLabel: Record<ArenaTab, string> = {
@@ -97,8 +102,8 @@ export function MissionPanel({
     .map((c) => getLocalizedChallenge(c, lang).concept);
 
   return (
-    <div id="arena-mission" className={`flex flex-col glass-dark overflow-hidden rounded-[1.5rem] border border-white/10 shadow-2xl ${className}`}>
-      <div role="tablist" className="flex shrink-0 overflow-x-auto bg-slate-900/60 border-b border-white/5 backdrop-blur-md">
+    <div id="arena-mission" className={`flex flex-col overflow-hidden border border-ops-line bg-ops-panel ${className}`}>
+      <div role="tablist" className="flex shrink-0 overflow-x-auto border-b border-ops-line bg-ops-deep">
         {tabs.map((tab) => {
           const Icon = TAB_ICONS[tab];
           const active = activeTab === tab;
@@ -109,50 +114,52 @@ export function MissionPanel({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab)}
-              className="flex shrink-0 items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-medium transition-colors border-b-2"
-              style={{
-                borderColor: active ? themeColor : "transparent",
-                color: active ? themeColor : "#94a3b8",
-              }}
+              className={`flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 font-archive text-[14px] uppercase tracking-[0.08em] transition-colors ${
+                active ? "text-ops-ink" : "text-ops-graphite hover:text-ops-text"
+              }`}
+              style={{ borderColor: active ? themeColor : "transparent" }}
             >
-              <Icon size={14} className={active ? "" : "text-slate-600"} aria-hidden="true" />
+              <Icon size={14} style={active ? { color: themeColor } : undefined} aria-hidden="true" />
               {tabLabel[tab]}
             </button>
           );
         })}
       </div>
 
-      <div role="tabpanel" className="overflow-y-auto max-h-[40vh] bg-slate-950/20 px-5 py-4 lg:max-h-[400px] xl:max-h-none xl:flex-1">
+      <div role="tabpanel" className="overflow-y-auto max-h-[40vh] px-5 py-4 lg:max-h-[400px] xl:max-h-none xl:flex-1">
         {activeTab === "mission" && (
           <div className="space-y-4">
             {isModality && (
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className={LABEL}>
                 {s.modality}: <span style={{ color: themeColor }}>{getModality(challenge).label[lang]}</span>
               </p>
             )}
             {briefing ? (
               <div className="flex items-start gap-3 sm:gap-4">
-                <img src={briefing.portrait} alt="" className="size-14 shrink-0 rounded-lg object-cover sm:size-16" />
+                <img src={briefing.portrait} alt="" className="size-14 shrink-0 object-cover sm:size-16" />
                 <div>
-                  <p className="text-sm font-semibold text-slate-100">{briefing.speaker}</p>
-                  {briefing.channel && <p className="text-xs text-amber-200/80">{briefing.channel}</p>}
-                  <p className="mt-1 text-sm leading-relaxed text-slate-300">{briefing.objective}</p>
+                  <p className="text-sm font-semibold text-ops-ink">{briefing.speaker}</p>
+                  {briefing.channel && <p className="font-archive text-[12px] uppercase tracking-[0.12em] text-ops-sodium">{briefing.channel}</p>}
+                  <p className="mt-1 text-sm leading-relaxed text-ops-text">{briefing.objective}</p>
                 </div>
               </div>
             ) : (
-              <p className="text-sm leading-relaxed text-slate-300">{challenge.narrative}</p>
+              <div>
+                <h3 className={LABEL}>{os.situation}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ops-text">{challenge.narrative}</p>
+              </div>
             )}
-            <div className="border-t border-slate-800 pt-3">
-              <h3 className="mb-1 text-sm font-semibold text-slate-100">{t("operatorDirectiveLabel")}</h3>
-              <p className="text-sm leading-relaxed text-slate-100">{challenge.description}</p>
+            <div className="border-t border-ops-rule pt-3">
+              <h3 className={`mb-1.5 ${LABEL}`}>{t("operatorDirectiveLabel")}</h3>
+              <p className="text-sm leading-relaxed text-ops-ink">{challenge.description}</p>
               {challenge.simulatedLibrary && (
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">{t("simulatedLibraryNotice")}</p>
               )}
             </div>
 
             {brief && brief.learningObjectives.length > 0 && (
-              <div className="border-t border-slate-800 pt-3">
-                <h3 className="mb-1 text-sm font-semibold text-slate-100">{s.objectives}</h3>
+              <div className="border-t border-ops-rule pt-3">
+                <h3 className={`mb-1.5 ${LABEL}`}>{s.objectives}</h3>
                 <ul className="list-disc space-y-0.5 pl-5 text-sm leading-relaxed text-slate-300 marker:text-slate-600">
                   {brief.learningObjectives.map((objective) => (
                     <li key={objective}>{objective}</li>
@@ -238,9 +245,9 @@ function HintCarousel({ hints, levels }: { hints: { text: string }[]; levels?: r
   const currentHint = hints[currentIndex];
 
   return (
-    <div className="rounded-md border border-slate-700 bg-slate-900/70 p-3">
+    <div className="border border-ops-line border-l-2 border-l-ops-copper bg-ops-deep p-3">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-semibold text-slate-200">
+        <span className="text-sm font-semibold text-ops-ink">
           {t("hintsHeader")} {currentIndex + 1} {t("of")} {hints.length}
           {levels?.[currentIndex] && <span className="font-normal text-slate-400"> · {levels[currentIndex]}</span>}
         </span>

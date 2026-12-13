@@ -38,6 +38,21 @@ function escapeHtml(str: string): string {
 
 const CODE_TEXT_CLASS = "code-text font-mono";
 
+/**
+ * Realce na paleta do Arquivo do Operador: palavras-chave em cobre, textos no
+ * verde de sinal, números em sódio, embutidas em aço e constantes em óxido.
+ */
+const SYNTAX = {
+  comment: "text-[#7f8a84]",
+  string: "text-[#a7c7b0]",
+  number: "text-[#e3a857]",
+  keyword: "text-[#d1b076] font-semibold",
+  constant: "text-[#e2937a] font-semibold",
+  builtin: "text-[#94bfd3]",
+  name: "text-[#e5e6da]",
+  punct: "text-[#8a918d]",
+};
+
 export function highlightPythonLine(line: string): string {
   if (!line) return "";
 
@@ -57,23 +72,23 @@ export function highlightPythonLine(line: string): string {
     const [full, comment, strLiteral, numberLiteral, identifier, punct] = match;
 
     if (comment !== undefined) {
-      result += `<span class="text-slate-400">${escapeHtml(comment)}</span>`;
+      result += `<span class="${SYNTAX.comment}">${escapeHtml(comment)}</span>`;
     } else if (strLiteral !== undefined) {
-      result += `<span class="text-emerald-300">${escapeHtml(strLiteral)}</span>`;
+      result += `<span class="${SYNTAX.string}">${escapeHtml(strLiteral)}</span>`;
     } else if (numberLiteral !== undefined) {
-      result += `<span class="text-amber-300">${escapeHtml(numberLiteral)}</span>`;
+      result += `<span class="${SYNTAX.number}">${escapeHtml(numberLiteral)}</span>`;
     } else if (identifier !== undefined) {
       if (PYTHON_KEYWORDS.has(identifier)) {
-        result += `<span class="text-fuchsia-400 font-semibold">${escapeHtml(identifier)}</span>`;
+        result += `<span class="${SYNTAX.keyword}">${escapeHtml(identifier)}</span>`;
       } else if (PYTHON_CONSTANTS.has(identifier)) {
-        result += `<span class="text-orange-400 font-semibold">${escapeHtml(identifier)}</span>`;
+        result += `<span class="${SYNTAX.constant}">${escapeHtml(identifier)}</span>`;
       } else if (PYTHON_BUILTINS.has(identifier)) {
-        result += `<span class="text-sky-300">${escapeHtml(identifier)}</span>`;
+        result += `<span class="${SYNTAX.builtin}">${escapeHtml(identifier)}</span>`;
       } else {
-        result += `<span class="text-slate-100">${escapeHtml(identifier)}</span>`;
+        result += `<span class="${SYNTAX.name}">${escapeHtml(identifier)}</span>`;
       }
     } else if (punct !== undefined) {
-      result += `<span class="text-cyan-400/80">${escapeHtml(punct)}</span>`;
+      result += `<span class="${SYNTAX.punct}">${escapeHtml(punct)}</span>`;
     } else {
       result += escapeHtml(full);
     }
@@ -233,21 +248,21 @@ export default function PythonEditor({
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-950/70 border-t border-white/5 overflow-hidden transition-all focus-within:border-sky-500/30">
-      <div className="flex items-center justify-between px-4 py-2 bg-slate-900/50 border-b border-white/5">
+    <div className="flex flex-col h-full bg-[#0b0f0e] overflow-hidden focus-within:shadow-[inset_0_0_0_1px_rgba(209,176,118,0.45)]">
+      <div className="flex items-center justify-between border-b border-[#262d29] bg-[#0e1312] px-4 py-2">
         <div className="flex items-center gap-2">
           <div
             aria-hidden="true"
             className={`size-1.5 rounded-full ${
-              pythonReady ? "bg-emerald-400" : "bg-amber-400"
+              pythonReady ? "bg-[#a7c7b0]" : "bg-[#e3a857]"
             }`}
           />
-          <span className="text-xs text-slate-300" role="status">
+          <span className="text-xs text-[#c9ccc4]" role="status">
             {pythonReady ? (readOnly ? modalityStrings(lang).editorReadOnly : t("editorReady")) : t("editorLoading")}
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden text-xs text-slate-400 sm:inline">
+          <span className="hidden text-xs text-[#8a918d] sm:inline">
             {t("editorShortcut")}
           </span>
         </div>
@@ -258,13 +273,13 @@ export default function PythonEditor({
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className={`min-w-[3rem] shrink-0 select-none overflow-hidden border-r border-white/5 bg-slate-950/60 px-3 py-5 text-right ${CODE_TEXT_CLASS}`}
+          className={`min-w-[3rem] shrink-0 select-none overflow-hidden border-r border-[#262d29] bg-[#0a0d0d] px-3 py-5 text-right ${CODE_TEXT_CLASS}`}
         >
           {lines.map((_, idx) => (
             <div
               key={idx}
               className={`transition-colors ${
-                idx === activeLine ? "text-sky-400 font-bold" : "text-slate-400"
+                idx === activeLine ? "text-[#d1b076] font-bold" : "text-[#5f6862]"
               }`}
             >
               {idx + 1}
@@ -302,11 +317,8 @@ export default function PythonEditor({
             wrap="off"
             placeholder={effectivePlaceholder}
             disabled={!pythonReady || isRunning}
-            className={`relative z-10 h-full w-full resize-none overflow-auto bg-transparent p-5 text-transparent caret-sky-400 placeholder:text-slate-400 selection:bg-sky-500/30 focus:outline-none ${CODE_TEXT_CLASS}`}
+            className={`relative z-10 h-full w-full resize-none overflow-auto bg-transparent p-5 text-transparent caret-[#d1b076] placeholder:text-[#8a918d] selection:bg-[#d1b076]/25 focus:outline-none ${CODE_TEXT_CLASS}`}
           />
-
-          {/* Subtle decorative glow */}
-          <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-sky-500/[0.03] to-transparent" />
         </div>
       </div>
     </div>
