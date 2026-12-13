@@ -306,7 +306,7 @@ export default function ChallengeList({ worldId, onSelectChallenge, onSelectBoss
 
         <div className="mx-auto grid max-w-[1500px] gap-6 px-4 pb-24 pt-6 sm:px-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,400px)] xl:items-start xl:gap-8">
           {/* Painel do setor: malha restaurada, objetivo da história e a próxima ação. */}
-          <aside className="space-y-4 xl:sticky xl:top-[4.5rem] xl:order-2 xl:max-h-[calc(100dvh-5.5rem)] xl:overflow-y-auto">
+          <aside className="space-y-4 xl:sticky xl:top-[4.5rem] xl:order-2 xl:max-h-[calc(100dvh-8.5rem)] xl:overflow-y-auto">
             <section aria-labelledby="sector-grid" className="border border-ops-line bg-ops-panel">
               <div className="flex items-baseline justify-between gap-3 border-b border-ops-line px-4 py-3">
                 <h2 id="sector-grid" className={SECTION_LABEL}>{os.grid}</h2>

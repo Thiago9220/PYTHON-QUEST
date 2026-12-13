@@ -122,9 +122,8 @@ export function ResultPanel({
   const nextButton = showNextButton && (
     <Button
       type="button"
-      variant="outline"
       onClick={hasNextChallenge ? onNext : onBack}
-      className="h-auto min-h-10 w-full justify-between whitespace-normal border-ops-ink bg-ops-ink px-3 text-left font-semibold text-ops-panel hover:bg-white hover:text-ops-panel"
+      className="h-auto min-h-10 w-full justify-between whitespace-normal bg-ops-ink px-3 text-left font-semibold text-ops-panel hover:bg-white"
     >
       {nextLabel ?? t(hasNextChallenge ? "nextMission" : "backToListBtn")}
       <ArrowRight aria-hidden="true" />
