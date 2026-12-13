@@ -22,6 +22,7 @@ import { hasCyberSecLab, isDemoLocked, isSteamMode } from "@/lib/platform";
 import { Codex } from "@/components/Codex";
 import { DataScienceReadinessDialog } from "@/components/DataScienceReadinessDialog";
 import { DocksRadio } from "@/components/DocksRadio";
+import { DevPanel } from "@/components/DevPanel";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
@@ -404,7 +405,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
 
           {/* 5. Situação narrativa */}
           <section className="border-t border-[#3c443d] pt-3">
-            <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#8a918d]">
+            <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#aeb7b2]">
               {situation.label}
             </h3>
             {situation.headline && (
@@ -415,13 +416,13 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             >
               {situation.quote}
             </p>
-            {situation.speaker && <p className="mt-1 pl-3.5 text-xs text-[#8a918d]">{situation.speaker}</p>}
+            {situation.speaker && <p className="mt-1 pl-3.5 text-xs text-[#aeb7b2]">{situation.speaker}</p>}
           </section>
 
           {/* 6. Objetivo disponível */}
           {objective && (
             <section>
-              <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#8a918d]">
+              <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#aeb7b2]">
                 {objective.label}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#e5e6da]">{objective.body}</p>
@@ -604,6 +605,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
                 <LogOut className="w-4 h-4" />
               </Button>
             )}
+            {import.meta.env.DEV && <DevPanel inToolbar />}
           </div>
         </div>
       </header>

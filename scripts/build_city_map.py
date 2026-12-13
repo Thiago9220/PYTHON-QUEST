@@ -4,6 +4,7 @@
     python scripts/build_city_map.py --fast        # prévia rápida em 1440x810
     python scripts/build_city_map.py --post-only   # refaz só o pós-processamento
     python scripts/build_city_map.py --save-blend  # salva também city_map.blend para editar à mão
+    python scripts/build_city_map.py --fast --look day --out DIR --layout FILE --raw RAW
 
 Requer Blender 4.2+ (variável BLENDER, PATH ou pasta padrão do Windows), Pillow e NumPy.
 A cena é montada por scripts/city_map_scene.py, a partir da planta em
@@ -17,6 +18,9 @@ Em --layout (padrão client/src/lib/cityMap.json): marcador e centro de cada set
 em % da imagem, as luzes de sinalização e o traçado da rede de serviço, lidos
 pelo componente CityMap.
 Os PNGs crus do Blender e a prévia do mapa ficam em --raw.
+Use --look legacy para recuperar a iluminação original. Os estudos day, dusk e night
+mesclam as duas regiões piloto sobre a renderização original. Use saídas isoladas
+ao comparar propostas. O jogo usa a proposta dusk.
 """
 
 import argparse
@@ -39,6 +43,7 @@ DEFAULT_OUT = ROOT / "client" / "public" / "assets" / "images" / "map"
 DEFAULT_LAYOUT = ROOT / "client" / "src" / "lib" / "cityMap.json"
 DEFAULT_RAW = Path(tempfile.gettempdir()) / "python-quest-city-map"
 SURFACE_REACH = 18.0  # até onde, além do raio, o chão ainda pertence a um setor
+PILOT_SECTORS = {"vila-variaveis", "vale-condicoes"}
 
 
 def find_blender():
@@ -58,11 +63,15 @@ def find_blender():
     )
 
 
-def render(raw, width, height, samples, save_blend):
+def render(raw, width, height, samples, save_blend, look, only="lit,dark,id,details"):
+    raw = raw.resolve()
+    raw.mkdir(parents=True, exist_ok=True)
     cmd = [
         find_blender(),
         "-b",
         "--factory-startup",
+        "--python-exit-code",
+        "1",
         "-P",
         str(SCENE_SCRIPT),
         "--",
@@ -74,10 +83,14 @@ def render(raw, width, height, samples, save_blend):
         str(height),
         "--samples",
         str(samples),
+        "--look",
+        look,
+        "--only",
+        only,
     ]
     if save_blend:
         cmd.append("--save-blend")
-    print("Renderizando no Blender...")
+    print(f"Renderizando no Blender ({look})...")
     proc = subprocess.run(
         cmd,
         check=False,
@@ -152,6 +165,35 @@ def grade_dark(arr):
 def grade_lit(arr):
     """Cidade restaurada: a cor volta, com um calor leve."""
     return grade(arr, desaturate=0.2, gain=1.0, tint=(1.03, 1.0, 0.96))
+
+
+def polish_coverage(labels, info):
+    """Ilhas selecionadas e água junto ao cais, com borda suave em tela."""
+    ids = [i for i, district in enumerate(info["districts"]) if district["id"] in PILOT_SECTORS]
+    mask = Image.fromarray((np.isin(labels, ids) * 255).astype(np.uint8))
+    g = info["ground_px"]
+    shore = [(-39, -65), (-4, -67), (-4, -25), (-35, -26), (-42, -46)]
+    projected = [
+        tuple(g["origin"][i] + x * g["ex"][i] + y * g["ey"][i] for i in range(2))
+        for x, y in shore
+    ]
+    ImageDraw.Draw(mask).polygon(projected, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(info["width"] * 0.009))
+    return (np.asarray(mask, dtype=np.float32) / 255.0)[..., None]
+
+
+def map_image(raw, state, coverage=None):
+    file = f"city_{state}.png"
+    with Image.open(raw / file) as source:
+        image = to_float(source)
+    if coverage is None:
+        finish = grade_dark if state == "dark" else grade_lit
+        return finish(bloom(image))
+    # O portão recebe luz de tarefa e o vidro conduz a iluminação. Um halo
+    # curto conserva o contraste do asfalto e a leitura dos marcadores.
+    pilot = grade(bloom(image, threshold=0.9, strength=0.12), desaturate=0.12)
+    base = map_image(raw / "base", state)
+    return base + (pilot - base) * coverage
 
 
 def in_polygon(gx, gy, poly):
@@ -349,6 +391,7 @@ def main():
     ap.add_argument("--width", type=int, default=2880)
     ap.add_argument("--height", type=int, default=1620)
     ap.add_argument("--samples", type=int, default=64)
+    ap.add_argument("--look", choices=("legacy", "day", "dusk", "night"), default="dusk")
     ap.add_argument("--fast", action="store_true", help="1440x810 com 16 amostras")
     ap.add_argument("--post-only", action="store_true")
     ap.add_argument("--save-blend", action="store_true")
@@ -358,12 +401,19 @@ def main():
 
     args.raw.mkdir(parents=True, exist_ok=True)
     if not args.post_only:
-        render(args.raw, args.width, args.height, args.samples, args.save_blend)
+        if args.look != "legacy":
+            render(args.raw / "base", args.width, args.height, args.samples, False, "legacy", "lit,dark")
+        render(args.raw, args.width, args.height, args.samples, args.save_blend, args.look)
 
     info = json.loads((args.raw / "city_scene.json").read_text(encoding="utf-8"))
+    if info.get("look", "legacy") != args.look:
+        ap.error(f"O diretório de imagens cruas pertence a outro --look ({info.get('look', 'legacy')}).")
     print("Pós-processando...")
-    dark = grade_dark(bloom(to_float(Image.open(args.raw / "city_dark.png"))))
-    lit = grade_lit(bloom(to_float(Image.open(args.raw / "city_lit.png"))))
+    with Image.open(args.raw / "city_id.png") as ids:
+        labels = label_sectors(ids, info)
+    coverage = polish_coverage(labels, info) if args.look != "legacy" else None
+    dark = map_image(args.raw, "dark", coverage)
+    lit = map_image(args.raw, "lit", coverage)
     args.out.mkdir(parents=True, exist_ok=True)
     to_image(dark).save(args.out / "city_dark.webp", quality=86, method=6)
     to_image(lit).save(args.out / "city_lit.webp", quality=86, method=6)
@@ -373,7 +423,6 @@ def main():
             with Image.open(detail) as shot:
                 shot.convert("RGB").save(args.out / f"{sector}_detail.webp", quality=84, method=6)
 
-    labels = label_sectors(Image.open(args.raw / "city_id.png"), info)
     masks = write_masks(labels, info, args.out / "masks")
 
     w, h = info["width"], info["height"]

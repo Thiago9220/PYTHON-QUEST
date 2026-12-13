@@ -82,6 +82,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       // Saves de quando os setores abriam por XP ganham a progressão narrativa aqui.
       return {
         ...migrateProgression(action.state),
+        isDevMode: allowDevAction() && action.state.isDevMode,
         bossProgress: action.state.bossProgress ?? {},
         hasSeenArenaTour: action.state.hasSeenArenaTour ?? false,
         hasSeenCyberSecIntro: action.state.hasSeenCyberSecIntro ?? false,

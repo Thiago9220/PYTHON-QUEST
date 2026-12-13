@@ -293,6 +293,7 @@ function AppContent({
         />
       )}
 
+      {import.meta.env.DEV && view.name !== "map" && <DevPanel />}
       <Toaster position="top-center" expand={false} theme="dark" />
     </div>
   );
@@ -323,7 +324,6 @@ function AppContentWrapper() {
     <GameProvider userId={user?.id}>
       <PomodoroProvider>
         <AppContent bootDone={bootDone} onBootComplete={() => setBootDone(true)} />
-        {import.meta.env.DEV && <DevPanel />}
       </PomodoroProvider>
     </GameProvider>
   );

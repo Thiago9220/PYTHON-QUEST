@@ -34,6 +34,7 @@ import math
 import random
 import sys
 import time
+from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
 
@@ -66,6 +67,31 @@ SKY_STRENGTH = 1.35
 EXPOSURE = 0.2
 
 
+@dataclass(frozen=True)
+class Lighting:
+    sun_color: tuple
+    sun_energy: float
+    elevation: float
+    azimuth: float
+    sun_angle: float
+    horizon: tuple
+    zenith: tuple
+    sky_strength: float
+    exposure: float
+
+
+LIGHTING = {
+    "legacy": Lighting(SUN_COLOR, SUN_ENERGY, SUN_ELEVATION, SUN_AZIMUTH, 1.5,
+                       SKY_HORIZON, SKY_ZENITH, SKY_STRENGTH, EXPOSURE),
+    "day": Lighting((1.0, 0.93, 0.83), 2.4, 54, 209, 15,
+                    (0.43, 0.49, 0.54), (0.31, 0.41, 0.55), 1.55, 0.22),
+    "dusk": Lighting((1.0, 0.72, 0.48), 3.45, 24, 216, 7,
+                     (0.48, 0.49, 0.48), (0.21, 0.29, 0.39), 1.48, 0.34),
+    "night": Lighting((0.49, 0.64, 1.0), 0.69, 37, 238, 8,
+                      (0.19, 0.24, 0.31), (0.09, 0.15, 0.27), 0.75, 0.17),
+}
+
+
 def V(p, z=0.0):
     return Vector((p[0], p[1], z))
 
@@ -93,6 +119,7 @@ def parse_args():
     ap.add_argument("--height", type=int, default=1620)
     ap.add_argument("--samples", type=int, default=64)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--look", choices=LIGHTING, default="legacy")
     ap.add_argument("--only", default="lit,dark,id,details", help="camadas a renderizar")
     ap.add_argument("--save-blend", action="store_true")
     return ap.parse_args(argv)
@@ -307,7 +334,7 @@ def wet_mat(name, base, rough_lo, rough_hi, scale=0.05, metal=0.0, joints=0.0):
     return mat
 
 
-def water_mat():
+def water_mat(polish):
     mat, k, bsdf = new_mat("water", (0.03, 0.045, 0.05), 0.12)
     bsdf.inputs["IOR"].default_value = 1.33
     geo = k.node("ShaderNodeNewGeometry")
@@ -322,6 +349,11 @@ def water_mat():
     bump.inputs["Strength"].default_value = 0.12
     k.l.new(noise.outputs["Fac"], bump.inputs["Height"])
     k.l.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    if polish:
+        bsdf.inputs["Base Color"].default_value = (0.023, 0.041, 0.046, 1.0)
+        roughness = k.math("ADD", 0.15, k.math("MULTIPLY", noise.outputs["Fac"], 0.26))
+        k.feed(bsdf.inputs["Roughness"], roughness)
+        bump.inputs["Strength"].default_value = 0.095
     return mat
 
 
@@ -376,7 +408,7 @@ def dock_brick():
 
 
 class PilotMaterials:
-    def __init__(self):
+    def __init__(self, polish):
         self.brick = dock_brick()
         self.concrete = weathered_mat(
             "concrete_formwork", (0.29, 0.276, 0.242), (0.12, 0.117, 0.098),
@@ -405,13 +437,42 @@ class PilotMaterials:
         self.glass = lamp_mat("frosted_wire_glass", (0.28, 0.42, 0.36), 0.62, off=0.035)
         glass = next(node for node in self.glass.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
         glass.inputs["Roughness"].default_value = 0.67
+        if polish:
+            self.finish_surfaces()
+
+    def finish_surfaces(self):
+        """Relaciona a rugosidade ao desgaste e usa grão direcional no aço."""
+        for material in (self.concrete, self.steel, self.green, self.ochre, self.copper, self.asphalt):
+            k = Kit(material.node_tree)
+            surface = next(node for node in k.n if node.type == "BSDF_PRINCIPLED")
+            wear = next(node for node in k.n if node.type == "TEX_NOISE")
+            roughness = surface.inputs["Roughness"]
+            finish = k.node("ShaderNodeMapRange")
+            finish.inputs["From Min"].default_value = 0.25
+            finish.inputs["From Max"].default_value = 0.78
+            finish.inputs["To Min"].default_value = roughness.default_value - 0.16
+            finish.inputs["To Max"].default_value = min(0.98, roughness.default_value + 0.08)
+            k.feed(finish.inputs["Value"], wear.outputs["Fac"])
+            k.feed(roughness, finish.outputs["Result"])
+        k = Kit(self.steel.node_tree)
+        surface = next(node for node in k.n if node.type == "BSDF_PRINCIPLED")
+        brush = k.node("ShaderNodeTexNoise")
+        brush.inputs["Scale"].default_value = 6.5
+        local = k.node("ShaderNodeTexCoord").outputs["Generated"]
+        k.feed(brush.inputs["Vector"], k.vmath("MULTIPLY", local, (0.25, 7.0, 9.0)))
+        grain = k.node("ShaderNodeBump")
+        grain.inputs["Strength"].default_value = 0.17
+        grain.inputs["Distance"].default_value = 0.028
+        k.feed(grain.inputs["Height"], brush.outputs["Fac"])
+        k.feed(grain.inputs["Normal"], surface.inputs["Normal"].links[0].from_socket)
+        k.feed(surface.inputs["Normal"], grain.outputs["Normal"])
 
 
 class Materials:
     """Fosco e dessaturado: concreto, aço, cobre oxidado, ferrugem e tinta gasta."""
 
-    def __init__(self):
-        self.pilot = PilotMaterials()
+    def __init__(self, polish):
+        self.pilot = PilotMaterials(polish)
         cool = (WARM, FLUOR, SODIUM)
         # Fachadas com janelas: tijolo, pedra e reboco na cidade velha,
         # concreto nos blocos e nas torres.
@@ -503,7 +564,7 @@ class Materials:
             "plaza", (0.13, 0.128, 0.12), 0.5, 0.9, scale=0.2, joints=4.0
         )
         self.paint = new_mat("paint", (0.42, 0.4, 0.34), 0.6)[0]
-        self.water = water_mat()
+        self.water = water_mat(polish)
         self.lamp_sodium = lamp_mat("lamp_sodium", SODIUM, 22.0)
         self.lamp_warm = lamp_mat("lamp_warm", WARM, 18.0)
         self.lamp_fluor = lamp_mat("lamp_fluor", FLUOR, 6.0)
@@ -714,10 +775,12 @@ def plane_mesh(name):
 
 # ------------------------------------------------------------------ scene state
 class City:
-    def __init__(self, seed):
+    def __init__(self, seed, look):
         self.scene = bpy.context.scene
         self.rng = random.Random(seed)
-        self.m = Materials()
+        self.look = look
+        self.polish = look != "legacy"
+        self.m = Materials(self.polish)
         self.cube = mk_cube()
         self.cyl = mk_cyl("cyl", 28)
         self.cyl8 = mk_cyl("cyl8", 8)
@@ -1386,6 +1449,49 @@ def quay_crane(city, f, du, dv, did, parked=False):
         city.light(frame.at(-3, -1.8, 9), WARM, 630, did, cutoff=18, radius=0.65, shadow=True)
 
 
+def ventilation_module(city, f, u, v, z, did):
+    """Caixa de exaustão modular com aletas e proteção contra chuva."""
+    mat = city.m.pilot
+    city.fbox(f, u, v, z, 1.72, 1.25, 0.94, mat.green, did)
+    city.fbox(f, u, v - 0.65, z + 0.18, 1.32, 0.09, 0.57, mat.steel, did)
+    for dz in (0.24, 0.44, 0.64):
+        city.fbox(f, u, v - 0.72, z + dz, 1.32, 0.16, 0.055, mat.concrete, did)
+    city.fbox(f, u, v, z + 0.94, 1.92, 1.45, 0.14, mat.steel, did)
+
+
+def service_gallery(city, f, did):
+    """Parte externa da manutenção do Nó, abaixo das linhas de comutação."""
+    mat = city.m.pilot
+    city.fbox(f, 0.0, -2.82, 3.4, 4.95, 1.85, 0.23, mat.steel, did)
+    for u in (-2.25, 0.0, 2.25):
+        city.fbox(f, u, -3.66, 3.63, 0.16, 0.19, 0.92, mat.ochre, did)
+        city.beam(f.at(u, -2.15, 2.55), f.at(u, -3.54, 3.42), 0.15, 0.16, mat.steel, did)
+    city.fbox(f, 0, -3.66, 4.49, 4.67, 0.16, 0.16, mat.ochre, did)
+    for u in (-1.85, -1.30):
+        city.rod(f.at(u, -3.74, 0.5), f.at(u, -3.74, 3.66), 0.075, mat.steel, did)
+    for z in (0.78, 1.17, 1.56, 1.95, 2.34, 2.73, 3.12):
+        city.beam(f.at(-1.85, -3.74, z), f.at(-1.30, -3.74, z), 0.11, 0.08, mat.ochre, did)
+
+
+def quay_service_marks(city, f, did):
+    """Sinalização de cargas no piso e um trecho de cais em reparo."""
+    mat = city.m.pilot
+    # A faixa segue o trilho e termina onde começa a zona de reparo.
+    for v in (-12.4, -9.7, -7.0, -4.3, -1.6, 1.1, 3.8):
+        city.fbox(f, -10.8, v, 0.135, 0.21, 1.62, 0.022, mat.paint, did)
+    city.fbox(f, -13.9, 10.8, 0.14, 2.55, 3.1, 0.20, mat.concrete, did)
+    for u in (-14.95, -12.76):
+        city.fbox(f, u, 9.65, 0.14, 0.24, 0.29, 0.84, mat.steel, did)
+    city.fbox(f, -13.86, 9.65, 0.69, 2.51, 0.18, 0.28, mat.ochre, did)
+    for u in (-14.58, -13.72, -12.90):
+        city.fbox(f, u, 9.54, 0.72, 0.43, 0.035, 0.21, mat.steel, did)
+    # A oficina mantém os sobressalentes perto do portão, fora da via de carga.
+    for u, v in ((-7.9, 3.4), (-7.9, 5.0), (-6.25, 5.0)):
+        city.fbox(f, u, v, 0.14, 1.48, 1.40, 0.15, mat.steel, did)
+        city.fbox(f, u, v, 0.29, 1.29, 1.18, 0.91, mat.green, did)
+        city.fbox(f, u, v, 1.21, 1.35, 1.24, 0.13, mat.steel, did)
+
+
 def alpha_radio_hall(city, f, did):
     """Casa de rádio reaproveitada, com galeria de manutenção e conduítes externos."""
     p = city.m.pilot
@@ -1418,6 +1524,13 @@ def alpha_radio_hall(city, f, did):
         city.rod(a, b, 0.12, city.m.wire, did)
     city.light(f.at(2.4, -3.2, 2.95), WARM, 210, did, cutoff=7, always=True, shadow=True)
     city.light(f.at(6.4, -3.75, 4.35), FLUOR, 560, did, cutoff=10, radius=0.75, shadow=True)
+    if city.polish:
+        ventilation_module(city, f, 7.65, 2.0, 9.85, did)
+        for u in (0.7, 4.6, 8.5):
+            city.fbox(f, u, 4.55, 6.75, 0.085, 4.65, 0.15, p.steel, did)
+        # Iluminação de tarefa sob a cobertura, com carcaça opaca.
+        city.fbox(f, 6.4, -3.4, 4.37, 1.12, 0.34, 0.14, p.ochre, did)
+        city.fbox(f, 6.4, -3.4, 4.34, 0.84, 0.25, 0.035, p.glass, did)
 
 
 def lm_terminal_alpha(city, f, did, rng):
@@ -1508,6 +1621,9 @@ def lm_terminal_alpha(city, f, did, rng):
     city.fbox(f, 2.95, gv - 1.62, 3.38, 3.45, 0.26, 0.95, p.steel, did)
     pilot_sign(city, f, "D-04", 2.95, gv - 1.77, 3.58, 0.75, did)
     city.light(f.at(2.95, gv - 0.9, 3.65), WARM, 670, did, cutoff=10, radius=0.52, shadow=True)
+    if city.polish:
+        quay_service_marks(city, f, did)
+        city.light(f.at(-5.55, -14.72, 2.79), WARM, 590, did, cutoff=11, radius=0.8, shadow=True)
     # Contêineres no pátio
     for i in range(4):
         for s in range(rng.randint(1, 3)):
@@ -1572,6 +1688,8 @@ def lm_routing(city, f, did, rng):
     city.fbox(front, 0, -2.34, 1.0, 2.4, 0.95, 2.65, p.green, did)
     city.fbox(front, 0, -2.55, 4.2, 3.1, 0.5, 0.83, p.steel, did)
     pilot_sign(city, front, "N-02", 0, -2.82, 4.36, 0.65, did)
+    if city.polish:
+        service_gallery(city, front, did)
     for degrees in (0, 120, 240):
         angle = f.rz + math.radians(degrees)
         arm = Frame(c, Vector((math.cos(angle), math.sin(angle), 0)))
@@ -1580,6 +1698,8 @@ def lm_routing(city, f, did, rng):
         city.fbox(arm, 10.7, 0, 0.62, 3.25, 3.15, 2.2, p.green, did)
         city.fbox(arm, 10.7, 0, 2.82, 3.55, 3.48, 0.35, p.steel, did)
         city.fbox(arm, 10.45, -1.63, 1.96, 2.22, 0.16, 0.38, p.glass, did)
+        if city.polish and degrees != 120:
+            ventilation_module(city, arm, 10.35, 0.12, 3.17, did)
         for side in (-1, 1):
             y = side * 0.86
             city.beam(arm.at(2.72, y, 8.65), arm.at(10.7, y, 7.4), 0.26, 0.44, p.steel, did)
@@ -2296,7 +2416,7 @@ def blk_industrial(city, f, bw, bd, did, rng):
         city.light((p.x, p.y, 6.0), SODIUM, 700, did, cutoff=14)
 
 
-def blk_port(city, f, bw, bd, did, rng):
+def blk_port(city, f, bw, bd, did, rng, *, polish=False):
     """Armazém do porto, telhado de chapa, e o pátio de contêineres."""
     m = city.m
     p = m.pilot
@@ -2318,6 +2438,8 @@ def blk_port(city, f, bw, bd, did, rng):
         city.fbox(f, width * 0.18, dv, h + 0.9, width * 0.48, 1.55, 1.15, p.concrete, did)
         city.fbox(f, width * 0.18, dv - 0.8, h + 1.42, width * 0.41, 0.12, 0.42, p.glass, did)
         city.fbox(f, width * 0.18, dv, h + 2.05, width * 0.5, 1.75, 0.22, p.steel, did)
+        if polish:
+            ventilation_module(city, f, -width * 0.28, dv, h + 1.22, did)
     yv = -bd / 2 + 0.6 + (bd - wv - 1.8) / 2
     for k in range(int((bw - 2) // 6.4)):
         for s in range(rng.randint(0, 3)):
@@ -2532,7 +2654,7 @@ def build_blocks(city, district_of, rng):
     """Quarteirões de cada bairro, na grade do bairro. Um quarteirão que bate
     em rua, setor ou água encolhe até caber."""
     placed = 0
-    for _name, style, ang, (bw, bd), street, poly in L.ZONES:
+    for name, style, ang, (bw, bd), street, poly in L.ZONES:
         a = math.radians(ang)
         n = Vector((math.cos(a), math.sin(a), 0.0))
         t = Vector((-n.y, n.x, 0.0))
@@ -2558,7 +2680,10 @@ def build_blocks(city, district_of, rng):
                 if min(w, d) < 8.0 and kind in ("admin", "yard"):
                     kind = "slabs" if kind == "admin" else "port"
                 did = district_of(g.c.x, g.c.y)
-                BLOCK_BUILDERS[kind](city, g, w, d, did, rng)
+                if city.polish and name == "porto_leste" and kind == "port":
+                    blk_port(city, g, w, d, did, rng, polish=True)
+                else:
+                    BLOCK_BUILDERS[kind](city, g, w, d, did, rng)
                 city.claim_rect(g, w / 2, d / 2)
                 placed += 1
     print(f"[city-map] {placed} quarteirões")
@@ -2574,9 +2699,10 @@ def riverside_trees(city, rng):
 
 # ------------------------------------------------------------------ render
 def setup_world(city):
-    """Céu de entardecer encoberto e o sol baixo a sudoeste."""
+    """Cada proposta usa a mesma implantação e varia apenas luz e exposição."""
     scene = city.scene
-    world = bpy.data.worlds.new("dusk")
+    lighting = LIGHTING[city.look]
+    world = bpy.data.worlds.new(city.look)
     scene.world = world
     if world.node_tree is None:
         world.use_nodes = True
@@ -2588,24 +2714,26 @@ def setup_world(city):
     coord = k.node("ShaderNodeTexCoord")
     ramp = k.node("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].position = 0.0
-    ramp.color_ramp.elements[0].color = (*SKY_HORIZON, 1.0)
+    ramp.color_ramp.elements[0].color = (*lighting.horizon, 1.0)
     ramp.color_ramp.elements[1].position = 0.6
-    ramp.color_ramp.elements[1].color = (*SKY_ZENITH, 1.0)
+    ramp.color_ramp.elements[1].color = (*lighting.zenith, 1.0)
     k.feed(
         ramp.inputs["Fac"],
         k.math("MAXIMUM", k.xyz(coord.outputs["Generated"])["Z"], 0.0),
     )
     k.l.new(ramp.outputs["Color"], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = SKY_STRENGTH
+    bg.inputs["Strength"].default_value = lighting.sky_strength
     k.l.new(bg.outputs[0], out.inputs["Surface"])
 
     data = bpy.data.lights.new("sun", "SUN")
-    data.energy = SUN_ENERGY
-    data.color = SUN_COLOR
-    data.angle = math.radians(1.5)
+    data.energy = lighting.sun_energy
+    data.color = lighting.sun_color
+    data.angle = math.radians(lighting.sun_angle)
+    if city.polish:
+        data.use_shadow_jitter = True
     sun = bpy.data.objects.new("sun", data)
     scene.collection.objects.link(sun)
-    el, az = math.radians(SUN_ELEVATION), math.radians(SUN_AZIMUTH)
+    el, az = math.radians(lighting.elevation), math.radians(lighting.azimuth)
     to_sun = Vector(
         (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))
     )
@@ -2647,6 +2775,15 @@ def render_beauty(city, path, samples):
     scene.eevee.taa_render_samples = samples
     scene.eevee.use_raytracing = True
     scene.eevee.use_shadows = True
+    if city.polish:
+        eevee = scene.eevee
+        eevee.use_fast_gi = True
+        eevee.fast_gi_method = "GLOBAL_ILLUMINATION"
+        eevee.fast_gi_resolution = "2"
+        eevee.fast_gi_ray_count = 3
+        eevee.fast_gi_step_count = 12
+        eevee.fast_gi_distance = 14.0
+        eevee.fast_gi_thickness_near = 0.22
     scene.render.film_transparent = False
     scene.render.dither_intensity = 1.0
     vs = scene.view_settings
@@ -2657,7 +2794,7 @@ def render_beauty(city, path, samples):
             break
         except TypeError:
             continue
-    vs.exposure = EXPOSURE
+    vs.exposure = LIGHTING[city.look].exposure
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.image_settings.color_depth = "8"
@@ -2838,7 +2975,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    city = City(args.seed)
+    city = City(args.seed, args.look)
     rng = city.rng
 
     surface = [(sid, V(c), r) for sid, c, _, r, _ in L.SURFACE]
@@ -2928,6 +3065,7 @@ def main():
     info = {
         "width": args.width,
         "height": args.height,
+        "look": args.look,
         "core": {"polygon": [list(p) for p in L.PLATEAU]},
         "ground_px": {
             "origin": origin,

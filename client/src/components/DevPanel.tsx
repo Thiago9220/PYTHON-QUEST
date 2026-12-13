@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { isDevAccount } from "@/lib/devAccounts";
 
-export function DevPanel() {
+export function DevPanel({ inToolbar = false }: { inToolbar?: boolean }) {
   const { user } = useAuth();
   const { dispatch, state, resetAllProgress, resetWorldProgress } = useGame();
   const { lang } = useLanguage();
@@ -77,20 +77,20 @@ export function DevPanel() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 z-[9999] flex flex-col items-start gap-2">
+    <div className={inToolbar ? "relative z-50" : "fixed bottom-4 left-4 z-[9999] flex flex-col items-start gap-2"}>
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="bg-slate-900 border border-fuchsia-500/50 rounded-xl p-4 shadow-2xl shadow-fuchsia-500/20 w-64"
+            className={`w-64 rounded-xl border border-fuchsia-500/50 bg-slate-900 p-4 shadow-2xl shadow-fuchsia-500/20 ${inToolbar ? "fixed right-4 top-24 sm:absolute sm:right-0 sm:top-full sm:mt-2" : ""}`}
           >
             <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-2">
               <div className="flex items-center gap-2 text-fuchsia-400 font-black text-xs uppercase tracking-widest">
                 <Terminal size={14} /> {lang === "en" ? "Master Panel" : "Painel Master"}
               </div>
-              <button onClick={() => setIsOpen(false)} className="text-slate-400 hover:text-white">
+              <button type="button" onClick={() => setIsOpen(false)} aria-label={lang === "en" ? "Close Dev Mode" : "Fechar Dev Mode"} className="text-slate-400 hover:text-white">
                 <X size={14} />
               </button>
             </div>
@@ -119,10 +119,12 @@ export function DevPanel() {
         )}
       </AnimatePresence>
 
-      {!isOpen && (
-        <Button 
-          onClick={() => setIsOpen(true)}
-          className="bg-slate-900 border border-fuchsia-500/50 hover:bg-slate-800 text-fuchsia-400 rounded-full h-10 px-4 shadow-[0_0_15px_rgba(217,70,239,0.3)] transition-all font-black text-[10px] uppercase tracking-widest"
+      {(inToolbar || !isOpen) && (
+        <Button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          className={`border border-fuchsia-500/50 bg-slate-900 text-[10px] font-black uppercase tracking-widest text-fuchsia-400 hover:bg-slate-800 ${inToolbar ? "h-9 rounded-sm px-3" : "h-10 rounded-full px-4 shadow-[0_0_15px_rgba(217,70,239,0.3)] transition-all"}`}
         >
           <Terminal className="mr-2 h-3 w-3" /> Dev Mode
         </Button>
