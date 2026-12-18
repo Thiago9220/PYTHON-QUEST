@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Globe } from "lucide-react";
 import { toast } from "sonner";
+import { preloadCityMap } from "@/components/CityMap";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -58,6 +59,11 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
   const intro = INTRO[lang];
   const currentLine = intro[introIndex];
   const codename = name.trim();
+
+  // O mapa carrega durante a introdução para abrir inteiro no fim dela.
+  useEffect(() => {
+    void preloadCityMap();
+  }, []);
 
   function handleStart(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

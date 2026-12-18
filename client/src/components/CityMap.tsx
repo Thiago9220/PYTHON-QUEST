@@ -56,6 +56,29 @@ export function sectorDetail(id: string) {
   return detail ? MAP_BASE + detail : undefined;
 }
 
+let mapPreload: Promise<void> | null = null;
+/** Guardar as imagens mantém a cópia decodificada em memória até o mapa abrir. */
+const preloadedLayers: HTMLImageElement[] = [];
+
+/**
+ * Baixa e decodifica as camadas do mapa antes de ele abrir. Sem isso, o palco
+ * fica preto enquanto as duas imagens de 2880×1620 e as máscaras chegam.
+ */
+export function preloadCityMap(): Promise<void> {
+  if (!mapPreload) {
+    const masks = Object.values(LAYOUT).flatMap((layout) => (layout ? [layout.mask] : []));
+    mapPreload = Promise.all(
+      [cityMap.dark, cityMap.lit, ...masks].map((file) => {
+        const image = new Image();
+        image.src = MAP_BASE + file;
+        preloadedLayers.push(image);
+        return image.decode().catch(() => undefined);
+      })
+    ).then(() => undefined);
+  }
+  return mapPreload;
+}
+
 /**
  * Lado da placa em relação ao nó, escolhido à mão para não cobrir o marco do
  * setor nem a placa vizinha. As instalações do Core ficam acima da via central;

@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Maximize2, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AchievementsModal } from "@/components/AchievementsModal";
+import { preloadCityMap } from "@/components/CityMap";
 import { QuitGameDialog } from "@/components/QuitGameDialog";
 import { SettingsModal } from "@/components/SettingsModal";
 import { useGame } from "@/contexts/GameContext";
@@ -29,6 +30,9 @@ type MenuAction = {
 
 const utilityButton = "rounded-md text-stone-200 hover:bg-white/10 hover:text-white";
 
+/** Se o mapa ainda não carregou, "Continuar" espera no máximo isto antes de abrir. */
+const MAP_PRELOAD_WAIT_MS = 1500;
+
 export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) {
   const { state, dispatch, getCompletedCount, resetAllProgress } = useGame();
   const { lang, toggleLang } = useLanguage();
@@ -42,6 +46,19 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
   const [focusedIndex, setFocusedIndex] = useState(0);
   const restartDialogRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+  const openingMapRef = useRef(false);
+
+  // O mapa carrega enquanto o jogador está no menu: abre inteiro, sem tela preta.
+  useEffect(() => {
+    void preloadCityMap();
+  }, []);
+
+  const continueToMap = useCallback(() => {
+    if (openingMapRef.current) return;
+    openingMapRef.current = true;
+    const timeout = new Promise((resolve) => window.setTimeout(resolve, MAP_PRELOAD_WAIT_MS));
+    void Promise.race([preloadCityMap(), timeout]).then(onContinue);
+  }, [onContinue]);
 
   const completedCount = getCompletedCount();
   const hasDefeatedBoss = Object.values(state.bossProgress ?? {}).some((boss) => boss.defeated);
@@ -74,7 +91,7 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
         label: isEn ? "Continue" : "Continuar",
         sublabel: resumeDetails.join(" · "),
         primary: true,
-        onSelect: onContinue,
+        onSelect: continueToMap,
       });
     }
 
@@ -111,7 +128,7 @@ export default function MainMenu({ onContinue, onStartNewGame }: MainMenuProps) 
     }
 
     return items;
-  }, [hasExistingSave, isEn, state.playerName, completedCount, onContinue, onStartNewGame]);
+  }, [hasExistingSave, isEn, state.playerName, completedCount, continueToMap, onStartNewGame]);
 
   useEffect(() => {
     if (focusedIndex >= menuActions.length) setFocusedIndex(0);
