@@ -2,6 +2,8 @@
  * A rede de serviço do mapa só liga setores que dependem um do outro de verdade,
  * e o estado de cada ligação e de cada luz segue o progresso real.
  */
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import cityMap from "../../client/src/lib/cityMap.json";
 import { WORLDS } from "../../client/src/lib/challenges";
@@ -34,6 +36,21 @@ describe("rede de serviço do mapa", () => {
     for (const world of WORLDS) {
       expect(sectors[world.id]?.marker).toHaveLength(2);
       expect(sectors[world.id]?.signals.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("a projeção mantém cada marcador dentro do mapa e gera uma vista e uma máscara por setor", () => {
+    const folder = resolve(import.meta.dirname, "../../client/public/assets/images/map");
+    const layouts = Object.values(cityMap.sectors);
+    expect(new Set(layouts.map((sector) => sector.detail)).size).toBe(WORLDS.length);
+    for (const { marker, detail, mask } of layouts) {
+      for (const coordinate of marker) {
+        expect(coordinate).toBeGreaterThan(0);
+        expect(coordinate).toBeLessThan(100);
+      }
+      for (const file of [detail, mask]) {
+        expect(existsSync(resolve(folder, file)), file).toBe(true);
+      }
     }
   });
 

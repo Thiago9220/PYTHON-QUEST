@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Quest · Cidade ao entardecer</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #0b1012; color: #f2ebd9; font: 15px/1.5 system-ui }
+  main { width: min(96%, 158vh, 1920px); margin: 2vh auto }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem }
+  h1 { font: 600 22px/1.2 system-ui; margin: 0 }
+  h1 small { display: block; color: #d1b076; font-size: 11px; letter-spacing: .17em; margin-bottom: .35rem }
+  button { background: #172227; color: inherit; border: 1px solid #485456; padding: .55rem .9rem; font: inherit; cursor: pointer }
+  button[aria-pressed=true] { background: #e4c08a; color: #10191c }
+  figure { margin: 1rem 0 .6rem; position: relative; --cut: 38% }
+  img { width: 100%; display: block }
+  #old { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0) }
+  figure::after { content: ""; position: absolute; inset: 0 auto 0 var(--cut); border-left: 2px solid #f4c580; pointer-events: none }
+  input { width: 100%; accent-color: #e4b970; margin: 0; cursor: ew-resize }
+  footer { display: flex; justify-content: space-between; gap: 1rem; color: #c0caca; font-size: 13px }
+  label { text-align: center }
+</style>
+<main>
+  <header>
+    <h1><small>PYTHON QUEST</small>Cidade ao entardecer</h1>
+    <nav aria-label="Estado da nova cidade">
+      <button aria-pressed="true" data-view="start">Primeira missão</button>
+      <button aria-pressed="false" data-view="restored">Rede restaurada</button>
+    </nav>
+  </header>
+  <figure>
+    <img id="new" src="../screenshots/city-dusk-start.jpg" alt="Nova cidade na primeira missão">
+    <img id="old" src="../screenshots/city-dusk-before.jpg" alt="Mapa anterior na primeira missão">
+  </figure>
+  <input type="range" id="divider" value="38" aria-label="Percentual visível do mapa anterior">
+  <footer><span>Anterior</span><label for="divider">Arraste o controle para comparar as capturas do jogo</label><span>Novo</span></footer>
+</main>
+<script>
+  const divider = document.getElementById('divider')
+  const image = document.getElementById('new')
+  const update = () => document.querySelector('figure').style.setProperty('--cut', divider.value + '%')
+  divider.oninput = update
+  const buttons = document.querySelectorAll('button')
+  for (const button of buttons) {
+    button.onclick = () => {
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button))
+      image.src = '../screenshots/city-dusk-' + button.dataset.view + '.jpg'
+      image.alt = button.textContent
+      divider.value = 0
+      update()
+    }
+  }
+</script>
+</html>

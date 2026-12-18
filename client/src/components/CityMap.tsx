@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import cityMap from "@/lib/cityMap.json";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
@@ -23,8 +23,7 @@ import "./CityMap.css";
  * abre; as luzes de sinalização dos marcos; e a placa de cada setor.
  *
  * A imagem cobre a área disponível (o "palco" corta as bordas, nunca deforma);
- * os nós ficam dentro da faixa central que sobrevive ao corte em qualquer
- * proporção, do 16:10 ao ultrawide.
+ * os nós ficam na faixa central. No celular a janela rola na horizontal.
  */
 const MAP_BASE = "/assets/images/map/";
 /** A torre de AURORA fica visível desde o início: é o destino da campanha. */
@@ -32,6 +31,7 @@ const ALWAYS_VISIBLE = "oraculo-generativo";
 
 type SectorLayout = {
   region: string;
+  detail: string;
   order: number;
   /** Nó do setor na rede de serviço, em % da imagem. */
   marker: number[];
@@ -51,6 +51,11 @@ type LinkLayout = {
 const LAYOUT = cityMap.sectors as Record<string, SectorLayout | undefined>;
 const LINKS = cityMap.links as LinkLayout[];
 
+export function sectorDetail(id: string) {
+  const detail = LAYOUT[id]?.detail;
+  return detail ? MAP_BASE + detail : undefined;
+}
+
 /**
  * Lado da placa em relação ao nó, escolhido à mão para não cobrir o marco do
  * setor nem a placa vizinha. As instalações do Core ficam acima da via central;
@@ -60,11 +65,11 @@ const LINKS = cityMap.links as LinkLayout[];
 type PlateSide = "n" | "s" | "e" | "w";
 const PLATE_SIDE: Partial<Record<string, PlateSide>> = {
   "vila-variaveis": "e",
-  "vale-condicoes": "n",
+  "vale-condicoes": "w",
   "ninho-listas": "n",
   "montanha-loops": "w",
   "floresta-funcoes": "w",
-  "cripta-dicionarios": "n",
+  "cripta-dicionarios": "s",
   "fortaleza-oop": "e",
   "bunker-excecoes": "e",
   "oraculo-generativo": "s",
@@ -78,7 +83,7 @@ const CORE_EXPANDED_SIDE: Partial<Record<string, PlateSide>> = {
  * placas ficam em alturas diferentes, como a sinalização de um pátio.
  */
 const TALL_STEM: Partial<Record<string, string>> = {
-  "sintetizador-linguagem": "3em",
+  "sintetizador-linguagem": "3.65em",
 };
 
 export type MapSector = {
@@ -161,8 +166,8 @@ function lightLevel({ status, progress }: MapSector) {
 
 /** Neblina sobre setores fechados: mais densa onde ainda não há pista. */
 const FOG: Partial<Record<MarkerState, string>> = {
-  blocked: "bg-[#0a0c0c]/25",
-  unknown: "bg-[#0a0c0c]/40",
+  blocked: "bg-[#091321]/[0.07]",
+  unknown: "bg-[#091321]/[0.14]",
 };
 
 /**
@@ -244,12 +249,30 @@ export function CityMap({
   const [coreLeft, coreTop, coreRight, coreBottom] = cityMap.coreArea;
   const statusById = new Map(sectors.map((sector) => [sector.id, sector.status]));
   const selectedLayout = LAYOUT[selectedId];
+  const viewport = useRef<HTMLDivElement>(null);
+
+  // Na tela de toque o mapa é mais largo que a janela. Começa na investigação ativa.
+  useEffect(() => {
+    const el = viewport.current;
+    if (!el || !selectedLayout) return;
+    const center = () => {
+      if (getComputedStyle(el).overflowX === "auto") {
+        el.scrollLeft = (selectedLayout.marker[0] / 100) * el.scrollWidth - el.clientWidth / 2;
+      } else {
+        el.scrollLeft = 0;
+      }
+    };
+    const resize = new ResizeObserver(center);
+    resize.observe(el);
+    return () => resize.disconnect();
+  }, [selectedLayout]);
 
   return (
     <div className={`city-map min-w-0 ${className}`}>
       {children}
       <div
         id={id}
+        ref={viewport}
         className={`city-viewport relative isolate select-none overflow-hidden bg-[#0b0d0d] ${fill ? "city-viewport--fill" : ""}`}
       >
         <div className="city-stage">
@@ -282,10 +305,18 @@ export function CityMap({
               />
             );
           })}
+          {cityMap.vents.map(({ at, scale }, i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className="city-steam"
+              style={{ left: `${at[0]}%`, top: `${at[1]}%`, width: `${scale * 4}%`, animationDelay: `${-i * 1.9}s` }}
+            />
+          ))}
           {selectedLayout && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[#e5e6da]/[0.07]"
+              className="pointer-events-none absolute inset-0 bg-[#ffcb75]/[0.045]"
               style={maskStyle(selectedLayout.mask)}
             />
           )}
@@ -406,7 +437,11 @@ export function CityMap({
         </div>
       </div>
 
-      <section aria-label={legend.title} className="city-legend">
+      <p className="bg-[#0c1010] py-1 text-center text-xs text-[#aeb7b2] sm:hidden">
+        {lang === "en" ? "↔ Swipe to explore the city" : "↔ Deslize para explorar a cidade"}
+      </p>
+      <details className="city-legend">
+        <summary>{legend.title}</summary>
         <p className="city-legend__row">
           <span className="city-legend__label">{legend.sectors}</span>
           <span className="city-legend__item">
@@ -446,7 +481,7 @@ export function CityMap({
             {legend.fault}
           </span>
         </p>
-      </section>
+      </details>
     </div>
   );
 }

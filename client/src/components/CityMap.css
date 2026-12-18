@@ -65,6 +65,39 @@
   font-size: clamp(12px, 0.75cqw, 17px);
 }
 
+/* Os pontos de origem vêm da projeção das chaminés na mesma câmera da cidade. */
+.city-steam {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .city-steam::before,
+  .city-steam::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse closest-side, #f3f3e4, #bfd1d966 57%, transparent);
+    animation: city-steam 6s linear infinite;
+    animation-delay: inherit;
+  }
+
+  .city-steam::after {
+    inset: 8%;
+    animation-duration: 4.7s;
+    animation-delay: -3.1s;
+  }
+}
+
+@keyframes city-steam {
+  0% { opacity: 0; transform: scale(0.48); }
+  19% { opacity: 0.48; }
+  56% { opacity: 0.19; transform: translate(28%, -86%) scale(1.18); }
+  100% { opacity: 0; transform: translate(104%, -162%) scale(1.9); }
+}
+
 /* --------------------------------------------------------- rede de serviço */
 
 .city-link path {
@@ -192,6 +225,20 @@
   left: 0;
   top: calc(var(--node) / -2);
   transform: translateX(-50%);
+}
+
+/* O letreiro da torre fica à esquerda da antena parabólica. */
+.city-marker[data-sector="oraculo-generativo"] .city-plate {
+  transform: translateX(-37%);
+}
+
+/* Mantém o nome da torre livre quando os laboratórios vizinhos abrem. */
+.city-marker--s[data-sector="cronograma-temporal"] .city-plate {
+  transform: translateX(38%);
+}
+
+.city-marker--s[data-sector="camara-probabilidades"] .city-plate {
+  transform: translateX(20%);
 }
 
 .city-marker--e .city-marker__button {
@@ -333,6 +380,25 @@
   padding: 0 0.35em;
 }
 
+/* O intervalo mais curto entre dois códigos na avenida do Core é de 4,3%. */
+@container (max-width: 1380px) {
+  .city-marker--compact:not(:hover, :focus-visible) .city-plate {
+    padding-inline: 0.18em;
+    gap: 0.22em;
+  }
+}
+
+@container (max-width: 1120px) {
+  .city-marker--compact:not(:hover, :focus-visible) .city-plate__code {
+    display: none;
+  }
+
+  .city-marker--compact:not(:hover, :focus-visible) .city-plate {
+    min-width: 2.2em;
+    justify-content: center;
+  }
+}
+
 /* Próxima investigação: placa invertida, maior, com cantoneiras. */
 .city-marker--next {
   --tone: var(--city-ink);
@@ -431,8 +497,6 @@
   left: 0.75rem;
   bottom: 0.75rem;
   z-index: 40;
-  display: grid;
-  gap: 0.3rem;
   max-width: calc(100% - 1.5rem);
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--city-border);
@@ -442,7 +506,16 @@
   line-height: 1.35;
 }
 
+.city-legend summary {
+  cursor: pointer;
+  font: 600 13px "Quest Archive", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--city-copper);
+}
+
 .city-legend__row {
+  margin-top: 0.35rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -488,7 +561,6 @@
   .city-legend {
     left: 0.5rem;
     bottom: 0.5rem;
-    gap: 0.2rem;
     padding: 0.35rem 0.55rem;
     font-size: 11px;
   }
@@ -507,6 +579,22 @@
     max-width: 100%;
   }
 
+  .city-map .city-viewport {
+    aspect-ratio: auto;
+    height: 27rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .city-stage {
+    --stage-w: 48rem;
+    left: 0;
+  }
+
+  .city-marker--s[data-sector] .city-plate {
+    transform: none;
+  }
+
   .city-marker[data-sector="vila-variaveis"] .city-marker__button {
     flex-direction: row-reverse;
     left: auto;
@@ -514,20 +602,13 @@
   }
 
   .city-marker--next .city-plate__code,
-  .city-plate--selected .city-plate__code,
-  .city-marker--compact:not(:hover, :focus-visible) .city-plate__code {
+  .city-plate--selected .city-plate__code {
     display: none;
   }
 
   .city-marker__button:not(.city-marker--next, :hover, :focus-visible)
     .city-plate:not(.city-plate--selected) .city-plate__name {
     display: none;
-  }
-
-  .city-marker--compact:not(:hover, :focus-visible) .city-plate {
-    min-width: 2.2em;
-    justify-content: center;
-    padding: 0 0.35em;
   }
 
   .city-marker--next .city-plate__name,

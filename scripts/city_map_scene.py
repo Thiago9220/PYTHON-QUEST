@@ -5,10 +5,10 @@ Roda dentro do Blender. Normalmente é chamado por scripts/build_city_map.py:
     blender -b --factory-startup -P scripts/city_map_scene.py -- --out DIR
 
 Gera em DIR:
-    city_dark.png   cidade sem energia (só AURORA acesa)
+    city_dark.png   cidade sem energia (AURORA e luzes de emergência)
     city_lit.png    cidade restaurada (janelas, postes e holofotes acesos)
     city_id.png     uma cor chapada por setor, usada para recortar as máscaras
-    *_detail.png    enquadramentos do Terminal Alpha e do Nó de Roteamento
+    *_detail.png    vistas de cada instalação para o painel
     city_scene.json posição de cada setor, traçado da rede e luzes de sinalização
 Com --save-blend também salva city_map.blend para ajustes à mão.
 
@@ -18,7 +18,7 @@ e a bacia do porto ao sul, o canal que desce do oeste, a cidade velha no meio,
 a ferrovia e as indústrias a leste e o planalto de AURORA ao norte. Cada bairro
 tem a própria grade de quarteirões e o próprio tipo de prédio.
 
-Direção de arte: entardecer encoberto. O sol baixo e o céu cinza mostram
+Direção de arte: entardecer encoberto. O sol baixo e o céu azul mostram
 concreto, aço, cobre oxidado, ferrugem e tinta industrial gasta; as sombras dão
 profundidade sem esconder a arte. A restauração acende janelas, postes e
 holofotes; o único branco frio é o de AURORA.
@@ -43,6 +43,7 @@ import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import city_map_layout as L
 
@@ -52,10 +53,10 @@ CORE_IDS = {cid for cid, _, _ in L.CORE} | {ORACLE}
 
 # Cores de luz (RGB linear). Sódio nas ruas, incandescente e fluorescente nas
 # janelas e um branco frio reservado para AURORA.
-SODIUM = (1.0, 0.5, 0.17)
-WARM = (1.0, 0.68, 0.4)
+SODIUM = (1.0, 0.36, 0.085)
+WARM = (1.0, 0.52, 0.19)
 FLUOR = (0.8, 0.88, 0.8)
-AURORA_WHITE = (0.74, 0.85, 1.0)
+AURORA_WHITE = (0.22, 0.75, 1.0)
 # Entardecer encoberto: sol baixo e quente a sudoeste, céu cinza-azulado.
 SUN_COLOR = (1.0, 0.74, 0.52)
 SUN_ENERGY = 4.6
@@ -85,8 +86,8 @@ LIGHTING = {
                        SKY_HORIZON, SKY_ZENITH, SKY_STRENGTH, EXPOSURE),
     "day": Lighting((1.0, 0.93, 0.83), 2.4, 54, 209, 15,
                     (0.43, 0.49, 0.54), (0.31, 0.41, 0.55), 1.55, 0.22),
-    "dusk": Lighting((1.0, 0.72, 0.48), 3.45, 24, 216, 7,
-                     (0.48, 0.49, 0.48), (0.21, 0.29, 0.39), 1.48, 0.34),
+    "dusk": Lighting((1.0, 0.52, 0.24), 4.6, 22, 166, 9,
+                     (0.29, 0.46, 0.68), (0.15, 0.29, 0.54), 1.15, 0.44),
     "night": Lighting((0.49, 0.64, 1.0), 0.69, 37, 238, 8,
                       (0.19, 0.24, 0.31), (0.09, 0.15, 0.27), 0.75, 0.17),
 }
@@ -270,7 +271,12 @@ def facade_mat(
     k.feed(ramp.inputs["Fac"], wn2.outputs["Value"])
 
     on = k.math("GREATER_THAN", wn.outputs["Value"], 1.0 - density)
-    lit = k.math("MULTIPLY", k.math("MULTIPLY", window, on), k.lights())
+    # Uma parte das moradias tem luz de emergência antes da restauração.
+    power = k.lights()
+    if name in {"brick", "stone_facade", "plaster", "facade", "facade_tall"}:
+        backup = k.math("GREATER_THAN", wn.outputs["Value"], 0.9)
+        power = k.math("MAXIMUM", power, k.math("MULTIPLY", backup, 0.72))
+    lit = k.math("MULTIPLY", k.math("MULTIPLY", window, on), power)
     # Variação de brilho por janela, para não ficar uniforme.
     lit = k.math("MULTIPLY", lit, k.math("ADD", 0.45, wn2.outputs["Value"]))
     k.feed(
@@ -343,17 +349,20 @@ def water_mat(polish):
     noise.inputs["Detail"].default_value = 4.0
     k.feed(
         noise.inputs["Vector"],
-        k.vmath("MULTIPLY", geo.outputs["Position"], (1.0, 3.0, 1.0)),
+        k.vmath("MULTIPLY", geo.outputs["Position"], (0.46, 2.4, 1.0)),
     )
     bump = k.node("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 0.12
     k.l.new(noise.outputs["Fac"], bump.inputs["Height"])
     k.l.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     if polish:
-        bsdf.inputs["Base Color"].default_value = (0.023, 0.041, 0.046, 1.0)
+        ripples = k.math("POWER", noise.outputs["Fac"], 3.0)
+        k.feed(bsdf.inputs["Base Color"], k.vmath(
+            "ADD", (0.013, 0.059, 0.073), k.vscale((0.02, 0.135, 0.146), ripples)
+        ))
         roughness = k.math("ADD", 0.15, k.math("MULTIPLY", noise.outputs["Fac"], 0.26))
         k.feed(bsdf.inputs["Roughness"], roughness)
-        bump.inputs["Strength"].default_value = 0.095
+        bump.inputs["Strength"].default_value = 0.25
     return mat
 
 
@@ -617,7 +626,18 @@ class Materials:
         self.copper = new_mat("copper", (0.28, 0.13, 0.065), 0.55, 0.7)[0]
         self.earth = new_mat("earth", (0.07, 0.064, 0.046), 0.95)[0]
         self.grass = new_mat("grass", (0.045, 0.058, 0.036), 0.95)[0]
-        self.tree = new_mat("tree", (0.026, 0.045, 0.028), 0.9)[0]
+        self.foliage = [
+            new_mat("leaves", color, 0.94)[0] for color in (
+                (0.055, 0.155, 0.114), (0.22, 0.31, 0.112),
+                (0.72, 0.28, 0.038), (0.49, 0.088, 0.028),
+            )
+        ]
+        self.enamel = new_mat("railway_red", (0.61, 0.061, 0.028), 0.53, 0.18)[0]
+        self.patina = new_mat("civic_copper", (0.04, 0.32, 0.29), 0.48, 0.26)[0]
+        self.limestone = new_mat("limestone", (0.55, 0.432, 0.29), 0.84)[0]
+        self.night_glass = new_mat("night_glass", (0.015, 0.059, 0.094), 0.24, 0.35)[0]
+        self.lantern = lamp_mat("pilot_light", SODIUM, 3.5, off=1.65)
+        self.lab_glass = lamp_mat("instrument_glass", (0.15, 0.84, 0.95), 3.1, off=0.32)
         self.ballast = new_mat("ballast", (0.08, 0.072, 0.062), 0.95)[0]
         self.sleeper = new_mat("sleeper", (0.05, 0.04, 0.032), 0.9)[0]
         self.core_metal = new_mat("core_metal", (0.034, 0.037, 0.042), 0.38, 0.7)[0]
@@ -866,6 +886,9 @@ class City:
         self.pyramid = mk_cyl("pylon", 4, 0.5, 0.12)
         self.frustum = mk_cyl("frustum", 32, 0.5, 0.32)
         self.spire_top = mk_cyl("spire_top", 32, 0.5, 0.17)
+        leaves = bmesh.new()
+        bmesh.ops.create_icosphere(leaves, subdivisions=2, radius=0.5)
+        self.crown = finish(leaves, "crown")
         self.sphere = mk_sphere("sphere")
         self.hemi = mk_sphere("hemi", hemi=True)
         self.torus_thin = mk_torus("torus_thin", 0.025)
@@ -889,6 +912,7 @@ class City:
         self.occupied = []  # (x, y, raio) de tudo que já ocupa o chão
         self.segments = []  # (a, b, meia_largura) de ruas retas e pontes
         self.switch_lights = []  # luzes que só acendem com a cidade restaurada
+        self.vents = []  # saídas de vapor projetadas para animação no mapa
         self.signals = []  # (setor, tipo, ponto) das luzes de sinalização
         self.rects = []  # quarteirões: (cx, cy, ux, uy, meia largura, meio fundo)
         self._indexed = None
@@ -1183,6 +1207,16 @@ def bridge(city, p, d, width):
     side = Vector((-d.y, d.x, 0.0))
     for s in (-1, 1):
         off = side * s * (width / 2 + 0.35)
+        # Arco metálico rebitado, com tirantes verticais.
+        curve = []
+        for i in range(11):
+            t = i / 10
+            foot = a.lerp(b, t) + off + Vector((0, 0, 0.8))
+            top = foot + Vector((0, 0, 11 * t * (1 - t)))
+            city.rod(foot, top, 0.075, m.metal)
+            curve.append(top)
+        for start, end in pairwise(curve):
+            city.rod(start, end, 0.19, m.enamel)
         city.beam(
             a + off + Vector((0, 0, 0.55)),
             b + off + Vector((0, 0, 0.55)),
@@ -1209,6 +1243,7 @@ def build_road(city, points, width, lane=True):
     """Avenida com faixa central, pontes sobre o canal e registro de ocupação."""
     m = city.m
     pts = resample(points, 1.5)
+    city.add(mk_ribbon("curbs", pts, width + 0.48, lift=0.015), (0, 0, 0), mat=m.sidewalk)
     city.add(mk_ribbon("road", pts, width, lift=0.03), (0, 0, 0), mat=m.road)
     if lane and width >= 4.0:
         city.add(mk_dashes("lane", pts), (0, 0, 0), mat=m.paint)
@@ -1238,6 +1273,9 @@ def streetlamps_along(city, points, width, district_of, spacing=11.0):
         city.cylinder(q.x, q.y, z, 0.12, 4.2, city.m.metal, did, city.cyl8)
         city.box(q.x, q.y, z + 4.2, 0.7, 0.7, 0.25, city.m.lamp_sodium, did)
         city.light((q.x, q.y, z + 3.8), SODIUM, 600.0, did, cutoff=16.0)
+        if side < 0:
+            city.box(q.x, q.y, z + 4.45, 0.55, 0.55, 0.16, city.m.lantern, did)
+            city.light((q.x, q.y, z + 3.8), SODIUM, 330, did, cutoff=10, always=True)
         city.claim(q.x, q.y, 0.5)
 
 
@@ -1308,6 +1346,41 @@ def build_rail(city):
             None,
             math.atan2(3.0, 22.0),
         )
+
+
+def harbor_life(city):
+    """Rebocador na bacia, boias de sinalização e veículos na pista de serviço."""
+    m = city.m
+    f = Frame(V((-27, -46)), V((0.91, 0.42)))
+    hull = [(-2, -4.6), (2, -4.6), (2.2, 2.7), (1.6, 4.2), (0, 5.4), (-1.6, 4.2), (-2.2, 2.7)]
+    city.fadd(f, mk_walls("tug", hull, -1.4, 0.26), 0, 0, 0, (1, 1, 1), m.enamel)
+    city.fadd(f, mk_poly("tug_deck", hull, 0.26), 0, 0, 0, (1, 1, 1), m.slate)
+    for z, w, h, mat in ((0.26, 3.2, 1.2, m.limestone), (1.46, 3, 0.85, m.lantern),
+                        (2.31, 3.55, 0.24, m.patina)):
+        city.fbox(f, 0, 0.8, z, w, 3.7, h, mat)
+    funnel = f.at(0, -2)
+    city.cylinder(funnel.x, funnel.y, 0.26, 0.66, 3, m.crane)
+    city.cylinder(funnel.x, funnel.y, 3.26, 0.68, 0.6, m.slate)
+    city.vents.append((V(funnel, 3.86), 0.4))
+    city.light(f.at(0, 3, 2.5), WARM, 280, cutoff=10, always=True)
+    for x, y in ((-33, -34), (-21, -57), (-35, -62), (5, -64)):
+        city.cylinder(x, y, -1.4, 0.61, 0.99, m.enamel)
+        city.cylinder(x, y, -0.41, 0.27, 0.8, m.lantern)
+        city.light((x, y, 0.25), SODIUM, 90, cutoff=5, always=True)
+    for x, y, angle, mat in (
+        (-26, -21, 0, m.enamel), (-6, -19, 180, m.limestone),
+        (-17, 9, 61, m.crane), (40.2, 17, 88, m.enamel),
+        (-29, 33.1, 0, m.crane), (-41, 35.1, 180, m.limestone),
+        (31, 35.2, 180, m.enamel), (-58, -51.9, 184, m.crane)
+    ):
+        a = math.radians(angle)
+        car = Frame(V((x, y)), V((math.cos(a), math.sin(a))))
+        city.fbox(car, 0, 0, 0.19, 3.35, 1.44, 0.65, mat)
+        city.fbox(car, -0.22, 0, 0.84, 2.1, 1.32, 0.56, m.night_glass)
+        city.fbox(car, -0.22, 0, 1.4, 1.91, 1.34, 0.12, mat)
+        for v in (-0.49, 0.49):
+            city.fbox(car, 1.7, v, 0.46, 0.1, 0.33, 0.26, m.lantern)
+        city.light(car.at(2.2, 0, 0.78), WARM, 36, cutoff=4, always=True)
 
 
 def build_network(city):
@@ -1740,8 +1813,12 @@ def lm_terminal_alpha(city, f, did, rng):
                     rng.choice(m.containers),
                     did,
                 )
+    for u, v in ((-17, -13), (-17, 8), (-25, -13), (3, -11)):
+        city.light(f.at(u, v, 4.4), SODIUM, 680, did, cutoff=12, always=True)
     bridge = f.at(-25.0, -13.5, 7.0)
     city.light(bridge, WARM, 650, did, cutoff=20)
+    city.light(f.at(3, -6.4, 7), SODIUM, 1400, did, cutoff=14, always=True)
+    city.light(f.at(-9, -7.8, 9), WARM, 1200, did, cutoff=15, always=True)
     # Guindastes de cais
     quay_crane(city, f, -14.5, -8, did, parked=True)
     quay_crane(city, f, -14.5, 4.5, did)
@@ -1935,6 +2012,8 @@ def lm_routing(city, f, did, rng):
         if city.service_additions and degrees == 240:
             place_switchgear(city, arm, did)
         city.light(arm.at(8.7, 0, 7.05), WARM, 630, did, cutoff=12, radius=0.65, shadow=True)
+    city.light(front.at(-3, -3.8, 10), SODIUM, 970, did, cutoff=15, always=True)
+    city.ring(c.x, c.y, 13.8, 2.4, m.lantern, did)
     city.light(front.at(0, -3.5, 7.7), FLUOR, 840, did, cutoff=14, radius=0.8, shadow=True)
     city.claim(c.x, c.y, 14.0)
     return Vector((c.x, c.y, 20.3))
@@ -1946,23 +2025,38 @@ def lm_list_nest(city, f, did, rng):
     m = city.m
     c = f.c
     for row in range(5):
-        color = m.containers[row % len(m.containers)]
         for col in range(3):
             du, dv = -7 + col * 7, -7.5 + row * 3.7
             for s in range(rng.randint(1, 4)):
-                city.fbox(f, du, dv, s * 2.6, 6.0, 2.4, 2.6, color, did)
+                color = m.containers[(row + col * 2 + s) % len(m.containers)]
+                city.fbox(f, du, dv, s * 2.6, 6.0, 2.4, 2.56, color, did)
+                for end in (-2.9, 2.9):
+                    city.fbox(f, du + end, dv, s * 2.6, 0.17, 2.46, 2.58, m.metal_dark, did)
     # Pórtico rolante sobre o pátio
     h = 13.0
     for lu in (-11.0, 11.0):
         for lv in (-1.2, 1.2):
             city.fbox(f, lu, lv, 0, 0.8, 0.8, h, m.crane, did)
-    city.fbox(f, 0, 0, h, 23.0, 2.6, 1.2, m.crane, did)
+    for side in (-1, 1):
+        v = side * 1.2
+        city.fbox(f, 0, v, h, 23, 0.45, 0.5, m.crane, did)
+        city.fbox(f, 0, v, h + 2, 23, 0.45, 0.4, m.crane, did)
+        for i in range(10):
+            u = -11 + i * 2.2
+            city.rod(f.at(u, v, h + 2 * (i % 2)), f.at(u + 2.2, v, h + 2 * (1 - i % 2)),
+                     0.19, m.crane, did)
+        for u in (-11, 11):
+            city.fbox(f, u, v, 0, 1.25, 1.25, 3.6, m.enamel, did)
+        city.fbox(f, side * 11, 0, 0, 0.34, 19, 0.17, m.metal, did)
+    city.fbox(f, 3, 0, h + 2.4, 3.8, 3.5, 0.72, m.enamel, did)
+    city.fbox(f, 3, -1.25, h - 1.5, 2, 0.3, 0.95, m.lantern, did)
     city.fbox(f, 3, 0, h - 1.6, 2.4, 2.2, 1.6, m.facade, did)
     for lu in (-6.0, 6.0):
         p = f.at(lu, -1.5)
         city.light((p.x, p.y, h - 1.0), SODIUM, 1000, did, cutoff=24)
     p = f.at(-11, 0)
-    city.beacon(p.x, p.y, h + 1.6, did, signal=did)
+    city.fbox(f, -11, 0, h + 2.4, 1.1, 3, 0.21, m.metal, did)
+    city.beacon(p.x, p.y, h + 2.9, did, signal=did)
     # Armazéns e esteiras até a torre de transferência
     for dv in (-12.5, 12.5):
         sawtooth(city, f, 0.0, dv, 18.0, 6.0, 4.5, 4, m.facade_ind, did)
@@ -1973,6 +2067,7 @@ def lm_list_nest(city, f, did, rng):
         for t in (0.35, 0.7):
             q = a.lerp(b, t)
             city.box(q.x, q.y, 0, 0.3, 0.3, q.z, m.metal, did)
+    city.light(f.at(0, -4, 12), SODIUM, 1080, did, cutoff=18, always=True)
     city.claim(c.x, c.y, 15.5)
     return Vector((c.x, c.y, h + 4))
 
@@ -1987,7 +2082,16 @@ def lm_iteration(city, f, did, rng):
     city.fbox(f, -2.83, 0.0, 6.75, 0.06, 15.0, 0.7, m.skylight, did)
     for dv in (-5.6, 5.6):
         p = f.at(7.0, dv)
-        city.add(city.cooling, (p.x, p.y, 0), (9.6, 9.6, 12.5), m.concrete, did)
+        city.add(city.cooling, (p.x, p.y, 0), (9.6, 9.6, 12.5), m.pilot.concrete, did)
+        city.vents.append((V(p, 12.5), 1.0))
+        city.cylinder(p.x, p.y, 10.4, 3.33, 0.4, m.core_metal, did)
+        for z, radius, material in ((0.1, 4.8, m.metal), (8.1, 3.3, m.enamel),
+                                    (9.3, 3.32, m.enamel), (12.5, 3.58, m.limestone)):
+            city.ring(p.x, p.y, z, radius, material, did, thick=True)
+        city.light((p.x, p.y, 11.9), WARM, 420, did, cutoff=6)
+    for dv in range(-8, 9, 4):
+        city.fbox(f, -5.05, dv, 0, 0.55, 0.76, 6.75, m.pilot.ochre, did)
+    city.fbox(f, -1.5, 0, 6.42, 7.6, 18.6, 0.27, m.enamel, did)
     # Volantes: as máquinas cíclicas que dão nome ao setor
     for dv in (-6.0, 0.0, 6.0):
         p = f.at(-7.6, dv)
@@ -2000,12 +2104,19 @@ def lm_iteration(city, f, did, rng):
             (math.pi / 2, 0, f.rz - math.pi / 2),
         )
         city.fbox(f, -7.6, dv, 0, 1.4, 0.8, 1.2, m.metal, did)
+        hub = f.at(-7.6, dv, 2.6)
+        city.rod(hub, f.at(-4.9, dv, 2.6), 0.42, m.copper, did)
+        for k in range(6):
+            a = math.tau * k / 6
+            rim = f.at(-7.6, dv + 2.3 * math.cos(a), 2.6 + 2.3 * math.sin(a))
+            city.rod(hub, rim, 0.115, m.crane, did)
     for dv in (-3.2, 3.2):
         city.rod(f.at(2.0, dv, 3.0), f.at(3.4, dv * 1.55, 3.0), 0.4, m.rust, did)
     p = f.at(-1.0, -11.5)
     chimney(city, p.x, p.y, 0.9, 24.0, did, signal=did)
     p = f.at(-9.0, 0.0)
     city.light((p.x, p.y, 6.0), SODIUM, 2000, did, cutoff=28)
+    city.light(f.at(-9, -4, 5), SODIUM, 750, did, cutoff=14, always=True)
     city.claim(c.x, c.y, 14.5)
     return Vector((c.x, c.y, 16.0))
 
@@ -2022,10 +2133,18 @@ def lm_functions(city, f, did, rng):
             du, dv = i * 7.0, j * 7.0
             city.fbox(f, du, dv, 0, 5.0, 5.0, 3.6, m.workshop, did)
             city.fbox(f, du + 1.2, dv - 1.2, 3.6, 1.6, 1.6, 0.9, m.metal, did)
+            city.fbox(f, du, dv, 3.53, 5.3, 5.3, 0.25, m.patina, did)
+            city.fbox(f, du - 2.64, dv, 2.76, 0.64, 4.8, 0.33, m.crane, did)
             p = f.at(du - 1.3, dv + 1.3)
             city.cylinder(p.x, p.y, 3.6, 0.35, 1.0, m.metal, did, city.cyl8)
     city.fbox(f, 0, 0, 0, 4.6, 4.6, 17.0, m.rack, did)
-    city.fbox(f, 0, 0, 17.0, 3.0, 3.0, 1.2, m.metal, did)
+    for du in (-2.26, 2.26):
+        for dv in (-2.26, 2.26):
+            city.fbox(f, du, dv, 0, 0.55, 0.55, 17.5, m.crane, did)
+    for z in (4, 9, 14, 17):
+        city.fbox(f, 0, 0, z, 5.34, 5.34, 0.36, m.patina, did)
+    city.fbox(f, 0, 0, 17.36, 4.6, 4.6, 0.79, m.lantern, did)
+    city.fbox(f, 0, 0, 18.15, 5.6, 5.6, 0.34, m.slate, did)
     city.cylinder(c.x, c.y, 18.2, 0.1, 3.0, m.metal, did, city.cyl8)
     city.beacon(c.x, c.y, 21.4, did, signal=did)
     for du in (-3.5, 3.5):
@@ -2047,6 +2166,11 @@ def lm_crypt(city, f, did, rng):
     z = 0.0
     for w, h in ((15.0, 3.0), (11.0, 4.2), (7.5, 3.0)):
         city.fbox(f, 0, 0, z, w, w, h, m.stone, did)
+        city.fbox(f, 0, 0, z + h - 0.4, w + 0.68, w + 0.68, 0.49, m.copper, did)
+        for side in (-1, 1):
+            for j in (-0.4, -0.21, 0, 0.21, 0.4):
+                city.fbox(f, w * j, w * side / 2, z, 0.48, 0.55, h - 0.32, m.limestone, did)
+                city.fbox(f, w * side / 2, w * j, z, 0.55, 0.48, h - 0.32, m.limestone, did)
         slits = int(w // 2.2)
         for k in range(slits):
             dv = -w / 2 + (k + 0.5) * w / slits
@@ -2055,10 +2179,11 @@ def lm_crypt(city, f, did, rng):
             )
         z += h
     city.fbox(f, -7.55, 0, 0.0, 0.4, 2.6, 2.6, m.metal, did)
-    for dv in (-2.0, 2.0):
-        p = f.at(1.5, dv)
-        city.cylinder(p.x, p.y, z, 0.45, 2.4, m.metal, did, city.cyl8)
-    city.beacon(c.x, c.y, z + 0.4, did, signal=did)
+    city.cylinder(c.x, c.y, z, 3.45, 1.3, m.night_glass, did, city.cyl8)
+    city.add(city.hemi, (c.x, c.y, z + 1.3), (6.9, 6.9, 7.1), m.copper, did)
+    city.ring(c.x, c.y, z + 1.3, 3.47, m.lantern, did)
+    city.cylinder(c.x, c.y, z + 4.6, 0.55, 1.1, m.metal, did)
+    city.beacon(c.x, c.y, z + 6, did, signal=did)
     half, t, wh, gate = 10.5, 0.6, 1.8, 4.0
     seg = half - gate / 2
     for s in (-1, 1):
@@ -2093,7 +2218,18 @@ def lm_fortress(city, f, did, rng):
         for sv in (-1, 1):
             p = f.at(su * half, sv * half)
             city.cylinder(p.x, p.y, 0, 2.0, 8.0, m.concrete, did)
-            city.cylinder(p.x, p.y, 8.0, 2.2, 0.4, m.metal, did)
+            for z, r, h, mat in (
+                (0, 2.36, 2.2, m.metal_dark), (5.7, 2.22, 0.72, m.enamel),
+                (7.6, 2.56, 0.72, m.metal), (8.32, 2.35, 1.25, m.night_glass),
+                (9.57, 2.72, 0.52, m.metal_dark), (10.09, 1.67, 0.42, m.enamel)
+            ):
+                city.cylinder(p.x, p.y, z, r, h, mat, did, city.cyl8)
+            city.ring(p.x, p.y, 8.68, 2.34, m.lantern, did)
+    for side in (-1, 1):
+        city.fbox(f, 0, side * half, 5, 22, 1.74, 0.45, m.metal, did)
+        for du in range(-8, 9, 4):
+            city.fbox(f, du, side * half, 0, 0.94, 2.1, 5.63, m.metal_dark, did)
+    city.fbox(f, 0, half + 0.73, 1.25, 15, 0.11, 0.74, m.enamel, did)
     # Fundição em serra e a torre da prensa
     sawtooth(city, f, 4.5, 0.0, 9.0, 14.0, 6.0, 4, m.facade_ind, did)
     city.fbox(f, 1.5, 8.6, 0, 3.0, 3.0, 13.0, m.facade_tall, did)
@@ -2120,13 +2256,27 @@ def lm_bunker(city, f, did, rng):
     city.fadd(f, city.hemi, 3.0, 0.0, 0, (17.0, 13.0, 7.0), m.earth, did)
     for dv in (-7.5, 7.5):
         city.fadd(f, city.hemi, 4.0, dv, 0, (6.5, 6.5, 5.0), m.concrete, did)
+        p = f.at(4, dv)
+        city.ring(p.x, p.y, 1.2, 2.92, m.enamel, did, thick=True)
+        city.cylinder(p.x, p.y, 2.3, 1.3, 0.37, m.metal, did)
+    for du in (0, 3, 6):
+        radius = 6.54 * math.sqrt(1 - ((du - 3) / 8.5) ** 2)
+        points = [f.at(du, radius * math.cos(i * math.pi / 12),
+                       0.54 * radius * math.sin(i * math.pi / 12)) for i in range(13)]
+        for start, end in pairwise(points):
+            city.rod(start, end, 0.23, m.pilot.concrete, did)
     # Rampa de acesso até a porta blindada
     city.fbox(f, -6.5, 0.0, 0.0, 8.0, 3.6, 0.09, m.road, did)
     for s in (-1, 1):
         city.fbox(f, -6.5, s * 2.1, 0.0, 8.0, 0.4, 1.3, m.concrete, did)
     city.fbox(f, -5.5, 0.0, 0.0, 0.6, 4.6, 3.2, m.concrete, did)
     city.fbox(f, -5.85, 0.0, 0.0, 0.2, 3.0, 2.6, m.metal, did)
-    city.fbox(f, -5.95, 0.0, 2.75, 0.05, 3.2, 0.2, m.barrier, did)
+    for v in (-1.7, 1.7):
+        city.fbox(f, -6.02, v, 0, 0.6, 0.4, 2.96, m.metal_dark, did)
+        city.fbox(f, -6.34, v, 1.58, 0.1, 0.28, 0.7, m.lantern, did)
+    for z in (0.4, 0.86, 1.32, 1.78, 2.24):
+        city.fbox(f, -5.99, 0, z, 0.12, 3.05, 0.09, m.metal_dark, did)
+    city.fbox(f, -6.1, 0.0, 2.75, 0.82, 4.15, 0.32, m.crane, did)
     p = f.at(-8.5, 0.0)
     city.light((p.x, p.y, 3.0), SODIUM, 850, did, cutoff=14)
     # Respiros do aterro
@@ -2142,6 +2292,7 @@ def lm_bunker(city, f, did, rng):
     )
     city.beacon(p.x, p.y, 13.3, did, signal=did)
     city.fbox(f, -2.0, 8.8, 0, 3.6, 3.0, 2.6, m.facade, did)
+    city.light(f.at(4, 0, 6), SODIUM, 500, did, cutoff=10, always=True)
     city.claim(c.x, c.y, 11.0)
     return Vector((c.x, c.y, 14))
 
@@ -2159,16 +2310,9 @@ LANDMARKS = {
 
 
 # ------------------------------------------------------------------ Core
-def spire_radius(z):
-    """Raio da torre de AURORA na altura z acima do planalto."""
-    if z <= 14.0:
-        return 4.7 - 1.7 * (z - 3.0) / 11.0
-    return 3.2 - 2.11 * (z - 14.0) / 18.0
-
-
 def build_tower(city):
     """Torre de AURORA na ponta oeste do planalto: monólito escuro, nervuras e
-    faixas de luz fria. É a única coisa acesa na cidade antes da restauração."""
+    faixas de luz fria. O farol continua ativo durante todo o bloqueio."""
     m = city.m
     base = PLATEAU_H
     cx, cy = L.TOWER
@@ -2178,8 +2322,31 @@ def build_tower(city):
     city.add(
         city.spire_top, (cx, cy, base + 14.0), (6.4, 6.4, 18.0), m.core_metal, ORACLE
     )
-    for z in (5.0, 9.0, 13.0, 18.0, 23.0, 27.5):
-        city.cylinder(cx, cy, base + z, spire_radius(z) + 0.05, 0.18, m.aurora, ORACLE)
+    # Colunata escalonada e cabine panorâmica do farol.
+    for z, radius, h, material in (
+        (0.56, 7.1, 0.22, m.lab_glass), (2.69, 7.4, 0.44, m.metal),
+        (3.1, 5.6, 0.5, m.night_glass), (12.8, 3.7, 0.4, m.copper),
+        (13.2, 3.55, 0.3, m.aurora), (23.8, 2.8, 0.65, m.metal),
+        (24.45, 3.35, 0.52, m.core_metal), (24.97, 2.95, 2.2, m.aurora),
+        (27.17, 3.25, 0.55, m.metal), (27.72, 2.45, 1.35, m.night_glass),
+    ):
+        city.cylinder(cx, cy, base + z, radius, h, material, ORACLE)
+    for i in range(16):
+        a = math.tau * i / 16
+        nx, ny = math.cos(a), math.sin(a)
+        city.box(cx + nx * 3, cy + ny * 3, base + 24.9, 0.24, 0.22, 2.3, m.core_metal, ORACLE, a)
+        city.box(cx + nx * 6.9, cy + ny * 6.9, base + 0.7, 0.46, 0.7, 2, m.metal, ORACLE, a)
+        if i % 2:
+            continue
+        def rim(r, z):
+            return Vector((cx + nx * r, cy + ny * r, base + z))
+        city.beam(rim(6.2, 3), rim(4.6, 11), 1.05, 1.4, m.metal, ORACLE)
+        city.beam(rim(4.6, 11), rim(2.4, 23.9), 1.05, 1.4, m.metal, ORACLE)
+        city.rod(rim(5.39, 11), rim(3.16, 23.9), 0.11, m.aurora, ORACLE)
+        city.rod(rim(3, 25.5), rim(4.65, 25.5), 0.14, m.metal, ORACLE)
+        city.rod(rim(2.32, 29), rim(0.4, 35.5), 0.18, m.metal, ORACLE)
+    city.ring(cx, cy, base + 25.9, 4.65, m.aurora, ORACLE)
+    city.ring(cx, cy, base + 25.5, 4.65, m.metal, ORACLE, thick=True)
     o = Vector((cx, cy, base))
     for k in range(8):
         a = 2 * math.pi * (k + 0.5) / 8
@@ -2233,19 +2400,23 @@ def build_core(city):
     base = PLATEAU_H
     anchors = {ORACLE: build_tower(city)}
     for did, (x, y), _ in L.CORE:
-        # Pátio próprio de cada instalação, cercado por uma mureta baixa
+        # Praças circulares nas estações de escuta e pátios técnicos abertos.
         half = L.CORE_FACILITY_R
-        city.box(x, y, base, 2 * half, 2 * half, 0.22, m.concrete_dark, did)
-        corners = [
-            Vector((x + sx * half, y + sy * half, base + 0.5))
-            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))
-        ]
-        for k, (p, q) in enumerate(pairwise([*corners, corners[0]])):
-            if k == (2 if y < L.SPINE_Y else 0):  # portão virado para o eixo de serviço
-                continue
-            city.beam(p, q, 0.25, 0.9, m.metal_dark, did)
+        if did in ("camara-probabilidades", "sintetizador-linguagem", "nucleo-sintetico"):
+            city.cylinder(x, y, base, half, 0.19, m.night_glass, did)
+            city.flat_ring(x, y, base + 0.2, half - 0.4, 0.18, m.limestone, did)
+        else:
+            city.box(x, y, base, 2 * half, 2 * half, 0.18, m.concrete_dark, did)
+            for side in (-1, 1):
+                city.box(x + side * 6, y, base, 0.62, 12, 0.55, m.metal, did)
+                city.box(x + side * 6, y, base + 0.55, 0.25, 9, 0.09, m.lab_glass, did)
         top = FACILITY_BUILDERS[did](city, x, y, base, did, -math.pi / 2)
         city.light((x, y - 6.0, base + 6.0), SODIUM, 1200, did, cutoff=16)
+        city.light((x - 4.5, y - 3.5, base + 4.0), AURORA_WHITE, 465, did, cutoff=11, always=True)
+        side = 1 if y > L.SPINE_Y else -1
+        for offset in (-2, 2):
+            city.box(x + offset, L.SPINE_Y + side * 4.4, base, 0.32, 4.8, 0.22, m.metal, did)
+            city.box(x + offset, L.SPINE_Y + side * 2.7, base, 0.51, 0.54, 1, m.lab_glass, did)
         anchors[did] = Vector((x, y, base + top + 2.5))
         city.claim(x, y, L.CORE_FACILITY_R)
     # Salas de servidores no fundo do campus
@@ -2278,6 +2449,8 @@ def fac_refinery(city, x, y, z, did, a):
         p = o + tan * dt + out * dr
         city.cylinder(p.x, p.y, z, r, h, m.metal, did)
         city.cylinder(p.x, p.y, z + h, r * 0.6, 0.6, m.metal, did, city.cyl8)
+        city.cylinder(p.x, p.y, z + h - 1.3, r * 1.03, 0.83, m.enamel, did)
+        city.rod(p + V((0, -r), z + 0.35), p + V((0, -r), z + h), 0.13, m.copper, did)
         for zz in (h * 0.35, h * 0.7):
             city.cylinder(
                 p.x, p.y, z + zz, r * 1.35, 0.12, m.metal_dark, did, city.cyl8
@@ -2285,7 +2458,8 @@ def fac_refinery(city, x, y, z, did, a):
     for dt in (-3.0, 0.0, 3.0):
         p = o + tan * dt + out * 4.2
         city.cylinder(p.x, p.y, z, 0.5, 1.0, m.metal, did, city.cyl8)
-        city.add(city.sphere, (p.x, p.y, z + 2.1), (2.6, 2.6, 2.6), m.shed, did)
+        city.add(city.sphere, (p.x, p.y, z + 2.1), (2.6, 2.6, 2.6), m.limestone, did)
+        city.ring(p.x, p.y, z + 2.1, 1.3, m.copper, did, thick=True)
     lift = Vector((0, 0, z + 4.6))
     for k, off in enumerate((-0.25, 0.25)):
         city.rod(
@@ -2318,103 +2492,114 @@ def fac_neural(city, x, y, z, did, a):
         q = o + out * -4.4 + tan * dt
         city.cylinder(q.x, q.y, z, 1.5, 1.2, m.concrete, did)
         city.add(city.hemi, (q.x, q.y, z + 1.2), (3.0, 3.0, 2.6), m.metal, did)
-    for k in range(3):
-        q = o + out * -1.0 + tan * (0.8 + k * 1.1)
-        city.box(q.x, q.y, z + 3.4, 0.8, 0.8, 0.5, m.metal, did, a)
+    # Incubadoras de vidro com anéis de instrumentação.
+    for dx, dy, h in ((-2.2, 1.4, 5), (0.95, 1.4, 7.6), (1, -1.67, 3.5)):
+        for dz, r, height, mat in (
+            (0, 1.49, 0.56, m.metal), (0.56, 1.35, h, m.night_glass),
+            (h, 1.46, 0.32, m.lab_glass), (h + 0.32, 1.55, 0.45, m.metal)
+        ):
+            city.cylinder(x + dx, y + dy, z + 3.4 + dz, r, height, mat, did)
+        city.add(city.hemi, (x + dx, y + dy, z + 4.15 + h), (2.7, 2.7, 2.3), m.patina, did)
+        for offset in (-0.6, 0.6):
+            city.box(x + dx + offset, y + dy - 1.2, z + 4, 0.22, 0.15, h - 0.6, m.lab_glass, did)
     q = o + out * 2.4 + tan * 3.8
     city.box(q.x, q.y, z, 2.6, 4.0, 2.6, m.facade, did, a)
-    return 10.3
+    return 13.0
 
 
 def fac_visual(city, x, y, z, did, a):
     """Sala de controle: bloco baixo com a janela de painéis virada para a cidade."""
     m = city.m
-    o, out, _ = facility_axes(x, y, a)
-    city.box(x, y, z, 5.0, 7.0, 3.0, m.facade, did, a)
-    p = o + out * 2.52
-    city.box(p.x, p.y, z + 1.0, 0.06, 6.0, 1.3, m.screen, did, a)
-    city.box(x, y, z + 3.0, 3.0, 4.0, 0.8, m.metal, did, a)
-    city.cylinder(x, y, z + 3.8, 0.1, 4.0, m.metal, did, city.cyl8)
-    city.beacon(x, y, z + 8.0, did, signal=did)
-    return 6.0
+    # Passadiço de observação sobre um pé estreito, como na torre do porto.
+    city.box(x, y, z, 6.8, 5.7, 8.2, m.facade_tall, did)
+    for dz, width, depth, height, material in (
+        (5.5, 11.6, 7.6, 0.72, m.limestone), (6.22, 10.8, 7.2, 2.6, m.night_glass),
+        (8.82, 11.7, 7.8, 0.6, m.patina), (9.42, 7.5, 4.8, 0.8, m.metal)
+    ):
+        city.box(x, y, z + dz, width, depth, height, material, did)
+    for i in range(-3, 4):
+        city.box(x + i * 1.5, y - 3.63, z + 6.53, 1.23, 0.15, 1.66, m.lab_glass, did)
+    city.cylinder(x, y, z + 10, 0.42, 2.0, m.metal, did)
+    city.box(x, y, z + 11.9, 8, 0.6, 0.65, m.enamel, did, 0.52)
+    city.beacon(x, y, z + 12.9, did, signal=did)
+    return 13.0
 
 
 def fac_synthetic(city, x, y, z, did, a):
     """Núcleo Sintético: camadas empilhadas em volta de um eixo de serviço."""
     m = city.m
-    city.box(x, y, z, 1.6, 1.6, 7.0, m.core_metal, did, a)
-    for k, w in enumerate((6.4, 5.4, 4.4, 3.4)):
-        zz = z + 0.6 + k * 1.55
-        city.box(x, y, zz, w, w, 0.8, m.facade, did, a)
-        city.box(x, y, zz + 0.33, w + 0.08, w + 0.08, 0.12, m.lamp_fluor, did, a)
-    city.beacon(x, y, z + 7.3, did, signal=did)
-    return 7.5
+    city.cylinder(x, y, z, 2.6, 13, m.lab_glass, did)
+    for k in range(6):
+        zz = z + 0.35 + k * 2.08
+        turn = a + k * 0.24
+        w = 8.3 - abs(k - 2) * 0.75
+        city.box(x, y, zz, w, w, 1.23, m.night_glass, did, turn)
+        city.box(x, y, zz + 1.23, w + 0.14, w + 0.14, 0.32, m.limestone, did, turn)
+    city.cylinder(x, y, z + 13, 2.9, 0.4, m.metal, did)
+    city.beacon(x, y, z + 13.7, did, signal=did)
+    return 13.8
 
 
 def fac_probability(city, x, y, z, did, a):
     """Câmara de Probabilidades: cúpula fechada com passarela em volta."""
     m = city.m
-    city.add(city.hemi, (x, y, z), (8.0, 8.0, 7.0), m.core_metal, did)
-    city.flat_ring(x, y, z + 0.05, 4.4, 0.8, m.metal, did)
-    for k in range(6):
-        b = a + 2 * math.pi * k / 6
-        city.box(
-            x + 3.95 * math.cos(b),
-            y + 3.95 * math.sin(b),
-            z + 0.2,
-            0.3,
-            0.6,
-            0.8,
-            m.lamp_fluor,
-            did,
-            b,
-        )
-    city.cylinder(x, y, z + 3.3, 0.25, 1.5, m.metal, did, city.cyl8)
-    city.beacon(x, y, z + 5.0, did, signal=did)
-    return 5.0
+    city.cylinder(x, y, z, 4.8, 2.5, m.facade_tall, did)
+    city.cylinder(x, y, z + 2.5, 5, 0.5, m.copper, did)
+    city.add(city.hemi, (x, y, z + 3), (9.4, 9.4, 9.4), m.patina, did)
+    for dx in (-0.78, 0, 0.78):
+        rot = (0, math.pi / 2, 0)
+        city.ring(x + dx, y, z + 3, 4.72, m.lab_glass if dx == 0 else m.copper, did, rot=rot)
+    city.cylinder(x, y, z + 7.6, 0.59, 0.72, m.metal, did)
+    city.beacon(x, y, z + 8.6, did, signal=did)
+    return 8.7
 
 
 def fac_chrono(city, x, y, z, did, a):
     """Cronograma Temporal: torre do relógio, com mostrador nas quatro faces."""
     m = city.m
-    city.box(x, y, z, 3.0, 3.0, 12.0, m.facade_tall, did, a)
+    city.box(x, y, z, 8, 6, 3, m.stone_f, did)
+    city.box(x, y, z, 4.6, 4.6, 12, m.brick, did)
+    for dz in (3, 7.25, 11.7):
+        city.box(x, y, z + dz, 5.2, 5.2, 0.38, m.limestone, did)
     for k in range(4):
-        b = a + k * math.pi / 2
-        p = Vector((x, y, 0)) + Vector((math.cos(b), math.sin(b), 0)) * 1.52
-        city.add(
-            city.cyl,
-            (p.x, p.y, z + 9.6),
-            (2.2, 2.2, 0.08),
-            m.screen,
-            did,
-            (math.pi / 2, 0, b + math.pi / 2),
-        )
+        b = k * math.pi / 2
+        f = Frame(V((x, y)), V((math.cos(b), math.sin(b))))
+        clock_face(city, f, 0, -2.32, z + 9.64, 1.78, did)
+        city.fbox(f, 2.15, 2.15, z, 0.55, 0.55, 12.5, m.limestone, did)
     city.add(
         city.pyramid,
         (x, y, z + 12.0),
-        (4.2, 4.2, 3.0),
-        m.metal,
+        (7.6, 7.6, 5.0),
+        m.patina,
         did,
         (0, 0, a + math.pi / 4),
     )
-    city.beacon(x, y, z + 15.3, did, signal=did)
-    return 15.5
+    city.cylinder(x, y, z + 17, 0.13, 2.1, m.copper, did)
+    city.beacon(x, y, z + 19.4, did, signal=did)
+    return 19.6
 
 
 def fac_language(city, x, y, z, did, a):
     """Sintetizador de Linguagem: estação de escuta com um conjunto de antenas."""
     m = city.m
-    city.box(x, y, z, 4.0, 4.0, 2.4, m.facade, did, a)
-    tips = []
-    for k, h in enumerate((7.0, 10.0, 8.5, 12.0, 6.5)):
-        b = a + 2 * math.pi * k / 5
-        mx, my = x + 2.6 * math.cos(b), y + 2.6 * math.sin(b)
-        city.cylinder(mx, my, z, 0.14, h, m.metal, did, city.cyl8)
-        city.box(mx, my, z + h - 1.2, 0.2, 1.6, 0.12, m.metal, did, b)
-        tips.append((h, mx, my))
-    h, mx, my = max(tips)
-    city.beacon(mx, my, z + h + 0.3, did, signal=did)
-    return 12.0
+    # Refletor parabólico côncavo com receptor sustentado por três hastes.
+    city.cylinder(x, y, z, 3.6, 2, m.metal, did)
+    city.cylinder(x, y, z + 2, 1.7, 3.5, m.enamel, did)
+    origin = Vector((x, y, z + 5.2))
+    axis = Vector((-0.54, -0.32, 0.78)).normalized()
+    rot = axis.to_track_quat("Z", "Y")
+    dish_mesh = mk_lathe("reflector", [(0.001, 0), (1.8, 0.25), (3.6, 1), (5.4, 2.25)])
+    city.add(dish_mesh, origin, mat=m.limestone, did=did, rot=rot.to_euler())
+    center = origin + axis * 2.25
+    city.ring(*center, 5.4, m.patina, did, rot=rot.to_euler())
+    focus = origin + axis * 6.2
+    for i in range(3):
+        angle = i * math.tau / 3
+        edge = center + rot @ Vector((5.4 * math.cos(angle), 5.4 * math.sin(angle), 0))
+        city.rod(edge, focus, 0.13, m.night_glass, did)
+    city.add(city.sphere, focus, (0.67, 0.67, 0.67), m.metal, did)
+    city.beacon(*(focus + axis * 0.44), did, signal=did)
+    return 11.0
 
 
 FACILITY_BUILDERS = {
@@ -2449,15 +2634,104 @@ def gable_roof(city, f, du, dv, z, along_u, length, depth, h, mat, did):
 
 
 def tree(city, p, did, rng, z=0.0):
-    r = rng.uniform(0.9, 1.5)
-    city.cylinder(p.x, p.y, z, 0.12, 1.1, city.m.metal_dark, did, city.cyl8)
-    city.add(
-        city.sphere,
-        (p.x, p.y, z + 1.0 + r * 0.8),
-        (2 * r, 2 * r, 1.7 * r),
-        city.m.tree,
-        did,
-    )
+    r = rng.uniform(1.05, 1.85)
+    # A forma da copa depende do local, sem alterar a sequência dos quarteirões.
+    shape = random.Random(round(127 * p.x + 355 * p.y))
+    color = shape.choices(city.m.foliage, (5, 2, 3, 2))[0]
+    city.cylinder(p.x, p.y, z, 0.13, 2.4, city.m.slate, did, city.cyl8)
+    for i in range(4):
+        a = i * 2.4
+        off = r * (0.48 if i else 0)
+        size = r * shape.uniform(1.02, 1.47)
+        city.add(city.crown, (
+            p.x + math.cos(a) * off, p.y + math.sin(a) * off,
+            z + r * (2.15 if i == 0 else 1.57)
+        ), (size, size, size * 1.35), color, did, (0, 0, a))
+
+
+def tenement(city, f, u, v, w, d, h, did):
+    """Cornijas, lojas e janelas de sótão nos sobrados da frente."""
+    m = city.m
+    front = v - d / 2
+    city.fbox(f, u, v, h - 0.18, w, d + 0.28, 0.22, m.limestone, did)
+    city.fbox(f, u, front, 0.15, w - 0.3, 0.14, 1.35, m.night_glass, did)
+    city.fbox(f, u - 0.24 * w, front - 0.08, 0.46, w * 0.29, 0.05, 0.77, m.lantern, did)
+    awning = (m.enamel, m.patina, m.crane, m.slate)[int(h * w) % 4]
+    city.fbox(f, u, front - 0.22, 1.52, w - 0.18, 0.65, 0.23, awning, did)
+    if w > 3:
+        city.fbox(f, u, v - d * 0.28, h, 1.05, 0.72, 1.05, m.stone, did)
+        city.fbox(f, u, v - d * 0.28 - 0.38, h + 0.33, 0.6, 0.06, 0.54, m.night_glass, did)
+        gable_roof(city, f, u, v - d * 0.28, h + 1, False, 0.95, 1.32, 0.48, m.slate, did)
+
+
+def setbacks(city, f, w, d, base, h, did):
+    """Arranha-céu escalonado com pilares de pedra e coroamento em cobre."""
+    m = city.m
+    for k, (scale, fraction) in enumerate(((1, 0.68), (0.78, 0.22), (0.53, 0.1))):
+        height = (h - base) * fraction
+        width, depth = w * scale, d * scale
+        city.fbox(f, 0, 0, base, width, depth, height, m.facade_tall, did)
+        for side in (-1, 1):
+            city.fbox(f, side * width * 0.4, -depth / 2, base,
+                      0.32, 0.45, height + 0.3, m.limestone, did)
+        base += height
+        city.fbox(f, 0, 0, base - 0.44, width + 0.34, depth + 0.34, 0.45, m.patina, did)
+        if k == 2:
+            city.fbox(f, 0, 0, base, width * 0.8, depth * 0.8, 0.75, m.lantern, did)
+            city.fbox(f, 0, 0, base + 0.75, width, depth, 0.32, m.copper, did)
+
+
+def market_hall(city, did):
+    """Mercado da bacia. Nave envidraçada, duas alas de tijolo e um campanário."""
+    m = city.m
+    f = Frame(V((2.0, 7.5)), V((1, -0.14)))
+    city.claim_rect(f, 10, 10)
+    blk_pad(city, f, 20, 20, did, m.stone)
+    for side in (-1, 1):
+        u = side * 5.75
+        city.fbox(f, u, 0, 0, 4.3, 14, 4.5, m.brick, did)
+        gable_roof(city, f, u, 0, 4.5, False, 14.4, 4.6, 1.8, m.clay, did)
+        for v in range(-6, 7, 3):
+            city.fbox(f, u + side * 2.15, v, 0, 0.42, 0.44, 4.8, m.limestone, did)
+        for v in (-5, 1, 6):
+            tree(city, f.at(side * 9, v), did, random.Random(v))
+    city.fbox(f, 0, 0, 0, 7.2, 13.8, 6, m.stone_f, did)
+    city.fbox(f, 0, -7, 0, 6.7, 0.25, 5.9, m.night_glass, did)
+    for i in range(-3, 4):
+        city.fbox(f, i, -7.16, 0, 0.16, 0.22, 6, m.limestone, did)
+    # Cobertura curva de cobre, com nervuras nas juntas.
+    for i in range(10):
+        a, b = math.pi * i / 10, math.pi * (i + 1) / 10
+        def arch(angle, v):
+            return f.at(3.63 * math.cos(angle), v, 6 + 3.12 * math.sin(angle))
+        city.beam(arch(a, 0), arch(b, 0), 14.2, 0.23, m.patina, did)
+        for v in (-7.2, -3.6, 0, 3.6, 7.2):
+            city.rod(arch(a, v), arch(b, v), 0.12, m.limestone, did)
+    for v in (-7, 7):
+        city.fadd(f, city.hemi, 0, v, 6, (7.15, 0.22, 6.14), m.night_glass, did)
+        for offset in (-2, -1, 0, 1, 2):
+            city.fbox(f, offset, v, 6, 0.14, 0.3, 3.05 - 0.14 * offset**2, m.limestone, did)
+    city.fbox(f, 0, 0, 9.05, 1.4, 12, 0.5, m.lantern, did)
+    city.fbox(f, 0, 0, 9.55, 1.75, 12.4, 0.2, m.copper, did)
+    u, v = -5.8, -5.7
+    city.fbox(f, u, v, 0, 4.5, 4.5, 12.5, m.brick, did)
+    for z in (6.5, 9, 12.5):
+        city.fbox(f, u, v, z, 4.95, 4.95, 0.46, m.limestone, did)
+    city.fadd(f, city.pyramid, u, v, 12.96, (6.8, 6.8, 4.6), m.patina, did, math.pi / 4)
+    city.rod(f.at(u, v, 17.5), f.at(u, v, 19.6), 0.13, m.copper, did)
+    clock_face(city, f, u, v - 2.28, 10.9, 1.38, did)
+    city.light(f.at(0, -8.5, 4), SODIUM, 640, did, cutoff=12, always=True)
+
+
+def clock_face(city, f, u, v, z, r, did):
+    m = city.m
+    center = f.at(u, v, z)
+    rot = (math.pi / 2, 0, f.rz)
+    city.add(city.cyl, center, (r * 2, r * 2, 0.1), m.lantern, did, rot)
+    city.ring(*center, r, m.copper, did, thick=True, rot=rot)
+    for dx, dz in ((-0.6, 0.42), (0.28, 0.44)):
+        city.rod(f.at(u, v - 0.13, z), f.at(u + dx * r, v - 0.13, z + dz * r),
+                 0.083 * r, m.core_metal, did)
 
 
 def blk_oldtown(city, f, bw, bd, did, rng):
@@ -2495,6 +2769,8 @@ def blk_oldtown(city, f, bw, bd, did, rng):
                 roof,
                 did,
             )
+            if side < 0:
+                tenement(city, f, cu, dv, w, depth, h, did)
             if rng.random() < 0.22:
                 city.fbox(
                     f,
@@ -2540,8 +2816,7 @@ def blk_slabs(city, f, bw, bd, did, rng):
         s = min(bw, bd) - 3.0
         h = rng.uniform(15.0, 24.0)
         city.fbox(f, 0, 0, 0, bw - 1.2, bd - 1.2, 2.8, m.facade, did)
-        city.fbox(f, 0, 0, 2.8, s, s, h - 2.8, m.facade_tall, did)
-        city.fbox(f, 0, 0, h, s * 0.45, s * 0.45, 1.4, m.metal_dark, did)
+        setbacks(city, f, s, s, 2.8, h, did)
         p = f.at(s * 0.2, -s * 0.2)
         city.cylinder(p.x, p.y, h, 0.1, 3.0, m.metal, did, city.cyl8)
         return
@@ -2554,6 +2829,9 @@ def blk_slabs(city, f, bw, bd, did, rng):
     for side in (-1, 1):
         dv = side * (bd / 2 - 0.6 - depth / 2)
         city.fbox(f, 0, dv, 0, bw - 1.6, depth, h, m.facade, did)
+        city.fbox(f, 0, dv, h - 0.22, bw - 1.25, depth + 0.4, 0.32, m.slate, did)
+        for z in range(3, int(h), 3):
+            city.fbox(f, 0, dv - depth / 2, z, bw - 1.35, 0.95, 0.27, m.limestone, did)
         for k in range(2):
             city.fbox(
                 f, (k - 0.5) * bw * 0.4, dv, h, 1.6, depth * 0.6, 1.1, m.metal_dark, did
@@ -2773,8 +3051,7 @@ def blk_admin(city, f, bw, bd, did, rng):
         s = min(bw, bd) - 4.0
         h = rng.uniform(16.0, 27.0)
         city.fbox(f, 0, 0, 0, bw - 1.2, bd - 1.2, 3.5, m.stone_f, did)
-        city.fbox(f, 0, 0, 3.5, s, s, h - 3.5, m.facade_tall, did)
-        city.fbox(f, 0, 0, h, s + 0.3, s + 0.3, 0.6, m.metal_dark, did)
+        setbacks(city, f, s, s, 3.5, h, did)
         city.cylinder(f.c.x, f.c.y, h + 0.6, 0.12, 4.0, m.metal, did, city.cyl8)
     else:
         w, d = bw - 3.0, bd - 3.0
@@ -2939,6 +3216,9 @@ def build_blocks(city, district_of, rng):
                 du, dv, w, d = fit
                 g = Frame(c + n * du + t * dv, n)
                 kind = rng.choices(kinds, weights)[0]
+                # A faixa estreita ao pé da muralha é um passeio arborizado.
+                if -49 < g.c.x < 54 and 35 < g.c.y < 41:
+                    continue
                 if min(w, d) < 8.0 and kind in ("admin", "yard"):
                     kind = "slabs" if kind == "admin" else "port"
                 did = district_of(g.c.x, g.c.y)
@@ -3013,7 +3293,10 @@ def setup_camera(city, width, height):
     scene.collection.objects.link(cam)
     el = math.radians(L.CAMERA_ELEVATION)
     target = Vector(L.CAMERA_TARGET)
-    cam.location = target + Vector((0.0, -math.cos(el), math.sin(el))) * 350
+    yaw = math.radians(L.CAMERA_YAW)
+    cam.location = target + Vector((
+        math.sin(yaw) * math.cos(el), -math.cos(yaw) * math.cos(el), math.sin(el)
+    )) * 350
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam
     scene.render.resolution_x = width
@@ -3067,7 +3350,7 @@ def render_beauty(city, path, samples):
 
 
 def render_sector_details(city, out, samples):
-    """Enquadramentos do próprio cenário para as fichas do piloto."""
+    """Câmeras das fichas. O alvo e a escala acompanham a altura de cada instalação."""
     scene = city.scene
     map_camera = scene.camera
     width, height = scene.render.resolution_x, scene.render.resolution_y
@@ -3076,21 +3359,37 @@ def render_sector_details(city, out, samples):
     camera = bpy.data.objects.new("sector_detail", data)
     scene.collection.objects.link(camera)
     scene.camera = camera
-    scene.render.resolution_x, scene.render.resolution_y = 1152, 768
-    base, routing = L.SURFACE[:2]
-    ax, ay = base[1]
-    rx, ry = routing[1]
-    shots = (
-        ("terminal_alpha", (ax - 2, ay - 3, 6.7), (-5, -39, 35), 36),
-        ("routing_node", (rx, ry - 4.5, 7), (25, -23, 34), 32),
-    )
+    scene.render.resolution_x, scene.render.resolution_y = 960, 600
+    # Deslocamento do alvo, posição relativa da câmera e largura em unidades da cena.
+    shots = {
+        "vila-variaveis": ((-2, -3, 6), (-10, -39, 31), 37),
+        "vale-condicoes": ((0, -2, 8), (25, -23, 31), 37),
+        "ninho-listas": ((0, 0, 7), (-12, -36, 29), 39),
+        "montanha-loops": ((0, 0, 7), (-33, -17, 21), 42),
+        "floresta-funcoes": ((0, 0, 8), (-9, -30, 30), 39),
+        "cripta-dicionarios": ((0, 0, 7), (5, -31, 22), 40),
+        "fortaleza-oop": ((0, 0, 6), (26, -15, 23), 44),
+        "bunker-excecoes": ((0, 0, 3), (29, 9, 20), 28),
+        "refinaria-dados": ((0, 0, 5), (13, -31, 22), 27),
+        "sala-comando-visual": ((0, 0, 6), (-15, -32, 19), 27),
+        "laboratorio-neural": ((0, 0, 6), (17, -32, 24), 26),
+        "nucleo-sintetico": ((0, 0, 6), (11, -31, 21), 27),
+        "camara-probabilidades": ((0, 0, 3), (16, -28, 15), 21),
+        "cronograma-temporal": ((0, 0, 9), (-14, -28, 14), 35),
+        "sintetizador-linguagem": ((0, 0, 5), (-16, -30, 28), 24),
+        ORACLE: ((0, 0, 17), (12, -31, 18), 66),
+    }
+    centers = {sid: V(c) for sid, c, *_ in L.SURFACE}
+    centers.update({sid: V(c, PLATEAU_H) for sid, c, _ in L.CORE})
+    centers[ORACLE] = V(L.TOWER, PLATEAU_H)
     set_lights(city, True)
-    for name, target, offset, scale in shots:
-        target = Vector(target)
+    for name, center in centers.items():
+        shift, offset, scale = shots[name]
+        target = center + Vector(shift)
         camera.location = target + Vector(offset)
         camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
         data.ortho_scale = scale
-        render_beauty(city, out / f"{name}_detail.png", samples)
+        render_beauty(city, out / f"{name}_detail.png", min(samples, 32))
     scene.camera = map_camera
     scene.render.resolution_x, scene.render.resolution_y = width, height
     bpy.data.objects.remove(camera, do_unlink=True)
@@ -3252,6 +3551,7 @@ def build_city(seed, look, *, service_additions=True):
     build_terrain(city)
     build_streets(city)
     build_rail(city)
+    harbor_life(city)
     anchors = {}
     for sid, c, deg, _, _ in L.SURFACE:
         f = Frame(V(c), V(L.sector_frame(deg)))
@@ -3262,6 +3562,7 @@ def build_city(seed, look, *, service_additions=True):
         pipe_rack(city, pts, None)
     for pts in L.POWER_LINES:
         power_line(city, pts)
+    market_hall(city, district_of(2, 7.5))
     riverside_trees(city, rng)
     build_blocks(city, district_of, rng)
     for a, b, _, pts in L.LINKS:
@@ -3269,6 +3570,16 @@ def build_city(seed, look, *, service_additions=True):
             streetlamps_along(city, pts, L.ROAD_W, district_of)
     for width, pts in L.ROADS:
         streetlamps_along(city, pts, width, district_of, spacing=14.0)
+    # Alamedas nas faixas livres, sem invadir cruzamentos ou trilhos.
+    for width, path in L.ROADS:
+        avenue = resample(path, 3.7)
+        for p, q in pairwise(avenue):
+            tangent = (q - p).normalized()
+            for side in (-1, 1):
+                pt = p + Vector((-tangent.y, tangent.x, 0)) * side * (width / 2 + 1.65)
+                if city.free(pt.x, pt.y, 0.7, 0.25, False) and rng.random() < 0.72:
+                    tree(city, pt, district_of(pt.x, pt.y), rng)
+                    city.claim(pt.x, pt.y, 0.85)
     return city, anchors
 
 
@@ -3306,6 +3617,7 @@ def main():
     scene = city.scene
     links, nodes, signals = export_network(city, cam)
     origin = to_px(scene, cam, (0, 0, 0))
+    plateau = to_px(scene, cam, (0, 0, PLATEAU_H))
     ex = to_px(scene, cam, (1, 0, 0))
     ey = to_px(scene, cam, (0, 1, 0))
     centers = {sid: (V(c), r, "surface", 0.0) for sid, c, _, r, _ in L.SURFACE}
@@ -3333,9 +3645,11 @@ def main():
         "width": args.width,
         "height": args.height,
         "look": args.look,
+        "vents": [{"px": to_px(scene, cam, p), "scale": scale} for p, scale in city.vents],
         "core": {"polygon": [list(p) for p in L.PLATEAU]},
         "ground_px": {
             "origin": origin,
+            "plateau": plateau,
             "ex": [ex[0] - origin[0], ex[1] - origin[1]],
             "ey": [ey[0] - origin[0], ey[1] - origin[1]],
         },

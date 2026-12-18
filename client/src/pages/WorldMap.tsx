@@ -26,7 +26,7 @@ import { DevPanel } from "@/components/DevPanel";
 import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
-import { CityMap, StateGlyph, type MapSector } from "@/components/CityMap";
+import { CityMap, StateGlyph, sectorDetail, type MapSector } from "@/components/CityMap";
 import { useState, useEffect } from "react";
 import { SECTOR_ROLES, SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
 import { MARKER_LABELS, getMarkerState, type MarkerState } from "@/lib/cityNetwork";
@@ -42,13 +42,6 @@ const DS_WORLD_IDS = new Set([
   "sintetizador-linguagem",
   "oraculo-generativo",
 ]);
-
-const SECTOR_THUMBNAILS: Partial<Record<string, string>> = {
-  "vila-variaveis": "/assets/images/map/terminal_alpha_detail.webp",
-  "vale-condicoes": "/assets/images/map/routing_node_detail.webp",
-  "ninho-listas": "/assets/images/worlds/list_nest_map.webp",
-  "floresta-funcoes": "/assets/images/worlds/function_repo_map.webp",
-};
 
 const SURFACE_SECTORS = WORLDS.filter((world) => !DS_WORLD_IDS.has(world.id));
 const CORE_SECTORS = WORLDS.filter((world) => DS_WORLD_IDS.has(world.id));
@@ -324,7 +317,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
     const { rawWorld, world, unlocked, demoLocked, plan, status, statusLabel, main } = sector;
     const state = markerState(sector);
     const surface = SURFACE_SECTORS.includes(rawWorld);
-    const thumbnail = SECTOR_THUMBNAILS[world.id] ?? world.bgImage;
+    const thumbnail = sectorDetail(world.id) ?? world.bgImage;
     const total = world.challenges.length;
     const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
     const { latest, next } = getSectorStory(world.id, isChallengeCompleted);
@@ -377,7 +370,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               src={thumbnail}
               alt=""
               decoding="async"
-              className={`size-full object-cover ${unlocked ? "opacity-95 saturate-[0.82]" : "opacity-55 grayscale"}`}
+              className={`size-full object-cover ${unlocked ? "opacity-100" : "opacity-80 saturate-50"}`}
             />
           )}
         </div>
@@ -628,22 +621,22 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         >
           <header
             id="tutorial-intro"
-            className="z-40 border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#0c1010]/90 px-4 pb-3 pt-2.5 sm:absolute sm:left-3 sm:top-3 sm:max-w-[26rem]"
+            className="z-40 border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#0c1010]/90 px-4 pb-3 pt-2.5 sm:flex sm:items-center sm:gap-4 sm:py-2 lg:absolute lg:left-3 lg:top-3 lg:max-w-[52%]"
           >
-            <h1>
+            <h1 className="shrink-0">
               <span className="block font-['Quest_Archive'] text-[13px] uppercase tracking-[0.16em] text-[#d1b076]">
                 {act.label}
               </span>
-              <span className="mt-0.5 block font-['Quest_Archive'] text-[30px] uppercase leading-none tracking-[0.02em] text-[#e5e6da]">
+              <span className="mt-0.5 block font-['Quest_Archive'] text-[26px] uppercase leading-none tracking-[0.02em] text-[#e5e6da]">
                 {act.title}
               </span>
             </h1>
-            <p className="mt-2 text-[13px] text-[#aeb7b2]">
+            <p className="mt-2 text-[13px] text-[#aeb7b2] sm:mt-0 sm:max-w-60 sm:border-l sm:border-[#3c443d] sm:pl-4">
               {act.network} · <span className="tabular-nums text-[#e5e6da]">{actRestored}</span> {text.of}{" "}
               <span className="tabular-nums">{actSectors.length}</span> {act.unit}
             </p>
           </header>
-          <div className="relative z-40 my-2 flex justify-end sm:absolute sm:right-3 sm:top-3 sm:my-0">
+          <div className="relative z-40 my-2 flex justify-end lg:absolute lg:right-3 lg:top-3 lg:my-0">
             <DocksRadio entries={docksLog} />
           </div>
         </CityMap>

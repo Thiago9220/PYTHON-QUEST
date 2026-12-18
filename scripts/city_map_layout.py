@@ -17,9 +17,10 @@ ROAD_W = 4.5  # avenidas da rede de serviço
 TRENCH_OFF = ROAD_W / 2 + 0.9  # vala de cabos, na calçada à direita da avenida
 
 # ------------------------------------------------------------------ câmera
-CAMERA_ELEVATION = 44.0  # graus acima do horizonte
+CAMERA_ELEVATION = 46.0  # graus acima do horizonte
+CAMERA_YAW = -8.0  # mostra as laterais das fachadas e a profundidade do cais
 CAMERA_TARGET = (0.0, 23.0, 0.0)
-ORTHO_SCALE = 236.0
+ORTHO_SCALE = 252.0
 
 # ------------------------------------------------------------------ água
 # Canal: do oeste até o canto noroeste da bacia do porto.
