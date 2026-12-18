@@ -32,6 +32,20 @@ describe("rede de serviço do mapa", () => {
     }
   });
 
+  it("os extremos de cada rota coincidem com os marcadores, mesmo em trechos compartilhados", () => {
+    for (const { from, to, runs } of links) {
+      // svg_path exporta pares de pixels absolutos (M e L). Os nós usam percentuais.
+      const points = runs.flatMap(({ d }) => d.slice(1).split(" L"));
+      for (const [id, point] of [[from, points[0]], [to, points.at(-1)]] as const) {
+        const [x, y] = point!.split(" ").map(Number);
+        const [mx, my] = sectors[id]!.marker;
+        // O JSON arredonda a posição do marcador para 0,01% e o SVG para 0,1 px.
+        expect(Math.abs(x - mx * cityMap.width / 100), id).toBeLessThan(0.25);
+        expect(Math.abs(y - my * cityMap.height / 100), id).toBeLessThan(0.25);
+      }
+    }
+  });
+
   it("todo setor tem um nó e ao menos uma luz de sinalização", () => {
     for (const world of WORLDS) {
       expect(sectors[world.id]?.marker).toHaveLength(2);

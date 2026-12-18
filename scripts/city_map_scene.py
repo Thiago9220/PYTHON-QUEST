@@ -828,8 +828,11 @@ def mk_ribbon(name, points, width, lift=0.03):
     left, right = [], []
     for i, p in enumerate(points):
         a, b = points[max(i - 1, 0)], points[min(i + 1, len(points) - 1)]
-        t = Vector((b.x - a.x, b.y - a.y, 0.0)).normalized()
-        s = Vector((-t.y, t.x, 0.0)) * (width / 2)
+        # A bissetriz mantém a largura do asfalto também no vértice da curva.
+        entering, leaving = (p - a).normalized(), (b - p).normalized()
+        t = (entering + leaving).normalized()
+        scale = max(t.dot(entering), t.dot(leaving), 0.5)
+        s = Vector((-t.y, t.x, 0.0)) * (width / 2 / scale)
         z = ground_z(p) + lift
         left.append(bm.verts.new((p.x + s.x, p.y + s.y, z)))
         right.append(bm.verts.new((p.x - s.x, p.y - s.y, z)))
@@ -838,14 +841,16 @@ def mk_ribbon(name, points, width, lift=0.03):
     return finish(bm, name)
 
 
-def mk_dashes(name, points, width=0.16, dash=1.8, gap=2.2, lift=0.05):
+def mk_dashes(name, points, width=0.16, dash=1.8, gap=2.2, lift=0.05, *, junctions=()):
     """Traços ao longo de uma linha: faixa de pista ou dormentes (traço largo)."""
     bm = bmesh.new()
     pts = resample(points, 0.3)
     run = 0.0
     for a, b in pairwise(pts):
         seg = (b - a).length
-        if (run % (dash + gap)) < dash and seg > 0:
+        if (run % (dash + gap)) < dash and seg > 0 and all(
+            math.hypot(a.x - x, a.y - y) > 5.2 for x, y in junctions
+        ):
             t = Vector((b.x - a.x, b.y - a.y, 0.0)).normalized()
             s = Vector((-t.y, t.x, 0.0)) * (width / 2)
             za, zb = ground_z(a) + lift, ground_z(b) + lift
@@ -1224,6 +1229,11 @@ def bridge(city, p, d, width):
             0.7,
             m.metal,
         )
+        for end in (a, b):
+            post = end + off
+            city.cylinder(post.x, post.y, 0.1, 0.19, 1.54, m.metal, mesh=city.cyl8)
+            city.cylinder(post.x, post.y, 1.64, 0.22, 0.4, m.lantern, mesh=city.cyl8)
+            city.light((post.x, post.y, 2.2), WARM, 98, cutoff=6, always=True)
     for t in (0.3, 0.7):
         q = a.lerp(b, t)
         city.box(
@@ -1242,12 +1252,12 @@ def bridge(city, p, d, width):
 def build_road(city, points, width, lane=True):
     """Avenida com faixa central, pontes sobre o canal e registro de ocupação."""
     m = city.m
-    pts = resample(points, 1.5)
-    city.add(mk_ribbon("curbs", pts, width + 0.48, lift=0.015), (0, 0, 0), mat=m.sidewalk)
+    pts = [V(p) for p in points]
+    city.add(mk_ribbon("curbs", pts, width + 1.6, lift=0.015), (0, 0, 0), mat=m.sidewalk)
     city.add(mk_ribbon("road", pts, width, lift=0.03), (0, 0, 0), mat=m.road)
     if lane and width >= 4.0:
-        city.add(mk_dashes("lane", pts), (0, 0, 0), mat=m.paint)
-    city.road(points, width / 2)
+        city.add(mk_dashes("lane", pts, junctions=L.JUNCTIONS), (0, 0, 0), mat=m.paint)
+    city.road(points, width / 2 + 0.8)
     for p, d in river_crossings(points):
         bridge(city, p, d, width)
 
@@ -1261,7 +1271,7 @@ def streetlamps_along(city, points, width, district_of, spacing=11.0):
             continue
         run = 0.0
         t = Vector((b.x - a.x, b.y - a.y, 0.0)).normalized()
-        q = b + Vector((-t.y, t.x, 0.0)) * side * (width / 2 + 0.9)
+        q = b + Vector((-t.y, t.x, 0.0)) * side * (width / 2 + 1.85)
         side = -side
         plateau = L.on_plateau(q.x, q.y)
         if L.ramp_height(q.x, q.y) is not None or not city.free(
@@ -1280,16 +1290,26 @@ def streetlamps_along(city, points, width, district_of, spacing=11.0):
 
 
 def build_streets(city):
-    """Avenidas da rede, demais ruas e o eixo de serviço do campus."""
-    for a, b, _, pts in L.LINKS:
-        if a in CORE_IDS and b in CORE_IDS:
-            continue
-        build_road(city, pts, L.ROAD_W)
+    """Asfalto, calçadas e travessias de pedestres nos acessos ao mercado."""
     for width, pts in L.ROADS:
         build_road(city, pts, width)
+    # Faixas paralelas ao fluxo dos veículos, recuadas da boca do cruzamento.
+    for x, y, w, direction in (
+        (-10.5, 20, 4, (1, 0)), (12.5, 20, 4, (1, 0)),
+        (-15, -1.5, 3.6, (0, 1)), (17, -1.5, 4.2, (0, 1)),
+        (-32, 29, 4, (0, 1)), (17, 29, 4.2, (0, 1)),
+        (-49, 17, 4.4, (0, 1)), (39, 15, 4.2, (0, 1)),
+    ):
+        f = Frame(V((x, y)), V(direction))
+        for i in range(6):
+            city.fbox(f, 0, (i - 2.5) * w / 6.5, 0.14, 1.45, 0.31, 0.015, city.m.paint)
     # Eixo do campus: da rampa leste até o portão da torre
     spine = [L.RAMPS[0][1], (55.5, 55.0), (51.0, L.SPINE_Y), L.ORACLE_NODE]
     build_road(city, spine, 3.8, lane=False)
+    build_road(city, L.NORTH_GATE, 3.8, lane=False)
+    for _, (x, y), node in L.CORE:
+        gate = (x, y + math.copysign(5, L.SPINE_Y - y))
+        build_road(city, [node, gate], 2.5, lane=False)
 
 
 def build_rail(city):
@@ -1308,16 +1328,27 @@ def build_rail(city):
             city.add(mk_ribbon("rail", rail, 0.16, lift=0.12), (0, 0, 0), mat=m.metal)
     city.road(L.RAIL, 3.4)
     # Desvio do pátio de cargas, com vagões parados
-    a, b = L.RAIL_YARD
-    yard = resample([a, b], 1.5)
+    yard = resample(L.RAIL_YARD, 1.5)
     city.add(mk_ribbon("ballast", yard, 3.2, lift=0.02), (0, 0, 0), mat=m.ballast)
     city.add(
         mk_dashes("sleepers", yard, 2.4, 0.3, 0.5, lift=0.06), (0, 0, 0), mat=m.sleeper
     )
     for r in (-0.6, 0.6):
-        rail = resample(L.offset_line([a, b], r), 1.5)
+        rail = resample(L.offset_line(L.RAIL_YARD, r), 1.5)
         city.add(mk_ribbon("rail", rail, 0.16, lift=0.12), (0, 0, 0), mat=m.metal)
-    city.road([a, b], 2.0)
+    city.road(L.RAIL_YARD, 2.0)
+    # Passagem de nível. A laje cobre os dormentes e deixa o trilho à vista.
+    x, y = L.CROSSING
+    city.box(x, y, 0.145, 6.8, 6.4, 0.035, m.concrete)
+    for side in (-1, 1):
+        sx, sy = x + side * 3.15, y - side * 4.2
+        city.box(sx, sy, 0, 0.23, 0.23, 3.1, m.metal)
+        city.box(sx, sy, 2.5, 0.8, 0.45, 0.95, m.metal_dark)
+        city.box(sx, sy - 0.24, 2.78, 0.42, 0.09, 0.42, m.lantern)
+        city.box(x + side * 1.3, sy, 0.135, 2.35, 0.32, 0.025, m.paint)
+        city.claim(sx, sy, 0.6)
+        city.box(L.RAIL[-1][0], y + side * 1.3, 0.2, 0.4, 2.25, 0.86, m.barrier)
+    a, b = L.RAIL_YARD[:2]
     rng = random.Random(11)
     x = a[0] + 4.0
     while x < b[0] - 4.0:
@@ -1333,8 +1364,8 @@ def build_rail(city):
                 "ninho-listas",
             )
         x += 6.8
-    for x in (99.0, 105.8, 112.6):
-        y = -24.0 + (x - 96.0) * 3.0 / 22.0 - 1.3
+    for x in (114.0, 120.8, 127.6):
+        y = L.RAIL[0][1] + 1.3
         city.box(
             x,
             y,
@@ -1344,7 +1375,7 @@ def build_rail(city):
             2.6,
             rng.choice([m.rust, m.containers[1]]),
             None,
-            math.atan2(3.0, 22.0),
+            0,
         )
 
 
@@ -1367,14 +1398,17 @@ def harbor_life(city):
         city.cylinder(x, y, -1.4, 0.61, 0.99, m.enamel)
         city.cylinder(x, y, -0.41, 0.27, 0.8, m.lantern)
         city.light((x, y, 0.25), SODIUM, 90, cutoff=5, always=True)
-    for x, y, angle, mat in (
-        (-26, -21, 0, m.enamel), (-6, -19, 180, m.limestone),
-        (-17, 9, 61, m.crane), (40.2, 17, 88, m.enamel),
-        (-29, 33.1, 0, m.crane), (-41, 35.1, 180, m.limestone),
-        (31, 35.2, 180, m.enamel), (-58, -51.9, 184, m.crane)
+    # O sentido do segmento define a rotação e a mão direita da pista.
+    for a, b, mat in (
+        ((-28, -19), (-15, -19), m.enamel), ((8, -19), (-15, -19), m.limestone),
+        ((-15, -6), (-15, 12), m.crane), ((39, 34), (39, 20), m.enamel),
+        (L.BOULEVARD[2], L.BOULEVARD[3], m.crane),
+        (L.BOULEVARD[5], L.BOULEVARD[4], m.enamel),
+        (L.BOULEVARD[2], L.BOULEVARD[1], m.limestone),
+        ((-65, -52), (-100, -52), m.crane), ((69, -6), (69, -30), m.crane),
     ):
-        a = math.radians(angle)
-        car = Frame(V((x, y)), V((math.cos(a), math.sin(a))))
+        d = (V(b) - V(a)).normalized()
+        car = Frame((V(a) + V(b)) / 2 + Vector((d.y, -d.x, 0)) * 1.04, d)
         city.fbox(car, 0, 0, 0.19, 3.35, 1.44, 0.65, mat)
         city.fbox(car, -0.22, 0, 0.84, 2.1, 1.32, 0.56, m.night_glass)
         city.fbox(car, -0.22, 0, 1.4, 1.91, 1.34, 0.12, mat)
@@ -1384,10 +1418,11 @@ def harbor_life(city):
 
 
 def build_network(city):
-    """Valas de cabos ao lado das avenidas e calhas no eixo do campus."""
+    """Calhas do campus. Na superfície, o jogo sobrepõe as rotas ao asfalto."""
     m = city.m
-    for a, b, _, pts in L.LINKS:
-        path = pts if a in CORE_IDS and b in CORE_IDS else L.link_path(pts)
+    for a, b, _, path in L.LINKS:
+        if a not in CORE_IDS or b not in CORE_IDS:
+            continue
         city.add(
             mk_ribbon("trench", resample(path, 1.0), 0.7, lift=0.06),
             (0, 0, 0),
@@ -1941,25 +1976,25 @@ def lm_routing(city, f, did, rng):
     c = f.c
     road_mat = p.tarmac if city.polish else p.asphalt
     concrete = p.formwork if city.polish else p.concrete
-    city.add(mk_annulus("roundabout", 4.6, 8.2, 0.05), (c.x, c.y, 0), mat=road_mat, did=did)
+    city.add(mk_annulus("roundabout", 4.6, 8.2, 0.11), (c.x, c.y, 0), mat=road_mat, did=did)
     city.cylinder(c.x, c.y, 0, 4.6, 0.4, concrete, did)
-    city.flat_ring(c.x, c.y, 0.075, 6.6, 0.14, p.paint, did)
+    city.flat_ring(c.x, c.y, 0.14, 6.6, 0.14, p.paint, did)
     for deg in (180, 60, 300):  # 180 = entrada, virada para o anel
         r = math.radians(deg)
         a = f.at(8.0 * math.cos(r), 8.0 * math.sin(r))
         b = f.at(15.0 * math.cos(r), 15.0 * math.sin(r))
         mid = (a + b) / 2
         ang = math.atan2(b.y - a.y, b.x - a.x)
-        city.box(mid.x, mid.y, 0.05, 7.0, 3.6, 0.05, road_mat, did, ang)
+        city.box(mid.x, mid.y, 0.055, 7.0, 3.6, 0.055, road_mat, did, ang)
         city.segments.append(((a.x, a.y), (b.x, b.y), 1.8))
         g = f.at(10.5 * math.cos(r), 10.5 * math.sin(r))
         side = Vector((-math.sin(ang), math.cos(ang), 0.0))
-        booth = g + side * 2.6
+        booth = g + side * 3.2
         city.box(booth.x, booth.y, 0, 1.3, 1.95, 1.5, p.concrete, did, ang)
         city.box(booth.x, booth.y, 1.5, 1.35, 1.98, 0.75, p.glass, did, ang)
         city.box(booth.x, booth.y, 2.25, 1.6, 2.2, 0.2, p.steel, did, ang)
-        arm = g + side * 0.4
-        city.box(arm.x, arm.y, 1.0, 0.16, 3.4, 0.16, m.barrier, did, ang)
+        arm = g + side * 1.98
+        city.box(arm.x, arm.y, 0.1, 0.16, 0.16, 3.4, m.barrier, did, ang)
     # Núcleo de concreto original, anel de inspeção e coroa de relés em cobre.
     city.cylinder(c.x, c.y, 0.4, 2.45, 8.2, concrete, did, city.cyl8)
     city.cylinder(c.x, c.y, 8.6, 3.3, 0.67, p.steel, did, city.cyl8)
@@ -2684,7 +2719,7 @@ def setbacks(city, f, w, d, base, h, did):
 def market_hall(city, did):
     """Mercado da bacia. Nave envidraçada, duas alas de tijolo e um campanário."""
     m = city.m
-    f = Frame(V((2.0, 7.5)), V((1, -0.14)))
+    f = Frame(V((2.0, 7)), V((1, 0)))
     city.claim_rect(f, 10, 10)
     blk_pad(city, f, 20, 20, did, m.stone)
     for side in (-1, 1):
@@ -3126,7 +3161,7 @@ BLOCK_BUILDERS = {
 }
 # Mistura de quarteirões em cada estilo de bairro (tipo, peso).
 ZONE_MIX = {
-    "port": (("port", 7), ("industrial", 2), ("slabs", 1)),
+    "port": (("port", 8), ("industrial", 2)),
     "yard": (("yard", 8), ("port", 2)),
     "industrial": (("industrial", 7), ("workshops", 2), ("port", 1)),
     "oldtown": (("oldtown", 16), ("admin", 2), ("park", 2)),
@@ -3189,6 +3224,44 @@ def fit_block(city, f, bw, bd, poly, plateau, step=2.0):
     return best
 
 
+def civic_garden(city, f, w, d, did, rng):
+    """Alameda de tílias em torno de uma fonte de cobre."""
+    m = city.m
+    blk_pad(city, f, w, d, did, m.stone, h=0.1)
+    for side in (-1, 1):
+        for end in (-1, 1):
+            u, v = side * (w / 2 - 1.55), end * (d / 2 - 1.48)
+            city.fbox(f, u, v, 0.1, 2.5, 2.3, 0.16, m.grass, did)
+            tree(city, f.at(u, v), did, rng, z=0.26)
+        city.fbox(f, side * 3.5, 0, 0.1, 0.62, 2.2, 0.42, m.copper, did)
+        city.fbox(f, side * 3.76, 0, 0.52, 0.12, 2.2, 0.5, m.slate, did)
+    x, y = f.c.x, f.c.y
+    city.cylinder(x, y, 0.1, 2.45, 0.32, m.limestone, did)
+    city.cylinder(x, y, 0.42, 2.14, 0.07, m.water, did)
+    city.cylinder(x, y, 0.49, 0.51, 1.14, m.patina, did)
+    city.cylinder(x, y, 1.63, 1.2, 0.21, m.copper, did)
+    city.cylinder(x, y, 1.84, 0.25, 0.86, m.patina, did)
+    city.light(f.at(0, -1, 2.1), WARM, 160, did, cutoff=7, always=True)
+
+
+def market_quarter(city, district_of):
+    """Pátios residenciais e jardins alinhados às ruas do centro histórico."""
+    rng = random.Random(82)
+    for x, y, w, d, build in (
+        (-40.5, 23, 10, 14, blk_oldtown), (-23.5, 23, 10, 14, blk_oldtown),
+        (-40.5, 3, 10, 11, blk_oldtown), (-23.5, 3, 10, 11, civic_garden),
+        (-23.5, -12.5, 9, 6.5, blk_oldtown), (-4, -12.5, 14, 6.5, blk_oldtown),
+        (-6, 26.5, 11, 6, blk_oldtown), (8, 26.5, 10, 6, blk_oldtown),
+        (28, 26.5, 13, 6, blk_workshops), (27, 12.5, 11, 8, blk_slabs),
+        (-58, 23, 9, 14, blk_park), (-58, 10, 9, 8, blk_oldtown),
+        (-52, -44, 10, 12, blk_yard), (44, -35, 12, 9, blk_port),
+        (57, 10, 13, 11, blk_workshops), (56, 26.5, 16, 6, blk_industrial),
+    ):
+        f = Frame(V((x, y)), V((1, 0)))
+        build(city, f, w, d, district_of(x, y), rng)
+        city.claim_rect(f, w / 2, d / 2)
+
+
 def build_blocks(city, district_of, rng):
     """Quarteirões de cada bairro, na grade do bairro. Um quarteirão que bate
     em rua, setor ou água encolhe até caber."""
@@ -3210,10 +3283,14 @@ def build_blocks(city, district_of, rng):
         for i in range(math.floor(min(us) / pu), math.ceil(max(us) / pu) + 1):
             for j in range(math.floor(min(vs) / pv), math.ceil(max(vs) / pv) + 1):
                 c = o + n * (i * pu) + t * (j * pv)
+                if name == "entremeios" and abs(c.x) < 102 and c.y < 90:
+                    continue
                 fit = fit_block(city, Frame(c, n), bw, bd, poly, plateau)
                 if fit is None:
                     continue
                 du, dv, w, d = fit
+                if min(w, d) < 5 and not plateau:
+                    continue
                 g = Frame(c + n * du + t * dv, n)
                 kind = rng.choices(kinds, weights)[0]
                 # A faixa estreita ao pé da muralha é um passeio arborizado.
@@ -3497,8 +3574,7 @@ def export_network(city, cam):
 
     links = []
     for a, b, kind, pts in L.LINKS:
-        path = pts if a in CORE_IDS and b in CORE_IDS else L.link_path(pts)
-        world = [lifted(p) for p in resample(path, 1.2)]
+        world = [lifted(p) for p in resample(pts, 1.2)]
         hidden = smooth_flags([not sight.visible(p) for p in world])
         px = [to_px(scene, cam, p) for p in world]
         mid = len(px) // 2
@@ -3562,12 +3638,17 @@ def build_city(seed, look, *, service_additions=True):
         pipe_rack(city, pts, None)
     for pts in L.POWER_LINES:
         power_line(city, pts)
-    market_hall(city, district_of(2, 7.5))
+    market_hall(city, district_of(2, 7))
+    market_quarter(city, district_of)
+    # Passeio do cais, com guarda-corpo e postes nos extremos da orla.
+    for x in range(-34, -4, 3):
+        city.box(x, -23.55, 0, 0.19, 0.19, 1.12, city.m.metal)
+        city.box(x + 1.5, -23.55, 1.08, 3, 0.12, 0.12, city.m.metal)
+        if (x + 34) % 9 == 0:
+            city.box(x, -23.55, 1.15, 0.4, 0.4, 0.44, city.m.lantern)
+            city.light((x, -23.55, 1.75), WARM, 84, cutoff=5, always=True)
     riverside_trees(city, rng)
     build_blocks(city, district_of, rng)
-    for a, b, _, pts in L.LINKS:
-        if not (a in CORE_IDS and b in CORE_IDS):
-            streetlamps_along(city, pts, L.ROAD_W, district_of)
     for width, pts in L.ROADS:
         streetlamps_along(city, pts, width, district_of, spacing=14.0)
     # Alamedas nas faixas livres, sem invadir cruzamentos ou trilhos.
@@ -3576,8 +3657,8 @@ def build_city(seed, look, *, service_additions=True):
         for p, q in pairwise(avenue):
             tangent = (q - p).normalized()
             for side in (-1, 1):
-                pt = p + Vector((-tangent.y, tangent.x, 0)) * side * (width / 2 + 1.65)
-                if city.free(pt.x, pt.y, 0.7, 0.25, False) and rng.random() < 0.72:
+                pt = p + Vector((-tangent.y, tangent.x, 0)) * side * (width / 2 + 2.2)
+                if city.free(pt.x, pt.y, 0.7, 0.25, False) and rng.random() < 0.52:
                     tree(city, pt, district_of(pt.x, pt.y), rng)
                     city.claim(pt.x, pt.y, 0.85)
     return city, anchors

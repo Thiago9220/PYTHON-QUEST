@@ -10,12 +10,10 @@ a leste e o planalto de AURORA ao norte, com a torre na ponta oeste.
 """
 
 import math
+from collections import Counter
 from itertools import pairwise
 
 PLATEAU_H = 3.2  # altura do planalto de AURORA
-ROAD_W = 4.5  # avenidas da rede de serviço
-TRENCH_OFF = ROAD_W / 2 + 0.9  # vala de cabos, na calçada à direita da avenida
-
 # ------------------------------------------------------------------ câmera
 CAMERA_ELEVATION = 46.0  # graus acima do horizonte
 CAMERA_YAW = -8.0  # mostra as laterais das fachadas e a profundidade do cais
@@ -99,8 +97,8 @@ PLATEAU = [
 ]
 # Rampas do planalto: (pé na avenida, topo na borda), com o portão de AURORA.
 RAMPS = [
-    ((61.0, 34.5), (56.8, 46.4)),
-    ((-54.0, 36.0), (-51.5, 43.0)),
+    ((60.0, 34.0), (56.8, 46.4)),
+    ((-49.0, 34.0), (-49.0, 42.0)),
 ]
 RAMP_W = 5.0
 
@@ -108,12 +106,21 @@ RAMP_W = 5.0
 # (id, centro, direção u do marco em graus, raio ocupado, nó na rede de serviço)
 # O marco do setor fica no referencial (u, v); a entrada fica do lado -u. O nó é
 # o ponto da avenida em frente à entrada, onde o jogo desenha o marcador.
+ROUTING_CENTER = (36, -8)
+
+
+def spoke(angle):
+    """Ponta de um dos três acessos radiais da rotatória."""
+    a = math.radians(angle)
+    return (ROUTING_CENTER[0] + 15 * math.cos(a), ROUTING_CENTER[1] + 15 * math.sin(a))
+
+
 SURFACE = [
-    ("vila-variaveis", (14.0, -44.0), 0.0, 18.0, (14.0, -27.0)),
-    ("vale-condicoes", (36.0, -8.0), 20.0, 15.0, (21.0, -13.5)),
+    ("vila-variaveis", (14.0, -44.0), 0.0, 18.0, (17.0, -27.0)),
+    ("vale-condicoes", ROUTING_CENTER, 20.0, 15.0, spoke(200)),
     ("ninho-listas", (80.0, -48.0), -40.0, 19.0, (65.0, -35.5)),
-    ("montanha-loops", (88.0, 14.0), 30.0, 16.0, (71.5, 4.5)),
-    ("floresta-funcoes", (82.0, 54.0), 45.0, 13.0, (71.5, 43.5)),
+    ("montanha-loops", (88.0, 14.0), 30.0, 16.0, (69.0, 4.5)),
+    ("floresta-funcoes", (82.0, 54.0), 45.0, 13.0, (69.0, 43.5)),
     ("cripta-dicionarios", (-82.0, 63.0), 135.0, 14.0, (-71.0, 51.5)),
     ("fortaleza-oop", (-83.0, 22.0), 180.0, 14.0, (-66.5, 22.0)),
     ("bunker-excecoes", (-82.0, -34.0), 225.0, 13.0, (-71.5, -23.5)),
@@ -147,122 +154,91 @@ def arc_points(c, r, d0, d1, step=12.0):
     ]
 
 
-# Avenidas da rede: cada ligação segue uma rua de verdade, do nó de um setor ao
-# nó do setor que ele abre. "dependency" repete client/src/lib/progression/plans.ts;
-# "lead" é a pista narrativa do Bunker até AURORA.
-_VALE = SURFACE[1][1]
+# Planta viária. Cada trecho físico é construído uma vez, mesmo quando duas
+# etapas da campanha passam por ele. Os cruzamentos são vértices compartilhados.
+DOCK, ROUTER, YARD, PLANT, LAB, ARCHIVE, FORT, BUNKER = [s[-1] for s in SURFACE]
+WEST, EAST = (-66.5, 34), (69, 34)
+QUAY, JUNCTION = (17, -15), (-66.5, -23.5)
+BOULEVARD = [WEST, RAMPS[1][0], (-32, 34), (-15, 34), (17, 34), (39, 34), RAMPS[0][0], EAST]
+CANAL = [FORT, (-66.5, 4), JUNCTION]
+OLD_BRIDGE = [JUNCTION, (-61, -23.5), (-49, -6), (-49, 12), RAMPS[1][0]]
+NORTH_GATE = [RAMPS[1][1], (-46, 53), ORACLE_NODE]
+UPHILL = [WEST, (-68, 40), ARCHIVE]
+FREIGHT = [YARD, (69, -30), (69, -6), PLANT]
+FACTORY = [PLANT, (69, 20), EAST, LAB]
+DOCK_ST = [DOCK, QUAY, ROUTER]
+RING = arc_points(SURFACE[1][1], 6.6, 200, 320)
+EXIT = [spoke(320), (52, -19), (55, -22), (55, -30), (60, -35.5), YARD]
+ROADS = [
+    (5.6, [*BOULEVARD, (150, 34)]),
+    (4.6, [*reversed(UPHILL), *CANAL]),
+    (4.4, [(-74.6, -26.6), BUNKER, *OLD_BRIDGE]),
+    # Acessos curtos até os portões e as docas de carga.
+    (3.6, [ARCHIVE, (-76.5, 57.5)]),
+    (3.6, [FORT, (-73, 22)]),
+    (3.6, [PLANT, (78, 8)]),
+    (3.6, [LAB, (73.5, 46.5)]),
+    (3.6, [YARD, (70.5, -40)]),
+    (4.0, [(-150, 40), (-68, 40)]),
+    (4.0, [(-150, 11), (-120, 9.5), (-98, 5), (-76, 4), (-66.5, 4)]),
+    (4.0, [(-150, -55), (-100, -52), (-65, -52), (-61, -48), (-61, -23.5)]),
+    # Ruas residenciais, orla e praça do mercado.
+    (3.3, [(-49, 12), (-32, 12), (-15, 12)]),
+    (3.4, [(-49, -6), (-32, -6), (-15, -6), (17, -6)]),
+    (3.6, [(-15, -19), (-15, -6), (-15, 12), (-15, 20), (-15, 34)]),
+    (4.0, [(-32, 34), (-32, 12), (-32, -6), (-32, -15), (-28, -19),
+           (-15, -19), (8, -19), (12, -17.4), QUAY]),
+    (4.2, [(17, -32), DOCK, QUAY, (17, -6), (17, 20), (17, 34)]),
+    (3.6, [QUAY, ROUTER]),
+    (4.0, [(-15, 20), (17, 20), (39, 20), (69, 20)]),
+    (4.2, [spoke(80), (39, 20), (39, 34)]),
+    # Zona industrial e acesso ao terminal.
+    (4.0, EXIT),
+    (5.2, [*FREIGHT, *FACTORY[1:]]),
+    (4.2, [(69, -6), (150, -6)]),
+    (4.0, [(-150, 96), (-62, 92), (60, 94), (150, 92)]),
+]
+RAIL = [(150, -25), (61, -25)]
+RAIL_YARD = [(75, -29.5), (98, -29.5), (108, -26.3)]
+CROSSING = (FREIGHT[1][0], RAIL[0][1])
+
+_degree = Counter(p for _, path in ROADS for edge in pairwise(path) for p in edge)
+JUNCTIONS = {p for p, degree in _degree.items() if degree >= 3}
+JUNCTIONS.update(foot for foot, _ in RAMPS)
+JUNCTIONS.update((CROSSING, LAB, ARCHIVE, BUNKER, YARD, DOCK))
+
+
+def shared_lane(points):
+    """Ida e volta usam lados opostos da via. As pontas convergem nos nós."""
+    lane = offset_line(points, -0.68)
+    # Transição suave nos últimos dois metros antes de cada marcador.
+    for i, j in ((0, 1), (-1, -2)):
+        x, y = lane[i]
+        dx, dy = lane[j][0] - x, lane[j][1] - y
+        t = 2 / math.hypot(dx, dy)
+        lane[i] = (x + t * dx, y + t * dy)
+    return [points[0], *lane, points[-1]]
+
+
+# O percurso luminoso segue o eixo das ruas e o anel da própria rotatória.
+_routes = [
+    DOCK_ST,
+    [ROUTER, *RING, *EXIT],
+    FREIGHT,
+    [*FACTORY[:-2], *shared_lane([EAST, LAB])],
+    [*shared_lane([LAB, EAST]), *reversed(BOULEVARD[1:-1]), *shared_lane(UPHILL)],
+    [*shared_lane(UPHILL[::-1]), FORT],
+    [*CANAL[:-1], *shared_lane([JUNCTION, BUNKER])],
+]
 LINKS = [
-    (
-        "vila-variaveis",
-        "vale-condicoes",
-        "dependency",
-        [(14.0, -27.0), (14.0, -19.0), (21.0, -13.5)],
-    ),
-    (
-        "vale-condicoes",
-        "ninho-listas",
-        "dependency",
-        [
-            (21.0, -13.5),
-            *arc_points(_VALE, 10.5, 205.0, 315.0),
-            (50.0, -19.5),
-            (58.0, -27.0),
-            (65.0, -35.5),
-        ],
-    ),
-    (
-        "ninho-listas",
-        "montanha-loops",
-        "dependency",
-        [(65.0, -35.5), (68.0, -26.0), (70.0, -12.0), (71.5, 4.5)],
-    ),
-    (
-        "montanha-loops",
-        "floresta-funcoes",
-        "dependency",
-        [(71.5, 4.5), (72.5, 24.0), (71.5, 43.5)],
-    ),
-    (
-        "floresta-funcoes",
-        "cripta-dicionarios",
-        "dependency",
-        [
-            (71.5, 43.5),
-            (64.0, 35.5),
-            (40.0, 34.0),
-            (0.0, 34.5),
-            (-40.0, 34.0),
-            (-56.0, 35.5),
-            (-63.0, 41.0),
-            (-71.0, 51.5),
-        ],
-    ),
-    (
-        "cripta-dicionarios",
-        "fortaleza-oop",
-        "dependency",
-        [(-71.0, 51.5), (-69.5, 38.0), (-66.5, 22.0)],
-    ),
-    (
-        "fortaleza-oop",
-        "bunker-excecoes",
-        "dependency",
-        [(-66.5, 22.0), (-64.5, 8.0), (-64.0, -4.0), (-65.5, -14.0), (-71.5, -23.5)],
-    ),
+    (a[0], b[0], "dependency", path)
+    for (a, b), path in zip(pairwise(SURFACE), _routes, strict=True)
 ]
 _core_ids = [cid for cid, _, _ in CORE] + [ORACLE]
 _core_nodes = [node for _, _, node in CORE] + [ORACLE_NODE]
 for (a, b), (pa, pb) in zip(pairwise(_core_ids), pairwise(_core_nodes)):
     LINKS.append((a, b, "dependency", [pa, pb]))
-LINKS.append(
-    (
-        LEAD_FROM,
-        ORACLE,
-        "lead",
-        [
-            (-71.5, -23.5),
-            (-60.0, -24.0),
-            (-55.0, -19.0),
-            (-52.0, -6.0),
-            (-50.0, 14.0),
-            (-54.0, 36.0),
-            (-51.5, 43.0),
-            (-45.0, 53.0),
-            ORACLE_NODE,
-        ],
-    )
-)
-
-# Outras ruas e avenidas: (largura, pontos).
-ROADS = [
-    # Cais norte da bacia até a rua do porto
-    (4.0, [(-36.0, -20.0), (-4.0, -20.0), (14.0, -19.0)]),
-    # Saída norte da rotatória até a avenida do planalto
-    (4.5, [(38.6, 6.8), (39.5, 20.0), (40.0, 34.0)]),
-    # Rua principal da cidade velha, em diagonal
-    (4.0, [(-36.0, -20.0), (-22.0, -2.0), (-12.0, 16.0), (-10.0, 34.5)]),
-    # Estrada da costa, a oeste da bacia
-    (4.0, [(-44.0, -50.0), (-70.0, -52.0), (-110.0, -54.0), (-150.0, -55.0)]),
-    # Avenida do canal, margem norte
-    (4.0, [(-150.0, 11.0), (-120.0, 9.5), (-98.0, 5.0), (-76.0, 6.5), (-64.5, 8.0)]),
-    # Avenida do planalto a leste, até a borda
-    (4.5, [(71.5, 43.5), (90.0, 40.0), (150.0, 38.0)]),
-    # Estrada da usina até a borda leste
-    (4.0, [(96.0, -2.0), (150.0, -6.0)]),
-    # Ligação da avenida do planalto à rua do arquivo
-    (4.0, [(-69.5, 38.0), (-56.0, 35.5)]),
-    # Estrada do norte, atrás do campus
-    (4.0, [(-150.0, 96.0), (-62.0, 92.0), (60.0, 94.0), (150.0, 92.0)]),
-]
-# Pontes: trechos de rua que atravessam o canal.
-BRIDGES = [
-    ((-64.0, 2.0), (-65.0, -12.0)),
-    ((-53.5, -12.0), (-51.5, -1.0)),
-]
-
-# Ferrovia: linha que entra pelo leste e termina no pátio de cargas do Ninho.
-RAIL = [(150.0, -19.0), (118.0, -21.0), (96.0, -24.0), (60.0, -24.0), (50.0, -22.0)]
-RAIL_YARD = ((60.0, -27.5), (98.0, -27.5))  # linha de desvio com vagões
+LINKS.append((LEAD_FROM, ORACLE, "lead", [*shared_lane([BUNKER, JUNCTION]), *OLD_BRIDGE[1:], *NORTH_GATE]))
 
 # Rack de tubos entre o pátio do Ninho e a usina; linhas de transmissão saindo
 # da usina e chegando pelo oeste.
@@ -296,7 +272,7 @@ ZONES = [
     (
         "ferrovia",
         "industrial",
-        8.0,
+        0.0,
         (15.0, 10.0),
         3.5,
         [(48.0, -29.0), (150.0, -29.0), (150.0, 36.0), (62.0, 36.0), (46.0, -2.0)],
@@ -304,7 +280,7 @@ ZONES = [
     (
         "cidade_velha",
         "oldtown",
-        -8.0,
+        0.0,
         (12.0, 8.5),
         2.8,
         [
@@ -320,7 +296,7 @@ ZONES = [
     (
         "bairro_leste",
         "slabs",
-        12.0,
+        0.0,
         (13.0, 9.0),
         3.0,
         [(44.0, -2.0), (66.0, -2.0), (66.0, 31.5), (36.0, 31.5)],
@@ -359,7 +335,7 @@ ZONES = [
     (
         "oeste",
         "slabs",
-        14.0,
+        0.0,
         (13.0, 9.0),
         3.0,
         [(-150.0, 13.0), (-64.0, 10.0), (-62.0, 36.0), (-150.0, 36.0)],
@@ -442,15 +418,6 @@ def ground_height(x, y):
 def sector_frame(deg):
     a = math.radians(deg)
     return (math.cos(a), math.sin(a))
-
-
-def link_path(points):
-    """Traçado da vala de cabos: paralela à avenida, do lado direito."""
-    if len(points) < 2:
-        return list(points)
-    side = offset_line(points, -TRENCH_OFF)
-    # As pontas ficam nos nós: a vala sai do nó e encosta na avenida.
-    return [points[0], *side[1:-1], points[-1]] if len(points) > 2 else side
 
 
 def all_nodes():
