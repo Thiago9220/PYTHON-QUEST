@@ -2479,7 +2479,7 @@ export function NetworkSimulator({ onBack }: Props) {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+    <div className="ops-theme min-h-screen bg-slate-950 text-white relative overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.06]">
         <img
           src="/assets/images/network_bg.webp"
@@ -2664,20 +2664,20 @@ export function NetworkSimulator({ onBack }: Props) {
             <div className="overflow-x-auto">
               <svg width={topology.W} height={topology.H} className="w-full" viewBox={`0 0 ${topology.W} ${topology.H}`}>
                 {/* Connection lines: my IP -> router -> hosts */}
-                <line x1={topology.myPos.x} y1={topology.myPos.y} x2={topology.routerPos.x} y2={topology.routerPos.y} stroke="#475569" strokeWidth={2} />
-                <line x1={topology.routerPos.x} y1={topology.routerPos.y} x2={topology.internetPos.x} y2={topology.internetPos.y} stroke="#475569" strokeWidth={2} strokeDasharray="4 4" />
+                <line x1={topology.myPos.x} y1={topology.myPos.y} x2={topology.routerPos.x} y2={topology.routerPos.y} stroke="#5f6862" strokeWidth={2} />
+                <line x1={topology.routerPos.x} y1={topology.routerPos.y} x2={topology.internetPos.x} y2={topology.internetPos.y} stroke="#5f6862" strokeWidth={2} strokeDasharray="4 4" />
                 {topology.subnetHosts.map((h) => {
                   const visible = state.discovered.has(h.ip);
                   const pos = topology.positions[h.ip];
                   return <line key={`l-${h.ip}`} x1={topology.routerPos.x} y1={topology.routerPos.y} x2={pos.x} y2={pos.y}
-                    stroke={visible ? "#06b6d4" : "#1e293b"} strokeWidth={visible ? 1.5 : 1} strokeDasharray={visible ? "" : "3 3"} />;
+                    stroke={visible ? "#d1b076" : "#262d29"} strokeWidth={visible ? 1.5 : 1} strokeDasharray={visible ? "" : "3 3"} />;
                 })}
 
                 {/* Animated packets */}
                 {state.packets.map((p) => {
                   const fromPos = topology.positions[p.from] ?? topology.myPos;
                   const toPos = topology.positions[p.to] ?? topology.internetPos;
-                  const color = p.type === "icmp" ? "#10b981" : p.type === "dns" ? "#a855f7" : "#06b6d4";
+                  const color = p.type === "icmp" ? "#8fb59a" : p.type === "dns" ? "#c48a9c" : "#d1b076";
                   return (
                     <motion.circle key={p.id}
                       r={5} fill={color}
@@ -2690,31 +2690,31 @@ export function NetworkSimulator({ onBack }: Props) {
 
                 {/* My host */}
                 <g transform={`translate(${topology.myPos.x},${topology.myPos.y})`}>
-                  <circle r={28} fill="#0e7490" stroke="#22d3ee" strokeWidth={2} />
+                  <circle r={28} fill="#3a2f1c" stroke="#d1b076" strokeWidth={2} />
                   <foreignObject x={-14} y={-14} width={28} height={28}>
                     <div className="w-full h-full flex items-center justify-center text-white"><Laptop className="w-5 h-5" /></div>
                   </foreignObject>
-                  <text x={0} y={48} fill="#cbd5e1" fontSize="11" fontFamily="monospace" textAnchor="middle">{isEn ? "YOU" : "VOCÊ"}</text>
-                  <text x={0} y={62} fill="#64748b" fontSize="10" fontFamily="monospace" textAnchor="middle">{state.myIp}</text>
+                  <text x={0} y={48} fill="#c3c7bd" fontSize="11" fontFamily="monospace" textAnchor="middle">{isEn ? "YOU" : "VOCÊ"}</text>
+                  <text x={0} y={62} fill="#8a918d" fontSize="10" fontFamily="monospace" textAnchor="middle">{state.myIp}</text>
                 </g>
 
                 {/* Router */}
                 <g transform={`translate(${topology.routerPos.x},${topology.routerPos.y})`}>
-                  <circle r={26} fill="#1e293b" stroke="#fbbf24" strokeWidth={2} />
+                  <circle r={26} fill="#262d29" stroke="#e3a857" strokeWidth={2} />
                   <foreignObject x={-12} y={-12} width={24} height={24}>
                     <div className="w-full h-full flex items-center justify-center text-amber-300"><Router className="w-5 h-5" /></div>
                   </foreignObject>
-                  <text x={0} y={46} fill="#cbd5e1" fontSize="11" fontFamily="monospace" textAnchor="middle">router.local</text>
-                  <text x={0} y={60} fill="#64748b" fontSize="10" fontFamily="monospace" textAnchor="middle">{state.gateway}</text>
+                  <text x={0} y={46} fill="#c3c7bd" fontSize="11" fontFamily="monospace" textAnchor="middle">router.local</text>
+                  <text x={0} y={60} fill="#8a918d" fontSize="10" fontFamily="monospace" textAnchor="middle">{state.gateway}</text>
                 </g>
 
                 {/* Internet */}
                 <g transform={`translate(${topology.internetPos.x},${topology.internetPos.y})`}>
-                  <circle r={22} fill="#1e293b" stroke="#475569" strokeWidth={1} strokeDasharray="3 3" />
+                  <circle r={22} fill="#262d29" stroke="#5f6862" strokeWidth={1} strokeDasharray="3 3" />
                   <foreignObject x={-10} y={-10} width={20} height={20}>
                     <div className="w-full h-full flex items-center justify-center text-slate-400"><Globe className="w-5 h-5" /></div>
                   </foreignObject>
-                  <text x={0} y={40} fill="#94a3b8" fontSize="10" fontFamily="monospace" textAnchor="middle">internet</text>
+                  <text x={0} y={40} fill="#aeb7b2" fontSize="10" fontFamily="monospace" textAnchor="middle">internet</text>
                 </g>
 
                 {/* Subnet hosts */}
@@ -2723,20 +2723,20 @@ export function NetworkSimulator({ onBack }: Props) {
                   const pos = topology.positions[h.ip];
                   const isSelected = selectedHost === h.ip;
                   const isVuln = h.flag !== undefined;
-                  const color = isVuln && state.scanned.has(h.ip) ? "#ef4444" : visible ? "#10b981" : "#475569";
+                  const color = isVuln && state.scanned.has(h.ip) ? "#d5714f" : visible ? "#8fb59a" : "#5f6862";
                   return (
                     <g key={h.ip} transform={`translate(${pos.x},${pos.y})`} style={{ cursor: visible ? "pointer" : "not-allowed" }}
                       onClick={() => visible && setSelectedHost(h.ip)}>
-                      <circle r={isSelected ? 22 : 18} fill={visible ? "#0f172a" : "#1e293b"} stroke={color} strokeWidth={isSelected ? 3 : 2} opacity={visible ? 1 : 0.3} />
+                      <circle r={isSelected ? 22 : 18} fill={visible ? "#111716" : "#262d29"} stroke={color} strokeWidth={isSelected ? 3 : 2} opacity={visible ? 1 : 0.3} />
                       <foreignObject x={-9} y={-9} width={18} height={18}>
                         <div className="w-full h-full flex items-center justify-center" style={{ color }}>
                           {h.os.includes("Windows") ? <Monitor className="w-4 h-4" /> : <Server className="w-4 h-4" />}
                         </div>
                       </foreignObject>
-                      <text x={0} y={36} fill={visible ? "#cbd5e1" : "#475569"} fontSize="10" fontFamily="monospace" textAnchor="middle">
+                      <text x={0} y={36} fill={visible ? "#c3c7bd" : "#5f6862"} fontSize="10" fontFamily="monospace" textAnchor="middle">
                         {visible ? (h.hostname?.split(".")[0] ?? "host") : "?"}
                       </text>
-                      <text x={0} y={50} fill={visible ? "#64748b" : "#334155"} fontSize="9" fontFamily="monospace" textAnchor="middle">
+                      <text x={0} y={50} fill={visible ? "#8a918d" : "#3c443d"} fontSize="9" fontFamily="monospace" textAnchor="middle">
                         {visible ? h.ip : "•••.•••.•.•"}
                       </text>
                     </g>
@@ -3035,7 +3035,7 @@ export function NetworkSimulator({ onBack }: Props) {
                         return filtered.slice(-200).map((p) => {
                           const protoColor: Record<string, string> = {
                             DNS: "text-fuchsia-300", HTTP: "text-emerald-300", TCP: "text-sky-300",
-                            UDP: "text-amber-300", ICMP: "text-rose-300", SSH: "text-violet-300", FTP: "text-cyan-300",
+                            UDP: "text-amber-300", ICMP: "text-rose-300", SSH: "text-violet-300", FTP: "text-slate-200",
                           };
                           const isSelected = wsSelectedPacket === p.id;
                           return (

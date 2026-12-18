@@ -159,9 +159,12 @@
  *
  * Dentro de .ops-theme, as escalas do Tailwind usadas pelos painéis
  * compartilhados (modalidades, conceito, dicas, modais) viram a paleta da
- * cidade: slate → grafite esverdeado, sky (destaque e foco) → cobre,
+ * cidade: slate → grafite esverdeado, sky e cyan (destaque e foco) → cobre,
  * emerald (sucesso) → verde de sinal, red (falha) → óxido, amber (marcos e
- * avisos) → sódio. Código novo usa os tokens ops-* diretamente.
+ * avisos) → sódio. As cores de categoria dos laboratórios (protocolos, remoto,
+ * volumes) ficam com o matiz e perdem o neon: fuchsia/purple → malva,
+ * violet → lavanda, rose/pink → rosa queimado. Código novo usa os tokens
+ * ops-* diretamente.
  */
 @font-face {
   font-family: "Quest Archive";
@@ -221,22 +224,59 @@
   --color-sky-400: #d1b076;
   --color-sky-500: #b8975c;
   --color-sky-600: #9a7c45;
+  --color-sky-900: #3a2f1c;
 
+  --color-cyan-100: #f3e9d3;
+  --color-cyan-200: #e9d3a6;
+  --color-cyan-300: #dcc08a;
+  --color-cyan-400: #d1b076;
+  --color-cyan-500: #b8975c;
+  --color-cyan-600: #9a7c45;
+  --color-cyan-900: #3a2f1c;
+
+  --color-emerald-100: #e4eee5;
   --color-emerald-200: #cfe0d2;
   --color-emerald-300: #a7c7b0;
   --color-emerald-400: #8fb59a;
   --color-emerald-500: #6f9a7c;
   --color-emerald-600: #557d62;
+  --color-emerald-900: #1f2c24;
+  --color-green-500: #6f9a7c;
 
   --color-red-200: #eebcab;
   --color-red-300: #e2937a;
   --color-red-400: #d5714f;
   --color-red-500: #c9553a;
 
+  --color-amber-100: #f6e6c8;
   --color-amber-200: #efd2a1;
   --color-amber-300: #e8bc77;
   --color-amber-400: #e3a857;
   --color-amber-500: #c98d3e;
+  --color-amber-600: #a8742f;
+  --color-amber-900: #3d2a12;
+  --color-yellow-500: #c98d3e;
+
+  --color-fuchsia-200: #e6c6d0;
+  --color-fuchsia-300: #d6a6b5;
+  --color-fuchsia-400: #c48a9c;
+  --color-fuchsia-500: #a86f82;
+  --color-purple-300: #d6a6b5;
+  --color-purple-400: #c48a9c;
+  --color-purple-500: #a86f82;
+  --color-purple-900: #3a2830;
+
+  --color-violet-300: #b9b3d3;
+  --color-violet-400: #a29bc2;
+  --color-violet-500: #857ea8;
+
+  --color-rose-100: #f5e1dd;
+  --color-rose-300: #dda39c;
+  --color-rose-400: #cc847c;
+  --color-rose-500: #b46a62;
+  --color-rose-600: #94534c;
+  --color-rose-900: #3a2220;
+  --color-pink-300: #dda39c;
 }
 
 .ops-theme ::-webkit-scrollbar-track {

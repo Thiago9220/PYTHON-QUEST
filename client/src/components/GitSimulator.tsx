@@ -1235,10 +1235,11 @@ export function GitSimulator({ onBack }: Props) {
   }, [repo]);
 
   const branchColor = (b: string) => {
-    const colors = ["#34d399", "#60a5fa", "#f472b6", "#fbbf24", "#a78bfa", "#fb7185"];
+    // Seis matizes distintos na paleta da cidade: verde de sinal, aço, malva, sódio, lavanda, rosa queimado.
+    const colors = ["#8fb59a", "#8fa9c4", "#c48a9c", "#e3a857", "#a29bc2", "#cc847c"];
     const keys = Object.keys(repo.branches);
     const i = keys.indexOf(b);
-    return colors[i % colors.length] || "#94a3b8";
+    return colors[i % colors.length] || "#aeb7b2";
   };
 
   // ---------- Render ----------
@@ -1424,7 +1425,7 @@ export function GitSimulator({ onBack }: Props) {
       <SimulatorTour
         label={isEn ? "Git tour" : "Tour de Git"}
         background="/assets/images/git_bg.webp"
-        accent="#6ee7b7"
+        accent="#d1b076"
         steps={steps}
         stepIndex={introStep}
         onStepChange={setIntroStep}
@@ -1439,7 +1440,7 @@ export function GitSimulator({ onBack }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+    <div className="ops-theme min-h-screen bg-slate-950 text-white relative overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.06]">
         <img 
           src="/assets/images/git_bg.webp"
@@ -1729,9 +1730,9 @@ export function GitSimulator({ onBack }: Props) {
                     {graph.nodes.map((n, i) => (
                       <g key={i}>
                         <circle cx={n.x} cy={n.y} r={n.isHead ? 9 : 7} fill={branchColor(n.branch)}
-                          stroke={n.isHead ? "#fff" : "transparent"} strokeWidth={2} />
-                        <text x={n.x + 16} y={n.y + 4} fill="#cbd5e1" fontSize="11" fontFamily="monospace">
-                          <tspan fill="#64748b">{n.hash}</tspan>  {n.msg.length > 38 ? n.msg.slice(0, 36) + "…" : n.msg}
+                          stroke={n.isHead ? "#e5e6da" : "transparent"} strokeWidth={2} />
+                        <text x={n.x + 16} y={n.y + 4} fill="#c3c7bd" fontSize="11" fontFamily="monospace">
+                          <tspan fill="#8a918d">{n.hash}</tspan>  {n.msg.length > 38 ? n.msg.slice(0, 36) + "…" : n.msg}
                         </text>
                       </g>
                     ))}
@@ -1742,7 +1743,7 @@ export function GitSimulator({ onBack }: Props) {
                         <g key={branch.name}>
                           <rect x={branch.x - 22} y={branch.y - 22} width={Math.max(label.length * 7 + 16, 40)} height={16} rx={3}
                             fill={branchColor(branch.name)} opacity={0.95} />
-                          <text x={branch.x - 14} y={branch.y - 10} fill="#0f172a" fontSize="10" fontFamily="monospace" fontWeight="bold">
+                          <text x={branch.x - 14} y={branch.y - 10} fill="#0a0d0d" fontSize="10" fontFamily="monospace" fontWeight="bold">
                             {label}
                           </text>
                         </g>

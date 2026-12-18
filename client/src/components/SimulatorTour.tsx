@@ -94,7 +94,7 @@ export function SimulatorTour({
   return (
     <main
       aria-label={label}
-      className="relative isolate h-dvh overflow-hidden bg-slate-950 text-slate-100"
+      className="ops-theme relative isolate h-dvh overflow-hidden bg-slate-950 text-slate-100"
       style={{ "--tour-accent": accent } as CSSProperties}
     >
       <img src={background} alt="" className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-[0.12]" />

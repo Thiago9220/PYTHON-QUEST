@@ -261,7 +261,7 @@ export function NetworkTour({ levels, ...navigation }: NetworkTourProps) {
       {...navigation}
       label={copy.label}
       background="/assets/images/network_bg.webp"
-      accent="#67e8f9"
+      accent="#d1b076"
       steps={steps}
       finishLabel={copy.finish}
     />

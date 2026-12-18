@@ -472,8 +472,10 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   };
 
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-[#0a0d0d] text-slate-100 xl:h-dvh xl:overflow-hidden">
-      <header className="sticky top-0 z-40 shrink-0 border-b border-[#3c443d] bg-[#0c1010]">
+    // ops-theme: o volume, o tour e o foco dos botões (componentes compartilhados) seguem a paleta da cidade.
+    <div className="ops-theme flex min-h-dvh flex-col overflow-x-hidden bg-[#0a0d0d] text-slate-100 xl:h-dvh xl:overflow-hidden">
+      {/* z-50: acima dos cartões do mapa (z-40), para o volume e a barra fixa não ficarem por baixo deles. */}
+      <header className="sticky top-0 z-50 shrink-0 border-b border-[#3c443d] bg-[#0c1010]">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 md:px-5">
           <button
             className="group flex items-center gap-3"

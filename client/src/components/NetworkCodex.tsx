@@ -207,10 +207,10 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.98, opacity: 0, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1200px] h-[85vh] bg-[#0d1117] border border-white/10 rounded-[2rem] shadow-2xl flex flex-col md:flex-row overflow-hidden backdrop-blur-xl"
+            className="w-full max-w-[1200px] h-[85vh] bg-[#111716] border border-white/10 rounded-[2rem] shadow-2xl flex flex-col md:flex-row overflow-hidden backdrop-blur-xl"
           >
             {/* Sidebar */}
-            <div className="w-full md:w-80 bg-[#080b0f] border-b md:border-b-0 md:border-r border-white/5 flex flex-col shrink-0">
+            <div className="w-full md:w-80 bg-[#0e1312] border-b md:border-b-0 md:border-r border-white/5 flex flex-col shrink-0">
               <div className="p-8 pb-6 flex items-center gap-3">
                 <h2 className="text-3xl font-semibold text-white font-mono tracking-tight leading-none">{copy.brandPrefix}<span className={colors.text}>{primaryColor === 'rose' ? 'Sec' : 'Ops'}</span></h2>
               </div>
@@ -245,7 +245,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
             </div>
 
             {/* Content Area */}
-            <div className="flex-1 flex flex-col relative bg-[#0f172a]/20">
+            <div className="flex-1 flex flex-col relative bg-[#111716]/20">
               <div className="p-8 pb-6 flex justify-between items-center border-b border-white/5 shrink-0">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400 border border-white/5">
@@ -274,7 +274,7 @@ export function NetworkCodex({ isOpen, onClose, onSendToTerminal, primaryColor =
                 </div>
               </div>
               
-              <div className="p-6 px-8 border-t border-white/5 flex justify-end shrink-0 bg-[#080b0f]/80 backdrop-blur-md">
+              <div className="p-6 px-8 border-t border-white/5 flex justify-end shrink-0 bg-[#0e1312]/80 backdrop-blur-md">
                 <Button 
                   onClick={onClose}
                   className={`${colors.accent} text-white font-semibold px-8 py-6 rounded-xl ${colors.glow} transition-all hover:scale-105 active:scale-95 text-sm`}

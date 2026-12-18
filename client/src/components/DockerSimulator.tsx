@@ -1739,7 +1739,7 @@ export function DockerSimulator({ onBack }: Props) {
       <SimulatorTour
         label={isEn ? "Docker tour" : "Tour de Docker"}
         background="/assets/images/docker_bg.webp"
-        accent="#7dd3fc"
+        accent="#d1b076"
         steps={steps}
         stepIndex={introStep}
         onStepChange={setIntroStep}
@@ -1803,7 +1803,7 @@ export function DockerSimulator({ onBack }: Props) {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+    <div className="ops-theme min-h-screen bg-slate-950 text-white relative overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.06]">
         <img 
           src="/assets/images/docker_bg.webp"
@@ -2179,8 +2179,8 @@ export function DockerSimulator({ onBack }: Props) {
                         </div>
                         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-32">
                           {/* hub central representando o DNS/bridge interno */}
-                          <circle cx={cx} cy={cy} r="22" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.6)" strokeWidth="1.5" />
-                          <text x={cx} y={cy + 4} textAnchor="middle" fontSize="10" fill="#67e8f9" fontFamily="monospace">DNS</text>
+                          <circle cx={cx} cy={cy} r="22" fill="rgba(209,176,118,0.12)" stroke="rgba(209,176,118,0.6)" strokeWidth="1.5" />
+                          <text x={cx} y={cy + 4} textAnchor="middle" fontSize="10" fill="#dcc08a" fontFamily="monospace">DNS</text>
                           {/* containers em arco */}
                           {attached.map((c, i) => {
                             const angle = (i / Math.max(attached.length, 1)) * 2 * Math.PI - Math.PI / 2;
@@ -2190,14 +2190,14 @@ export function DockerSimulator({ onBack }: Props) {
                             const running = c.status === "running";
                             return (
                               <g key={c.id}>
-                                <line x1={cx} y1={cy} x2={x} y2={y} stroke={running ? "rgba(34,197,94,0.4)" : "rgba(100,116,139,0.3)"} strokeWidth="1.5" strokeDasharray={running ? "" : "4 3"} />
+                                <line x1={cx} y1={cy} x2={x} y2={y} stroke={running ? "rgba(143,181,154,0.4)" : "rgba(138,145,141,0.3)"} strokeWidth="1.5" strokeDasharray={running ? "" : "4 3"} />
                                 <rect x={x - r} y={y - 14} width={r * 2} height={28} rx="6"
-                                  fill={running ? "rgba(34,197,94,0.12)" : "rgba(100,116,139,0.15)"}
-                                  stroke={running ? "rgba(34,197,94,0.5)" : "rgba(100,116,139,0.3)"} strokeWidth="1" />
-                                <circle cx={x - r + 8} cy={y} r="3" fill={running ? "#22c55e" : "#64748b"}>
+                                  fill={running ? "rgba(143,181,154,0.12)" : "rgba(138,145,141,0.15)"}
+                                  stroke={running ? "rgba(143,181,154,0.5)" : "rgba(138,145,141,0.3)"} strokeWidth="1" />
+                                <circle cx={x - r + 8} cy={y} r="3" fill={running ? "#8fb59a" : "#8a918d"}>
                                   {running && <animate attributeName="opacity" values="1;0.4;1" dur="1.6s" repeatCount="indefinite" />}
                                 </circle>
-                                <text x={x - r + 16} y={y + 4} fontSize="11" fill={running ? "#86efac" : "#94a3b8"} fontFamily="monospace">{c.name.length > 12 ? c.name.slice(0, 11) + "…" : c.name}</text>
+                                <text x={x - r + 16} y={y + 4} fontSize="11" fill={running ? "#a7c7b0" : "#aeb7b2"} fontFamily="monospace">{c.name.length > 12 ? c.name.slice(0, 11) + "…" : c.name}</text>
                               </g>
                             );
                           })}
