@@ -29,7 +29,7 @@ LANCZOS = Image.Resampling.LANCZOS
 
 INK = (7, 12, 22)
 WHITE = (242, 247, 255)
-ACCENT = (76, 195, 255)
+ACCENT = (227, 168, 87)  # âmbar do selo PY (#e3a857)
 MUTED = (150, 168, 190)
 
 

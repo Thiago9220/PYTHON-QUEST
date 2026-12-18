@@ -51,14 +51,15 @@ class Plate:
         w = round(self.width * width)
         logo = logo.resize((w, round(w * logo.height / logo.width)), Image.Resampling.LANCZOS)
         rgba = np.array(logo)
-        # Use the three existing logo separations, including the navy hexagon.
+        # Use the three existing logo separations, including the dark hexagon.
+        # The logo accent is amber (#e3a857): it prints with the amber ink.
         alpha = rgba[:, :, 3] >= 112
-        cool = rgba[:, :, 0].astype(int) + 45 < rgba[:, :, 2]
+        warm = rgba[:, :, 2].astype(int) + 45 < rgba[:, :, 0]
         dark = rgba[:, :, :3].max(axis=2) < 90
         left, top = self.xy(x, y)
         top = min(top, self.height - logo.height - round(.044 * self.height))
-        for ink, mask in [(NAVY, alpha & dark), (PAPER, alpha & ~dark & ~cool),
-                          (CYAN, alpha & ~dark & cool)]:
+        for ink, mask in [(NAVY, alpha & dark), (PAPER, alpha & ~dark & ~warm),
+                          (AMBER, alpha & ~dark & warm)]:
             self.image.paste(ink, (left, top, left + w, top + logo.height), Image.fromarray(mask))
 
     def save(self, relative):
