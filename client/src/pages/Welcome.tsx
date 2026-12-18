@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Globe } from "lucide-react";
+import { toast } from "sonner";
 import { DialogueCutscene } from "@/components/DialogueCutscene";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useGame } from "@/contexts/GameContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { AI7_PORTRAIT, LIA_PORTRAIT } from "@/lib/campaignStory";
+import { resolvePlayerName } from "@/lib/playerName";
 
 const INTRO = {
   pt: [
@@ -46,10 +48,10 @@ const INTRO = {
 };
 
 export default function Welcome({ onStart }: { onStart: () => void }) {
-  const { dispatch } = useGame();
+  const { state, dispatch } = useGame();
   const { lang, toggleLang } = useLanguage();
-  const { user } = useAuth();
-  const [name, setName] = useState(user?.displayName || "");
+  const { user, updateProfile } = useAuth();
+  const [name, setName] = useState(() => resolvePlayerName(state.playerName, user?.displayName));
   const [step, setStep] = useState<"hero" | "intro" | "name">("hero");
   const [introIndex, setIntroIndex] = useState(0);
   const isEn = lang === "en";
@@ -61,6 +63,14 @@ export default function Welcome({ onStart }: { onStart: () => void }) {
     event.preventDefault();
     if (codename.length < 2) return;
     dispatch({ type: "SET_PLAYER_NAME", name: codename });
+    // A conta guarda o mesmo codinome: na web é dela que o save recarrega o nome.
+    updateProfile({ displayName: codename }).catch(() => {
+      toast.error(
+        isEn
+          ? "Couldn't save your codename to your account. You can change it later in your profile."
+          : "Não foi possível salvar o codinome na sua conta. Você pode alterá-lo depois no perfil."
+      );
+    });
     onStart();
   }
 

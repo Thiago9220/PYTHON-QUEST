@@ -25,6 +25,7 @@ import { getCityGrid, getSectorCode, operationStrings } from "@/lib/operations";
 import { WORLDS } from "@/lib/challenges";
 import { getLocalizedLevelTitle, getLocalizedTitleReward } from "@/lib/i18n/localize";
 import { isSteamMode } from "@/lib/platform";
+import { resolvePlayerName } from "@/lib/playerName";
 import { PROFILE_AVATARS } from "@/lib/profileAvatar";
 import { useShowXp } from "@/lib/progression/preferences";
 import { getRecoveredRewards } from "@/lib/progression/rules";
@@ -78,7 +79,8 @@ export default function Profile({ onBack }: Props) {
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showNameInput, setShowNameInput] = useState(false);
   const [showCertificate, setShowCertificate] = useState(false);
-  const [displayName, setDisplayName] = useState(user?.displayName || state.playerName || "");
+  // O codinome escolhido na campanha vem antes do nome da conta (na Steam, o padrão "Operador Steam").
+  const [displayName, setDisplayName] = useState(resolvePlayerName(state.playerName, user?.displayName));
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || "");
   const [fullName, setFullName] = useState("");
   const [savedCertName, setSavedCertName] = useState<string | null>(null);
@@ -87,7 +89,7 @@ export default function Profile({ onBack }: Props) {
   const avatarEmoji = user?.avatarEmoji;
 
   useEffect(() => {
-    setDisplayName(user?.displayName || state.playerName || "");
+    setDisplayName(resolvePlayerName(state.playerName, user?.displayName));
     setAvatarUrl(user?.avatarUrl || "");
   }, [user?.displayName, user?.avatarUrl, state.playerName]);
 

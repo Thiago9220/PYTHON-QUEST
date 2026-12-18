@@ -156,7 +156,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let mounted = true;
     let lastProfileUserId: string | null = null;
-    let initialAuthResolved = false;
 
     // Modo Steam / Desktop Offline-First: pula login do Supabase e usa conta local Steam
     if (isSteamMode()) {
@@ -199,7 +198,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Permite que GameProvider monte e carregue dados em paralelo com o fetch
     // do profile — que segue em background e enriquece o user quando pronto.
     const applySession = (supabaseUser: User | null) => {
-      initialAuthResolved = true;
       if (!mounted) return;
 
       if (!supabaseUser) {
@@ -221,30 +219,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isPasswordRecovery: prev.isPasswordRecovery,
       }));
 
-      // Evita refetch duplicado quando onAuthStateChange dispara INITIAL_SESSION
-      // logo após getSession retornar.
+      // A renovação do token não exige buscar o mesmo perfil de novo.
       if (lastProfileUserId === supabaseUser.id) return;
       lastProfileUserId = supabaseUser.id;
 
       fetchProfile(supabaseUser).then(profile => {
-        if (mounted) setAuthState(prev => ({ user: profile, isLoading: false, isPasswordRecovery: prev.isPasswordRecovery }));
+        if (!mounted) return;
+        setAuthState(prev => prev.user?.id === profile.id ? { ...prev, user: profile } : prev);
       });
     };
 
+    // INITIAL_SESSION já entrega a sessão inicial. Uma chamada paralela a
+    // getSession() pode enfileirar novas tentativas com o mesmo token expirado.
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event: AuthChangeEvent, session: Session | null) => {
       if (event === "PASSWORD_RECOVERY") {
         setAuthState(prev => ({ ...prev, isPasswordRecovery: true }));
       }
       applySession(session?.user ?? null);
     });
-
-    supabase.auth.getSession()
-      .then(({ data: { session } }: { data: { session: Session | null } }) => applySession(session?.user ?? null))
-      .catch((err: unknown) => {
-        console.error("Erro ao restaurar sessao:", err);
-        if (!mounted || initialAuthResolved) return;
-        setAuthState(prev => ({ user: null, isLoading: false, isPasswordRecovery: prev.isPasswordRecovery }));
-      });
 
     return () => {
       mounted = false;

@@ -308,17 +308,51 @@ function AppContent({
   );
 }
 
+function SessionLoading() {
+  const { lang } = useLanguage();
+  const [slow, setSlow] = useState(false);
+  const en = lang === "en";
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 6000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <main className="min-h-screen bg-ops-base flex items-center justify-center px-6 text-ops-text">
+      {!slow ? (
+        <Loader2 className="size-6 animate-spin text-ops-graphite" aria-label={en ? "Loading" : "Carregando"} />
+      ) : (
+        <div className="max-w-sm space-y-4 text-center text-sm">
+          <p role="status">
+            {en
+              ? "Your session is taking longer than usual to load. Check your connection and try again."
+              : "A sessão está demorando para carregar. Confira sua conexão e tente de novo."}
+          </p>
+          <button className="bg-ops-text px-5 py-2 text-ops-base" onClick={() => window.location.reload()}>
+            {en ? "Try again" : "Tentar novamente"}
+          </button>
+          {import.meta.env.DEV && !isSteamMode() && (
+            <div className="space-y-1">
+              <a className="text-ops-copper underline" href="/?steam=1" target="_blank" rel="noopener noreferrer">
+                {en ? "Play locally in a new tab" : "Jogar localmente em outra aba"}
+              </a>
+              <p className="text-xs">
+                {en ? "Local progress is separate from your online account." : "O progresso local fica separado da sua conta online."}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}
+
 function AppContentWrapper() {
   const { user, isLoading, isAuthenticated } = useAuth();
   const [bootDone, setBootDone] = useState(() => !isSteamMode());
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-ops-base flex items-center justify-center text-ops-graphite">
-        <Loader2 className="size-6 animate-spin" />
-      </div>
-    );
-  }
+  if (isLoading) return <SessionLoading />;
 
   if (!isAuthenticated) {
     return (
