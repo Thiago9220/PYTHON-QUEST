@@ -31,8 +31,8 @@ const COPY = {
     natHops: [["Cliente → Roteador", "Roteador → Servidor"], ["Servidor → Roteador", "Roteador → Cliente"]],
     natNote: "Na ida, o roteador troca o IP de origem pelo seu endereço externo. Na volta, usa o mapeamento guardado para trocar o IP de destino e entregar a resposta ao cliente.",
     lab: "A rede do laboratório",
-    labIntro: "No simulador, você trabalha com a rede fictícia da CorpHQ. Use o diagrama da rede, as respostas dos serviços e as capturas de tráfego para entender o que aconteceu e registrar o que precisa mudar.",
-    levelsTitle: "Níveis do laboratório",
+    labIntro: "No Plantão das Docas, resolva seis chamados com Lia. Selecione um teste, execute no terminal e siga o pacote no mapa. Ajuste a configuração, teste o painel pelo nome e explique o resultado. A aba Níveis clássicos abre a rede da CorpHQ. As duas redes são simuladas.",
+    levelsTitle: "Níveis clássicos da CorpHQ",
     levels: {
       1: ["Rede local", "Identifique o endereço e o gateway da estação."],
       2: ["Nomes e endereços", "Veja como o DNS associa um nome a um endereço."],
@@ -80,8 +80,8 @@ const COPY = {
     natHops: [["Client → Router", "Router → Server"], ["Server → Router", "Router → Client"]],
     natNote: "On the way out, the router replaces the source IP with its external address. On the way back, it uses the stored mapping to replace the destination IP and deliver the reply to the client.",
     lab: "The lab network",
-    labIntro: "In the simulator, you work with CorpHQ’s fictional network. Use the network map, service responses, and traffic captures to understand what happened and document what needs to change.",
-    levelsTitle: "Lab levels",
+    labIntro: "On the Docks shift, solve six incidents with Lia. Select a test, run it in the terminal and follow the packet on the map. Adjust the configuration, test the dashboard by name and explain the result. Classic levels opens the CorpHQ network. Both networks are simulated.",
+    levelsTitle: "Classic CorpHQ levels",
     levels: {
       1: ["Local network", "Identify the workstation’s address and gateway."],
       2: ["Names and addresses", "See how DNS maps a name to an address."],
@@ -143,7 +143,7 @@ export function NetworkTour({ levels, ...navigation }: NetworkTourProps) {
           <p className={paragraph}>{copy.docksIntro}</p>
           <dl className="my-5 max-w-2xl divide-y divide-slate-800 border-y border-slate-800 text-sm">
             {[
-              [copy.byIp, "192.168.1.50", copy.reachable],
+              [copy.byIp, "192.168.2.20", copy.reachable],
               [copy.byName, "painel.docas.test", copy.unresolved],
             ].map(([label, address, result]) => (
               <div key={label} className="grid gap-1 py-3 sm:grid-cols-[7rem_1fr]">

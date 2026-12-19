@@ -12,9 +12,11 @@
 type StorageLike = Pick<Storage, "key" | "length" | "removeItem">;
 
 export const CYBER_FIRST_LESSON_KEY = "python_quest_cyber_first_lesson";
+export const DOCKS_PROGRESS_KEY = "python_quest_network_docks_v1";
 
 const PROGRESS_KEYS = new Set([
   CYBER_FIRST_LESSON_KEY,
+  DOCKS_PROGRESS_KEY,
   "cyber_sim_intro",
   "docker_sim_intro_seen",
   "git_sim_intro_seen",

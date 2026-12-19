@@ -1,4 +1,5 @@
 import { NetworkTour } from "./NetworkTour";
+import { DocksLab } from "./network-course/DocksLab";
 import { LabGuide } from "./LabGuide";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
@@ -101,6 +102,7 @@ interface NetState {
   subnet: string;
   hosts: Record<string, Host>;
   discovered: Set<string>;       // IPs the user has "found"
+  neighbors: Set<string>;
   scanned: Set<string>;          // IPs the user has fully nmap'd
   dnsCache: Record<string, string>;
   dnsTxt: Record<string, string[]>;
@@ -119,6 +121,8 @@ interface NetState {
   firewallSaved?: boolean;       // iptables-save executado
   // mission flags
   _ifconfigViewed?: boolean;
+  _gatewayReplied?: boolean;
+  _webLookup?: boolean;
   _arpViewed?: boolean;
   _tracerouteViewed?: boolean;
   _whoisViewed?: boolean;
@@ -328,6 +332,7 @@ const initialNet = (lang: AppLanguage = getSavedLanguage()): NetState => {
     "8.8.8.8": { ip: "8.8.8.8", hostname: "dns.google", os: "Unknown", status: "up", ports: [{ port: 53, state: "open", service: "dns" }] },
   },
   discovered: new Set(["192.168.1.42", "192.168.1.1"]),
+  neighbors: new Set(),
   scanned: new Set(),
   dnsCache: {
     "router.local": "192.168.1.1",
@@ -500,7 +505,7 @@ const BASE_LEVELS: LevelDef[] = [
     starter: (lang) => initialNet(lang),
     missions: [
       { id: "ifconfig", title: "Descubra seu IP local", hint: "ifconfig (ou: ip a)", check: (s) => !!s._ifconfigViewed },
-      { id: "ping-gw", title: "Verifique se o gateway responde", hint: "ping 192.168.1.1", check: (s) => s.discovered.has("192.168.1.1") },
+      { id: "ping-gw", title: "Verifique se o gateway responde", hint: "ping 192.168.1.1", check: (s) => !!s._gatewayReplied },
       { id: "arp", title: "Liste os vizinhos diretos no link", hint: "arp -a", check: (s) => !!s._arpViewed },
       { id: "trace", title: "Rastreie o caminho até a internet", hint: "traceroute 8.8.8.8", check: (s) => !!s._tracerouteViewed && s.discovered.has("8.8.8.8") },
     ],
@@ -511,7 +516,7 @@ const BASE_LEVELS: LevelDef[] = [
     briefing: "Humanos lembram nomes (corp.local), máquinas falam IPs (192.168.1.50). O DNS é a 'agenda telefônica' que faz a tradução. Use nslookup, dig e whois pra extrair informação.",
     starter: (lang) => initialNet(lang),
     missions: [
-      { id: "nslookup", title: "Resolva 'web.corp.local' para um IP", hint: "nslookup web.corp.local", check: (s) => s.discovered.has("192.168.1.50") },
+      { id: "nslookup", title: "Resolva 'web.corp.local' para um IP", hint: "nslookup web.corp.local", check: (s) => !!s._webLookup },
       { id: "dig", title: "Busque informações detalhadas com dig", hint: "dig web.corp.local", check: (s) => !!s._digViewed },
       { id: "whois", title: "Inspecione o domínio com whois", hint: "whois corp.local", check: (s) => !!s._whoisViewed },
     ],
@@ -694,7 +699,7 @@ const BASE_LEVELS: LevelDef[] = [
         id: "open",
         title: "Abra o Wireshark para analisar a captura",
         hint: "wireshark",
-        check: (s) => s.packetLog.length > 0 && s.flags.has("wireshark-opened") || true,
+        check: (s) => s.packetLog.length > 0 && s.flags.has("wireshark-opened"),
       },
       {
         id: "find-cred",
@@ -799,6 +804,7 @@ export function NetworkSimulator({ onBack }: Props) {
     return localStorage.getItem("network_sim_intro_seen") ? "playing" : "intro";
   });
   const [introStep, setIntroStep] = useState(0);
+  const [classic, setClassic] = useState(false);
   const [levelIdx, setLevelIdx] = useState(0);
   const [unlocked, setUnlocked] = useState<Set<number>>(new Set([0]));
   const [completed, setCompleted] = useState<Set<number>>(new Set());
@@ -829,8 +835,8 @@ export function NetworkSimulator({ onBack }: Props) {
   const mission = level.missions[missionIdx];
   const levelDone = missionIdx >= level.missions.length;
 
-  useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight }); }, [lines]);
-  useEffect(() => { if (phase === "playing") inputRef.current?.focus({ preventScroll: true }); }, [levelIdx, phase]);
+  useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight }); }, [lines, classic]);
+  useEffect(() => { if (phase === "playing" && classic) inputRef.current?.focus({ preventScroll: true }); }, [levelIdx, phase, classic]);
 
   // mission auto-advance
   useEffect(() => {
@@ -855,11 +861,6 @@ export function NetworkSimulator({ onBack }: Props) {
     }, 1600);
     return () => clearTimeout(t);
   }, [state.packets]);
-
-  const launchPacket = (from: string, to: string, type: "icmp" | "tcp" | "dns") => {
-    const id = ++packetIdRef.current;
-    setState((s) => ({ ...s, packets: [...s.packets, { id, from, to, type, t: Date.now() }] }));
-  };
 
   const out = (text: string) => setLines((l) => [...l, { type: "out", text }]);
   const err = (text: string) => setLines((l) => [...l, { type: "err", text }]);
@@ -1157,21 +1158,31 @@ export function NetworkSimulator({ onBack }: Props) {
     const args = cmd.split(/\s+/).filter(Boolean);
     const c = (args[0] ?? "").toLowerCase();
 
-    setState((s) => {
+    // Commands also print to the terminal. Run once in the submit handler,
+    // outside React's state updaters, which StrictMode can replay.
+    const execute = (s: NetState): NetState => {
       const next = {
         ...s,
         hosts: { ...s.hosts },
         discovered: new Set(s.discovered),
+        neighbors: new Set(s.neighbors),
+        packets: [...s.packets],
         scanned: new Set(s.scanned),
         flags: new Set(s.flags),
         packetLog: [...s.packetLog],
         connections: [...s.connections],
       };
 
+      const launchPacket = (from: string, to: string, type: "icmp" | "tcp" | "dns") => {
+        const hop = to.startsWith("192.168.1.") ? to : s.gateway;
+        if (s.hosts[hop]?.status === "up") next.neighbors.add(hop);
+        next.packets.push({ id: ++packetIdRef.current, from, to, type, t: Date.now() });
+      };
+
       // Helper local: registrar pacote no log persistente p/ tcpdump
       const logPacket = (from: string, to: string, proto: PacketLog["proto"], info: string, port?: number) => {
         next.packetLog.push({
-          id: next.packetLog.length + 1,
+          id: (next.packetLog[next.packetLog.length - 1]?.id ?? 0) + 1,
           from, to, proto, port, info,
           ts: Date.now(),
         });
@@ -1212,6 +1223,7 @@ export function NetworkSimulator({ onBack }: Props) {
         const host = s.hosts[ip];
         if (!host || host.status === "down") { err(`From ${s.myIp} icmp_seq=1 Destination Host Unreachable`); return s; }
         launchPacket(s.myIp, ip, "icmp");
+        if (ip === s.gateway && mission?.id === "ping-gw") next._gatewayReplied = true;
         for (let i = 1; i <= 3; i++) {
           logPacket(s.myIp, ip, "ICMP", `echo request, id 1, seq ${i}, length 64`);
           logPacket(ip, s.myIp, "ICMP", `echo reply, id 1, seq ${i}, length 64`);
@@ -1233,8 +1245,14 @@ export function NetworkSimulator({ onBack }: Props) {
         const ip = resolve(s, target);
         if (!ip) { err(`traceroute: unknown host ${target}`); return s; }
         out(`traceroute to ${target} (${ip}), 30 hops max, 60 byte packets`);
-        out(` 1  router.local (192.168.1.1)  1.234 ms  1.012 ms  0.987 ms`);
-        if (ip !== "192.168.1.1") {
+        if (ip !== s.myIp && s.hosts[ip]?.status !== "up") {
+          out(" 1  * * *");
+          return next;
+        }
+        if (ip.startsWith("192.168.1.")) {
+          out(` 1  ${target} (${ip})  0.534 ms  0.512 ms  0.487 ms`);
+        } else {
+          out(` 1  router.local (192.168.1.1)  1.234 ms  1.012 ms  0.987 ms`);
           out(` 2  10.50.1.1 (10.50.1.1)  4.231 ms  4.012 ms  3.987 ms`);
           out(` 3  isp-gateway.net (200.130.1.1)  12.412 ms  11.987 ms  12.001 ms`);
           out(` 4  * * *`);
@@ -1243,17 +1261,16 @@ export function NetworkSimulator({ onBack }: Props) {
         next.discovered.add(ip);
         next.discovered.add("192.168.1.1");
         launchPacket(s.myIp, ip, "icmp");
-        return { ...next, _tracerouteViewed: true };
+        return { ...next, _tracerouteViewed: mission?.id === "trace" && ip === "8.8.8.8" };
       }
 
       // arp -a
-      if (c === "arp" && args[1] === "-a") {
-        out(`? (192.168.1.1) at b8:27:eb:11:22:33 [ether] on eth0`);
-        Array.from(s.discovered).filter((ip) => ip !== s.myIp && ip.startsWith("192.168.1.")).forEach((ip) => {
-          const h = s.hosts[ip];
-          out(`${h?.hostname ? h.hostname : "?"} (${ip}) at ${Math.random().toString(16).slice(2, 4)}:${Math.random().toString(16).slice(2, 4)}:${Math.random().toString(16).slice(2, 4)}:${Math.random().toString(16).slice(2, 4)}:${Math.random().toString(16).slice(2, 4)}:${Math.random().toString(16).slice(2, 4)} [ether] on eth0`);
-        });
-        return { ...next, _arpViewed: true };
+      if (cmdLower === "arp -a" || cmdLower === "ip neigh") {
+        for (const ip of s.neighbors) {
+          const mac = ip === s.gateway ? "b8:27:eb:11:22:33" : "02:dc:00:00:01:" + Number(ip.split(".")[3]).toString(16).padStart(2, "0");
+          out(c === "ip" ? `${ip} dev eth0 lladdr ${mac} REACHABLE` : `${s.hosts[ip]?.hostname ?? "?"} (${ip}) at ${mac} [ether] on eth0`);
+        }
+        return { ...next, _arpViewed: mission?.id === "arp" && s.neighbors.has(s.gateway) };
       }
 
       // nslookup
@@ -1264,6 +1281,9 @@ export function NetworkSimulator({ onBack }: Props) {
         launchPacket(s.myIp, "192.168.1.1", "dns");
         out(`Server:\t\t192.168.1.1`);
         out(`Address:\t192.168.1.1#53`);
+        logPacket(s.myIp, s.gateway, "DNS", `A? ${target}`, 53);
+        logPacket(s.gateway, s.myIp, "DNS", ip ? `A ${ip}` : "NXDOMAIN", 53);
+        if (target === "web.corp.local" && ip && mission?.id === "nslookup") next._webLookup = true;
         out(``);
         if (ip) {
           out(`Non-authoritative answer:`);
@@ -1285,9 +1305,10 @@ export function NetworkSimulator({ onBack }: Props) {
         if (!target) { err(isEn ? "Usage: dig [TXT|MX|NS] <host>  |  dig -x <ip>  |  dig +short <host>" : "Uso: dig [TXT|MX|NS] <host>  |  dig -x <ip>  |  dig +short <host>"); return s; }
         launchPacket(s.myIp, "192.168.1.1", "dns");
 
+        next._digViewed = mission?.id === "dig" && target === "web.corp.local" && recordType === "A" && !isReverse;
         if (isReverse) {
           const reverseHost = Object.entries(s.dnsCache).find(([, v]) => v === reverseIp)?.[0];
-          if (isShort) { reverseHost ? out(`${reverseHost}.`) : out(``); return { ...next, _digViewed: true }; }
+          if (isShort) { reverseHost ? out(`${reverseHost}.`) : out(``); return next; }
           out(`; <<>> DiG 9.18.1 <<>> -x ${reverseIp}`);
           out(`;; ->>HEADER<<- opcode: QUERY, status: ${reverseHost ? "NOERROR" : "NXDOMAIN"}, id: ${Math.floor(Math.random() * 65535)}`);
           out(``);
@@ -1296,12 +1317,12 @@ export function NetworkSimulator({ onBack }: Props) {
             out(`;; ANSWER SECTION:`);
             out(`${octets}.in-addr.arpa.\t300\tIN\tPTR\t${reverseHost}.`);
           }
-          return { ...next, _digViewed: true };
+          return next;
         }
 
         if (recordType === "TXT") {
           const txt = s.dnsTxt?.[target];
-          if (isShort) { (txt ?? []).forEach((r) => out(`"${r}"`)); return { ...next, _digViewed: true }; }
+          if (isShort) { (txt ?? []).forEach((r) => out(`"${r}"`)); return next; }
           out(`; <<>> DiG 9.18.1 <<>> TXT ${target}`);
           out(`;; ->>HEADER<<- opcode: QUERY, status: ${txt ? "NOERROR" : "NXDOMAIN"}, id: ${Math.floor(Math.random() * 65535)}`);
           out(``);
@@ -1316,7 +1337,7 @@ export function NetworkSimulator({ onBack }: Props) {
               if (m) next.flags.add(m[0]);
             });
           }
-          return { ...next, _digViewed: true };
+          return next;
         }
 
         if (recordType === "MX") {
@@ -1324,11 +1345,13 @@ export function NetworkSimulator({ onBack }: Props) {
           out(``);
           out(`;; ANSWER SECTION:`);
           out(`${target}.\t\t300\tIN\tMX\t10 mail.${target}.`);
-          return { ...next, _digViewed: true };
+          return next;
         }
 
         const ip = resolve(s, target);
-        if (isShort) { ip ? out(ip) : out(``); return { ...next, _digViewed: true }; }
+        logPacket(s.myIp, s.gateway, "DNS", `A? ${target}`, 53);
+        logPacket(s.gateway, s.myIp, "DNS", ip ? `A ${ip}` : "NXDOMAIN", 53);
+        if (isShort) { ip ? out(ip) : out(``); return next; }
         out(`; <<>> DiG 9.18.1 <<>> ${target}`);
         out(`;; global options: +cmd`);
         out(`;; Got answer:`);
@@ -1347,7 +1370,7 @@ export function NetworkSimulator({ onBack }: Props) {
           out(`;; WHEN: ${new Date().toUTCString()}`);
           next.discovered.add(ip);
         }
-        return { ...next, _digViewed: true };
+        return next;
       }
 
       // whois
@@ -1363,7 +1386,7 @@ export function NetworkSimulator({ onBack }: Props) {
         out(`Name Server: NS1.CORP.LOCAL`);
         out(`Name Server: NS2.CORP.LOCAL`);
         out(`DNSSEC: unsigned`);
-        return { ...next, _whoisViewed: true };
+        return { ...next, _whoisViewed: target === "corp.local" && mission?.id === "whois" };
       }
 
       // ===== BLUE TEAM: iptables / iptables-save =====
@@ -2376,7 +2399,8 @@ export function NetworkSimulator({ onBack }: Props) {
 
       err(isEn ? `unrecognized command: ${c}. Type 'help'.` : `comando não reconhecido: ${c}. Digite 'help'.`);
       return s;
-    });
+    };
+    setState(execute(state));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -2417,9 +2441,7 @@ export function NetworkSimulator({ onBack }: Props) {
       [state.gateway]: routerPos,
     };
     subnetHosts.forEach((h, i) => {
-      const angle = -Math.PI / 2 + (i / Math.max(subnetHosts.length - 1, 1)) * Math.PI;
-      const r = 180;
-      positions[h.ip] = { x: 560 + Math.cos(angle) * r, y: H / 2 + Math.sin(angle) * r };
+      positions[h.ip] = { x: 490 + (i % 2) * 148, y: 48 + Math.floor(i / 2) * 102 };
     });
     positions["8.8.8.8"] = internetPos;
     return { W, H, positions, myPos, routerPos, internetPos, subnetHosts };
@@ -2490,7 +2512,7 @@ export function NetworkSimulator({ onBack }: Props) {
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-6">
 
         {/* Header */}
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" onClick={onBack} className="text-slate-400 hover:text-white rounded-full">
               <ArrowLeft className="w-5 h-5" />
@@ -2502,16 +2524,24 @@ export function NetworkSimulator({ onBack }: Props) {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex gap-1 border border-slate-700 bg-slate-950 p-1">
+            {[isEn ? "Docks shift" : "Plantão das Docas", isEn ? "Classic levels" : "Níveis clássicos"].map((title, i) => (
+              <button key={i} aria-pressed={classic === (i === 1)} onClick={() => setClassic(i === 1)}
+                className="px-3 py-2 text-xs font-semibold text-slate-300 aria-pressed:bg-cyan-400 aria-pressed:text-slate-950">{title}</button>
+            ))}
+          </div>
+          {classic && <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={() => setIsManualOpen(true)} className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 text-xs">
               <BookOpen className="w-4 h-4 mr-2" /> Manual
             </Button>
             <Button variant="ghost" size="sm" onClick={resetLevel} className="text-slate-400 hover:text-white text-xs">
               {isEn ? "Restart level" : "Reiniciar nível"}
             </Button>
-          </div>
+          </div>}
         </div>
 
+        <div hidden={classic}><DocksLab openClassic={() => setClassic(true)} /></div>
+        {classic && <>
         {/* Level selector - Compact Progress Path */}
         <div className="relative mb-8 mt-2 px-2">
           {/* Progress Track Background */}
@@ -2955,6 +2985,7 @@ export function NetworkSimulator({ onBack }: Props) {
           </div>
         </div>
 
+        </>}
       </div>
 
       {/* Modal Wireshark — análise visual de pacotes capturados */}
