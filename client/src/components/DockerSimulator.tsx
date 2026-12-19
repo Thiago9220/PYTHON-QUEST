@@ -1,3 +1,4 @@
+import { baseState, computeCompletions, isBuiltinNetwork, longestCommonPrefix, randId, REGISTRY_BASE, runDocker, networksOf, type State, type Line } from "@/lib/dockerEngine";
 import { SimulatorTour, TourGlossary, TourLevels, TourPoints, TOUR_HEADING, TOUR_KEY, TOUR_LIST, TOUR_TEXT } from "./SimulatorTour";
 import { TutorialDiagram } from "./TutorialDiagram";
 import { LabGuide } from "./LabGuide";
@@ -9,69 +10,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DockerCodex } from "./DockerCodex";
+import { runCompose } from "@/lib/dockerCompose";
+import { DockerShift } from "./DockerShift";
 import { useLanguage, type AppLanguage } from "@/contexts/LanguageContext";
 import { DOCKER_SIM_EN } from "@/lib/i18n/docker_en";
 
 interface Props {
   onBack: () => void;
-}
-
-type Line = { type: "in" | "out" | "ok" | "err" | "info"; text: string };
-
-interface Image {
-  name: string;
-  tag: string;
-  id: string;
-  size: string;
-  builtFromDockerfile?: boolean;
-  defaultEnv?: Record<string, string>;
-  exposedPort?: number;
-}
-
-interface Container {
-  id: string;
-  imageRef: string;
-  name: string;
-  command: string;
-  status: "running" | "stopped";
-  ports: { host: number; container: number }[];
-  volumes: { host: string; container: string }[];
-  env: Record<string, string>;
-  network: string;
-  workdir?: string;
-  autoRemove?: boolean;
-  restartPolicy?: "no" | "always" | "on-failure" | "unless-stopped";
-  createdAt: number;
-  logs: string[];
-}
-
-interface Volume {
-  name: string;
-  driver: string;
-  mountpoint: string;
-  createdAt: number;
-}
-
-interface Network {
-  id: string;
-  name: string;
-  driver: string;
-  scope: string;
-  createdAt: number;
-}
-
-interface State {
-  registry: Image[];
-  images: Image[];
-  containers: Container[];
-  volumes: Volume[];
-  networks: Network[];
-  dockerfile: string;
-  composeFile: string;
-  composeUp: boolean;
-  composeProject: string;
-  loggedIn?: string;
-  buildAnimation?: { steps: string[]; isMultiStage: boolean; finalSize: string; ts: number };
 }
 
 interface LevelDef {
@@ -81,122 +26,6 @@ interface LevelDef {
   starter: (lang?: AppLanguage) => State;
   missions: { id: string; title: string; hint: string; check: (s: State) => boolean }[];
 }
-
-const randId = () => Math.random().toString(16).slice(2, 14);
-
-const longestCommonPrefix = (arr: string[]): string => {
-  if (!arr.length) return "";
-  let prefix = arr[0];
-  for (let i = 1; i < arr.length; i++) {
-    while (!arr[i].startsWith(prefix)) {
-      prefix = prefix.slice(0, -1);
-      if (!prefix) return "";
-    }
-  }
-  return prefix;
-};
-
-// Completions contextuais — o que sugerir depende do que já está digitado e do estado real.
-const computeCompletions = (input: string, s: any): string[] => {
-  const trimmed = input;
-  const ends = trimmed.endsWith(" ");
-  const tokens = trimmed.split(/\s+/).filter(Boolean);
-  const last = ends ? "" : (tokens[tokens.length - 1] ?? "");
-  const head = ends ? tokens.join(" ") : tokens.slice(0, -1).join(" ");
-
-  const containerNames = (s.containers as Container[]).map((c) => c.name);
-  const runningNames = (s.containers as Container[]).filter((c) => c.status === "running").map((c) => c.name);
-  const stoppedNames = (s.containers as Container[]).filter((c) => c.status === "stopped").map((c) => c.name);
-  const localImages = (s.images as Image[]).map((i) => `${i.name}:${i.tag}`);
-  const registryImages = (s.registry as Image[]).map((i) => `${i.name}:${i.tag}`);
-  const volumeNames = (s.volumes as Volume[]).map((v) => v.name);
-  const networkNames = (s.networks as Network[]).map((n) => n.name);
-
-  const suggestFor = (pool: string[], prefix: string) =>
-    pool.filter((x) => x.startsWith(prefix)).map((x) => `${head} ${x}`.trim());
-
-  // Casos contextuais: head === comando que espera um alvo
-  if (head === "docker stop" || head === "docker restart" || head === "docker pause") return suggestFor(runningNames, last);
-  if (head === "docker start") return suggestFor(stoppedNames, last);
-  if (head === "docker rm" || head === "docker rm -f") return suggestFor(containerNames, last);
-  if (head === "docker logs" || head === "docker logs -f" || head === "docker logs --follow") return suggestFor(runningNames.concat(stoppedNames), last);
-  if (head === "docker inspect") return suggestFor([...containerNames, ...localImages], last);
-  if (head === "docker exec" || head === "docker exec -it" || head === "docker exec -i" || head === "docker exec -t") return suggestFor(runningNames, last);
-  if (head === "docker rmi") return suggestFor(localImages, last);
-  if (head === "docker pull") return suggestFor(registryImages, last);
-  if (head === "docker push" || head === "docker history" || head === "docker tag") return suggestFor(localImages, last);
-  if (/^docker tag \S+$/.test(head)) return suggestFor(localImages, last);
-
-  // volume / network subcommands
-  if (head === "docker volume rm" || head === "docker volume inspect") return suggestFor(volumeNames, last);
-  if (head === "docker network rm" || head === "docker network inspect") return suggestFor(networkNames.filter((n) => !["bridge", "host", "none"].includes(n)), last);
-  if (head === "docker network connect" || head === "docker network disconnect") return suggestFor(networkNames, last);
-  if (/^docker network (connect|disconnect) \S+$/.test(head)) return suggestFor(containerNames, last);
-  if (head === "docker volume") return suggestFor(["ls", "create", "rm", "inspect", "prune"], last);
-  if (head === "docker network") return suggestFor(["ls", "create", "rm", "inspect", "connect", "disconnect", "prune"], last);
-
-  if (head === "docker run" || /^docker run(\s+-[^\s]+)*$/.test(head)) return suggestFor(localImages.concat(registryImages), last);
-  if (/--network$/.test(head)) return suggestFor(networkNames, last);
-
-  // Caso geral: completar comando
-  const baseCompletions = [
-    "docker pull ", "docker images", "docker ps", "docker ps -a",
-    "docker run -d ", "docker run -d -p 8080:80 ", "docker run -d --name ",
-    "docker run -d -e ", "docker run -d --network ", "docker run -d --rm ",
-    "docker stop ", "docker start ", "docker restart ", "docker rm ", "docker rm -f ", "docker rmi ",
-    "docker logs ", "docker logs -f ", "docker inspect ", "docker exec -it ",
-    "docker build -t meuapp .",
-    "docker volume ls", "docker volume create ", "docker volume rm ", "docker volume inspect ", "docker volume prune",
-    "docker network ls", "docker network create ", "docker network rm ", "docker network inspect ",
-    "docker network connect ", "docker network disconnect ",
-    "docker tag ", "docker push ", "docker history ", "docker login ",
-    "docker stats", "docker system prune", "docker system prune -a", "docker system df",
-    "docker-compose up -d", "docker-compose down", "docker-compose ps",
-    "curl localhost:8080",
-    "help", "clear", "reset",
-  ];
-  return baseCompletions.filter((c) => c.startsWith(trimmed));
-};
-const randName = () => {
-  const a = ["happy", "brave", "clever", "eager", "fierce", "gentle", "jolly", "kind", "lucky", "merry"];
-  const b = ["einstein", "tesla", "curie", "darwin", "newton", "lovelace", "turing", "hopper", "knuth", "ritchie"];
-  return `${a[Math.floor(Math.random() * a.length)]}_${b[Math.floor(Math.random() * b.length)]}`;
-};
-
-const REGISTRY_BASE: Image[] = [
-  { name: "nginx", tag: "latest", id: randId(), size: "142MB" },
-  { name: "nginx", tag: "alpine", id: randId(), size: "23MB" },
-  { name: "node", tag: "20", id: randId(), size: "996MB" },
-  { name: "node", tag: "20-alpine", id: randId(), size: "150MB" },
-  { name: "node", tag: "20-slim", id: randId(), size: "240MB" },
-  { name: "python", tag: "3.12", id: randId(), size: "1.02GB" },
-  { name: "python", tag: "3.12-alpine", id: randId(), size: "55MB" },
-  { name: "postgres", tag: "16", id: randId(), size: "425MB" },
-  { name: "redis", tag: "7", id: randId(), size: "117MB" },
-  { name: "redis", tag: "7-alpine", id: randId(), size: "32MB" },
-  { name: "alpine", tag: "latest", id: randId(), size: "7MB" },
-];
-
-const DEFAULT_NETWORKS: Network[] = [
-  { id: "br0bridge001", name: "bridge", driver: "bridge", scope: "local", createdAt: Date.now() },
-  { id: "ho0host00001", name: "host", driver: "host", scope: "local", createdAt: Date.now() },
-  { id: "no0none00001", name: "none", driver: "null", scope: "local", createdAt: Date.now() },
-];
-
-const BUILTIN_NETWORKS = ["bridge", "host", "none"];
-const isBuiltinNetwork = (name: string) => BUILTIN_NETWORKS.includes(name);
-
-const baseState = (): State => ({
-  registry: [...REGISTRY_BASE],
-  images: [],
-  containers: [],
-  volumes: [],
-  networks: [...DEFAULT_NETWORKS],
-  dockerfile: "",
-  composeFile: "",
-  composeUp: false,
-  composeProject: "",
-});
 
 const DEFAULT_DOCKERFILE = `FROM node:20-alpine
 WORKDIR /app
@@ -233,7 +62,7 @@ const LEVELS: LevelDef[] = [
     missions: [
       { id: "pull", title: "Baixe a imagem do nginx do Docker Hub", hint: "docker pull nginx", check: (s) => s.images.some((i) => i.name === "nginx") },
       { id: "run", title: "Rode um container a partir do nginx", hint: "docker run -d nginx", check: (s) => s.containers.some((c) => c.imageRef.startsWith("nginx") && c.status === "running") },
-      { id: "ps", title: "Liste os containers rodando", hint: "docker ps", check: (s) => (s as any)._listed === true },
+      { id: "ps", title: "Liste os containers rodando", hint: "docker ps", check: (s) => !!s._listed },
       { id: "stop", title: "Pare o container", hint: "docker stop <nome ou id>", check: (s) => s.containers.some((c) => c.imageRef.startsWith("nginx") && c.status === "stopped") },
       { id: "rm", title: "Remova o container parado", hint: "docker rm <nome ou id>", check: (s) => !s.containers.some((c) => c.imageRef.startsWith("nginx")) },
     ],
@@ -261,8 +90,8 @@ const LEVELS: LevelDef[] = [
     missions: [
       { id: "pull", title: "Baixe a imagem do nginx", hint: "docker pull nginx", check: (s) => s.images.some((i) => i.name === "nginx") },
       { id: "port", title: "Rode nginx mapeando a porta 8080 do host para a 80 do container", hint: "docker run -d -p 8080:80 nginx", check: (s) => s.containers.some((c) => c.imageRef.startsWith("nginx") && c.status === "running" && c.ports.some((p) => p.host === 8080 && p.container === 80)) },
-      { id: "curl", title: "Teste acessando: curl localhost:8080", hint: "curl localhost:8080", check: (s) => (s as any)._curled === true },
-      { id: "volume", title: "Rode postgres com volume persistente em /var/lib/postgresql/data", hint: "docker pull postgres:16 && docker run -d -v dbdata:/var/lib/postgresql/data postgres:16", check: (s) => s.containers.some((c) => c.imageRef.startsWith("postgres") && c.volumes.length > 0) },
+      { id: "curl", title: "Teste acessando: curl localhost:8080", hint: "curl localhost:8080", check: (s) => s._curled === true },
+      { id: "volume", title: "Rode postgres com volume persistente em /var/lib/postgresql/data", hint: "docker run -d -e POSTGRES_PASSWORD=lab -v dbdata:/var/lib/postgresql/data postgres:16", check: (s) => s.containers.some(c => c.imageRef === "postgres:16" && c.status === "running" && c.volumes.some(v => v.container === "/var/lib/postgresql/data")) },
     ],
   },
   {
@@ -276,9 +105,9 @@ const LEVELS: LevelDef[] = [
     },
     missions: [
       { id: "view", title: "Abra o docker-compose.yml para entender a estrutura", hint: "Clique em 'docker-compose.yml'", check: (s) => (s as any)._composeViewed === true },
-      { id: "up", title: "Suba todos os serviços", hint: "docker-compose up -d", check: (s) => s.composeUp === true },
-      { id: "ps", title: "Liste os serviços rodando do compose", hint: "docker-compose ps", check: (s) => (s as any)._composePs === true },
-      { id: "down", title: "Derrube todos os serviços", hint: "docker-compose down", check: (s) => s.composeUp === false && (s as any)._composeWasUp === true },
+      { id: "up", title: "Suba todos os serviços", hint: "docker-compose up -d", check: (s) => s.composeUp && s.containers.some(c => c.composeService) && s.containers.every(c => !c.composeService || c.status === "running") },
+      { id: "ps", title: "Liste os serviços rodando do compose", hint: "docker-compose ps", check: (s) => s._composePs === true },
+      { id: "down", title: "Derrube todos os serviços", hint: "docker-compose down", check: (s) => s.composeUp === false && s._composeWasUp === true },
     ],
   },
   {
@@ -306,8 +135,7 @@ const LEVELS: LevelDef[] = [
         logs: lang === "en" ? [...DOCKER_SIM_EN.starterLogs.level5] : [
           "[INFO] starting nginx 1.25",
           "[INFO] using configuration from /etc/nginx/nginx.conf",
-          "[WARN] EXPECTED_PORT=8080 mas mapeamento foi sobrescrito para 81",
-          "[ERROR] nginx: [emerg] bind() to 0.0.0.0:81 failed — porta destino divergente do esperado pelo serviço (80)",
+          "[INFO] nginx ouvindo em 0.0.0.0:80",
           "[INFO] worker process started — sem clientes conectados nos últimos 8min",
         ],
       });
@@ -318,13 +146,13 @@ const LEVELS: LevelDef[] = [
         id: "ps_a",
         title: "Liste TODOS os containers (rodando ou não): docker ps -a",
         hint: "docker ps -a",
-        check: (s) => (s as any)._listed === true,
+        check: (s) => !!s._listedAll,
       },
       {
         id: "logs",
         title: "Veja os logs do container 'site_quebrado'",
         hint: "docker logs site_quebrado",
-        check: (s) => (s as any)._inspectedSiteQuebrado || (s as any)._loggedSiteQuebrado === true,
+        check: (s) => (s as any)._loggedSiteQuebrado === true,
       },
       {
         id: "inspect",
@@ -354,7 +182,7 @@ const LEVELS: LevelDef[] = [
         id: "verify",
         title: "Confirme que o site responde",
         hint: "curl localhost:8080",
-        check: (s) => (s as any)._curled === true,
+        check: (s) => s._curled === true,
       },
     ],
   },
@@ -459,13 +287,13 @@ const LEVELS: LevelDef[] = [
         id: "run_db",
         title: "Rode postgres na rede 'app-net' com nome 'db'",
         hint: "docker run -d --name db --network app-net -e POSTGRES_PASSWORD=x postgres:16",
-        check: (s) => s.containers.some((c) => c.name === "db" && c.network === "app-net" && c.status === "running"),
+        check: (s) => s.containers.some((c) => c.name === "db" && networksOf(c).includes("app-net") && c.status === "running"),
       },
       {
         id: "run_app",
         title: "Rode um container alpine na MESMA rede com nome 'app'",
         hint: "docker run -d --name app --network app-net alpine sleep 3600",
-        check: (s) => s.containers.some((c) => c.name === "app" && c.network === "app-net" && c.status === "running"),
+        check: (s) => s.containers.some((c) => c.name === "app" && networksOf(c).includes("app-net") && c.status === "running"),
       },
       {
         id: "ping",
@@ -516,7 +344,7 @@ CMD ["node", "dist/server.js"]
         id: "build",
         title: "Construa a imagem 'app:slim' a partir do Dockerfile multi-stage",
         hint: "docker build -t app:slim .",
-        check: (s) => s.images.some((i) => i.name === "app" && i.tag === "slim" && i.builtFromDockerfile),
+        check: (s) => s.images.some((i) => i.name === "app" && i.tag === "slim" && i.multiStage),
       },
       {
         id: "history",
@@ -622,15 +450,21 @@ CMD ["node", "server.js"]
       },
       {
         id: "prune_basic",
-        title: "Limpe containers parados, networks e volumes órfãos",
+        title: "Remova contêineres parados e redes sem uso, preservando o volume nomeado",
         hint: "docker system prune",
-        check: (s) => !s.containers.some((c) => c.status === "stopped") && !s.volumes.some((v) => v.name === "vol_orfao"),
+        check: (s) => !s.containers.some((c) => c.status === "stopped") && s.volumes.some((v) => v.name === "vol_orfao"),
       },
       {
         id: "prune_all",
         title: "Use prune com -a para remover também imagens não usadas",
         hint: "docker system prune -a",
         check: (s) => !s.images.some((i) => i.name === "legado" && i.tag === "old"),
+      },
+      {
+        id: "pull_node",
+        title: "Recupere a imagem node:20 removida pelo prune para comparar os tamanhos",
+        hint: "docker pull node:20",
+        check: (s) => s.images.some(i => i.name === "node" && i.tag === "20"),
       },
       {
         id: "pull_alpine",
@@ -671,6 +505,7 @@ export function DockerSimulator({ onBack }: Props) {
     return localStorage.getItem("docker_sim_intro_seen") ? "playing" : "intro";
   });
   const [introStep, setIntroStep] = useState(0);
+  const [classic, setClassic] = useState(false);
   const [levelIdx, setLevelIdx] = useState(0);
   const [unlocked, setUnlocked] = useState<Set<number>>(new Set([0]));
   const [completed, setCompleted] = useState<Set<number>>(new Set());
@@ -685,7 +520,6 @@ export function DockerSimulator({ onBack }: Props) {
   const [historyIdx, setHistoryIdx] = useState(-1);
   const [editingFile, setEditingFile] = useState<"dockerfile" | "compose" | null>(null);
   const [buildViz, setBuildViz] = useState<{ steps: string[]; isMultiStage: boolean; finalSize: string; revealed: number } | null>(null);
-  const lastBuildTs = useRef<number>(0);
   const [editorContent, setEditorContent] = useState("");
   const [isManualOpen, setIsManualOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -695,27 +529,28 @@ export function DockerSimulator({ onBack }: Props) {
   const mission = level.missions[missionIdx];
   const levelDone = missionIdx >= level.missions.length;
 
-  useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight }); }, [lines]);
-  useEffect(() => { if (phase === "playing") inputRef.current?.focus({ preventScroll: true }); }, [levelIdx, phase]);
+  useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight }); }, [lines, classic]);
+  useEffect(() => { if (phase === "playing" && classic) inputRef.current?.focus({ preventScroll: true }); }, [levelIdx, phase, classic]);
 
   // Animação de layers ao buildar — empilha cada step com delay
   useEffect(() => {
     const ba = state.buildAnimation;
-    if (!ba || ba.ts === lastBuildTs.current) return;
-    lastBuildTs.current = ba.ts;
+    if (!ba) { setBuildViz(null); return; }
     setBuildViz({ steps: ba.steps, isMultiStage: ba.isMultiStage, finalSize: ba.finalSize, revealed: 0 });
     let i = 0;
     const tick = () => {
       i++;
+      const revealed = i;
+      setBuildViz(prev => prev ? { ...prev, revealed } : prev);
       if (i > ba.steps.length) {
         // mantém visível por 4s após completar e desaparece
-        setTimeout(() => setBuildViz(null), 4500);
+        timer = setTimeout(() => setBuildViz(null), 4500);
         return;
       }
-      setBuildViz((prev) => prev ? { ...prev, revealed: i } : prev);
-      setTimeout(tick, 220);
+      timer = setTimeout(tick, 220);
     };
-    setTimeout(tick, 100);
+    let timer = setTimeout(tick, 100);
+    return () => clearTimeout(timer);
   }, [state.buildAnimation?.ts]);
 
   useEffect(() => {
@@ -735,6 +570,9 @@ export function DockerSimulator({ onBack }: Props) {
   const loadLevel = (idx: number) => {
     const targetLevel = localizedLevels[idx];
     setLevelIdx(idx);
+    setInput("");
+    setHistory([]);
+    setHistoryIdx(-1);
     setState(targetLevel.starter(lang));
     setMissionIdx(0);
     setLines([
@@ -745,70 +583,7 @@ export function DockerSimulator({ onBack }: Props) {
   const resetLevel = () => loadLevel(levelIdx);
 
   const out = (text: string) => setLines((l) => [...l, { type: "out", text }]);
-  const err = (text: string) => setLines((l) => [...l, { type: "err", text }]);
   const info = (text: string) => setLines((l) => [...l, { type: "info", text }]);
-
-  const findContainer = (s: State, ref: string): Container | undefined =>
-    s.containers.find((c) => c.id.startsWith(ref) || c.name === ref);
-
-  const parseRunArgs = (args: string): {
-    detach: boolean; name?: string;
-    ports: { host: number; container: number }[];
-    volumes: { host: string; container: string }[];
-    env: Record<string, string>;
-    network?: string;
-    workdir?: string;
-    autoRemove: boolean;
-    restartPolicy?: Container["restartPolicy"];
-    image: string; command: string;
-  } | null => {
-    const tokens = args.match(/(?:[^\s"]+|"[^"]*")+/g) ?? [];
-    let detach = false;
-    let name: string | undefined;
-    let network: string | undefined;
-    let workdir: string | undefined;
-    let autoRemove = false;
-    let restartPolicy: Container["restartPolicy"] | undefined;
-    const env: Record<string, string> = {};
-    const ports: { host: number; container: number }[] = [];
-    const volumes: { host: string; container: string }[] = [];
-    let image = "";
-    let cmd: string[] = [];
-    const stripQuotes = (s: string) => s.replace(/^"(.*)"$/, "$1");
-    for (let i = 0; i < tokens.length; i++) {
-      const t = tokens[i];
-      if (t === "-d" || t === "--detach") detach = true;
-      else if (t === "--rm") autoRemove = true;
-      else if (t === "-it" || t === "-ti" || t === "-i" || t === "-t") { /* ignorar — modo interativo */ }
-      else if (t === "--name") name = tokens[++i];
-      else if (t === "--network" || t === "--net") network = tokens[++i];
-      else if (t === "-w" || t === "--workdir") workdir = tokens[++i];
-      else if (t.startsWith("--restart=")) restartPolicy = t.slice(10) as any;
-      else if (t === "--restart") restartPolicy = tokens[++i] as any;
-      else if (t === "-e" || t === "--env") {
-        const kv = stripQuotes(tokens[++i] ?? "");
-        const eq = kv.indexOf("=");
-        if (eq > 0) env[kv.slice(0, eq)] = kv.slice(eq + 1);
-      } else if (t.startsWith("-e=") || t.startsWith("--env=")) {
-        const kv = stripQuotes(t.slice(t.indexOf("=") + 1));
-        const eq = kv.indexOf("=");
-        if (eq > 0) env[kv.slice(0, eq)] = kv.slice(eq + 1);
-      } else if (t === "--env-file") {
-        i++; // path ignorado — em sim, fingimos que carregou
-      } else if (t === "-p" || t === "--publish") {
-        const v = tokens[++i];
-        const [h, c] = v.split(":").map(Number);
-        ports.push({ host: h, container: c });
-      } else if (t === "-v" || t === "--volume") {
-        const v = tokens[++i];
-        const [h, c] = v.split(":");
-        volumes.push({ host: h, container: c });
-      } else if (!image) image = t;
-      else cmd.push(t);
-    }
-    if (!image) return null;
-    return { detach, name, ports, volumes, env, network, workdir, autoRemove, restartPolicy, image, command: cmd.join(" ") || "(default)" };
-  };
 
   const run = (raw: string) => {
     const cmd = raw.trim();
@@ -848,7 +623,8 @@ export function DockerSimulator({ onBack }: Props) {
       out("  docker network ls | create [--driver bridge] X | rm X | inspect X");
       out("  docker network connect <net> <ctr> | disconnect <net> <ctr> | prune");
       out("");
-      out("  docker-compose up [-d] | down | ps");
+      out("  docker-compose up [-d] | down | ps | logs");
+      out("  docker port <id|nome>                mostra as portas publicadas");
       out("  curl localhost:<porta>               testa porta mapeada");
       out("  clear | reset | help");
       out("");
@@ -859,709 +635,11 @@ export function DockerSimulator({ onBack }: Props) {
     }
     if (cmd === "clear") { setLines([]); return; }
     if (cmd === "reset") { resetLevel(); return; }
-
-    // curl localhost:<port>
-    const curlMatch = cmd.match(/^curl\s+localhost:(\d+)$/);
-    if (curlMatch) {
-      const port = Number(curlMatch[1]);
-      const c = state.containers.find((c) => c.status === "running" && c.ports.some((p) => p.host === port));
-      if (!c) { err(`curl: (7) Failed to connect to localhost port ${port}: Connection refused`); return; }
-      out(`<!DOCTYPE html>\n<html><body><h1>Welcome to nginx (container ${c.id.slice(0, 12)})</h1></body></html>`);
-      setState((s) => ({ ...s, _curled: true } as any));
-      return;
-    }
-
-    // docker-compose
-    if (cmd.startsWith("docker-compose ") || cmd.startsWith("docker compose ")) {
-      const sub = cmd.replace(/^docker[- ]compose\s+/, "");
-      setState((s) => execCompose(s, sub, { out, err }) ?? s);
-      return;
-    }
-
-    if (!cmd.startsWith("docker ")) { err(isEn ? DOCKER_SIM_EN.terminal.cmdNotFound(cmd) : `comando não reconhecido: ${cmd}`); return; }
-    const args = cmd.slice(7).trim();
-    setState((s) => execDocker(s, args, { out, err, info }) ?? s);
-  };
-
-  const execDocker = (s: State, args: string, io: { out: (x: string) => void; err: (x: string) => void; info: (x: string) => void }): State | null => {
-    const next: State = JSON.parse(JSON.stringify(s));
-
-    // pull
-    const pullMatch = args.match(/^pull\s+(\S+)$/);
-    if (pullMatch) {
-      const ref = pullMatch[1];
-      const [name, tag = "latest"] = ref.split(":");
-      const remote = s.registry.find((i) => i.name === name && i.tag === tag);
-      if (!remote) { io.err(`Error: image '${ref}' not found in registry`); return null; }
-      if (s.images.some((i) => i.name === name && i.tag === tag)) { io.out(`${name}:${tag} already up to date`); return null; }
-      next.images.push({ ...remote });
-      io.out(`Using default tag: ${tag}`);
-      io.out(`${tag}: Pulling from library/${name}`);
-      io.out(`Pulled image: ${name}:${tag} (${remote.size}, id: ${remote.id.slice(0, 12)})`);
-      return next;
-    }
-
-    if (args === "images") {
-      io.out("REPOSITORY        TAG       IMAGE ID       SIZE");
-      if (!s.images.length) io.out(isEn ? DOCKER_SIM_EN.terminal.noLocalImages : "(nenhuma imagem local)");
-      s.images.forEach((i) => io.out(`${i.name.padEnd(18)}${i.tag.padEnd(10)}${i.id.slice(0, 12).padEnd(15)}${i.size}`));
-      const hasFat = s.images.some((i) => i.name === "node" && i.tag === "20");
-      const hasAlpine = s.images.some((i) => i.name === "node" && /alpine/.test(i.tag));
-      if (hasFat && hasAlpine) (next as any)._comparedSizes = true;
-      return next;
-    }
-
-    // ps
-    const psMatch = args.match(/^ps(\s+-a)?$/);
-    if (psMatch) {
-      const all = !!psMatch[1];
-      const list = all ? s.containers : s.containers.filter((c) => c.status === "running");
-      io.out("CONTAINER ID   IMAGE                 STATUS      PORTS              NAME");
-      if (!list.length) io.out(isEn ? DOCKER_SIM_EN.terminal.noContainers : "(nenhum container)");
-      list.forEach((c) => {
-        const ports = c.ports.map((p) => `${p.host}->${p.container}/tcp`).join(", ") || "—";
-        io.out(`${c.id.slice(0, 12).padEnd(15)}${c.imageRef.padEnd(22)}${c.status.padEnd(12)}${ports.padEnd(19)}${c.name}`);
-      });
-      (next as any)._listed = true;
-      return next;
-    }
-
-    // run
-    if (args.startsWith("run ") || args === "run") {
-      const parsed = parseRunArgs(args.slice(3).trim());
-      if (!parsed) { io.err(isEn ? DOCKER_SIM_EN.terminal.runImageRequired : "docker run: imagem obrigatória"); return null; }
-      const [imgName, imgTag = "latest"] = parsed.image.split(":");
-      let img = s.images.find((i) => i.name === imgName && i.tag === imgTag);
-      if (!img) {
-        const remote = s.registry.find((i) => i.name === imgName && i.tag === imgTag);
-        if (!remote) { io.err(`Unable to find image '${parsed.image}' locally and not in registry`); return null; }
-        io.out(`Unable to find image '${parsed.image}' locally`);
-        io.out(`${imgTag}: Pulling from library/${imgName}`);
-        next.images.push({ ...remote });
-        img = remote;
-      }
-      const id = randId();
-      const name = parsed.name ?? randName();
-      if (s.containers.some((c) => c.name === name)) { io.err(isEn ? DOCKER_SIM_EN.terminal.conflictContainerName(name) : `Conflict: container name '${name}' já em uso`); return null; }
-      // Validar network: deve existir
-      const targetNet = parsed.network ?? "bridge";
-      if (!s.networks.some((n) => n.name === targetNet)) {
-        io.err(`Error response from daemon: network ${targetNet} not found`);
-        return null;
-      }
-      // Auto-criar volume nomeado se -v <nome>:<path> e nome não existe ainda (comportamento real do Docker)
-      parsed.volumes.forEach((vol) => {
-        const isNamed = !vol.host.startsWith("/") && !vol.host.startsWith(".") && !vol.host.includes("\\");
-        if (isNamed && !next.volumes.some((v) => v.name === vol.host)) {
-          next.volumes.push({
-            name: vol.host, driver: "local",
-            mountpoint: `/var/lib/docker/volumes/${vol.host}/_data`,
-            createdAt: Date.now(),
-          });
-        }
-      });
-      // Mesclar env: ENV do Dockerfile (defaults da imagem) + -e (override)
-      const mergedEnv = { ...(img.defaultEnv ?? {}), ...parsed.env };
-      const container: Container = {
-        id, name, imageRef: `${imgName}:${imgTag}`, command: parsed.command,
-        status: "running", ports: parsed.ports, volumes: parsed.volumes,
-        env: mergedEnv, network: targetNet,
-        workdir: parsed.workdir, autoRemove: parsed.autoRemove, restartPolicy: parsed.restartPolicy,
-        createdAt: Date.now(),
-        logs: [`[${new Date().toISOString()}] Started container from ${imgName}:${imgTag}${parsed.network ? ` on network ${parsed.network}` : ""}`],
-      };
-      next.containers.push(container);
-      io.out(parsed.detach ? id : (isEn ? DOCKER_SIM_EN.terminal.runningForeground(id) : `${id}\n(running in foreground — Ctrl+C para sair)`));
-      return next;
-    }
-
-    // stop
-    const stopMatch = args.match(/^stop\s+(\S+)$/);
-    if (stopMatch) {
-      const c = findContainer(s, stopMatch[1]);
-      if (!c) { io.err(`No such container: ${stopMatch[1]}`); return null; }
-      if (c.autoRemove) {
-        next.containers = next.containers.filter((x) => x.id !== c.id);
-        io.out(c.name);
-        io.info(isEn ? DOCKER_SIM_EN.terminal.autoRemoved(c.name) : `(--rm: container '${c.name}' removido automaticamente)`);
-        return next;
-      }
-      const idx = next.containers.findIndex((x) => x.id === c.id);
-      next.containers[idx] = { ...c, status: "stopped" };
-      io.out(c.name);
-      return next;
-    }
-
-    // start
-    const startMatch = args.match(/^start\s+(\S+)$/);
-    if (startMatch) {
-      const c = findContainer(s, startMatch[1]);
-      if (!c) { io.err(`No such container: ${startMatch[1]}`); return null; }
-      const idx = next.containers.findIndex((x) => x.id === c.id);
-      next.containers[idx] = { ...c, status: "running" };
-      io.out(c.name);
-      return next;
-    }
-
-    // restart
-    const restartMatch = args.match(/^restart\s+(\S+)$/);
-    if (restartMatch) {
-      const c = findContainer(s, restartMatch[1]);
-      if (!c) { io.err(`No such container: ${restartMatch[1]}`); return null; }
-      const idx = next.containers.findIndex((x) => x.id === c.id);
-      next.containers[idx] = { ...c, status: "running", logs: [...c.logs, `[${new Date().toISOString()}] Restarted`] };
-      io.out(c.name);
-      return next;
-    }
-
-    // rm
-    const rmMatch = args.match(/^rm\s+(-f\s+)?(\S+)$/);
-    if (rmMatch) {
-      const force = !!rmMatch[1];
-      const c = findContainer(s, rmMatch[2]);
-      if (!c) { io.err(`No such container: ${rmMatch[2]}`); return null; }
-      if (c.status === "running" && !force) { io.err(isEn ? DOCKER_SIM_EN.terminal.cannotRemoveRunning(c.name) : `Cannot remove running container ${c.name}. Pare antes ou use -f.`); return null; }
-      next.containers = next.containers.filter((x) => x.id !== c.id);
-      io.out(c.name);
-      return next;
-    }
-
-    // rmi
-    const rmiMatch = args.match(/^rmi\s+(\S+)$/);
-    if (rmiMatch) {
-      const ref = rmiMatch[1];
-      const [n, t = "latest"] = ref.split(":");
-      const img = s.images.find((i) => i.name === n && i.tag === t);
-      if (!img) { io.err(`No such image: ${ref}`); return null; }
-      if (s.containers.some((c) => c.imageRef === `${n}:${t}`)) { io.err(isEn ? DOCKER_SIM_EN.terminal.imageInUse(ref) : `Image ${ref} está em uso por containers — remova-os primeiro`); return null; }
-      next.images = next.images.filter((i) => !(i.name === n && i.tag === t));
-      io.out(`Untagged: ${n}:${t}\nDeleted: ${img.id.slice(0, 12)}`);
-      return next;
-    }
-
-    // logs (com -f / --follow)
-    const logsMatch = args.match(/^logs\s+(?:(-f|--follow|--tail\s+\d+)\s+)?(\S+)$/);
-    if (logsMatch) {
-      const flag = logsMatch[1];
-      const c = findContainer(s, logsMatch[2]);
-      if (!c) { io.err(`No such container: ${logsMatch[2]}`); return null; }
-      c.logs.forEach((l) => io.out(l));
-      if (flag === "-f" || flag === "--follow") {
-        io.info(isEn ? DOCKER_SIM_EN.terminal.followingLogs : "[seguindo logs em tempo real — Ctrl+C para sair (simulado)]");
-      }
-      if (c.name === "site_quebrado") (next as any)._loggedSiteQuebrado = true;
-      return next;
-    }
-
-    // inspect (container ou imagem)
-    const inspectMatch = args.match(/^inspect\s+(\S+)$/);
-    if (inspectMatch) {
-      const ref = inspectMatch[1];
-      const c = findContainer(s, ref);
-      if (c) {
-        const portsObj: any = {};
-        c.ports.forEach((p) => { portsObj[`${p.container}/tcp`] = [{ HostIp: "0.0.0.0", HostPort: String(p.host) }]; });
-        const mounts = c.volumes.map((v) => ({
-          Type: v.host.includes("/") ? "bind" : "volume",
-          Source: v.host, Destination: v.container, Mode: "rw", RW: true,
-        }));
-        const data = [{
-          Id: c.id,
-          Name: `/${c.name}`,
-          Image: c.imageRef,
-          State: { Status: c.status, Running: c.status === "running", StartedAt: new Date(c.createdAt).toISOString() },
-          Config: {
-            Image: c.imageRef,
-            Cmd: c.command === "(default)" ? null : c.command.split(" "),
-            WorkingDir: c.workdir ?? "",
-            Env: Object.entries(c.env).map(([k, v]) => `${k}=${v}`),
-          },
-          NetworkSettings: {
-            Networks: { [c.network]: { IPAddress: `172.17.0.${(parseInt(c.id.slice(0, 4), 16) % 250) + 2}` } },
-            Ports: portsObj,
-          },
-          Mounts: mounts,
-        }];
-        JSON.stringify(data, null, 2).split("\n").forEach((line) => io.out(line));
-        if (c.name === "site_quebrado") (next as any)._inspectedSiteQuebrado = true;
-        if (c.name === "db" && Object.keys(c.env).length > 0) (next as any)._inspectedEnvDb = true;
-        return next;
-      }
-      const [n, t = "latest"] = ref.split(":");
-      const img = s.images.find((i) => i.name === n && i.tag === t);
-      if (img) {
-        const data = [{
-          Id: `sha256:${img.id}`,
-          RepoTags: [`${img.name}:${img.tag}`],
-          Size: img.size,
-          BuiltFromDockerfile: !!img.builtFromDockerfile,
-        }];
-        JSON.stringify(data, null, 2).split("\n").forEach((line) => io.out(line));
-        return null;
-      }
-      io.err(`Error: No such object: ${ref}`);
-      return null;
-    }
-
-    // exec
-    const execShellMatch = args.match(/^exec\s+(?:-it\s+|-i\s+|-t\s+)?(\S+)\s+(sh|bash|\/bin\/sh|\/bin\/bash)$/);
-    if (execShellMatch) {
-      const c = findContainer(s, execShellMatch[1]);
-      if (!c) { io.err(`No such container: ${execShellMatch[1]}`); return null; }
-      if (c.status !== "running") { io.err(`Error response from daemon: container ${c.name} is not running`); return null; }
-      io.info(isEn ? DOCKER_SIM_EN.terminal.openingShell(c.name) : `[abrindo shell em '${c.name}' — sessão simulada]`);
-      io.out(`/ # _`);
-      io.info(isEn ? DOCKER_SIM_EN.terminal.execTip(c.name) : `(dica: 'docker exec ${c.name} <cmd>' executa um único comando — ex: 'docker exec ${c.name} env')`);
-      return null;
-    }
-    const execMatch = args.match(/^exec\s+(?:-it\s+|-i\s+|-t\s+)?(\S+)\s+(.+)$/);
-    if (execMatch) {
-      const c = findContainer(s, execMatch[1]);
-      if (!c) { io.err(`No such container: ${execMatch[1]}`); return null; }
-      if (c.status !== "running") { io.err(`Error response from daemon: container ${c.name} is not running`); return null; }
-      const command = execMatch[2].trim();
-      if (command === "ls" || command === "ls /") io.out("bin  dev  etc  home  lib  opt  proc  root  sbin  tmp  usr  var");
-      else if (command === "ls /app") io.out("package.json  node_modules  server.js");
-      else if (command.startsWith("echo ")) io.out(command.slice(5).replace(/["']/g, ""));
-      else if (command === "whoami") io.out("root");
-      else if (command === "pwd") io.out(c.workdir || "/");
-      else if (command === "uname -a") io.out("Linux container 5.15.0 #1 SMP x86_64 GNU/Linux");
-      else if (command === "env") {
-        const entries = Object.entries(c.env);
-        if (!entries.length) io.out("PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nHOSTNAME=" + c.id.slice(0, 12));
-        else entries.forEach(([k, v]) => io.out(`${k}=${v}`));
-        if (c.name === "db" && entries.length > 0) (next as any)._execEnvSeen = true;
-      }
-      else if (command === "ps" || command === "ps aux") {
-        io.out("  PID USER       TIME  COMMAND");
-        io.out("    1 root       0:00  " + (c.command === "(default)" ? "/docker-entrypoint.sh" : c.command));
-        io.out("   42 root       0:00  ps");
-      }
-      else if (command.startsWith("cat ")) {
-        const file = command.slice(4).trim();
-        if (file === "/etc/hostname") io.out(c.id.slice(0, 12));
-        else if (file === "/etc/os-release") io.out('PRETTY_NAME="Alpine Linux v3.19"\nID=alpine\nVERSION_ID=3.19.1');
-        else io.err(`cat: can't open '${file}': No such file or directory`);
-      }
-      else if (command.startsWith("ping ") || command.startsWith("ping -c")) {
-        // ping <host> — resolução por DNS interna do Docker funciona apenas em networks customizadas
-        const targetName = command.replace(/^ping\s+(?:-c\s+\d+\s+)?/, "").trim();
-        const target = s.containers.find((x) => x.name === targetName && x.status === "running");
-        const isCustomNet = c.network !== "bridge" && c.network !== "host" && c.network !== "none";
-        if (!target) {
-          io.err(`ping: bad address '${targetName}'`);
-        } else if (target.network !== c.network) {
-          io.err(isEn ? DOCKER_SIM_EN.terminal.pingDifferentNet(targetName, c.network, target.network) : `ping: bad address '${targetName}' — não está na mesma network ('${c.network}' vs '${target.network}')`);
-        } else if (!isCustomNet) {
-          io.err(isEn ? DOCKER_SIM_EN.terminal.pingBridgeOnly(targetName) : `ping: bad address '${targetName}' — DNS interno só funciona em networks customizadas (você está em 'bridge')`);
-        } else {
-          const ip = `172.18.0.${(parseInt(target.id.slice(0, 4), 16) % 250) + 2}`;
-          io.out(`PING ${targetName} (${ip}): 56 data bytes`);
-          io.out(`64 bytes from ${ip}: seq=0 ttl=64 time=0.123 ms`);
-          io.out(`64 bytes from ${ip}: seq=1 ttl=64 time=0.098 ms`);
-          io.out(`--- ${targetName} ping statistics ---`);
-          io.out(`2 packets transmitted, 2 packets received, 0% packet loss`);
-          if (targetName === "db") (next as any)._pingedDb = true;
-        }
-      }
-      else io.out(isEn ? DOCKER_SIM_EN.terminal.simulatedCmd(command) : `(simulado) ${command}`);
-      return next;
-    }
-
-    // build
-    const buildMatch = args.match(/^build\s+-t\s+(\S+)\s+\.$/);
-    if (buildMatch) {
-      if (!s.dockerfile.trim()) { io.err(isEn ? DOCKER_SIM_EN.terminal.noDockerfile : "Erro: nenhum Dockerfile encontrado. Edite o arquivo primeiro."); return null; }
-      const ref = buildMatch[1];
-      const [n, t = "latest"] = ref.split(":");
-      const lines = s.dockerfile.split("\n").filter((l) => l.trim() && !l.startsWith("#"));
-      io.out(`Sending build context to Docker daemon ...`);
-      // Detectar multi-stage (FROM ... AS ...)
-      const fromLines = lines.filter((l) => /^FROM\s/i.test(l.trim()));
-      const stageNames = lines.filter((l) => /^FROM\s+\S+\s+AS\s+\S+/i.test(l.trim()))
-        .map((l) => l.trim().match(/^FROM\s+\S+\s+AS\s+(\S+)/i)?.[1] ?? "");
-      const isMultiStage = stageNames.length > 0 && fromLines.length > 1;
-      // Última stage define a imagem de base (e portanto o tamanho)
-      const lastFrom = fromLines[fromLines.length - 1] ?? "FROM node:20";
-      const baseImageRef = lastFrom.trim().match(/^FROM\s+(\S+)/i)?.[1] ?? "node:20";
-      const isAlpineBase = /alpine/i.test(baseImageRef);
-      const isSlimBase = /slim/i.test(baseImageRef);
-      // Parsear ENV e EXPOSE
-      const defaultEnv: Record<string, string> = {};
-      let exposedPort: number | undefined;
-      let copyFromCount = 0;
-      lines.forEach((l, i) => {
-        const trimmed = l.trim();
-        io.out(`Step ${i + 1}/${lines.length} : ${trimmed}`);
-        const envMatch = trimmed.match(/^ENV\s+(.+)$/i);
-        if (envMatch) {
-          const rest = envMatch[1];
-          if (rest.includes("=")) {
-            const pairs = rest.match(/(\w+)=("[^"]*"|\S+)/g) ?? [];
-            pairs.forEach((p) => {
-              const eq = p.indexOf("=");
-              const k = p.slice(0, eq);
-              const v = p.slice(eq + 1).replace(/^"|"$/g, "");
-              defaultEnv[k] = v;
-            });
-          } else {
-            const [k, ...vparts] = rest.split(/\s+/);
-            defaultEnv[k] = vparts.join(" ").replace(/^"|"$/g, "");
-          }
-        }
-        const exposeMatch = trimmed.match(/^EXPOSE\s+(\d+)/i);
-        if (exposeMatch) exposedPort = Number(exposeMatch[1]);
-        // COPY --from=<stage> indica multi-stage real (pega artefatos da stage anterior)
-        if (/^COPY\s+--from=/i.test(trimmed)) copyFromCount++;
-      });
-      const id = randId();
-      // Tamanho final calculado a partir da base + impacto multi-stage
-      // Multi-stage com COPY --from corta TUDO que não for usado na última stage
-      let baseSize = 287; // padrão para node:20
-      if (isAlpineBase) baseSize = isMultiStage ? 50 : 150;
-      else if (isSlimBase) baseSize = isMultiStage ? 130 : 240;
-      else baseSize = isMultiStage && copyFromCount > 0 ? 200 : 287;
-      const size = `${baseSize}MB`;
-      next.images = next.images.filter((i) => !(i.name === n && i.tag === t));
-      next.images.push({
-        name: n, tag: t, id, size,
-        builtFromDockerfile: true,
-        defaultEnv: Object.keys(defaultEnv).length > 0 ? defaultEnv : undefined,
-        exposedPort,
-      });
-      if (isMultiStage) {
-        io.out(isEn ? DOCKER_SIM_EN.terminal.multiStageDetected(fromLines.length, copyFromCount) : `(multi-stage detectado: ${fromLines.length} stages, ${copyFromCount} COPY --from — imagem final enxuta)`);
-      }
-      if (isAlpineBase) io.out(isEn ? DOCKER_SIM_EN.terminal.alpineBase : `(base alpine: imagem ultra-leve — ótimo para produção)`);
-      io.out(`Successfully built ${id.slice(0, 12)}`);
-      io.out(`Successfully tagged ${n}:${t}`);
-      // dispara animação visual de layers
-      next.buildAnimation = {
-        steps: lines.map((l) => l.trim()),
-        isMultiStage,
-        finalSize: size,
-        ts: Date.now(),
-      };
-      return next;
-    }
-
-    // ===== docker volume * =====
-    if (args === "volume ls" || args === "volume list") {
-      io.out("DRIVER    VOLUME NAME");
-      if (!s.volumes.length) io.out(isEn ? DOCKER_SIM_EN.terminal.noVolumes : "(nenhum volume)");
-      s.volumes.forEach((v) => io.out(`${v.driver.padEnd(10)}${v.name}`));
-      (next as any)._listedVolumes = true;
-      return next;
-    }
-    const volCreateMatch = args.match(/^volume\s+create\s+(\S+)$/);
-    if (volCreateMatch) {
-      const vname = volCreateMatch[1];
-      if (s.volumes.some((v) => v.name === vname)) { io.err(`Error: volume '${vname}' already exists`); return null; }
-      next.volumes.push({ name: vname, driver: "local", mountpoint: `/var/lib/docker/volumes/${vname}/_data`, createdAt: Date.now() });
-      io.out(vname);
-      return next;
-    }
-    const volRmMatch = args.match(/^volume\s+rm\s+(\S+)$/);
-    if (volRmMatch) {
-      const vname = volRmMatch[1];
-      const v = s.volumes.find((x) => x.name === vname);
-      if (!v) { io.err(`Error: no such volume: ${vname}`); return null; }
-      const inUse = s.containers.find((c) => c.volumes.some((vol) => vol.host === vname));
-      if (inUse) { io.err(`Error response from daemon: remove ${vname}: volume is in use - [${inUse.id.slice(0, 12)}]`); return null; }
-      next.volumes = next.volumes.filter((x) => x.name !== vname);
-      io.out(vname);
-      return next;
-    }
-    const volInspectMatch = args.match(/^volume\s+inspect\s+(\S+)$/);
-    if (volInspectMatch) {
-      const v = s.volumes.find((x) => x.name === volInspectMatch[1]);
-      if (!v) { io.err(`Error: no such volume: ${volInspectMatch[1]}`); return null; }
-      JSON.stringify([{ Name: v.name, Driver: v.driver, Mountpoint: v.mountpoint, CreatedAt: new Date(v.createdAt).toISOString(), Scope: "local" }], null, 2)
-        .split("\n").forEach((line) => io.out(line));
-      return null;
-    }
-    if (args === "volume prune" || args === "volume prune -f") {
-      const used = new Set(s.containers.flatMap((c) => c.volumes.map((v) => v.host)));
-      const removed = s.volumes.filter((v) => !used.has(v.name));
-      next.volumes = s.volumes.filter((v) => used.has(v.name));
-      io.out("Deleted Volumes:");
-      removed.forEach((v) => io.out(v.name));
-      io.out(`Total reclaimed space: ${removed.length * 50}MB`);
-      return next;
-    }
-
-    // ===== docker network * =====
-    if (args === "network ls" || args === "network list") {
-      io.out("NETWORK ID     NAME              DRIVER    SCOPE");
-      s.networks.forEach((n) => io.out(`${n.id.slice(0, 12).padEnd(15)}${n.name.padEnd(18)}${n.driver.padEnd(10)}${n.scope}`));
-      return null;
-    }
-    const netCreateMatch = args.match(/^network\s+create\s+(?:--driver\s+(\S+)\s+)?(\S+)$/);
-    if (netCreateMatch) {
-      const driver = netCreateMatch[1] ?? "bridge";
-      const nname = netCreateMatch[2];
-      if (s.networks.some((n) => n.name === nname)) { io.err(`Error response from daemon: network with name ${nname} already exists`); return null; }
-      const id = randId();
-      next.networks.push({ id, name: nname, driver, scope: "local", createdAt: Date.now() });
-      io.out(id);
-      return next;
-    }
-    const netRmMatch = args.match(/^network\s+rm\s+(\S+)$/);
-    if (netRmMatch) {
-      const nname = netRmMatch[1];
-      if (["bridge", "host", "none"].includes(nname)) { io.err(`Error response from daemon: ${nname} is a pre-defined network and cannot be removed`); return null; }
-      const n = s.networks.find((x) => x.name === nname);
-      if (!n) { io.err(`Error: No such network: ${nname}`); return null; }
-      const attached = s.containers.some((c) => c.network === nname);
-      if (attached) { io.err(`Error response from daemon: error while removing network: network ${nname} has active endpoints`); return null; }
-      next.networks = next.networks.filter((x) => x.name !== nname);
-      io.out(nname);
-      return next;
-    }
-    const netInspectMatch = args.match(/^network\s+inspect\s+(\S+)$/);
-    if (netInspectMatch) {
-      const n = s.networks.find((x) => x.name === netInspectMatch[1]);
-      if (!n) { io.err(`Error: No such network: ${netInspectMatch[1]}`); return null; }
-      const containers: any = {};
-      s.containers.filter((c) => c.network === n.name).forEach((c) => {
-        containers[c.id] = { Name: c.name, IPv4Address: `172.18.0.${(parseInt(c.id.slice(0, 4), 16) % 250) + 2}/16` };
-      });
-      JSON.stringify([{ Id: n.id, Name: n.name, Driver: n.driver, Scope: n.scope, Containers: containers, Created: new Date(n.createdAt).toISOString() }], null, 2)
-        .split("\n").forEach((line) => io.out(line));
-      if (n.name === "app-net") (next as any)._inspectedAppNet = true;
-      return next;
-    }
-    const netConnectMatch = args.match(/^network\s+connect\s+(\S+)\s+(\S+)$/);
-    if (netConnectMatch) {
-      const n = s.networks.find((x) => x.name === netConnectMatch[1]);
-      const c = findContainer(s, netConnectMatch[2]);
-      if (!n) { io.err(`Error: No such network: ${netConnectMatch[1]}`); return null; }
-      if (!c) { io.err(`No such container: ${netConnectMatch[2]}`); return null; }
-      const idx = next.containers.findIndex((x) => x.id === c.id);
-      next.containers[idx] = { ...c, network: n.name };
-      io.out("");
-      return next;
-    }
-    const netDisconnectMatch = args.match(/^network\s+disconnect\s+(\S+)\s+(\S+)$/);
-    if (netDisconnectMatch) {
-      const c = findContainer(s, netDisconnectMatch[2]);
-      if (!c) { io.err(`No such container: ${netDisconnectMatch[2]}`); return null; }
-      const idx = next.containers.findIndex((x) => x.id === c.id);
-      next.containers[idx] = { ...c, network: "bridge" };
-      io.out("");
-      return next;
-    }
-    if (args === "network prune" || args === "network prune -f") {
-      const used = new Set(s.containers.map((c) => c.network).concat(["bridge", "host", "none"]));
-      const removed = s.networks.filter((n) => !used.has(n.name));
-      next.networks = s.networks.filter((n) => used.has(n.name));
-      io.out("Deleted Networks:");
-      removed.forEach((n) => io.out(n.name));
-      return next;
-    }
-
-    // ===== docker tag <src>[:tag] <dst>[:tag] =====
-    const tagMatch = args.match(/^tag\s+(\S+)\s+(\S+)$/);
-    if (tagMatch) {
-      const [srcN, srcT = "latest"] = tagMatch[1].split(":");
-      const [dstN, dstT = "latest"] = tagMatch[2].split(":");
-      const src = s.images.find((i) => i.name === srcN && i.tag === srcT);
-      if (!src) { io.err(`Error response from daemon: No such image: ${tagMatch[1]}`); return null; }
-      // remove qualquer destino prévio com mesmo nome:tag (re-tag substitui)
-      next.images = next.images.filter((i) => !(i.name === dstN && i.tag === dstT));
-      next.images.push({ ...src, name: dstN, tag: dstT }); // mesmo id — alias
-      return next;
-    }
-
-    // ===== docker login =====
-    if (args === "login" || args.startsWith("login ")) {
-      const userMatch = args.match(/^login(?:\s+(?:-u\s+)?(\S+))?/);
-      const user = userMatch?.[1] ?? (isEn ? DOCKER_SIM_EN.terminal.defaultUser : "operador");
-      io.out(`Login Succeeded`);
-      io.info(`Logged in as: ${user}`);
-      next.loggedIn = user;
-      return next;
-    }
-
-    if (args === "logout") {
-      io.out("Removing login credentials for https://index.docker.io/v1/");
-      next.loggedIn = undefined;
-      return next;
-    }
-
-    // ===== docker push <name>[:tag] =====
-    const pushMatch = args.match(/^push\s+(\S+)$/);
-    if (pushMatch) {
-      const ref = pushMatch[1];
-      const [n, t = "latest"] = ref.split(":");
-      if (!s.loggedIn) { io.err(isEn ? DOCKER_SIM_EN.terminal.pushDenied : `denied: requested access to the resource is denied — use 'docker login' primeiro`); return null; }
-      const img = s.images.find((i) => i.name === n && i.tag === t);
-      if (!img) { io.err(`An image does not exist locally with the tag: ${ref}`); return null; }
-      io.out(`The push refers to repository [docker.io/${s.loggedIn}/${n}]`);
-      io.out(`${img.id.slice(0, 12)}: Pushing image layer...`);
-      io.out(`${img.id.slice(0, 12)}: Pushed`);
-      io.out(`${t}: digest: sha256:${img.id}${"a".repeat(40)} size: ${img.size}`);
-      // adiciona ao registry simulado (substitui se já existe)
-      next.registry = next.registry.filter((i) => !(i.name === n && i.tag === t));
-      next.registry.push({ ...img, size: img.size });
-      return next;
-    }
-
-    // ===== docker history <image> =====
-    const historyMatch = args.match(/^history\s+(\S+)$/);
-    if (historyMatch) {
-      const ref = historyMatch[1];
-      const [n, t = "latest"] = ref.split(":");
-      const img = s.images.find((i) => i.name === n && i.tag === t);
-      if (!img) { io.err(`Error: No such image: ${ref}`); return null; }
-      io.out("IMAGE          CREATED        CREATED BY                                          SIZE");
-      if (img.builtFromDockerfile && s.dockerfile.trim()) {
-        const lines = s.dockerfile.split("\n").filter((l) => l.trim() && !l.startsWith("#"));
-        const fromIdxs = lines.map((l, i) => /^FROM\s/i.test(l.trim()) ? i : -1).filter((i) => i >= 0);
-        const lastStageStart = fromIdxs[fromIdxs.length - 1] ?? 0;
-        const stageLines = lines.slice(lastStageStart);
-        stageLines.forEach((l, i) => {
-          const cmd = l.trim();
-          const layerSize = cmd.startsWith("RUN") ? "120MB" : cmd.startsWith("COPY") || cmd.startsWith("ADD") ? "8MB" : "0B";
-          io.out(`${i === 0 ? img.id.slice(0, 12) : "<missing>".padEnd(13)}  3 minutes ago  /bin/sh -c #(nop) ${cmd.length > 45 ? cmd.slice(0, 44) + "…" : cmd.padEnd(45)} ${layerSize}`);
-        });
-      } else {
-        io.out(`${img.id.slice(0, 12)}  2 weeks ago    /bin/sh -c #(nop) CMD ["/${n}"]                ${img.size}`);
-      }
-      if (n === "app" && t === "slim") (next as any)._historiedAppSlim = true;
-      return next;
-    }
-
-    // ===== docker stats (snapshot, simulado) =====
-    if (args === "stats" || args === "stats --no-stream") {
-      io.out("CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O");
-      const running = s.containers.filter((c) => c.status === "running");
-      if (!running.length) io.out(isEn ? DOCKER_SIM_EN.terminal.noRunningContainers : "(nenhum container rodando)");
-      running.forEach((c) => {
-        const seed = parseInt(c.id.slice(0, 4), 16);
-        const cpu = ((seed % 50) + 5).toFixed(1);
-        const memUsed = (seed % 380) + 20;
-        const memMax = c.imageRef.includes("postgres") ? 512 : 256;
-        const memPct = ((memUsed / memMax) * 100).toFixed(1);
-        const net = `${(seed % 50) / 10}MB / ${(seed % 30) / 10}MB`;
-        io.out(`${c.id.slice(0, 12).padEnd(15)}${c.name.padEnd(18)}${cpu}%      ${memUsed}MiB / ${memMax}MiB        ${memPct}%      ${net}`);
-      });
-      return null;
-    }
-
-    // ===== docker system prune [-a] [-f] / df / info =====
-    if (args.startsWith("system prune") || args === "system prune") {
-      const all = /(?:^|\s)(-a|--all)(?:\s|$)/.test(args);
-      // remove containers parados
-      const stoppedIds = s.containers.filter((c) => c.status === "stopped").map((c) => c.id);
-      next.containers = s.containers.filter((c) => c.status === "running");
-      // remove networks não usadas
-      const usedNets = new Set(next.containers.map((c) => c.network).concat(["bridge", "host", "none"]));
-      next.networks = s.networks.filter((nw) => usedNets.has(nw.name));
-      // remove volumes dangling
-      const usedVols = new Set(next.containers.flatMap((c) => c.volumes.map((v) => v.host)));
-      const removedVols = s.volumes.filter((v) => !usedVols.has(v.name));
-      next.volumes = s.volumes.filter((v) => usedVols.has(v.name));
-      // remove imagens dangling (com -a, remove todas que não estão em uso)
-      let removedImgs: Image[] = [];
-      if (all) {
-        const usedImgs = new Set(next.containers.map((c) => c.imageRef));
-        removedImgs = s.images.filter((i) => !usedImgs.has(`${i.name}:${i.tag}`));
-        next.images = s.images.filter((i) => usedImgs.has(`${i.name}:${i.tag}`));
-      }
-      io.out("Deleted Containers:");
-      stoppedIds.forEach((id) => io.out(id));
-      if (removedImgs.length) {
-        io.out("Deleted Images:");
-        removedImgs.forEach((i) => io.out(`untagged: ${i.name}:${i.tag}`));
-      }
-      if (removedVols.length) {
-        io.out("Deleted Volumes:");
-        removedVols.forEach((v) => io.out(v.name));
-      }
-      const reclaim = removedImgs.length * 200 + removedVols.length * 50 + stoppedIds.length * 5;
-      io.out(`Total reclaimed space: ${reclaim}MB`);
-      return next;
-    }
-
-    if (args === "system df") {
-      io.out("TYPE            TOTAL     ACTIVE     SIZE      RECLAIMABLE");
-      io.out(`Images          ${String(s.images.length).padEnd(10)}${String(s.containers.length).padEnd(11)}${s.images.length * 200}MB     ${(s.images.length - s.containers.length) * 200}MB`);
-      io.out(`Containers      ${String(s.containers.length).padEnd(10)}${String(s.containers.filter((c) => c.status === "running").length).padEnd(11)}${s.containers.length * 5}MB       ${s.containers.filter((c) => c.status === "stopped").length * 5}MB`);
-      io.out(`Local Volumes   ${String(s.volumes.length).padEnd(10)}${String(s.volumes.length).padEnd(11)}${s.volumes.length * 50}MB      0MB`);
-      (next as any)._dfSeen = true;
-      return next;
-    }
-
-    io.err(isEn ? DOCKER_SIM_EN.terminal.unsupportedDockerCmd(args) : `docker: '${args}' não suportado neste simulador. Use 'help'.`);
-    return null;
-  };
-
-  const execCompose = (s: State, sub: string, io: { out: (x: string) => void; err: (x: string) => void }): State | null => {
-    const next: State = JSON.parse(JSON.stringify(s));
-    if (sub === "up" || sub === "up -d" || sub === "up --detach") {
-      if (!s.composeFile.trim()) { io.err(isEn ? DOCKER_SIM_EN.terminal.noComposeFile : "Erro: docker-compose.yml não encontrado"); return null; }
-      // parse rough: pegar service names após "services:"
-      const services: string[] = [];
-      let inServices = false;
-      s.composeFile.split("\n").forEach((line) => {
-        if (/^services:/.test(line)) inServices = true;
-        else if (/^\w/.test(line) && !line.startsWith(" ")) inServices = false;
-        else if (inServices) {
-          const m = line.match(/^  (\w+):/);
-          if (m) services.push(m[1]);
-        }
-      });
-      if (!services.length) { io.err(isEn ? DOCKER_SIM_EN.terminal.noComposeServices : "Erro: nenhum serviço encontrado no compose"); return null; }
-      if (!next.networks.some((n) => n.name === "proj_default")) {
-        next.networks.push({ id: randId(), name: "proj_default", driver: "bridge", scope: "local", createdAt: Date.now() });
-      }
-      if (services.includes("db") && !next.volumes.some((v) => v.name === "dbdata")) {
-        next.volumes.push({
-          name: "dbdata",
-          driver: "local",
-          mountpoint: "/var/lib/docker/volumes/dbdata/_data",
-          createdAt: Date.now(),
-        });
-      }
-      services.forEach((svc) => {
-        const id = randId();
-        next.containers.push({
-          id, name: `proj_${svc}_1`, imageRef: svc === "web" ? "nginx:latest" : svc === "db" ? "postgres:16" : "alpine:latest",
-          command: "(default)", status: "running",
-          ports: svc === "web" ? [{ host: 8080, container: 80 }] : [],
-          volumes: svc === "db" ? [{ host: "dbdata", container: "/var/lib/postgresql/data" }] : [],
-          env: svc === "db" ? { POSTGRES_PASSWORD: "secret" } : {},
-          network: "proj_default",
-          createdAt: Date.now(), logs: [`Started ${svc}`],
-        });
-        io.out(`Creating proj_${svc}_1 ... done`);
-      });
-      next.composeUp = true;
-      next.composeProject = "proj";
-      (next as any)._composeWasUp = true;
-      return next;
-    }
-    if (sub === "down") {
-      if (!s.composeUp) { io.err(isEn ? DOCKER_SIM_EN.terminal.composeNotRunning : "Compose não está rodando"); return null; }
-      next.containers = next.containers.filter((c) => !c.name.startsWith("proj_"));
-      next.networks = next.networks.filter((n) => n.name !== "proj_default");
-      next.composeUp = false;
-      io.out("Stopping proj_web_1 ... done");
-      io.out("Stopping proj_db_1 ... done");
-      io.out("Removing networks ... done");
-      return next;
-    }
-    if (sub === "ps") {
-      io.out("NAME            IMAGE              STATUS    PORTS");
-      const cs = s.containers.filter((c) => c.name.startsWith("proj_"));
-      if (!cs.length) io.out(isEn ? DOCKER_SIM_EN.terminal.nothingRunningCompose : "(nada rodando do compose)");
-      cs.forEach((c) => io.out(`${c.name.padEnd(16)}${c.imageRef.padEnd(19)}${c.status.padEnd(10)}${c.ports.map((p) => `${p.host}->${p.container}`).join(",") || "—"}`));
-      (next as any)._composePs = true;
-      return next;
-    }
-    io.err(isEn ? DOCKER_SIM_EN.terminal.unsupportedComposeCmd(sub) : `docker-compose: '${sub}' não suportado.`);
-    return null;
+    const result = /^docker[- ]compose\s+/.test(cmd)
+      ? runCompose(state, cmd.replace(/^docker[- ]compose\s+/, ""), isEn)
+      : runDocker(state, cmd, isEn);
+    setLines(prev => [...prev, ...result.lines]);
+    setState(result.state);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -1729,7 +807,7 @@ export function DockerSimulator({ onBack }: Props) {
               <li><code className="font-mono text-sky-200">{isEn ? introEn.steps.tip4Code : "curl localhost:<porta>"}</code>{isEn ? introEn.steps.tip4Post : " testa portas mapeadas"}</li>
               <li><code className="font-mono text-sky-200">reset</code>{isEn ? introEn.steps.tip5Mid : " reinicia o nível, "}<code className="font-mono text-sky-200">clear</code>{isEn ? introEn.steps.tip5Post : " limpa o terminal"}</li>
             </ul>
-            <p className={`${TOUR_TEXT} mt-6`}>{isEn ? introEn.steps.readySub : "Comece pelo Nível 1. Os outros abrem conforme você avança."}</p>
+            <p className={`${TOUR_TEXT} mt-6`}>{isEn ? "Start with six deployment incidents. Investigate, repair, test and explain each result. The 11 classic levels are available in their own tab." : "Comece pelo Plantão de deploy. Investigue, repare, teste e explique o resultado em seis chamados. Os 11 níveis clássicos ficam em uma aba própria."}</p>
           </section>
         ),
       },
@@ -1763,7 +841,7 @@ export function DockerSimulator({ onBack }: Props) {
   const missionProgress = Math.round((completedMissionCount / level.missions.length) * 100);
   const hasMountedStorage = state.volumes.length > 0 || state.containers.some((c) => c.volumes.length > 0);
   const hasCustomNetwork = state.networks.some((n) => !isBuiltinNetwork(n.name));
-  const usesCustomNetwork = state.containers.some((c) => !isBuiltinNetwork(c.network));
+  const usesCustomNetwork = state.containers.some((c) => networksOf(c).some(net => !isBuiltinNetwork(net)));
   const showVolumesPanel = level.id >= 3 || hasMountedStorage;
   const showNetworksPanel = level.id >= 8 || hasCustomNetwork || usesCustomNetwork;
   const showInfraPanels = showVolumesPanel || showNetworksPanel;
@@ -1814,7 +892,7 @@ export function DockerSimulator({ onBack }: Props) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-6 min-h-screen flex flex-col">
 
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" onClick={onBack} className="text-slate-400 hover:text-white rounded-full">
               <ArrowLeft className="w-5 h-5" />
@@ -1823,14 +901,22 @@ export function DockerSimulator({ onBack }: Props) {
               <h2 className="text-lg font-semibold text-white">{isEn ? "Docker simulator" : "Simulador de Docker"}</h2>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex gap-1 border border-slate-700 bg-slate-950 p-1">
+            {[isEn ? "Deployment shift" : "Plantão de deploy", isEn ? "Classic levels" : "Níveis clássicos"].map((title, i) => (
+              <button key={i} aria-pressed={classic === (i === 1)} onClick={() => setClassic(i === 1)}
+                className="px-3 py-2 text-xs font-semibold text-slate-300 aria-pressed:bg-sky-400 aria-pressed:text-slate-950">{title}</button>
+            ))}
+          </div>
+          {classic && <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={() => setIsManualOpen(true)} className="text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 text-xs">
               <BookOpen className="w-4 h-4 mr-2" /> {isEn ? uiEn.manualBtn : "Manual"}
             </Button>
             <Button variant="ghost" size="sm" onClick={resetLevel} className="text-slate-400 hover:text-white text-xs">{isEn ? uiEn.resetLevelBtn : "Reiniciar nível"}</Button>
-          </div>
+          </div>}
         </div>
 
+        <div hidden={classic}><DockerShift openClassic={() => setClassic(true)} /></div>
+        {classic && <>
         {/* Level selector - Compact Progress Path */}
         <div className="relative mb-8 mt-2 px-2">
           {/* Progress Track Background */}
@@ -1916,7 +1002,9 @@ export function DockerSimulator({ onBack }: Props) {
                   ? (isEn ? uiEn.levelCompletedStatus(level.id) : `Nível ${level.id} concluído`)
                   : (isEn ? uiEn.levelMissionProgress(level.id, missionIdx + 1, level.missions.length) : `Nível ${level.id} • Missão ${missionIdx + 1} de ${level.missions.length}`)}
               </p>
-              <p className="text-sm font-bold text-white">{levelDone ? (isEn ? uiEn.advanceNextLevel : "Avance para o próximo nível!") : mission.title}</p>
+              <p className="text-sm font-bold text-white">{!levelDone ? mission.title : levelIdx === localizedLevels.length - 1
+                ? (isEn ? "All classic levels completed!" : "Todos os níveis clássicos concluídos!")
+                : (isEn ? uiEn.advanceNextLevel : "Avance para o próximo nível!")}</p>
               {!levelDone && <p className="text-xs text-slate-400 font-mono mt-0.5">{isEn ? uiEn.hintLabel : "Dica:"} <span className="text-sky-300">{mission.hint}</span></p>}
             </div>
             {levelDone && levelIdx + 1 < localizedLevels.length && (
@@ -1959,7 +1047,7 @@ export function DockerSimulator({ onBack }: Props) {
             <div className="space-y-1 max-h-36 overflow-auto">
               {state.images.length === 0 && <p className="text-[11px] text-slate-600 italic">{isEn ? uiEn.noImagesPulled : "(nenhuma imagem baixada)"}</p>}
               {state.images.map((i) => (
-                <div key={i.id} className="flex items-center justify-between text-xs font-mono px-2 py-1.5 rounded bg-slate-950/50 border border-white/5">
+                <div key={`${i.name}:${i.tag}`} className="flex items-center justify-between text-xs font-mono px-2 py-1.5 rounded bg-slate-950/50 border border-white/5">
                   <span className="text-sky-300">{i.name}:{i.tag}</span>
                   <span className="text-[10px] text-slate-500">{i.id.slice(0, 7)} · {i.size}{i.builtFromDockerfile ? " · build" : ""}</span>
                 </div>
@@ -2005,9 +1093,9 @@ export function DockerSimulator({ onBack }: Props) {
                       </span>
                     </div>
                   )}
-                  {c.network !== "bridge" && (
+                  {(c.network !== "bridge" || !!c.extraNetworks?.length) && (
                     <div className="flex items-center gap-1 mt-0.5 text-[10px] text-cyan-300/80">
-                      <Network className="w-3 h-3" /> {c.network}
+                      <Network className="w-3 h-3" /> {networksOf(c).join(", ")}
                     </div>
                   )}
                 </div>
@@ -2135,7 +1223,7 @@ export function DockerSimulator({ onBack }: Props) {
               </div>
               <div className="space-y-1 max-h-32 overflow-auto">
                 {state.networks.map((n) => {
-                  const attached = state.containers.filter((c) => c.network === n.name);
+                  const attached = state.containers.filter((c) => networksOf(c).includes(n.name));
                   const isCustom = !["bridge", "host", "none"].includes(n.name);
                   return (
                     <div key={n.id} className={`text-xs font-mono px-2 py-1.5 rounded border ${isCustom ? "bg-cyan-500/5 border-cyan-500/20" : "bg-slate-950/50 border-cyan-500/10"}`}>
@@ -2158,7 +1246,7 @@ export function DockerSimulator({ onBack }: Props) {
           )}
 
           {/* Topologia visual (renderiza só se houver network custom com 1+ containers) */}
-          {state.networks.some((n) => !["bridge", "host", "none"].includes(n.name) && state.containers.some((c) => c.network === n.name)) && (
+          {state.networks.some((n) => !["bridge", "host", "none"].includes(n.name) && state.containers.some((c) => networksOf(c).includes(n.name))) && (
             <div className="bg-slate-900/60 border border-cyan-500/20 rounded-2xl p-4">
               <div className="flex items-center gap-2 mb-3 text-cyan-400">
                 <Network className="w-4 h-4" />
@@ -2167,9 +1255,9 @@ export function DockerSimulator({ onBack }: Props) {
               </div>
               <div className="space-y-3">
                 {state.networks
-                  .filter((n) => !["bridge", "host", "none"].includes(n.name) && state.containers.some((c) => c.network === n.name))
+                  .filter((n) => !["bridge", "host", "none"].includes(n.name) && state.containers.some((c) => networksOf(c).includes(n.name)))
                   .map((n) => {
-                    const attached = state.containers.filter((c) => c.network === n.name);
+                    const attached = state.containers.filter((c) => networksOf(c).includes(n.name));
                     const W = 700, H = 130, cx = W / 2, cy = H / 2;
                     return (
                       <div key={n.id} className="border border-cyan-500/30 rounded-xl bg-cyan-500/5 p-3">
@@ -2241,11 +1329,12 @@ export function DockerSimulator({ onBack }: Props) {
           )}
 
         </div>
+        </>}
       </div>
 
       {/* Build layer animation overlay */}
       <AnimatePresence>
-        {buildViz && (
+        {classic && buildViz && (
           <motion.div
             initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }}
             transition={{ type: "spring", damping: 22, stiffness: 240 }}

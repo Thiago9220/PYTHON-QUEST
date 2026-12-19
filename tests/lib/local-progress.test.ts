@@ -27,6 +27,7 @@ describe("clearLocalProgress", () => {
       "python_quest_completed_worlds_notif_steam-local-player": "[]",
       git_sim_intro_seen: "true",
       docker_sim_intro_seen: "true",
+      python_quest_docker_shift_v1: "3",
       network_sim_intro_seen: "true",
       python_quest_network_docks_v1: "4",
       cyber_sim_intro: "true",
