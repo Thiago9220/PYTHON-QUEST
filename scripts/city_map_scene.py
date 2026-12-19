@@ -86,8 +86,8 @@ LIGHTING = {
                        SKY_HORIZON, SKY_ZENITH, SKY_STRENGTH, EXPOSURE),
     "day": Lighting((1.0, 0.93, 0.83), 2.4, 54, 209, 15,
                     (0.43, 0.49, 0.54), (0.31, 0.41, 0.55), 1.55, 0.22),
-    "dusk": Lighting((1.0, 0.52, 0.24), 4.6, 22, 166, 9,
-                     (0.29, 0.46, 0.68), (0.15, 0.29, 0.54), 1.15, 0.44),
+    "dusk": Lighting((1.0, 0.59, 0.32), 4.3, 19, 197, 3.5,
+                     (0.43, 0.5, 0.59), (0.17, 0.27, 0.42), 0.92, 0.36),
     "night": Lighting((0.49, 0.64, 1.0), 0.69, 37, 238, 8,
                       (0.19, 0.24, 0.31), (0.09, 0.15, 0.27), 0.75, 0.17),
 }
@@ -181,6 +181,19 @@ class Kit:
             node.outputs[0].default_value = 0.0
         return node.outputs[0]
 
+    def grain(self, position, scale, stretch=(1, 1, 1)):
+        noise = self.node("ShaderNodeTexNoise")
+        self.feed(noise.inputs["Vector"], self.vmath("MULTIPLY", position, stretch))
+        noise.inputs["Scale"].default_value = scale
+        noise.inputs["Detail"].default_value = 3.5
+        return noise.outputs["Fac"]
+
+    def relief(self, bsdf, height, distance):
+        bump = self.node("ShaderNodeBump")
+        bump.inputs["Distance"].default_value = distance
+        self.feed(bump.inputs["Height"], height)
+        self.feed(bsdf.inputs["Normal"], bump.outputs["Normal"])
+
 
 def new_mat(name, base, rough=0.5, metal=0.0):
     mat = bpy.data.materials.new(name)
@@ -226,7 +239,9 @@ def facade_mat(
     nrm = k.xyz(geo.outputs["Normal"])
     wall = k.math("LESS_THAN", k.math("ABSOLUTE", nrm["Z"]), 0.5)
     roof = tuple(min(1.0, c * 1.1 + 0.01) for c in base)
-    tone = k.math("ADD", 0.84, k.math("MULTIPLY", info.outputs["Random"], 0.32))
+    tone = k.math("ADD", 0.57, k.math("MULTIPLY", info.outputs["Random"], 0.81))
+    runoff = k.grain(geo.outputs["Position"], 1.35, (1, 1, 0.11))
+    tone = k.math("MULTIPLY", tone, k.math("ADD", 0.23, k.math("MULTIPLY", runoff, 1.44)))
     surface = k.vscale(
         k.vmath("ADD", roof, k.vscale(tuple(b - r for b, r in zip(base, roof)), wall)),
         tone,
@@ -237,13 +252,21 @@ def facade_mat(
         k.math("GREATER_THAN", fz, zband[0]),
         k.math("LESS_THAN", fz, zband[1]),
     )
-    fh = k.math("FRACT", k.math("DIVIDE", k.math("ADD", p["X"], p["Y"]), col_w))
+    # Projetar a posição na tangente da parede mantém a largura das janelas
+    # mesmo nos quarteirões diagonais. O mesmo índice controla a luz do cômodo.
+    along = k.math("SUBTRACT", k.math("MULTIPLY", p["X"], nrm["Y"]),
+                   k.math("MULTIPLY", p["Y"], nrm["X"]))
+    column = k.math("DIVIDE", along, col_w)
+    fh = k.math("FRACT", column)
     bh = k.math(
         "MULTIPLY",
         k.math("GREATER_THAN", fh, hband[0]),
         k.math("LESS_THAN", fh, hband[1]),
     )
     window = k.math("MULTIPLY", wall, k.math("MULTIPLY", bz, bh))
+    sill = k.math("MULTIPLY", wall, k.math("LESS_THAN", fz, 0.09))
+    surface = k.vscale(surface, k.math("SUBTRACT", 1, k.math("MULTIPLY", sill, 0.46)))
+    k.relief(bsdf, k.math("SUBTRACT", 1, window), 0.085)
     k.feed(
         bsdf.inputs["Base Color"],
         k.vmath("ADD", surface, k.vscale(k.vmath("SUBTRACT", glass, surface), window)),
@@ -253,9 +276,11 @@ def facade_mat(
         k.math("SUBTRACT", 0.86, k.math("MULTIPLY", window, 0.64)),
     )
 
-    cell = k.vmath(
-        "FLOOR", k.vmath("DIVIDE", geo.outputs["Position"], (col_w, col_w, floor_h))
-    )
+    index = k.node("ShaderNodeCombineXYZ")
+    k.feed(index.inputs["X"], k.math("FLOOR", column))
+    k.feed(index.inputs["Y"], k.math("FLOOR", k.math("DIVIDE", p["Z"], floor_h)))
+    k.feed(index.inputs["Z"], info.outputs["Random"])
+    cell = index.outputs[0]
     wn = k.node("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
     k.feed(wn.inputs["Vector"], cell)
     wn2 = k.node("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
@@ -274,11 +299,11 @@ def facade_mat(
     # Uma parte das moradias tem luz de emergência antes da restauração.
     power = k.lights()
     if name in {"brick", "stone_facade", "plaster", "facade", "facade_tall"}:
-        backup = k.math("GREATER_THAN", wn.outputs["Value"], 0.9)
+        backup = k.math("GREATER_THAN", wn.outputs["Value"], 0.82)
         power = k.math("MAXIMUM", power, k.math("MULTIPLY", backup, 0.72))
     lit = k.math("MULTIPLY", k.math("MULTIPLY", window, on), power)
     # Variação de brilho por janela, para não ficar uniforme.
-    lit = k.math("MULTIPLY", lit, k.math("ADD", 0.45, wn2.outputs["Value"]))
+    lit = k.math("MULTIPLY", lit, k.math("ADD", 0.24, k.math("MULTIPLY", wn2.outputs["Value"], 1.7)))
     k.feed(
         bsdf.inputs["Emission Color"],
         k.vscale(ramp.outputs["Color"], k.math("MULTIPLY", lit, strength)),
@@ -313,6 +338,9 @@ def wet_mat(name, base, rough_lo, rough_hi, scale=0.05, metal=0.0, joints=0.0):
     """
     mat, k, bsdf = new_mat(name, base, rough_hi, metal)
     geo = k.node("ShaderNodeNewGeometry")
+    grit = k.grain(geo.outputs["Position"], 2.25)
+    k.relief(bsdf, grit, 0.034)
+    tone = k.math("ADD", 0.48, k.math("MULTIPLY", grit, 0.84))
     if joints:
         p = k.xyz(geo.outputs["Position"])
         lx = k.math(
@@ -322,10 +350,7 @@ def wet_mat(name, base, rough_lo, rough_hi, scale=0.05, metal=0.0, joints=0.0):
             "LESS_THAN", k.math("FRACT", k.math("DIVIDE", p["Y"], joints)), 0.035
         )
         line = k.math("MAXIMUM", lx, ly)
-        k.feed(
-            bsdf.inputs["Base Color"],
-            k.vscale(base, k.math("SUBTRACT", 1.0, k.math("MULTIPLY", line, 0.4))),
-        )
+        tone = k.math("MULTIPLY", tone, k.math("SUBTRACT", 1, k.math("MULTIPLY", line, 0.5)))
     noise = k.node("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = scale
     noise.inputs["Detail"].default_value = 3.0
@@ -337,6 +362,9 @@ def wet_mat(name, base, rough_lo, rough_hi, scale=0.05, metal=0.0, joints=0.0):
     mr.inputs["To Min"].default_value = rough_lo
     mr.inputs["To Max"].default_value = rough_hi
     k.l.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+    # O agregado escurece nas áreas encharcadas.
+    dry = k.math("ADD", 0.49, k.math("MULTIPLY", mr.outputs["Result"], 0.82))
+    k.feed(bsdf.inputs["Base Color"], k.vscale(base, k.math("MULTIPLY", dry, tone)))
     return mat
 
 
@@ -358,11 +386,11 @@ def water_mat(polish):
     if polish:
         ripples = k.math("POWER", noise.outputs["Fac"], 3.0)
         k.feed(bsdf.inputs["Base Color"], k.vmath(
-            "ADD", (0.013, 0.059, 0.073), k.vscale((0.02, 0.135, 0.146), ripples)
+            "ADD", (0.012, 0.029, 0.036), k.vscale((0.04, 0.095, 0.095), ripples)
         ))
-        roughness = k.math("ADD", 0.15, k.math("MULTIPLY", noise.outputs["Fac"], 0.26))
+        roughness = k.math("ADD", 0.065, k.math("MULTIPLY", noise.outputs["Fac"], 0.16))
         k.feed(bsdf.inputs["Roughness"], roughness)
-        bump.inputs["Strength"].default_value = 0.25
+        bump.inputs["Strength"].default_value = 0.34
     return mat
 
 
@@ -609,31 +637,43 @@ class Materials:
             zband=(0.0, 0.2),
             hband=(0.1, 0.65),
         )
-        self.concrete = new_mat("concrete", (0.19, 0.185, 0.172), 0.9)[0]
-        self.concrete_dark = new_mat("concrete_dark", (0.095, 0.093, 0.088), 0.9)[0]
-        self.sidewalk = new_mat("sidewalk", (0.135, 0.132, 0.125), 0.88)[0]
-        self.stone = new_mat("stone", (0.17, 0.155, 0.13), 0.92)[0]
-        self.quay = new_mat("quay", (0.11, 0.104, 0.095), 0.9)[0]
+        self.concrete = weathered_mat("concrete", (0.19, 0.185, 0.172),
+                                      (0.078, 0.062, 0.047), 0.9, scale=1.4, runoff=True)
+        self.concrete_dark = weathered_mat("concrete_dark", (0.095, 0.093, 0.088),
+                                           (0.045, 0.044, 0.042), 0.87, scale=1.8)
+        self.sidewalk = wet_mat("sidewalk", (0.135, 0.132, 0.125), 0.35, 0.86, 0.46, joints=1.6)
+        self.stone = weathered_mat("stone", (0.17, 0.155, 0.13),
+                                   (0.065, 0.063, 0.056), 0.92, scale=1.1, runoff=True)
+        self.quay = wet_mat("quay", (0.12, 0.113, 0.09), 0.19, 0.81, 0.31, joints=3.2)
         self.metal = new_mat("metal", (0.2, 0.21, 0.215), 0.5, 0.6)[0]
         self.metal_dark = new_mat("metal_dark", (0.06, 0.064, 0.068), 0.55, 0.5)[0]
         self.wire = new_mat("wire", (0.03, 0.03, 0.03), 0.7, 0.3)[0]
         self.trench = new_mat("trench", (0.03, 0.03, 0.029), 0.75, 0.2)[0]
-        self.rust = new_mat("rust", (0.22, 0.085, 0.04), 0.85, 0.2)[0]
-        self.shed = new_mat("shed", (0.15, 0.16, 0.16), 0.55, 0.45)[0]
-        self.verdigris = new_mat("verdigris", (0.085, 0.17, 0.135), 0.75, 0.15)[0]
-        self.slate = new_mat("slate", (0.06, 0.064, 0.072), 0.7)[0]
-        self.clay = new_mat("clay_roof", (0.15, 0.08, 0.058), 0.85)[0]
-        self.copper = new_mat("copper", (0.28, 0.13, 0.065), 0.55, 0.7)[0]
+        self.rust = weathered_mat("rust", (0.195, 0.086, 0.043),
+                                  (0.084, 0.051, 0.032), 0.85, scale=1.65, metal=0.2)
+        self.shed = weathered_mat("shed", (0.15, 0.16, 0.16), (0.096, 0.077, 0.059),
+                                  0.54, scale=1.3, metal=0.45)
+        self.verdigris = weathered_mat("verdigris", (0.055, 0.118, 0.1),
+                                       (0.115, 0.172, 0.131), 0.65, scale=2.2, metal=0.18)
+        self.slate = weathered_mat("slate", (0.044, 0.046, 0.051),
+                                   (0.098, 0.095, 0.091), 0.72, scale=2.5)
+        self.clay = weathered_mat("clay_roof", (0.14, 0.058, 0.037),
+                                  (0.21, 0.12, 0.076), 0.85, scale=2.4)
+        self.copper = weathered_mat("copper", (0.28, 0.13, 0.065),
+                                    (0.125, 0.106, 0.086), 0.55, scale=1.2, metal=0.7)
         self.earth = new_mat("earth", (0.07, 0.064, 0.046), 0.95)[0]
         self.grass = new_mat("grass", (0.045, 0.058, 0.036), 0.95)[0]
         self.foliage = [
-            new_mat("leaves", color, 0.94)[0] for color in (
-                (0.055, 0.155, 0.114), (0.22, 0.31, 0.112),
-                (0.72, 0.28, 0.038), (0.49, 0.088, 0.028),
+            weathered_mat("leaves", color, tuple(c * 3.4 for c in color), 0.94, scale=4)
+            for color in (
+                (0.026, 0.059, 0.031), (0.085, 0.1, 0.027),
+                (0.16, 0.081, 0.019), (0.105, 0.034, 0.016),
             )
         ]
-        self.enamel = new_mat("railway_red", (0.61, 0.061, 0.028), 0.53, 0.18)[0]
-        self.patina = new_mat("civic_copper", (0.04, 0.32, 0.29), 0.48, 0.26)[0]
+        self.enamel = weathered_mat("railway_red", (0.37, 0.042, 0.018),
+                                    (0.12, 0.075, 0.045), 0.53, scale=2, metal=0.18)
+        self.patina = weathered_mat("civic_copper", (0.034, 0.155, 0.14),
+                                    (0.18, 0.235, 0.17), 0.48, scale=1.4, metal=0.26)
         self.limestone = new_mat("limestone", (0.55, 0.432, 0.29), 0.84)[0]
         self.night_glass = new_mat("night_glass", (0.015, 0.059, 0.094), 0.24, 0.35)[0]
         self.lantern = lamp_mat("pilot_light", SODIUM, 3.5, off=1.65)
@@ -641,7 +681,8 @@ class Materials:
         self.ballast = new_mat("ballast", (0.08, 0.072, 0.062), 0.95)[0]
         self.sleeper = new_mat("sleeper", (0.05, 0.04, 0.032), 0.9)[0]
         self.core_metal = new_mat("core_metal", (0.034, 0.037, 0.042), 0.38, 0.7)[0]
-        self.crane = new_mat("crane", (0.46, 0.27, 0.045), 0.65, 0.25)[0]
+        self.crane = weathered_mat("crane", (0.39, 0.21, 0.041),
+                                   (0.15, 0.085, 0.04), 0.65, scale=2.3, metal=0.25)
         self.barrier = new_mat("barrier", (0.5, 0.46, 0.38), 0.7)[0]
         self.hull = new_mat("hull", (0.11, 0.045, 0.032), 0.7, 0.25)[0]
         self.rock = new_mat("rock", (0.1, 0.096, 0.09), 0.95)[0]
@@ -657,7 +698,7 @@ class Materials:
             for material in self.containers:
                 finish_container(material)
         self.ground = wet_mat("ground", (0.075, 0.075, 0.076), 0.35, 0.9)
-        self.road = wet_mat("road", (0.04, 0.041, 0.043), 0.2, 0.7, scale=0.12)
+        self.road = wet_mat("road", (0.052, 0.051, 0.049), 0.115, 0.68, scale=0.29)
         self.plaza = wet_mat(
             "plaza", (0.13, 0.128, 0.12), 0.5, 0.9, scale=0.2, joints=4.0
         )
@@ -666,6 +707,8 @@ class Materials:
         self.lamp_sodium = lamp_mat("lamp_sodium", SODIUM, 22.0)
         self.lamp_warm = lamp_mat("lamp_warm", WARM, 18.0)
         self.lamp_fluor = lamp_mat("lamp_fluor", FLUOR, 6.0)
+        self.tail_light = glow_mat("tail_light", (1, 0.035, 0.008), 5)
+        self.headlight = glow_mat("headlight", (1, 0.86, 0.61), 12)
         # Vidro de telhado e frestas: luz interna, quente.
         self.skylight = lamp_mat("skylight", WARM, 3.0, off=0.0)
         self.screen = lamp_mat("screen", FLUOR, 5.0, off=0.04)
@@ -683,6 +726,22 @@ def finish(bm, name, smooth_sides=False, smooth_all=False):
         poly.use_smooth = smooth_all or (smooth_sides and abs(poly.normal.z) < 0.5)
     me.materials.append(None)
     return me
+
+
+def mk_crown():
+    """Um único grupo de ramos instanciado com rotações e escalas distintas."""
+    rng = random.Random(571)
+    bm = bmesh.new()
+    for i in range(29):
+        # Distribuição em espiral na esfera para quebrar o contorno da copa.
+        z = 1 - 2 * (i + 0.5) / 29
+        r = math.sqrt(1 - z * z)
+        offset = Vector((r * math.cos(i * 2.4), r * math.sin(i * 2.4), z))
+        offset *= rng.uniform(0.22, 0.38)
+        branch = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rng.uniform(0.14, 0.24))
+        for vert in branch["verts"]:
+            vert.co = vert.co * rng.uniform(0.66, 1.31) + offset
+    return finish(bm, "crown")
 
 
 def mk_cube():
@@ -891,9 +950,7 @@ class City:
         self.pyramid = mk_cyl("pylon", 4, 0.5, 0.12)
         self.frustum = mk_cyl("frustum", 32, 0.5, 0.32)
         self.spire_top = mk_cyl("spire_top", 32, 0.5, 0.17)
-        leaves = bmesh.new()
-        bmesh.ops.create_icosphere(leaves, subdivisions=2, radius=0.5)
-        self.crown = finish(leaves, "crown")
+        self.crown = mk_crown()
         self.sphere = mk_sphere("sphere")
         self.hemi = mk_sphere("hemi", hemi=True)
         self.torus_thin = mk_torus("torus_thin", 0.025)
@@ -1257,6 +1314,10 @@ def build_road(city, points, width, lane=True):
     city.add(mk_ribbon("road", pts, width, lift=0.03), (0, 0, 0), mat=m.road)
     if lane and width >= 4.0:
         city.add(mk_dashes("lane", pts, junctions=L.JUNCTIONS), (0, 0, 0), mat=m.paint)
+        for side in (-1, 1):
+            edge = L.offset_line(points, side * (width / 2 - 0.28))
+            stripe = mk_dashes("edge", edge, width=0.086, gap=0, junctions=L.JUNCTIONS)
+            city.add(stripe, (0, 0, 0), mat=m.barrier)
     city.road(points, width / 2 + 0.8)
     for p, d in river_crossings(points):
         bridge(city, p, d, width)
@@ -1281,11 +1342,15 @@ def streetlamps_along(city, points, width, district_of, spacing=11.0):
         z = PLATEAU_H if plateau else 0.0
         did = district_of(q.x, q.y)
         city.cylinder(q.x, q.y, z, 0.12, 4.2, city.m.metal, did, city.cyl8)
-        city.box(q.x, q.y, z + 4.2, 0.7, 0.7, 0.25, city.m.lamp_sodium, did)
-        city.light((q.x, q.y, z + 3.8), SODIUM, 600.0, did, cutoff=16.0)
+        head = q.lerp(b, 1.7 / (q - b).length)
+        city.rod(V(q, z + 4), V(head, z + 4.45), 0.065, city.m.metal, did, city.cyl8)
+        rz = math.atan2(t.y, t.x)
+        city.box(head.x, head.y, z + 4.4, 0.42, 0.94, 0.13, city.m.metal_dark, did, rz)
+        bulb = city.m.lantern if side < 0 else city.m.lamp_sodium
+        city.box(head.x, head.y, z + 4.27, 0.38, 0.85, 0.13, bulb, did, rz)
+        city.light((head.x, head.y, z + 4.1), SODIUM, 600, did, cutoff=14)
         if side < 0:
-            city.box(q.x, q.y, z + 4.45, 0.55, 0.55, 0.16, city.m.lantern, did)
-            city.light((q.x, q.y, z + 3.8), SODIUM, 330, did, cutoff=10, always=True)
+            city.light((head.x, head.y, z + 4.1), SODIUM, 480, did, cutoff=10, always=True)
         city.claim(q.x, q.y, 0.5)
 
 
@@ -1382,6 +1447,15 @@ def build_rail(city):
 def harbor_life(city):
     """Rebocador na bacia, boias de sinalização e veículos na pista de serviço."""
     m = city.m
+    # Defensas de borracha, cabeços de amarração e luzes de balizamento.
+    for x0, x1, y in ((-35, -4, -24), (-3, 28, -59)):
+        for x in range(x0, x1, 3):
+            city.box(x, y, -1.18, 0.51, 0.42, 1.25, m.wire)
+            city.cylinder(x, y + 0.42, 0, 0.23, 0.46, m.metal_dark)
+            city.cylinder(x, y + 0.42, 0.46, 0.31, 0.13, m.crane)
+            if (x - x0) % 9 == 0:
+                city.box(x, y - 0.23, -0.21, 0.35, 0.12, 0.19, m.lantern)
+                city.light((x, y - 0.6, -0.08), SODIUM, 55, cutoff=4, always=True)
     f = Frame(V((-27, -46)), V((0.91, 0.42)))
     hull = [(-2, -4.6), (2, -4.6), (2.2, 2.7), (1.6, 4.2), (0, 5.4), (-1.6, 4.2), (-2.2, 2.7)]
     city.fadd(f, mk_walls("tug", hull, -1.4, 0.26), 0, 0, 0, (1, 1, 1), m.enamel)
@@ -1392,6 +1466,15 @@ def harbor_life(city):
     funnel = f.at(0, -2)
     city.cylinder(funnel.x, funnel.y, 0.26, 0.66, 3, m.crane)
     city.cylinder(funnel.x, funnel.y, 3.26, 0.68, 0.6, m.slate)
+    for side in (-1, 1):
+        for v in range(-4, 4):
+            city.fbox(f, 1.87 * side, v, 0.26, 0.07, 0.07, 0.68, m.metal)
+            if v < 2:
+                city.add(city.torus, f.at(2.17 * side, v, -0.47), (0.86, 0.86, 0.86),
+                         m.wire, rot=(0, math.pi / 2, f.rz))
+        city.fbox(f, 1.87 * side, -0.5, 0.9, 0.08, 7.08, 0.07, m.metal)
+    for u in (-1.1, -0.4, 0.4, 1.1):
+        city.fbox(f, u, -1.06, 1.46, 0.13, 0.12, 0.86, m.slate)
     city.vents.append((V(funnel, 3.86), 0.4))
     city.light(f.at(0, 3, 2.5), WARM, 280, cutoff=10, always=True)
     for x, y in ((-33, -34), (-21, -57), (-35, -62), (5, -64)):
@@ -1406,15 +1489,23 @@ def harbor_life(city):
         (L.BOULEVARD[5], L.BOULEVARD[4], m.enamel),
         (L.BOULEVARD[2], L.BOULEVARD[1], m.limestone),
         ((-65, -52), (-100, -52), m.crane), ((69, -6), (69, -30), m.crane),
+        ((17, 20), (17, -6), m.slate), ((39, 20), (69, 20), m.metal),
+        ((-32, -6), (-32, 12), m.metal), ((-49, -6), (-49, 12), m.patina),
+        ((17, 20), (-15, 20), m.night_glass), ((-61, -23.5), (-61, -48), m.metal),
     ):
         d = (V(b) - V(a)).normalized()
         car = Frame((V(a) + V(b)) / 2 + Vector((d.y, -d.x, 0)) * 1.04, d)
         city.fbox(car, 0, 0, 0.19, 3.35, 1.44, 0.65, mat)
         city.fbox(car, -0.22, 0, 0.84, 2.1, 1.32, 0.56, m.night_glass)
         city.fbox(car, -0.22, 0, 1.4, 1.91, 1.34, 0.12, mat)
-        for v in (-0.49, 0.49):
-            city.fbox(car, 1.7, v, 0.46, 0.1, 0.33, 0.26, m.lantern)
-        city.light(car.at(2.2, 0, 0.78), WARM, 36, cutoff=4, always=True)
+        for side in (-1, 1):
+            for u in (-1.07, 1.07):
+                city.rod(car.at(u, side * 0.61, 0.35), car.at(u, side * 0.77, 0.35),
+                         0.32, m.wire)
+            city.fbox(car, 1.7, side * 0.49, 0.46, 0.1, 0.33, 0.21, m.headlight)
+            city.fbox(car, -1.7, side * 0.49, 0.46, 0.1, 0.37, 0.19, m.tail_light)
+        city.light(car.at(2.5, 0, 0.65), WARM, 53, cutoff=4, always=True)
+        city.light(car.at(-2, 0, 0.54), (1, 0.03, 0.01), 15, cutoff=2, always=True)
 
 
 def build_network(city):
@@ -2121,12 +2212,25 @@ def lm_iteration(city, f, did, rng):
         city.vents.append((V(p, 12.5), 1.0))
         city.cylinder(p.x, p.y, 10.4, 3.33, 0.4, m.core_metal, did)
         for z, radius, material in ((0.1, 4.8, m.metal), (8.1, 3.3, m.enamel),
-                                    (9.3, 3.32, m.enamel), (12.5, 3.58, m.limestone)):
-            city.ring(p.x, p.y, z, radius, material, did, thick=True)
+                                    (9.3, 3.32, m.enamel), (12.5, 3.58, m.stone)):
+            city.ring(p.x, p.y, z, radius, material, did)
+        # Entradas de ar na base e guarda-corpo sobre a borda da torre.
+        city.cylinder(p.x, p.y, 0, 4.78, 1.36, m.trench, did)
+        city.ring(p.x, p.y, 1.36, 4.75, m.concrete, did)
+        city.ring(p.x, p.y, 13.17, 3.56, m.metal, did)
+        for i in range(24):
+            angle = math.tau * i / 24
+            radial = Vector((math.cos(angle), math.sin(angle), 0))
+            city.rod(p + radial * 4.94, V(p + radial * 4.76, 1.41), 0.12, m.concrete, did)
+            q = p + radial * 3.56
+            city.cylinder(q.x, q.y, 12.5, 0.043, 0.67, m.metal, did, city.cyl8)
         city.light((p.x, p.y, 11.9), WARM, 420, did, cutoff=6)
     for dv in range(-8, 9, 4):
         city.fbox(f, -5.05, dv, 0, 0.55, 0.76, 6.75, m.pilot.ochre, did)
     city.fbox(f, -1.5, 0, 6.42, 7.6, 18.6, 0.27, m.enamel, did)
+    for v in range(-8, 9, 2):
+        city.fbox(f, -1.5, v, 6.69, 7.55, 0.1, 0.095, m.metal_dark, did)
+        city.fbox(f, -1.5, v, 7.7, 2.72, 0.1, 0.1, m.metal_dark, did)
     # Volantes: as máquinas cíclicas que dão nome ao setor
     for dv in (-6.0, 0.0, 6.0):
         p = f.at(-7.6, dv)
@@ -2666,22 +2770,32 @@ def gable_roof(city, f, du, dv, z, along_u, length, depth, h, mat, did):
         did,
         math.pi / 2 if along_u else 0.0,
     )
+    # Cumeeira e emendas da chapa no mesmo referencial das duas águas.
+    ridge = Frame(f.at(du, dv), f.u if along_u else f.v)
+    city.fbox(ridge, 0, 0, z + h - 0.065, length, 0.19, 0.14, city.m.metal_dark, did)
+    bays = max(2, round(length / 1.25))
+    for i in range(1, bays):
+        u = length * (i / bays - 0.5)
+        for side in (-1, 1):
+            city.rod(ridge.at(u, 0, z + h), ridge.at(u, side * depth / 2, z),
+                     0.037, city.m.metal_dark, did)
 
 
 def tree(city, p, did, rng, z=0.0):
     r = rng.uniform(1.05, 1.85)
     # A forma da copa depende do local, sem alterar a sequência dos quarteirões.
     shape = random.Random(round(127 * p.x + 355 * p.y))
-    color = shape.choices(city.m.foliage, (5, 2, 3, 2))[0]
-    city.cylinder(p.x, p.y, z, 0.13, 2.4, city.m.slate, did, city.cyl8)
+    color = shape.choices(city.m.foliage, (6, 4, 3, 2))[0]
+    r *= shape.uniform(0.79, 1.25)
+    city.cylinder(p.x, p.y, z, 0.097, r * 2.1, city.m.sleeper, did, city.cyl8)
     for i in range(4):
         a = i * 2.4
-        off = r * (0.48 if i else 0)
-        size = r * shape.uniform(1.02, 1.47)
+        off = r * (shape.uniform(0.38, 0.68) if i else 0)
+        size = r * shape.uniform(0.96, 1.53)
         city.add(city.crown, (
             p.x + math.cos(a) * off, p.y + math.sin(a) * off,
             z + r * (2.15 if i == 0 else 1.57)
-        ), (size, size, size * 1.35), color, did, (0, 0, a))
+        ), (size, size, size * shape.uniform(1, 1.47)), color, did, (0, 0, a + shape.random()))
 
 
 def tenement(city, f, u, v, w, d, h, did):
@@ -2843,6 +2957,35 @@ def blk_oldtown(city, f, bw, bd, did, rng):
             )
 
 
+def roof_services(city, f, dv, z, width, depth, did):
+    """Platibanda, dutos e condensadores em coordenadas locais da laje."""
+    m = city.m
+    center = f.at(0, dv)
+    rng = random.Random(round(center.x * 311 + center.y * 457))
+    for side in (-1, 1):
+        city.fbox(f, 0, dv + side * (depth - 0.13) / 2, z, width, 0.13, 0.27, m.stone, did)
+        city.fbox(f, side * (width - 0.13) / 2, dv, z, 0.13, depth, 0.27, m.stone, did)
+    sign = rng.choice((-1, 1))
+    x = sign * width * 0.29
+    h = rng.uniform(0.64, 1.47)
+    city.fbox(f, x, dv, z, 1.55, 1.6, h, m.concrete_dark, did)
+    city.fbox(f, x, dv, z + h, 1.73, 1.78, 0.14, m.slate, did)
+    if rng.random() < 0.46:
+        p = f.at(x, dv)
+        mast = z + h + rng.uniform(1.6, 3.7)
+        city.cylinder(p.x, p.y, z + h, 0.055, mast - z - h, m.metal, did, city.cyl8)
+        for i in range(3):
+            city.fbox(f, x, dv, mast - 0.36 * i, 0.87 + i * 0.28, 0.06, 0.06, m.wire, did)
+    count = max(1, int(width / 4))
+    city.fbox(f, 0, dv, z, abs(x) * 2, 0.45, 0.3, m.metal, did)
+    for i in range(count):
+        u = -x + sign * i * 1.34
+        p = f.at(u, dv)
+        city.fbox(f, u, dv, z, 1.15, 1.15, 0.72, m.metal, did)
+        city.cylinder(p.x, p.y, z + 0.72, 0.43, 0.05, m.wire, did)
+        city.cylinder(p.x, p.y, z + 0.77, 0.12, 0.06, m.metal, did, city.cyl8)
+
+
 def blk_slabs(city, f, bw, bd, did, rng):
     """Blocos de moradia em concreto ou uma torre sobre embasamento."""
     m = city.m
@@ -2858,7 +3001,7 @@ def blk_slabs(city, f, bw, bd, did, rng):
     h = rng.uniform(8.0, 13.5)
     if bd < 8.0:
         city.fbox(f, 0, 0, 0, bw - 1.2, bd - 1.2, h, m.facade, did)
-        city.fbox(f, bw * 0.2, 0, h, 1.6, (bd - 1.2) * 0.5, 1.1, m.metal_dark, did)
+        roof_services(city, f, 0, h, bw - 1.2, bd - 1.2, did)
         return
     depth = min(3.4, bd * 0.3)
     for side in (-1, 1):
@@ -2867,10 +3010,7 @@ def blk_slabs(city, f, bw, bd, did, rng):
         city.fbox(f, 0, dv, h - 0.22, bw - 1.25, depth + 0.4, 0.32, m.slate, did)
         for z in range(3, int(h), 3):
             city.fbox(f, 0, dv - depth / 2, z, bw - 1.35, 0.95, 0.27, m.limestone, did)
-        for k in range(2):
-            city.fbox(
-                f, (k - 0.5) * bw * 0.4, dv, h, 1.6, depth * 0.6, 1.1, m.metal_dark, did
-            )
+        roof_services(city, f, dv, h + 0.1, bw - 1.25, depth + 0.4, did)
 
 
 def blk_workshops(city, f, bw, bd, did, rng):
@@ -3068,6 +3208,15 @@ def blk_admin(city, f, bw, bd, did, rng):
             dv = side * (bd / 2 - 0.6 - depth / 2)
             city.fbox(f, 0, dv, 0, bw - 1.2, depth, h, m.stone_f, did)
             city.fbox(f, 0, dv, h, bw - 1.0, depth + 0.3, 0.35, m.concrete_dark, did)
+            if side > 0:
+                roof_services(city, f, dv, h + 0.35, bw - 1, depth + 0.3, did)
+            else:
+                for sign in (-1, 1):
+                    u = sign * (bw / 2 - 2.25)
+                    city.fbox(f, u, dv, h + 0.35, 1.45, 1.85, 0.38, m.metal, did)
+                    city.fbox(f, u, dv, h + 0.73, 1.28, 1.67, 0.06, m.night_glass, did)
+                    city.fbox(f, u, dv, h + 0.79, 1.28, 0.1, 0.06, m.metal, did)
+                    city.fbox(f, u, dv - depth / 2, 0, 0.36, 0.4, h, m.stone, did)
             du = side * (bw / 2 - 0.6 - depth / 2)
             city.fbox(f, du, 0, 0, depth, bd - 1.2 - 2 * depth, h, m.stone_f, did)
         if rng.random() < 0.5:

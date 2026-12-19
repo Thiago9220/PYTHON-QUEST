@@ -136,13 +136,13 @@ def grade(arr):
     """Aparta o horizonte com névoa azul e preserva os tons de cobre nas luzes."""
     h, w = arr.shape[:2]
     luma = (arr @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
-    arr = luma + (arr - luma) * 1.18
-    arr += np.array([-0.032, 0.012, 0.054], dtype=np.float32) * (1 - luma) ** 3
+    arr = luma + (arr - luma) * 0.92
+    arr += np.array([-0.009, 0.009, 0.029], dtype=np.float32) * (1 - luma) ** 3
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     nx, ny = (xx / w - 0.5) * 2, (yy / h - 0.5) * 2
     vignette = 1.0 - 0.18 * np.clip(nx**2 * 0.55 + ny**2 * 0.75, 0, 1)
-    haze = (np.clip(1.0 - yy / (h * 0.4), 0, 1) ** 2 * 0.68)[..., None]
-    smog = np.array([0.29, 0.407, 0.52], dtype=np.float32)
+    haze = (np.clip(1.0 - yy / (h * 0.75), 0, 1) ** 2 * 0.58)[..., None]
+    smog = np.array([0.42, 0.49, 0.55], dtype=np.float32)
     out = arr * vignette[..., None]
     return out * (1 - haze) + smog * haze
 
