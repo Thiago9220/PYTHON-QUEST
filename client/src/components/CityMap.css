@@ -200,6 +200,7 @@
 }
 
 .city-marker__button {
+  pointer-events: auto;
   --node: 0.72em;
   --stem: 0.85em;
   --tone: var(--city-ink);
@@ -369,15 +370,21 @@
   display: inline;
 }
 
-/* Uma instalação sem pista ocupa só o espaço do símbolo até receber foco. */
-.city-marker--unknown.city-marker--compact:not(:hover, :focus-visible) .city-plate__code {
+/* Na via estreita do Core, só o símbolo até receber foco. */
+.city-marker[data-region="core"] .city-marker--unknown.city-marker--compact:not(:hover, :focus-visible) .city-plate__code {
   display: none;
 }
 
-.city-marker--unknown.city-marker--compact:not(:hover, :focus-visible) .city-plate {
+.city-marker[data-region="core"] .city-marker--unknown.city-marker--compact:not(:hover, :focus-visible) .city-plate {
   min-width: 2.2em;
   justify-content: center;
   padding: 0 0.35em;
+}
+
+@container (min-width: 981px) {
+  .city-marker[data-region="surface"] .city-marker--unknown .city-plate__code {
+    display: inline;
+  }
 }
 
 /* O intervalo mais curto entre dois códigos na avenida do Core é de 4,3%. */
@@ -402,20 +409,20 @@
 /* Próxima investigação: placa invertida, maior, com cantoneiras. */
 .city-marker--next {
   --tone: var(--city-ink);
-  --node: 0.9em;
+  --node: 1em;
   --stem: 1.1em;
 }
 .city-marker--next .city-plate {
   height: 2.3em;
   padding: 0 0.75em 0 0.55em;
   border: 0;
-  background: var(--city-ink);
+  background: #ffda91;
   color: #111716;
   font-size: 1.12em;
   box-shadow: 0 0.2em 0 rgb(0 0 0 / 0.6);
 }
 .city-marker--next .city-glyph {
-  --city-glyph-cut: var(--city-ink);
+  --city-glyph-cut: #ffda91;
   color: #111716;
 }
 .city-marker--next .city-plate__code {
@@ -430,7 +437,65 @@
   bottom: 0;
 }
 .city-marker--next .city-marker__node {
-  background: var(--city-ink);
+  background: #ffda91;
+  border-color: #ffda91;
+  box-shadow: 0 0 0 2px #171811, 0 0 0 5px rgb(250 191 88 / 0.4);
+}
+
+.city-plate__cue {
+  position: absolute;
+  bottom: calc(100% + 0.4em);
+  right: 0;
+  padding: 0.32em 0.65em;
+  background: #171811;
+  color: #ffda91;
+  font-size: 0.94em;
+  letter-spacing: 0.09em;
+  box-shadow: inset 0 2px #e3a857;
+}
+
+.city-marker--w .city-plate__cue {
+  right: auto;
+  left: 0;
+}
+
+.city-marker--s .city-plate__cue {
+  top: calc(100% + 0.4em);
+  bottom: auto;
+}
+
+.city-building {
+  position: absolute;
+  width: 10%;
+  height: 14%;
+  transform: translate(-50%, -70%);
+  cursor: pointer;
+}
+
+.city-building--core {
+  width: 4.8%;
+  height: 8%;
+}
+
+.city-building[data-building="oraculo-generativo"] {
+  width: 6%;
+  height: 16%;
+  transform: translate(-50%, -86%);
+}
+
+@media (hover: hover) {
+  .city-building:hover {
+    --edge: linear-gradient(#ffda91, #ffda91);
+    background:
+      var(--edge) left top, var(--edge) right top,
+      var(--edge) left bottom, var(--edge) right bottom,
+      var(--edge) left top, var(--edge) right top,
+      var(--edge) left bottom, var(--edge) right bottom;
+    background-repeat: no-repeat;
+    background-size: 10px 2px, 10px 2px, 10px 2px, 10px 2px,
+      2px 10px, 2px 10px, 2px 10px, 2px 10px;
+    filter: drop-shadow(0 1px 2px #111);
+  }
 }
 
 .city-plate__brackets {
@@ -621,9 +686,139 @@
 .city-legend__next {
   width: 14px;
   height: 9px;
-  background: var(--city-ink);
-  outline: 1px solid var(--city-ink);
+  background: #ffda91;
+  outline: 1px solid #ffda91;
   outline-offset: 2px;
+}
+
+@container (max-width: 980px) {
+  .city-marker[data-sector="vila-variaveis"] .city-plate__cue {
+    top: calc(100% + 0.4em);
+    bottom: auto;
+  }
+}
+
+@container (min-width: 640px) and (max-width: 980px) {
+  .city-marker[data-sector="vila-variaveis"] .city-plate__code {
+    display: none;
+  }
+  .city-marker[data-sector="vila-variaveis"] .city-plate__name {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* A ficha acompanha o mapa. Em telas baixas, a missão permanece acima da dobra. */
+.city-sector-photo {
+  height: clamp(8rem, 22dvh, 19rem);
+}
+
+.city-brief {
+  border-left: 3px solid #e3a857;
+  padding: 0.8rem 0.95rem;
+  background: #20241e;
+}
+
+.city-caption, .city-return {
+  font: 600 14px/1.15 "Quest Archive", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #efbd70;
+}
+
+.city-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  background: #101513;
+  border: 1px solid #927343;
+}
+
+.city-return:hover {
+  background: #282a20;
+}
+
+.city-sector-actions {
+  flex: none;
+  padding: 1rem 1rem 3.5rem;
+  border-top: 1px solid #3c443d;
+}
+
+.city-action {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  gap: 0.6rem;
+  padding: 0.65rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 650;
+  background: #f1bd6c;
+  color: #141711;
+  cursor: pointer;
+}
+
+.city-action:hover {
+  background: #ffda91;
+}
+
+.city-action--secondary {
+  margin-top: 0.45rem;
+  background: transparent;
+  color: #dddeda;
+  border: 1px solid #485049;
+}
+
+.city-action--secondary:hover {
+  background: #232b26;
+}
+
+.city-action:focus-visible, .city-return:focus-visible {
+  outline: 2px solid #ffda91;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1280px) {
+  .city-return {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 35;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 830px) {
+  .city-sector-photo { height: 15dvh; }
+  .city-sector-body { gap: 0.5rem; padding-block: 0.5rem; }
+  .city-sector-body p { line-height: 1.36; }
+  .city-sector-body .city-brief { padding: 0.6rem 0.75rem; }
+  .city-sector-body .city-story { padding-top: 0.25rem; }
+  .city-sector-actions { padding-top: 0.7rem; }
+  .city-action--secondary { min-height: 34px; padding: 0.35rem; }
+}
+
+@media (min-width: 1280px) and (max-height: 700px) {
+  .city-sector-photo { display: none; }
+}
+
+@media (max-width: 1279px) {
+  .city-sector-panel { scroll-margin-top: 7rem; }
+  .city-sector-photo { height: 9rem; }
+  .city-sector-actions { padding-bottom: 4.5rem; }
+  .city-return { margin-bottom: 0.5rem; }
+}
+
+@media (max-width: 639px) {
+  .city-sector-photo { height: 5rem; }
+  .city-sector-body { gap: 0.65rem; }
+  .city-sector-actions { padding-top: 0.65rem; }
+  .city-plate__cue { font-size: 0.85em; }
+  .city-marker[data-sector="vila-variaveis"] .city-plate__cue {
+    right: auto;
+    left: 0;
+  }
 }
 
 /* ------------------------------------------------------------- animações */

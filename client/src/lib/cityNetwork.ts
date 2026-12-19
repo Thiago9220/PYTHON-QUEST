@@ -3,6 +3,7 @@
  * (scripts/build_city_map.py → cityMap.json); o estado de cada ligação e de
  * cada luz de sinalização sai só do estado real dos setores.
  */
+import { getSectorPlan } from "./progression/plans";
 import type { AppLanguage } from "@/contexts/LanguageContext";
 import type { SectorStatus } from "@/lib/progression/types";
 
@@ -18,6 +19,18 @@ export type SignalKind = "mast" | "lockdown";
 export type SignalState = "operational" | "fault" | "off";
 
 export const LINK_STATES: readonly LinkState[] = ["restored", "available", "interrupted", "unknown"];
+
+/** Segue apenas os pré-requisitos da campanha até um setor que já dá para jogar. */
+export function getAccessiblePrerequisite(id: string, isOpen: (id: string) => boolean) {
+  const visited = new Set<string>();
+  let unlock = getSectorPlan(id)?.unlock;
+  while (unlock?.kind === "milestone" && !visited.has(unlock.worldId)) {
+    if (isOpen(unlock.worldId)) return unlock.worldId;
+    visited.add(unlock.worldId);
+    unlock = getSectorPlan(unlock.worldId)?.unlock;
+  }
+  return undefined;
+}
 
 export function getLinkState(kind: LinkKind, from: SectorStatus, to: SectorStatus): LinkState {
   // Origem ainda fechada: o jogador não sabe para onde essa linha vai.

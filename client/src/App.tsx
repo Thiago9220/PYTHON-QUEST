@@ -211,6 +211,7 @@ function AppContent({
         {view.name === "map" && (
           <WorldMap
             onSelectWorld={goList}
+            onSelectMission={goArena}
             onOpenProfile={goProfile}
             onOpenGitSimulator={() => guardDemo(() => navigate({ name: "git-simulator" }))}
             onOpenDockerSimulator={() => guardDemo(() => navigate({ name: "docker-simulator" }))}

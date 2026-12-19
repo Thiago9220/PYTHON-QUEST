@@ -115,6 +115,7 @@ export type MapSector = {
   /** Código da placa: S-01 na superfície, C-01 no Core. */
   code: string;
   status: SectorStatus;
+  started: boolean;
   /** Estado da placa (cityNetwork.getMarkerState). */
   state: MarkerState;
   statusLabel: string;
@@ -130,7 +131,7 @@ type Props = {
   sectors: MapSector[];
   selectedId: string;
   /** Próxima investigação: a placa invertida, sempre com o nome à vista. */
-  currentId: string;
+  currentId?: string;
   onSelect: (sectorId: string) => void;
   /** Em telas largas o mapa ocupa a altura do pai em vez de ficar em 16:9. */
   fill?: boolean;
@@ -152,6 +153,8 @@ const LEGEND = {
     operational: "Em operação",
     fault: "Falha ou bloqueio",
     next: "Próxima investigação",
+    start: "Comece aqui",
+    resume: "Continue aqui",
   },
   en: {
     title: "Map legend",
@@ -165,6 +168,8 @@ const LEGEND = {
     operational: "Operating",
     fault: "Fault or lockdown",
     next: "Next investigation",
+    start: "Start here",
+    resume: "Continue here",
   },
 };
 
@@ -399,13 +404,33 @@ export function CityMap({
             />
           )}
 
-          <ol aria-label={label} className="absolute inset-0">
+          {/* Extensão do alvo das placas sobre os prédios, sem duplicar a ordem de tabulação. */}
+          <div className="absolute inset-0" aria-hidden="true">
+            {sectors.map(({ id }) => {
+              const layout = LAYOUT[id];
+              if (!layout) return null;
+              const [x, y] = layout.center;
+              return (
+                <div
+                  key={id}
+                  data-building={id}
+                  className={`city-building city-building--${layout.region}`}
+                  style={{ left: `${x}%`, top: `${y}%` }}
+                  onClick={() => onSelect(id)}
+                />
+              );
+            })}
+          </div>
+          <ol aria-label={label} className="pointer-events-none absolute inset-0">
             {sectors.map((sector) => {
               const layout = LAYOUT[sector.id];
               if (!layout) return null;
               const [x, y] = layout.marker;
               const selected = sector.id === selectedId;
               const next = sector.id === currentId;
+              const cue = next && layout.region === "surface"
+                ? (sector.started ? legend.resume : sector.code === "S-01" ? legend.start : legend.next)
+                : undefined;
               // As instalações do Core ficam próximas: placa só com o código, e o
               // nome aparece com foco, hover ou seleção. O mesmo vale para setores
               // desconhecidos; a torre de AURORA mostra sempre o nome.
@@ -420,6 +445,7 @@ export function CityMap({
                 <li
                   key={sector.id}
                   data-sector={sector.id}
+                  data-region={layout.region}
                   className={`city-marker city-marker--${side} ${selected ? "z-20" : next ? "z-[15]" : "z-10"} focus-within:z-30 hover:z-30`}
                   style={{ left: `${x}%`, top: `${y}%` }}
                 >
@@ -427,7 +453,8 @@ export function CityMap({
                     type="button"
                     aria-pressed={selected}
                     aria-current={next ? "step" : undefined}
-                    aria-label={`${sector.title}. ${sector.statusLabel}`}
+                    aria-controls="map-sector-panel"
+                    aria-label={[cue, sector.code, sector.title, MARKER_LABELS[lang][sector.state], sector.statusLabel].filter(Boolean).join(". ")}
                     onClick={() => onSelect(sector.id)}
                     style={TALL_STEM[sector.id] ? ({ "--stem": TALL_STEM[sector.id] } as CSSProperties) : undefined}
                     className={`city-marker__button city-marker--${sector.state} ${next ? "city-marker--next" : ""} ${
@@ -445,6 +472,7 @@ export function CityMap({
                           <i />
                         </span>
                       )}
+                      {cue && <span className="city-plate__cue">{cue}</span>}
                       <StateGlyph state={sector.state} />
                       <span className="city-plate__code">{sector.code}</span>
                       <span className="city-plate__name">{sector.title}</span>
@@ -461,7 +489,7 @@ export function CityMap({
       </div>
 
       <p className="bg-[#0c1010] py-1 text-center text-xs text-[#aeb7b2] sm:hidden">
-        {lang === "en" ? "↔ Swipe to explore the city" : "↔ Deslize para explorar a cidade"}
+        {lang === "en" ? "Swipe to explore · Tap a building" : "Deslize para explorar · Toque em um prédio"}
       </p>
       <details className="city-legend">
         <summary>{legend.title}</summary>

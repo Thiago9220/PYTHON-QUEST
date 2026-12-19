@@ -1,5 +1,5 @@
 import { AchievementIcon } from "@/components/AchievementIcon";
-import { BookOpen, ChevronRight, GitBranch, Lock, LogOut, Settings, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
+import { ArrowUp, BookOpen, ChevronRight, List, Play, GitBranch, Lock, LogOut, Settings, HelpCircle, Container, Database, Wifi, ShieldAlert } from "lucide-react";
 import { VolumeControl } from "@/components/VolumeControl";
 import { useGame } from "@/contexts/GameContext";
 import { WORLDS } from "@/lib/challenges";
@@ -11,8 +11,9 @@ import { formatNumber } from "@/lib/i18n/formatNumber";
 import { getSectorStory } from "@/lib/campaignMilestones";
 import { getDocksLog } from "@/lib/docksRelay";
 import { isAchievementListed } from "@/lib/achievements";
+import { getOperationCode, getSectorCode } from "@/lib/operations";
 import { getSectorPlan } from "@/lib/progression/plans";
-import { getMainProgress, getSectorStatus } from "@/lib/progression/rules";
+import { getMainProgress, getMissionType, getNextMission, getSectorStatus, getWaivedMissions } from "@/lib/progression/rules";
 import { getChallengeSkills, SKILLS } from "@/lib/progression/skills";
 import { progressionStrings } from "@/lib/progression/strings";
 import type { SectorStatus } from "@/lib/progression/types";
@@ -27,9 +28,9 @@ import { AchievementsModal } from "@/components/AchievementsModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import TutorialTour, { TourStep } from "@/components/TutorialTour";
 import { CityMap, StateGlyph, sectorDetail, type MapSector } from "@/components/CityMap";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { SECTOR_ROLES, SECTOR_SUMMARIES } from "@/lib/sectorSummaries";
-import { MARKER_LABELS, getMarkerState, type MarkerState } from "@/lib/cityNetwork";
+import { MARKER_LABELS, getAccessiblePrerequisite, getMarkerState, type MarkerState } from "@/lib/cityNetwork";
 
 
 const DS_WORLD_IDS = new Set([
@@ -79,9 +80,17 @@ const PANEL_TEXT = {
     situation: "Situação atual",
     evidence: "Última evidência",
     outcome: "Resultado",
-    objective: "Próximo objetivo",
+    objective: "Objetivo da história",
     concepts: "Conceitos",
-    access: "Acesso",
+    access: "Como liberar",
+    mission: "Próxima missão",
+    start: "Iniciar missão",
+    resume: "Continuar missão",
+    list: "Ver todas as missões",
+    locate: "Ir para",
+    back: "Voltar ao mapa",
+    route: "Retomar rota",
+    opens: "Ao concluir, libera",
     fullGameNote: "Este setor faz parte do jogo completo.",
     of: "de",
   },
@@ -90,9 +99,17 @@ const PANEL_TEXT = {
     situation: "Current situation",
     evidence: "Latest evidence",
     outcome: "Outcome",
-    objective: "Next objective",
+    objective: "Story objective",
     concepts: "Concepts",
-    access: "Access",
+    access: "How to unlock",
+    mission: "Next mission",
+    start: "Start mission",
+    resume: "Resume mission",
+    list: "View all missions",
+    locate: "Go to",
+    back: "Back to map",
+    route: "Resume route",
+    opens: "Completing this sector unlocks",
     fullGameNote: "This sector is part of the full game.",
     of: "of",
   },
@@ -119,6 +136,7 @@ function MissionGauge({ done, total }: { done: number; total: number }) {
 
 type Props = {
   onSelectWorld: (worldId: string) => void;
+  onSelectMission: (challengeId: string, worldId: string) => void;
   onOpenProfile: () => void;
   onOpenGitSimulator: () => void;
   onOpenDockerSimulator: () => void;
@@ -130,7 +148,7 @@ type Props = {
   onOpenMainMenu?: () => void;
 };
 
-export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimulator, onOpenDockerSimulator, onOpenNetworkSimulator, onOpenCyberSecSimulator, onDemoLocked, onOpenMainMenu }: Props) {
+export default function WorldMap({ onSelectWorld, onSelectMission, onOpenProfile, onOpenGitSimulator, onOpenDockerSimulator, onOpenNetworkSimulator, onOpenCyberSecSimulator, onDemoLocked, onOpenMainMenu }: Props) {
   const {
     state,
     dispatch,
@@ -158,9 +176,22 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showTour, setShowTour] = useState(false);
-  const [pendingDataScienceSector, setPendingDataScienceSector] = useState<World | null>(null);
+  const [pendingEntry, setPendingEntry] = useState<{ world: World; missionId?: string } | null>(null);
+  const panel = useRef<HTMLElement>(null);
+  const panelBody = useRef<HTMLDivElement>(null);
   /** Setor aberto no painel; sem escolha, mostra o setor em andamento. */
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const selectSector = (id: string) => {
+    setSelectedId(id);
+    panelBody.current?.scrollTo(0, 0);
+    if (window.matchMedia("(max-width: 1279px)").matches) {
+      requestAnimationFrame(() => {
+        panel.current?.focus({ preventScroll: true });
+        panel.current?.scrollIntoView({ block: "start" });
+      });
+    }
+  };
 
   useEffect(() => {
     if (hasHydrated && !state.hasSeenTutorial) {
@@ -178,7 +209,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-worlds",
           title: "Sectors",
-          content: "The first sectors cover the basics: variables, conditionals, loops and functions.",
+          content: "Select a building or its sign to inspect it. Start the suggested mission or open the full mission list.",
         },
         {
           targetId: "tutorial-ds",
@@ -210,7 +241,7 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
         {
           targetId: "tutorial-worlds",
           title: "Setores",
-          content: "Os primeiros setores cobrem o básico: variáveis, condições, loops e funções.",
+          content: "Selecione um prédio ou sua placa para ver o setor. Você pode iniciar a missão sugerida ou abrir a lista completa.",
         },
         {
           targetId: "tutorial-ds",
@@ -243,18 +274,19 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const pythonCompleted = SURFACE_SECTORS.reduce((count, sector) =>
     count + sector.challenges.filter(({ id }) => isChallengeCompleted(id)).length, 0);
 
-  const enterSector = (worldId: string) => {
-    setPendingDataScienceSector(null);
-    onSelectWorld(worldId);
+  const enterSector = (worldId: string, missionId?: string) => {
+    setPendingEntry(null);
+    if (missionId) onSelectMission(missionId, worldId);
+    else onSelectWorld(worldId);
   };
 
-  const openSector = (rawWorld: World) => {
-    if (!isWorldUnlocked(rawWorld.id)) return;
-    if (DS_WORLD_IDS.has(rawWorld.id) && pythonCompleted < RECOMMENDED_PYTHON_CHALLENGES) {
-      setPendingDataScienceSector(rawWorld);
+  const openSector = (world: World, missionId?: string) => {
+    if (!isWorldUnlocked(world.id)) return;
+    if (DS_WORLD_IDS.has(world.id) && pythonCompleted < RECOMMENDED_PYTHON_CHALLENGES) {
+      setPendingEntry({ world, missionId });
       return;
     }
-    onSelectWorld(rawWorld.id);
+    enterSector(world.id, missionId);
   };
 
   const sectors = ROUTE.map((rawWorld) => {
@@ -281,13 +313,6 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const statusById = new Map(sectors.map((sector) => [sector.world.id, sector.status]));
   const markerState = ({ status, plan }: SectorView): MarkerState =>
     getMarkerState(status, plan?.unlock.kind === "milestone" ? statusById.get(plan.unlock.worldId) : undefined);
-  /** S-01 a S-08 na superfície, C-01 a C-08 no Core: o mesmo código no mapa e no painel. */
-  const sectorCode = (rawWorld: World) => {
-    const surfaceIndex = SURFACE_SECTORS.indexOf(rawWorld);
-    const index = surfaceIndex >= 0 ? surfaceIndex : CORE_SECTORS.indexOf(rawWorld);
-    return `${surfaceIndex >= 0 ? "S" : "C"}-${String(index + 1).padStart(2, "0")}`;
-  };
-
   // Setor em andamento: o primeiro da rota que está aberto e ainda não foi restaurado.
   const currentSector =
     sectors.find((sector) => sector.unlocked && sector.status !== "restored") ??
@@ -297,8 +322,11 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   const mapSectors: MapSector[] = sectors.map((sector) => ({
     id: sector.world.id,
     title: sector.world.title,
-    code: sectorCode(sector.rawWorld),
+    code: getSectorCode(sector.world.id),
     status: sector.status,
+    started: sector.status === "in-progress" || sector.world.challenges.some(
+      ({ id }) => state.challengeProgress[id]?.attempts > 0,
+    ),
     state: markerState(sector),
     statusLabel: sector.statusLabel,
     progress: sector.main.total > 0 ? sector.main.done / sector.main.total : 0,
@@ -313,19 +341,30 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
   ).length;
   const text = PANEL_TEXT[lang];
 
+  const recommended = currentSector.status !== "restored" ? currentSector : undefined;
+  const waived = getWaivedMissions(state);
+  const prerequisiteId = !selectedSector.unlocked && !selectedSector.demoLocked
+    ? getAccessiblePrerequisite(selectedSector.world.id, isWorldUnlocked)
+    : undefined;
+  const prerequisite = sectors.find(({ world }) => world.id === prerequisiteId);
   const renderPanel = (sector: SectorView) => {
     const { rawWorld, world, unlocked, demoLocked, plan, status, statusLabel, main } = sector;
-    const state = markerState(sector);
+    const marker = markerState(sector);
     const surface = SURFACE_SECTORS.includes(rawWorld);
     const thumbnail = sectorDetail(world.id) ?? world.bgImage;
-    const total = world.challenges.length;
-    const completed = world.challenges.filter((challenge) => isChallengeCompleted(challenge.id)).length;
-    const { latest, next } = getSectorStory(world.id, isChallengeCompleted);
     const restored = status === "restored";
     const role = SECTOR_ROLES[world.id]?.[lang];
-    const nextChallenge = unlocked && !restored && next
-      ? rawWorld.challenges.find(({ id }) => id === next.challengeId)
+    const { latest, next } = getSectorStory(world.id, isChallengeCompleted, (id) =>
+      getMissionType(id) === "main" && !waived.has(id),
+    );
+    const nextChallenge = unlocked && !restored
+      ? getNextMission(world, state, { mode: playMode, devMode: state.isDevMode })
       : undefined;
+    const attempted = nextChallenge && state.challengeProgress[nextChallenge.id]?.attempts > 0;
+    const successor = sectors.find(({ plan }) =>
+      plan?.unlock.kind === "milestone" && plan.unlock.worldId === world.id && !isDemoLocked(plan.worldId),
+    );
+    const progress = unlocked ? main : prerequisite?.main;
     const skills = nextChallenge ? getChallengeSkills(nextChallenge) : [];
     const concepts = SKILLS.filter(({ id }) => skills.includes(id)).map(({ label }) => label[lang]);
 
@@ -351,20 +390,31 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
 
     return (
       <aside
+        ref={panel}
+        tabIndex={-1}
+        id="map-sector-panel"
         aria-labelledby="map-sector-title"
-        className="flex min-w-0 flex-col border border-[#3c443d] bg-[#111716] xl:w-[clamp(320px,22vw,520px)] xl:shrink-0 xl:overflow-hidden xl:border-y-0 xl:border-r-0"
+        className="city-sector-panel flex min-w-0 flex-col border border-[#3c443d] bg-[#111716] xl:w-[clamp(336px,22vw,520px)] xl:shrink-0 xl:overflow-hidden xl:border-y-0 xl:border-r-0"
       >
-        {/* 1. Identificação */}
+        {/* Identificação do setor */}
         <div className="flex shrink-0 items-center gap-2.5 border-b border-[#3c443d] px-4 py-2.5 font-['Quest_Archive'] text-[13px] uppercase leading-none tracking-[0.08em]">
-          <span className="bg-[#d1b076] px-1.5 py-1 tabular-nums text-[#111716]">{sectorCode(rawWorld)}</span>
+          <span className="shrink-0 whitespace-nowrap bg-[#d1b076] px-1.5 py-1 tabular-nums text-[#111716]">{getSectorCode(world.id)}</span>
           <span className="min-w-0 truncate text-[#aeb7b2]">
             {surface ? text.surface : "Core"}
             {role && <> · {role}</>}
           </span>
+          <button type="button" className="ml-auto flex shrink-0 items-center gap-1 text-[#e3bd81] xl:hidden"
+            onClick={() => {
+              const active = document.querySelector<HTMLButtonElement>(".city-marker button[aria-pressed=true]");
+              active?.focus({ preventScroll: true });
+              document.getElementById("tutorial-worlds")?.scrollIntoView({ block: "center" });
+            }}>
+            <ArrowUp size={14} aria-hidden="true" /> {text.back}
+          </button>
         </div>
 
         {/* 2. Ilustração do lugar */}
-        <div className="aspect-[16/9] shrink-0 overflow-hidden border-b border-[#3c443d] bg-[#0b0d0d] xl:aspect-auto xl:h-[clamp(7.5rem,24vh,19rem)]">
+        <div className="city-sector-photo shrink-0 overflow-hidden border-b border-[#3c443d] bg-[#0b0d0d]">
           {thumbnail && (
             <img
               src={thumbnail}
@@ -375,19 +425,19 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
           )}
         </div>
 
-        <div className="flex flex-col gap-3.5 px-4 py-3.5 xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
+        <div ref={panelBody} className="city-sector-body flex flex-col gap-3.5 px-4 py-3.5 xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
           {/* 3. Nome e 4. estado operacional */}
           <div>
             <h2
               id="map-sector-title"
               className="font-['Quest_Archive'] text-[28px] uppercase leading-[0.95] tracking-[0.02em] text-[#e5e6da]"
             >
-              {world.title}
+              <span aria-live="polite">{world.title}</span>
             </h2>
-            <p className={`mt-2 flex items-center gap-2 text-sm ${STATE_TONE[state]}`}>
-              <StateGlyph state={state} className="size-3.5 shrink-0" />
+            <p className={`mt-2 flex items-center gap-2 text-sm ${STATE_TONE[marker]}`}>
+              <StateGlyph state={marker} className="size-3.5 shrink-0" />
               <span className="font-['Quest_Archive'] text-[13px] uppercase tracking-[0.08em]">
-                {MARKER_LABELS[lang][state]}
+                {MARKER_LABELS[lang][marker]}
               </span>
               {statusLabel && (
                 <>
@@ -398,27 +448,23 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
             </p>
           </div>
 
-          {/* 5. Situação narrativa */}
-          <section className="border-t border-[#3c443d] pt-3">
-            <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#aeb7b2]">
-              {situation.label}
-            </h3>
-            {situation.headline && (
-              <p className="mt-1.5 text-[15px] font-medium leading-snug text-[#e5e6da]">{situation.headline}</p>
-            )}
-            <p
-              className={`mt-1.5 text-sm leading-relaxed text-[#c9ccc4] ${situation.speaker ? "border-l-2 border-[#3c443d] pl-3" : ""}`}
-            >
-              {situation.quote}
-            </p>
-            {situation.speaker && <p className="mt-1 pl-3.5 text-xs text-[#aeb7b2]">{situation.speaker}</p>}
-          </section>
+          {nextChallenge && (
+            <section className="city-brief" aria-labelledby="map-mission">
+              <div className="flex items-center justify-between gap-2">
+                <span className="city-caption">{text.mission}</span>
+                <span className="font-mono text-xs text-[#cfbb96]">{getOperationCode(world.id, world.challenges.indexOf(nextChallenge))}</span>
+              </div>
+              <h3 id="map-mission" className="mt-1 text-base font-semibold leading-tight text-[#fff4dc]">
+                {nextChallenge.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#e5e6da]">{nextChallenge.description}</p>
+            </section>
+          )}
 
-          {/* 6. Objetivo disponível */}
           {objective && (
-            <section>
-              <h3 className="font-['Quest_Archive'] text-[12px] uppercase tracking-[0.14em] text-[#aeb7b2]">
-                {objective.label}
+            <section className={unlocked ? "" : "city-brief"}>
+              <h3 className="city-caption">
+                {objective.label}{unlocked && next && <span className="text-[#c8cec8]"> · {next.speaker}</span>}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#e5e6da]">{objective.body}</p>
               {concepts.length > 0 && (
@@ -429,44 +475,61 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               )}
             </section>
           )}
+          <details key={world.id} open={!nextChallenge} className="city-story border-t border-[#3c443d] pt-2">
+            <summary className="cursor-pointer py-1 font-['Quest_Archive'] text-[13px] uppercase tracking-[0.1em] text-[#c6cec9]">
+              {situation.label}
+            </summary>
+            {situation.headline && (
+              <p className="mt-1.5 text-[15px] font-medium leading-snug text-[#e5e6da]">{situation.headline}</p>
+            )}
+            <p
+              className={`mt-1.5 text-sm leading-relaxed text-[#c9ccc4] ${situation.speaker ? "border-l-2 border-[#3c443d] pl-3" : ""}`}
+            >
+              {situation.quote}
+            </p>
+            {situation.speaker && <p className="mt-1 pl-3.5 text-xs text-[#aeb7b2]">{situation.speaker}</p>}
+          </details>
         </div>
 
-        {/* 7. Progresso essencial e 8. ação principal */}
-        {(unlocked || (demoLocked && onDemoLocked)) && (
-          <div className="shrink-0 border-t border-[#3c443d] bg-[#111716] px-4 pb-14 pt-3.5">
-            {/* pb-14: faixa da barra do sistema (Pomodoro e, na Steam, os controles), fixa no canto. */}
-            {unlocked && main.total > 0 && (
-              <div className="mb-3.5">
-                <p className="flex items-baseline justify-between gap-3 text-xs text-[#aeb7b2]">
-                  <span>{ps.mainMissions}</span>
-                  <span className="tabular-nums text-[#e5e6da]">
-                    {main.done} {text.of} {main.total}
-                  </span>
+        <div className="city-sector-actions">
+          {progress && progress.total > 0 && (
+            <div className="mb-3">
+              <p className="flex items-baseline justify-between gap-3 text-xs text-[#c4cdc7]">
+                <span>{prerequisite && getSectorCode(prerequisite.world.id) + " · "}{ps.mainMissions}</span>
+                <span className="tabular-nums text-[#e5e6da]">{progress.done} {text.of} {progress.total}</span>
+              </p>
+              <MissionGauge done={progress.done} total={progress.total} />
+            </div>
+          )}
+          {unlocked ? (
+            <>
+              {nextChallenge && (
+                <button type="button" className="city-action" onClick={() => openSector(rawWorld, nextChallenge.id)}>
+                  <Play size={15} fill="currentColor" aria-hidden="true" />
+                  {attempted ? text.resume : text.start}
+                </button>
+              )}
+              <button type="button" className={nextChallenge ? "city-action city-action--secondary" : "city-action"}
+                onClick={() => openSector(rawWorld)}>
+                <List size={16} aria-hidden="true" />{restored ? t("revisit") : text.list}
+              </button>
+              {successor && !restored && !successor.unlocked && (
+                <p className="mt-2 text-center text-xs leading-4 text-[#bcc9c2]">
+                  {text.opens} {getSectorCode(successor.world.id)} · {successor.world.title}
                 </p>
-                <MissionGauge done={main.done} total={main.total} />
-              </div>
-            )}
-            {unlocked ? (
-              <button
-                type="button"
-                onClick={() => openSector(rawWorld)}
-                className="inline-flex w-full items-center justify-center gap-1.5 bg-[#e5e6da] px-4 py-2.5 text-sm font-semibold text-[#111716] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e6da]"
-              >
-                {completed === total ? t("revisit") : completed > 0 ? t("continueJourney") : t("openSector")}
-                <ChevronRight className="size-4" aria-hidden="true" />
-              </button>
-            ) : demoLocked && onDemoLocked ? (
-              <button
-                type="button"
-                onClick={onDemoLocked}
-                className="inline-flex w-full items-center justify-center gap-1.5 border border-[#d1b076]/70 px-4 py-2.5 text-sm font-semibold text-[#e9d3a6] transition-colors hover:bg-[#d1b076]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d1b076]"
-              >
-                <Lock className="size-3.5" aria-hidden="true" />
-                {fullGameLabel}
-              </button>
-            ) : null}
-          </div>
-        )}
+              )}
+            </>
+          ) : demoLocked && onDemoLocked ? (
+            <button type="button" onClick={onDemoLocked} className="city-action">
+              <Lock size={15} aria-hidden="true" />{fullGameLabel}
+            </button>
+          ) : prerequisite && (
+            <button type="button" className="city-action" onClick={() => selectSector(prerequisite.world.id)}>
+              {text.locate} {getSectorCode(prerequisite.world.id)} · {prerequisite.world.title}
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </aside>
     );
   };
@@ -616,11 +679,17 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
           label={lang === "en" ? "City sectors" : "Setores da cidade"}
           sectors={mapSectors}
           selectedId={selectedSector.world.id}
-          currentId={currentSector.world.id}
-          onSelect={setSelectedId}
+          currentId={recommended?.world.id}
+          onSelect={selectSector}
           fill
           className="xl:min-h-0 xl:flex-1"
         >
+          {recommended && selectedSector !== recommended && prerequisite !== recommended && (
+            <button type="button" className="city-return" onClick={() => selectSector(recommended.world.id)}>
+              <Play size={12} fill="currentColor" aria-hidden="true" />
+              {text.route} · {getSectorCode(recommended.world.id)}
+            </button>
+          )}
           <header
             id="tutorial-intro"
             className="z-40 border border-l-2 border-[#3c443d] border-l-[#d1b076] bg-[#0c1010]/90 px-4 pb-3 pt-2.5 sm:flex sm:items-center sm:gap-4 sm:py-2 lg:absolute lg:left-3 lg:top-3 lg:max-w-[52%]"
@@ -638,6 +707,11 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
               <span className="tabular-nums">{actSectors.length}</span> {act.unit}
             </p>
           </header>
+          {recommended && selectedSector === recommended && recommended.status === "available" && (
+            <p className="pointer-events-none absolute bottom-4 right-4 z-10 hidden bg-[#0c1010]/90 px-3 py-2 text-[13px] text-[#e5e6da] xl:block">
+              {lang === "en" ? "Select a building or its sign to see the missions." : "Selecione um prédio ou sua placa para ver as missões."}
+            </p>
+          )}
           <div className="relative z-40 my-2 flex justify-end lg:absolute lg:right-3 lg:top-3 lg:my-0">
             <DocksRadio entries={docksLog} />
           </div>
@@ -648,13 +722,13 @@ export default function WorldMap({ onSelectWorld, onOpenProfile, onOpenGitSimula
       <AchievementsModal isOpen={isAchievementsOpen} onClose={() => setIsAchievementsOpen(false)} />
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       <DataScienceReadinessDialog
-        sectorTitle={pendingDataScienceSector ? getLocalizedWorld(pendingDataScienceSector, lang).title : null}
+        sectorTitle={pendingEntry ? getLocalizedWorld(pendingEntry.world, lang).title : null}
         completed={pythonCompleted}
         recommended={RECOMMENDED_PYTHON_CHALLENGES}
-        onClose={() => setPendingDataScienceSector(null)}
+        onClose={() => setPendingEntry(null)}
         onPractice={() => enterSector(SURFACE_SECTORS[0].id)}
         onContinue={() => {
-          if (pendingDataScienceSector) enterSector(pendingDataScienceSector.id);
+          if (pendingEntry) enterSector(pendingEntry.world.id, pendingEntry.missionId);
         }}
       />
       <TutorialTour steps={TOUR_STEPS} isOpen={showTour} onClose={handleFinishTour} />

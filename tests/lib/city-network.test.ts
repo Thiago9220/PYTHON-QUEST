@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import cityMap from "../../client/src/lib/cityMap.json";
 import { WORLDS } from "../../client/src/lib/challenges";
-import { getLinkState, getMarkerState, getSignalState, type LinkKind } from "../../client/src/lib/cityNetwork";
+import { getAccessiblePrerequisite, getLinkState, getMarkerState, getSignalState, type LinkKind } from "../../client/src/lib/cityNetwork";
 import { getSectorPlan } from "../../client/src/lib/progression/plans";
 import { getSectorStatus } from "../../client/src/lib/progression/rules";
 
@@ -82,6 +82,15 @@ describe("rede de serviço do mapa", () => {
       ([key]) => key !== "vila-variaveis>vale-condicoes" && key !== "refinaria-dados>sala-comando-visual",
     );
     expect(others.every(([, state]) => state === "unknown")).toBe(true);
+  });
+
+  it("orienta até o pré-requisito jogável, sem confundir a pista do Bunker com uma trava", () => {
+    const initial = (id: string) => id === "vila-variaveis" || id === "refinaria-dados";
+    expect(getAccessiblePrerequisite("ninho-listas", initial)).toBe("vila-variaveis");
+    expect(getAccessiblePrerequisite("ninho-listas", id => id === "vale-condicoes")).toBe("vale-condicoes");
+    expect(getAccessiblePrerequisite("oraculo-generativo", initial)).toBe("refinaria-dados");
+    expect(getAccessiblePrerequisite("refinaria-dados", initial)).toBeUndefined();
+    expect(getAccessiblePrerequisite("oraculo-generativo", () => false)).toBeUndefined();
   });
 
   it("estado de uma ligação", () => {
